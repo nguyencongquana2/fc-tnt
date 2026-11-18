@@ -2514,12 +2514,12 @@
             title="Copy kết quả định dạng Zalo">
             📋 Copy Gửi Zalo
           </button>
-          <button type="button" class="btn btn-ai-sparkle btn-sm"
+          <button type="button" class="btn btn-ai-sparkle btn-sm" id="live-ai-finish-btn"
             onclick="window.matchesModule.finishAndGenerateAiRatings()"
             title="Dùng AI đọc sự kiện thực tế để chấm điểm tự động và lưu trận">
             🏁 Hết Giờ ➔ AI Chấm Điểm 🤖
           </button>
-          <button type="button" class="btn btn-primary" onclick="window.matchesModule.saveAndPublishLiveMatch()">
+          <button type="button" class="btn btn-primary" id="live-save-match-btn" onclick="window.matchesModule.saveAndPublishLiveMatch()">
             💾 Hoàn Tất & Lưu
           </button>
         </div>
@@ -2617,9 +2617,9 @@
   <script src="js/core.js?v=5.0"></script>
   <script src="js/state/state-auth.js?v=4.8"></script>
   <script src="js/state/state-players.js?v=4.8"></script>
-  <script src="js/state/state-matches.js?v=4.8"></script>
+  <script src="js/state/state-matches.js?v=4.9"></script>
   <script src="js/state/state-social.js?v=5.3"></script>
-  <script src="js/state.js?v=5.1"></script>
+  <script src="js/state.js?v=5.2"></script>
   <script src="js/players/players-form.js?v=5.0"></script>
   <script src="js/players/players-provision.js?v=5.0"></script>
   <script src="js/players/players-profile.js?v=5.0"></script>
@@ -2627,7 +2627,7 @@
   <script src="js/players.js?v=5.0"></script>
   <script src="js/matches/matches-list.js?v=5.0"></script>
   <script src="js/matches/matches-detail.js?v=5.0"></script>
-  <script src="js/matches/matches-form.js?v=5.0"></script>
+  <script src="js/matches/matches-form.js?v=5.1"></script>
   <script src="js/matches/matches-guest.js?v=5.0"></script>
   <script src="js/matches/matches-pitch-dnd.js?v=5.0"></script>
   <script src="js/matches/matches-pitch-edit.js?v=5.0"></script>
@@ -2635,7 +2635,8 @@
   <script src="js/matches/matches-ai-client.js?v=5.0"></script>
   <script src="js/matches/matches-ai-review.js?v=5.0"></script>
   <script src="js/matches/matches-ai.js?v=5.0"></script>
-  <script src="js/matches/matches-live.js?v=4.5"></script>
+  <script src="js/matches/matches-live.js?v=4.6"></script>
+  <script src="js/matches/matches-live-save.js?v=1.0"></script>
   <script src="js/matches/matches-live-timer.js?v=4.5"></script>
   <script src="js/matches/matches-live-events.js?v=4.5"></script>
   <script src="js/matches/matches-live-voice.js?v=4.5"></script>

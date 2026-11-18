@@ -31,17 +31,26 @@ function createMatchesRouter({ isMongoConnected, fallbackData, broadcastDataUpda
       const matchData = req.body;
       if (!matchData.id) matchData.id = 'm_' + Date.now();
 
-      if (isMongoConnected()) {
-        const created = await Match.create(matchData);
-        broadcastDataUpdate('matches', `⚽ Trận đấu mới gặp "${matchData.opponent || 'Đối thủ'}" vừa được thêm!`);
-        return res.status(201).json(created);
+      // Không trả về "đã lưu" khi chỉ có RAM fallback: dữ liệu sẽ mất
+      // sau restart/reconnect. Client sẽ giữ draft và cho phép người dùng thử lại.
+      if (!isMongoConnected()) {
+        return res.status(503).json({
+          success: false,
+          error: 'MongoDB đang tạm mất kết nối. Trận đấu chưa được lưu; vui lòng thử lại.',
+          retryable: true
+        });
       }
 
-      fallbackData.matches.unshift(matchData);
+      // Upsert theo id giúp retry an toàn nếu client mất response sau khi DB đã ghi.
+      const created = await Match.findOneAndUpdate(
+        { id: String(matchData.id).trim() },
+        { $setOnInsert: matchData },
+        { upsert: true, new: true, runValidators: true, setDefaultsOnInsert: true }
+      );
       broadcastDataUpdate('matches', `⚽ Trận đấu mới gặp "${matchData.opponent || 'Đối thủ'}" vừa được thêm!`);
-      res.status(201).json(matchData);
+      return res.status(201).json(created);
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      res.status(500).json({ error: err.message, retryable: true });
     }
   });
 

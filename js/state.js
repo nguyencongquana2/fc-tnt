@@ -212,14 +212,53 @@ class StateManager {
     }
   }
 
-  // Đồng bộ ngầm lên server, xử lý và bắt trọn vẹn lỗi mà không để rơi vào empty catch
-  _syncToServer(url, options, actionName) {
+  // Đồng bộ lên server và luôn trả về kết quả có thể kiểm tra.
+  // Các caller cũ có thể tiếp tục chạy ngầm; các thao tác quan trọng
+  // (như lưu trận) phải await và chỉ báo thành công khi result.ok = true.
+  async _syncToServer(url, options, actionName) {
     try {
-      fetch(url, options).catch(err => {
-        console.warn(`[Sync ${actionName}] Lỗi kết nối mạng:`, err.message || err);
-      });
+      const response = await fetch(url, options);
+      const rawBody = await response.text();
+      let data = null;
+
+      if (rawBody) {
+        try {
+          data = JSON.parse(rawBody);
+        } catch (parseError) {
+          data = { message: rawBody };
+          console.warn(`[Sync ${actionName}] Phản hồi không phải JSON:`, parseError.message);
+        }
+      }
+
+      if (!response.ok) {
+        const message = data?.error || data?.message || `Máy chủ trả về HTTP ${response.status}`;
+        console.warn(`[Sync ${actionName}] Thất bại (${response.status}):`, message);
+        return {
+          ok: false,
+          status: response.status,
+          error: message,
+          requireAuth: Boolean(data?.requireAuth) || response.status === 401,
+          retryable: Boolean(data?.retryable) || response.status >= 500,
+          data
+        };
+      }
+
+      return {
+        ok: true,
+        status: response.status,
+        data
+      };
     } catch (e) {
-      console.warn(`[Sync ${actionName}] Không thể gửi request:`, e.message || e);
+      const message = e.message || String(e);
+      console.warn(`[Sync ${actionName}] Không thể gửi request:`, message);
+      return {
+        ok: false,
+        status: 0,
+        error: message,
+        requireAuth: false,
+        retryable: true,
+        data: null
+      };
     }
   }
 

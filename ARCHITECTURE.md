@@ -58,6 +58,7 @@ Tài liệu tóm tắt cấu trúc kỹ thuật và định hướng tra cứu m
 │   │   ├── matches-ai-review.js   # Bảng nhận xét phong độ, cuộn mượt, mở rộng/thu gọn & Filter Pills
 │   │   ├── matches-ai.js          # Modal chấm điểm AI (#ai-match-rating-modal), API Gemini & áp dụng rating
 │   │   ├── matches-live.js        # Trợ lý sân cỏ Live Companion (Orchestrator & Sync)
+│   │   ├── matches-live-save.js   # Lưu trận Live có xác nhận MongoDB & giữ draft khi lỗi
 │   │   ├── matches-live-timer.js  # Đồng hồ thi đấu, Screen Wake Lock & điểm danh Roster
 │   │   ├── matches-live-events.js # Bộ chọn cầu thủ sự kiện nhanh & Timeline trực tiếp
 │   │   └── matches-live-voice.js  # Nhận diện giọng nói (Voice-to-Event) & phân tích Smart NLP
@@ -216,6 +217,7 @@ Chứa toàn bộ logic giao diện, nghiệp vụ và tương tác dữ liệu:
   - `matches/matches-ai-review.js`: Điều khiển UI bảng nhận xét phong độ từng cầu thủ, hỗ trợ cuộn mượt, thu gọn/mở rộng và bộ lọc Filter Pills.
   - `matches/matches-ai.js`: Quản lý Modal chấm điểm AI (#ai-match-rating-modal), gọi endpoint Gemini API, xem trước kết quả và áp dụng điểm số vào sơ đồ trận đấu.
   - `matches/matches-live.js`: Bộ điều phối trung tâm Trợ lý sân cỏ Live Match, đồng bộ đám mây realtime qua Socket.IO và xuất báo cáo Zalo.
+  - `matches/matches-live-save.js`: Tạo payload và lưu trận Live; chỉ xóa bản nháp sau khi MongoDB xác nhận, giữ nguyên dữ liệu khi mất mạng/token hết hạn.
   - `matches/matches-live-timer.js`: Quản lý đồng hồ thi đấu sân phủi, giữ sáng màn hình ngoài trời (Screen Wake Lock) và điểm danh đội hình.
   - `matches/matches-live-events.js`: Ma trận nút chọn cầu thủ sự kiện nhanh, ghi nhận diễn biến và hiển thị dòng thời gian (Timeline).
   - `matches/matches-live-voice.js`: Trợ lý ghi nhận sự kiện bằng giọng nói tiếng Việt tự nhiên (Web Speech API kết hợp Football NLP).

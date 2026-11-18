@@ -134,8 +134,10 @@ Object.assign(window.matchesModule, {
     this.currentEditMatchId = null;
   },
 
-  handleSaveMatch(e) {
+  async handleSaveMatch(e) {
     e.preventDefault();
+    if (this.isSavingMatch) return;
+
     const opponent = document.getElementById('match-opponent')?.value.trim();
     if (!opponent) {
       window.showToast('Vui lòng nhập tên đối thủ!', 'error');
@@ -217,11 +219,41 @@ Object.assign(window.matchesModule, {
         playerStats
       };
 
-      const created = window.stateManager ? window.stateManager.addMatch(newMatchData) : null;
-      window.showToast('Đã tạo trận đấu mới! Giờ bạn có thể chấm điểm chi tiết.');
-      this.closeCreateMatchModal();
-      this.renderMatches();
-      if (created) this.openMatchDetailModal(created.id);
+      const submitButton = e.currentTarget?.querySelector('button[type="submit"]');
+      const originalButtonText = submitButton?.textContent || '';
+      this.isSavingMatch = true;
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = '⏳ Đang lưu lên máy chủ...';
+      }
+
+      try {
+        const created = window.stateManager
+          ? await window.stateManager.addMatch(newMatchData)
+          : null;
+        if (!created?.id) {
+          throw new Error('Không nhận được xác nhận lưu từ máy chủ.');
+        }
+
+        window.showToast('✅ Đã lưu trận đấu vào MongoDB! Giờ bạn có thể chấm điểm chi tiết.');
+        this.closeCreateMatchModal();
+        this.renderMatches();
+        this.openMatchDetailModal(created.id);
+      } catch (err) {
+        if (err?.requireAuth && window.stateManager?.logoutAdmin) {
+          window.stateManager.logoutAdmin();
+        }
+        const message = err?.requireAuth
+          ? 'Phiên Quản trị đã hết hạn. Hãy đăng nhập lại rồi bấm Lưu; dữ liệu trên form vẫn được giữ.'
+          : `Chưa thể lưu trận đấu: ${err?.message || 'Lỗi kết nối máy chủ'}. Dữ liệu trên form vẫn được giữ.`;
+        window.showToast(`❌ ${message}`, 'error');
+      } finally {
+        this.isSavingMatch = false;
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.textContent = originalButtonText;
+        }
+      }
       return;
     }
 

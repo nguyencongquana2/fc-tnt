@@ -19,7 +19,7 @@
       return (this.data.matches || []).find(m => m.id === id);
     },
 
-    addMatch(match) {
+    async addMatch(match) {
       const newMatch = {
         ...match,
         id: match.id || ('m_' + Date.now()),
@@ -29,8 +29,8 @@
       this.data.matches.unshift(newMatch);
       this.saveData();
 
-      // Gửi API lên server MongoDB
-      this._syncToServer(`${API_BASE}/matches`, {
+      // Chỉ coi là thành công sau khi server xác nhận đã ghi bền vững.
+      const syncResult = await this._syncToServer(`${API_BASE}/matches`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -39,7 +39,52 @@
         body: JSON.stringify(newMatch)
       }, 'addMatch');
 
-      return newMatch;
+      if (!syncResult?.ok) {
+        // Trường hợp hiếm: MongoDB đã ghi nhưng điện thoại mất response.
+        // Kiểm tra theo id trước khi rollback để tránh báo lỗi/ghi trùng.
+        if (!syncResult?.requireAuth) {
+          const verification = await this._syncToServer(`${API_BASE}/matches`, {
+            method: 'GET',
+            headers: { 'Accept': 'application/json' }
+          }, 'verifyAddMatch');
+          const verifiedMatch = verification?.ok && Array.isArray(verification.data)
+            ? verification.data.find(item => item.id === newMatch.id)
+            : null;
+
+          if (verifiedMatch) {
+            const verifiedIndex = (this.data.matches || []).findIndex(m => m.id === newMatch.id);
+            if (verifiedIndex !== -1) this.data.matches[verifiedIndex] = verifiedMatch;
+            else this.data.matches.unshift(verifiedMatch);
+            this.saveData();
+            return verifiedMatch;
+          }
+        }
+
+        // Gỡ bản optimistic để nó không hiển thị như một bản đã lưu.
+        // Caller Live vẫn giữ nguyên draft để người dùng thử lại.
+        this.data.matches = (this.data.matches || []).filter(m => m.id !== newMatch.id);
+        this.saveData();
+
+        const error = new Error(syncResult?.error || 'Không thể lưu trận đấu lên máy chủ.');
+        error.status = syncResult?.status || 0;
+        error.requireAuth = Boolean(syncResult?.requireAuth);
+        error.retryable = Boolean(syncResult?.retryable);
+        throw error;
+      }
+
+      const persistedMatch = syncResult.data && syncResult.data.id
+        ? syncResult.data
+        : newMatch;
+      const persistedIndex = (this.data.matches || []).findIndex(m => m.id === newMatch.id);
+      if (persistedIndex !== -1) {
+        this.data.matches[persistedIndex] = persistedMatch;
+      } else {
+        // WebSocket có thể đã thay state trong lúc chờ response.
+        this.data.matches.unshift(persistedMatch);
+      }
+      this.saveData();
+
+      return persistedMatch;
     },
 
     async updateMatch(id, updatedFields) {
