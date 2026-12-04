@@ -17,13 +17,7 @@
     return num.toLocaleString('vi-VN') + 'đ';
   }
 
-  function canManageFinance() {
-    const sm = window.stateManager;
-    return Boolean((sm && (sm.isAdmin || sm.isTreasurer))
-      || (root.TNT && root.TNT.funds && typeof root.TNT.funds.isTreasurer === 'function' && root.TNT.funds.isTreasurer())
-      || sessionStorage.getItem('fc_tnt_treasurer_token')
-      || localStorage.getItem('fc_tnt_treasurer_token'));
-  }
+  const canManageFinance = () => window.stateManager.isAdmin || window.stateManager.isTreasurer;
 
   const FinanceChecklistMixin = {
     // Render bảng Checklist cầu thủ đã nộp / chưa nộp
@@ -57,7 +51,7 @@
             <td style="width: 40px; text-align: center; color: var(--text-dim); font-weight: 600;">${idx + 1}</td>
             <td>
               <div style="display: flex; align-items: center; gap: 0.6rem;">
-                <img src="${avatar}" alt="${window.escapeHtml(p.playerName)}" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1.5px solid ${p.isPaid ? 'var(--accent-emerald)' : (isGuest ? 'rgba(245, 158, 11, 0.7)' : 'rgba(255,255,255,0.1)')};">
+                <img src="${window.escapeHtml(avatar || '')}" alt="${window.escapeHtml(p.playerName)}" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1.5px solid ${p.isPaid ? 'var(--accent-emerald)' : (isGuest ? 'rgba(245, 158, 11, 0.7)' : 'rgba(255,255,255,0.1)')};">
                 <div>
                   <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
                     <strong style="color: var(--text-main); font-size: 0.95rem;">${window.escapeHtml(p.playerName)}</strong>
@@ -114,72 +108,51 @@
     },
 
     // 1-Chạm Toggle nộp tiền của 1 cầu thủ (Dành cho Quản trị viên HOẶC Thủ Quỹ)
-    togglePlayerPayment(playerId) {
+    async togglePlayerPayment(playerId) {
+      if (!this.currentFinanceData) return;
       if (!canManageFinance()) {
-        alert('🔒 Bạn đang ở chế độ Thành Viên (Chỉ Xem). Vui lòng đăng nhập Quản Trị Viên hoặc Thủ Quỹ để tick xác nhận nộp tiền!');
+        window.showToast('Vui lòng đăng nhập Quản Trị Viên hoặc Thủ Quỹ để xác nhận nộp tiền!', 'info');
         return;
       }
-
-      if (!this.currentFinanceData || !this.currentFinanceData.payments) return;
-      
-      // Nếu là người ứng tiền thì luôn là đã nộp
       if (playerId === this.currentFinanceData.payerPlayerId) {
-        alert('ℹ️ Cầu thủ này là người đã đứng ra ứng tiền sân nên luôn ở trạng thái ĐÃ NỘP.');
+        window.showToast('Người đã ứng tiền sân luôn ở trạng thái ĐÃ NỘP.', 'info');
         return;
       }
-
-      const item = this.currentFinanceData.payments.find(p => p.playerId === playerId);
-      if (item) {
-        item.isPaid = !item.isPaid;
-        item.paidAt = item.isPaid ? new Date().toISOString() : null;
-        
-        this.updateQRAndStatsDisplay();
-        this.renderChecklistTable();
-
-        // Tự động lưu ngầm trạng thái thanh toán lên server nếu trận đã có ID
-        if (this.currentMatchId) {
-          this.saveCurrentFinance(false); // Lưu im lặng
-        }
+      const payment = this.currentFinanceData.payments.find(p => p.playerId === playerId);
+      if (payment) {
+        const isPaid = !payment.isPaid;
+        await this.changeFinance(
+          matchId => window.stateManager.setMatchPayment(matchId, playerId, isPaid),
+          `${payment.playerName}: ${isPaid ? 'đã nộp tiền sân' : 'chuyển về chưa nộp'}`
+        );
       }
     },
 
     // Đánh dấu tất cả đã nộp hoặc chưa nộp (Quản trị viên HOẶC Thủ Quỹ)
-    setAllPayments(isPaid) {
+    async setAllPayments(isPaid) {
       if (!canManageFinance()) {
-        alert('🔒 Thao tác này yêu cầu quyền Quản Trị Viên hoặc Thủ Quỹ!');
+        window.showToast('Thao tác này yêu cầu quyền Quản Trị Viên hoặc Thủ Quỹ!', 'info');
         return;
       }
-
-      if (!this.currentFinanceData || !this.currentFinanceData.payments) return;
-      
-      this.currentFinanceData.payments.forEach(p => {
-        const isPayer = (p.playerId === this.currentFinanceData.payerPlayerId);
-        // Người ứng tiền luôn luôn giữ trạng thái ĐÃ NỘP (true)
-        p.isPaid = isPayer ? true : isPaid;
-        p.paidAt = p.isPaid ? (p.paidAt || new Date().toISOString()) : null;
-      });
-
-      this.updateQRAndStatsDisplay();
-      this.renderChecklistTable();
-
-      // Tự động lưu ngầm lên server
-      if (this.currentMatchId) {
-        this.saveCurrentFinance(false);
-      }
+      if (!isPaid && !confirm('Đặt lại trạng thái CHƯA NỘP cho cả đội?\n(Người ứng tiền và các khoản đã trừ ví được giữ nguyên)')) return;
+      await this.changeFinance(
+        matchId => window.stateManager.setAllMatchPayments(matchId, isPaid),
+        isPaid ? 'Đã ghi nhận cả đội nộp tiền sân!' : 'Đã đặt lại danh sách nộp tiền sân!'
+      );
     },
 
     // Trừ trực tiếp tiền sân vào ví số dư quỹ của các cầu thủ tham gia (Quyền Thủ Quỹ - 1 Chạm)
     // Hỗ trợ tự động trừ ví người bảo lãnh cho khách mời
     async deductFromMemberFunds() {
       if (!this.currentFinanceData || !this.currentFinanceData.payments || this.currentFinanceData.payments.length === 0) {
-        alert('Không có danh sách cầu thủ để trừ tiền quỹ!');
+        window.showToast('Không có danh sách cầu thủ để trừ tiền quỹ!', 'error');
         return;
       }
 
       const fin = this.currentFinanceData;
       const splitAmount = fin.splitAmountPerPerson;
       if (!splitAmount || splitAmount <= 0) {
-        alert('Số tiền chia mỗi người phải lớn hơn 0đ!');
+        window.showToast('Số tiền chia mỗi người phải lớn hơn 0đ!', 'error');
         return;
       }
 
@@ -226,37 +199,13 @@
         return;
       }
 
-      let treasurerToken = window.TNT && window.TNT.funds && typeof window.TNT.funds.getTreasurerToken === 'function'
-        ? window.TNT.funds.getTreasurerToken()
-        : (sessionStorage.getItem('fc_tnt_treasurer_token') || localStorage.getItem('fc_tnt_treasurer_token') || '');
-
-      // Nếu chưa có token trong phiên, yêu cầu nhập PIN Thủ Quỹ (chỉ nhập 1 lần)
-      if (!treasurerToken) {
+      // Chưa có quyền Thủ Quỹ trong phiên: yêu cầu nhập PIN (chỉ nhập 1 lần)
+      if (!window.stateManager.isTreasurer) {
         const pin = prompt('🔐 Thao tác trừ ví yêu cầu quyền THỦ QUỸ!\nVui lòng nhập Mã PIN Thủ Quỹ:');
         if (!pin) return;
-
-        try {
-          const authRes = await fetch('/api/auth/treasurer/login', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ pin: pin.trim() })
-          });
-          const authData = await authRes.json();
-          if (authRes.ok && authData.success) {
-            treasurerToken = authData.token;
-            localStorage.setItem('fc_tnt_treasurer_token', treasurerToken);
-            if (window.stateManager) window.stateManager.isTreasurer = true;
-            if (window.TNT?.state) window.TNT.state.isTreasurer = true;
-            if (window.TNT?.bus) window.TNT.bus.emit('auth:treasurer_changed', { isTreasurer: true, token: treasurerToken });
-            if (window.app?.updateAuthUI) window.app.updateAuthUI();
-            const match = window.stateManager?.getMatchById(this.currentMatchId);
-            if (match && typeof this.renderFinanceModal === 'function') this.renderFinanceModal(match);
-          } else {
-            alert(authData.error || 'Mã PIN Thủ Quỹ không chính xác!');
-            return;
-          }
-        } catch (err) {
-          alert('Lỗi kết nối xác thực Thủ Quỹ: ' + err.message);
+        const login = await window.stateManager.loginTreasurer(pin);
+        if (!login.success) {
+          window.showToast(login.error, 'error');
           return;
         }
       }
@@ -330,82 +279,19 @@
         sponsorName: sg.sponsorPlayer.nickname || sg.sponsorPlayer.name
       }));
 
-      try {
-        const res = await fetch('/api/funds/deduct-match', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-treasurer-token': treasurerToken
-          },
-          body: JSON.stringify({
-            matchId: this.currentMatchId,
-            splitAmount,
-            participantIds,
-            sponsoredGuests: guestPayload,
-            matchOpponent: opponent,
-            note: `Tiền sân trận vs ${opponent}`
-          })
+      let message = '';
+      const deducted = await this.changeFinance(async matchId => {
+        const result = await window.stateManager.write('POST', '/funds/deduct-match', {
+          matchId, splitAmount, participantIds, sponsoredGuests: guestPayload, note: `Tiền sân trận vs ${opponent}`
         });
-        const data = await res.json();
-
-        if (res.ok && data.success) {
-          fin.payments.forEach(p => {
-            if (participantIds.includes(p.playerId)) {
-              p.isPaid = true;
-              p.paidAt = new Date().toISOString();
-              p.note = 'Trừ vào ví quỹ đội';
-            } else {
-              const sgMatch = sponsoredGuests.find(sg => sg.payment.playerId === p.playerId);
-              if (sgMatch) {
-                p.isPaid = true;
-                p.paidAt = new Date().toISOString();
-                p.note = `Trừ vào ví người bảo lãnh (${sgMatch.sponsorPlayer.nickname || sgMatch.sponsorPlayer.name})`;
-              }
-            }
-          });
-
-          if (Array.isArray(data.updatedPlayers) && window.stateManager) {
-            data.updatedPlayers.forEach(up => {
-              const pl = window.stateManager.getPlayerById(up.playerId);
-              if (pl) pl.fundBalance = up.balanceAfter;
-            });
-          }
-
-          if (window.TNT?.bus) {
-            window.TNT.bus.emit('funds:updated', data);
-            window.TNT.bus.emit('players:updated');
-          }
-
-          this.updateQRAndStatsDisplay();
-          this.renderChecklistTable();
-          if (typeof this.playTingTingSound === 'function') this.playTingTingSound();
-          if (window.showToast) window.showToast(`🎉 ${data.message}`, 'success'); else alert(data.message);
-          if (this.currentMatchId) this.saveCurrentFinance(false);
-        } else {
-          alert(data.error || 'Trừ tiền quỹ thất bại!');
-        }
-      } catch (err) {
-        alert('Lỗi kết nối máy chủ: ' + err.message);
-      }
-    },
-
-    // Lưu thông tin tài chính trận đấu
-    async saveCurrentFinance(showToast = true) {
-      if (!this.currentMatchId || !this.currentFinanceData) return;
-
-      try {
-        await window.stateManager.updateMatch(this.currentMatchId, { finance: this.currentFinanceData });
-        if (showToast) {
-          const msg = '✅ Đã lưu cấu hình tiền sân và danh sách đóng tiền thành công!';
-          if (window.showToast) window.showToast(msg, 'success'); else alert(msg);
-          if (window.matchesModule && typeof window.matchesModule.renderMatches === 'function') {
-            window.matchesModule.renderMatches();
-          }
-        }
-      } catch (err) {
-        console.error('Lỗi lưu tài chính trận:', err);
-        if (showToast) alert('❌ Có lỗi xảy ra khi lưu: ' + err.message);
-      }
+        window.stateManager.assertSaved(result);
+        message = result.data.message;
+        window.stateManager.adoptPlayers(result.data.updatedPlayers.map(p => ({ id: p.playerId, fundBalance: p.balanceAfter })));
+        window.stateManager.adoptMatch(result.data.match);
+      });
+      if (!deducted) return;
+      this.playTingTingSound();
+      window.showToast(`🎉 ${message}`, 'success');
     },
 
     // 1-Chạm Sao chép Báo Cáo Messenger vào Clipboard
@@ -446,7 +332,7 @@
         `• Người nhận: ${fin.payerAccountName || fin.payerName}`,
         `• Ngân hàng: ${fin.payerBankCode}`,
         `• Số tài khoản: ${fin.payerAccountNumber}`,
-        `• Cú pháp: TNT [Ten_Ban] Tran ${match ? match.date.replace(/-/g, '') : ''}`,
+        `• Nội dung: TNT <Tên của bạn> Tran ${match ? match.date.replace(/-/g, '') : ''} (hoặc mở web quét mã QR riêng)`,
         `─────────────────────────`,
         `✅ ĐÃ CHUYỂN (${paidList.length}/${fin.payments.length}): ${paidList.length > 0 ? paidList.join(', ') : 'Chưa có ai'}`,
         `⏳ CHƯA CHUYỂN (${unpaidOfficial.length + unpaidGuests.length}):`,
@@ -464,21 +350,9 @@
         }
       };
 
-      if (root.TNT && root.TNT.utils && typeof root.TNT.utils.copyToClipboard === 'function') {
-        root.TNT.utils.copyToClipboard(text, '📋 Đã sao chép nội dung báo cáo thu tiền vào Clipboard!')
-          .then(notifyCopySuccess)
-          .catch(() => window.prompt('Sao chép nội dung báo cáo bên dưới:', text));
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(text)
-          .then(() => {
-            notifyCopySuccess();
-            alert('📋 Đã sao chép nội dung báo cáo thu tiền vào Clipboard!');
-          })
-          .catch(err => {
-            console.warn('Lỗi copy clipboard:', err);
-            window.prompt('Sao chép nội dung báo cáo bên dưới:', text);
-          });
-      }
+      root.TNT.utils.copyToClipboard(text, '📋 Đã sao chép nội dung báo cáo thu tiền vào Clipboard!')
+        .then(notifyCopySuccess)
+        .catch(() => window.prompt('Sao chép nội dung báo cáo bên dưới:', text));
     }
   };
 

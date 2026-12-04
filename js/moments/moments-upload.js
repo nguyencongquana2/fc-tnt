@@ -4,34 +4,23 @@
  */
 
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) {
-    module.exports = factory();
-  } else {
+  const api = factory();
+  if (root) { // Trình duyệt
     root.momentsModule = root.momentsModule || {};
-    Object.assign(root.momentsModule, factory());
+    Object.assign(root.momentsModule, api);
   }
-})(typeof self !== 'undefined' ? self : this, function () {
+})(typeof window !== 'undefined' ? window : null, function () {
   return {
     async fetchUploadConfig() {
-      try {
-        const res = await fetch('/api/upload/config');
-        if (res.ok) {
-          this.cloudinaryConfig = await res.json();
-          const badge = document.getElementById('media-cloud-badge');
-          const statusText = document.getElementById('media-cloud-status');
-          if (badge && statusText) {
-            if (this.cloudinaryConfig && this.cloudinaryConfig.configured) {
-              badge.classList.add('connected');
-              statusText.textContent = `Cloudinary Ready (${this.cloudinaryConfig.cloudName || 'CDN'})`;
-            } else {
-              badge.classList.remove('connected');
-              statusText.textContent = 'Lưu trữ Đám Mây (Auto)';
-            }
-          }
-        }
-      } catch (e) {
-        console.warn('[MomentsUpload] Cannot fetch upload config:', e.message);
-      }
+      const result = await window.TNT.api.get('/upload/config');
+      if (!result.ok) return;
+      this.cloudinaryConfig = result.data;
+      const badge = document.getElementById('media-cloud-badge');
+      const statusText = document.getElementById('media-cloud-status');
+      if (!badge || !statusText) return;
+      const { configured, cloudName } = this.cloudinaryConfig;
+      badge.classList.toggle('connected', Boolean(configured));
+      statusText.textContent = configured ? `Cloudinary Ready (${cloudName || 'CDN'})` : 'Lưu trữ Đám Mây (Auto)';
     },
 
     compressImage(file, maxWidth = 1600, maxHeight = 1600, quality = 0.85) {
@@ -154,24 +143,14 @@
           if (this.cloudinaryConfig.hasPreset && this.cloudinaryConfig.uploadPreset) {
             formData.append('upload_preset', this.cloudinaryConfig.uploadPreset);
           } else {
-            const sigHeaders = { 'Content-Type': 'application/json' };
-            const adminTok = window.stateManager && window.stateManager.getAdminToken ? window.stateManager.getAdminToken() : '';
-            const playerTok = window.stateManager && window.stateManager.getPlayerToken ? window.stateManager.getPlayerToken() : '';
-            if (adminTok) sigHeaders['x-admin-token'] = adminTok;
-            if (playerTok) sigHeaders['x-player-token'] = playerTok;
-
-            const sigRes = await fetch('/api/upload/signature', {
-              method: 'POST',
-              headers: sigHeaders
-            });
-            const sigData = await sigRes.json();
-            if (sigData.success) {
-              formData.append('api_key', sigData.apiKey);
-              formData.append('timestamp', sigData.timestamp);
-              formData.append('folder', sigData.folder);
-              formData.append('signature', sigData.signature);
-              uploadUrl = sigData.uploadUrl;
-            }
+            const signature = await window.TNT.api.post('/upload/signature');
+            window.stateManager.assertSaved(signature);
+            const { apiKey, timestamp, folder } = signature.data;
+            formData.append('api_key', apiKey);
+            formData.append('timestamp', timestamp);
+            formData.append('folder', folder);
+            formData.append('signature', signature.data.signature);
+            uploadUrl = signature.data.uploadUrl;
           }
 
           const cldRes = await fetch(uploadUrl, {
@@ -195,23 +174,17 @@
       }
 
       let finalUrl = item.url;
-      if (item.type === 'video' && item.file && typeof item.url === 'string' && item.url.startsWith('blob:')) {
-        if (item.file.size <= 10 * 1024 * 1024) {
-          try {
-            finalUrl = await new Promise((resolve, reject) => {
-              const reader = new FileReader();
-              reader.onload = (e) => resolve(e.target.result);
-              reader.onerror = (e) => reject(e);
-              reader.readAsDataURL(item.file);
-            });
-          } catch (e) {
-            console.warn('[MomentsUpload] Fallback video conversion error:', e.message);
-          }
-        } else {
-          if (window.appModule && window.appModule.showToast) {
-            window.appModule.showToast(`Video "${item.name || 'tệp'}" > 10MB. Vui lòng cấu hình Cloudinary trong .env để tải video dung lượng lớn!`, 'warning');
-          }
+      if (item.type === 'video' && item.url.startsWith('blob:')) {
+        // Không có Cloudinary: video phải nằm trong một request tối đa 10MB (base64 nặng thêm 1/3).
+        if (item.file.size > 7 * 1024 * 1024) {
+          throw new Error(`Video "${item.name || 'tệp'}" lớn hơn 7MB nên không tải lên được khi chưa có Cloudinary!`);
         }
+        finalUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error(`Không đọc được video "${item.name || 'tệp'}"!`));
+          reader.readAsDataURL(item.file);
+        });
       }
 
       return {

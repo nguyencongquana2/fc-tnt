@@ -251,21 +251,12 @@
             note: finalNote
           };
 
-          if (window.stateManager) {
-            await window.stateManager.updatePlayer(this.currentEditGuestId, updatedGuest);
-          }
+          await window.stateManager.updatePlayer(this.currentEditGuestId, updatedGuest);
           this.closeQuickAddGuestModal();
           showToast(`✓ Đã lưu thông tin khách "${finalName}" (#${playerNumber})!`, 'success');
-
-          if (window.playersModule && typeof window.playersModule.renderPlayers === 'function') {
-            window.playersModule.renderPlayers();
-          }
-          if (window.matchesModule && typeof window.matchesModule.renderMatchesList === 'function') {
-            window.matchesModule.renderMatchesList();
-          }
         } catch (err) {
           console.warn('[Matches] Cập nhật khách thất bại:', err.message);
-          showToast('Không thể cập nhật thông tin khách mời!', 'error');
+          showToast(`Không thể cập nhật thông tin khách mời: ${err.message}`, 'error');
         }
         return;
       }
@@ -284,43 +275,20 @@
       };
 
       try {
-        let created = null;
-        if (window.stateManager) {
-          created = await window.stateManager.addPlayer(newGuest);
-        }
+        const created = await window.stateManager.addPlayer(newGuest);
         this.closeQuickAddGuestModal();
         showToast(`🤝 Đã thêm viện binh "${finalName}" (#${playerNumber})!`, 'success');
 
         // Nếu form trận đấu đang mở: Tự động thêm vào danh sách và tick chọn
         const playersContainer = document.getElementById('match-lineup-selection');
-        if (playersContainer && created) {
-          const newLabel = document.createElement('label');
-          newLabel.className = 'lineup-item-label selected-item';
-          newLabel.id = `lineup-label-${created.id}`;
-          newLabel.innerHTML = `
-            <input type="checkbox" name="selected_players" value="${created.id}" checked onchange="document.getElementById('lineup-label-${created.id}').classList.toggle('selected-item', this.checked)">
-            <img class="lineup-item-avatar" src="${created.avatar}" alt="${escapeHtml(created.name)}">
-            <div style="overflow: hidden;">
-              <div class="lineup-item-name" style="color: var(--accent-gold); font-weight: 700;">
-                ${escapeHtml(created.name)} <span style="font-size: 0.65rem;">(Khách)</span>
-              </div>
-              <div style="font-size: 0.68rem; color: var(--text-dim);">#${created.number} • ${created.position}</div>
-            </div>
-          `;
-          playersContainer.appendChild(newLabel);
+        if (playersContainer) {
+          playersContainer.insertAdjacentHTML('beforeend', this.renderLineupOption(created, true));
         }
 
-        // Cập nhật tab Cầu thủ
-        if (window.playersModule && typeof window.playersModule.renderPlayers === 'function') {
-          if (this.quickGuestSource === 'players') {
-            window.playersModule.setPlayerFilter('guest');
-          } else {
-            window.playersModule.renderPlayers();
-          }
-        }
+        if (this.quickGuestSource === 'players') window.playersModule.setPlayerFilter('guest');
       } catch (err) {
         console.warn('[Matches] Thêm khách thất bại:', err.message);
-        showToast('Không thể lưu thông tin khách mời!', 'error');
+        showToast(`Không thể lưu thông tin khách mời: ${err.message}`, 'error');
       }
     }
   });

@@ -78,25 +78,13 @@
               await window.stateManager.updatePlayerAvatar(this.quickUploadPlayerId, base64);
               showToast(`📸 Đã cập nhật ảnh đại diện cho ${p.name}!`, 'success');
 
-              // Đồng bộ re-render các thành phần phụ thuộc
-              this.renderPlayers();
               const profileModal = document.getElementById('player-profile-modal');
-              if (profileModal && profileModal.classList.contains('active')) {
-                this.viewPlayerProfile(this.quickUploadPlayerId);
-              }
-              if (window.matchesModule && window.matchesModule.currentMatchId && typeof window.matchesModule.renderDetailBody === 'function') {
-                window.matchesModule.renderDetailBody();
-              }
-              if (window.awardsModule && typeof window.awardsModule.renderAwards === 'function') {
-                window.awardsModule.renderAwards();
-              }
-              if (window.appModule && typeof window.appModule.renderDashboard === 'function') {
-                window.appModule.renderDashboard();
-              }
+              if (profileModal && profileModal.classList.contains('active')) this.viewPlayerProfile(p.id);
+              if (window.matchesModule.currentMatchId) window.matchesModule.renderDetailBody();
             }
           } catch (err) {
             console.error('[Players] Lỗi cập nhật avatar nhanh:', err);
-            showToast('Lỗi khi tải ảnh!', 'error');
+            showToast(err.message || 'Lỗi khi tải ảnh!', 'error');
           } finally {
             this.quickUploadPlayerId = null;
             globalFileInput.value = '';
@@ -224,20 +212,20 @@
         <div style="display: flex; gap: 1.5rem; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap;">
           ${canEditProfileAvatar ? `
             <div style="position: relative; cursor: pointer;" onclick="window.playersModule.quickUploadAvatar('${player.id}')" title="Bấm để tải ảnh đại diện từ điện thoại/máy tính">
-              <img src="${player.avatar}" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; ${isGuest ? 'border: 2.5px dashed rgba(245, 158, 11, 0.6);' : 'border: 3.5px solid var(--accent-emerald); box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);'}">
+              <img src="${escapeHtml(player.avatar)}" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; ${isGuest ? 'border: 2.5px dashed rgba(245, 158, 11, 0.6);' : 'border: 3.5px solid var(--accent-emerald); box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);'}">
               <div style="position: absolute; bottom: 0; right: 0; background: var(--accent-emerald); color: #000; font-size: 0.75rem; font-weight: 800; border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.6);">
                 📷
               </div>
             </div>
           ` : `
             <div style="position: relative;">
-              <img src="${player.avatar}" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; ${isGuest ? 'border: 2.5px dashed rgba(245, 158, 11, 0.6);' : 'border: 3.5px solid var(--accent-emerald); box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);'}">
+              <img src="${escapeHtml(player.avatar)}" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; ${isGuest ? 'border: 2.5px dashed rgba(245, 158, 11, 0.6);' : 'border: 3.5px solid var(--accent-emerald); box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);'}">
             </div>
           `}
           <div>
             <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
               <h2 style="font-family: var(--font-display); font-size: 1.6rem; color: #fff;">${primaryDisplayName}</h2>
-              <span class="pos-tag pos-${player.position.toLowerCase()}">${player.position}</span>
+              <span class="pos-tag pos-${(player.position || 'FW').toLowerCase()}">${player.position}</span>
               ${canEditProfileAvatar ? `
                 <button class="btn btn-secondary btn-sm" onclick="window.playersModule.quickUploadAvatar('${player.id}')" style="font-size: 0.75rem; padding: 0.25rem 0.6rem; margin-left: 0.5rem;">
                   📷 ${isAdmin ? 'Đổi Ảnh' : 'Đổi Ảnh Của Tôi'}
@@ -320,28 +308,39 @@
         </div>
 
         <h4 style="font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.85rem; color: #fff;">Lịch Sử Chấm Điểm Từng Trận</h4>
-        <div style="display: flex; flex-direction: column; gap: 0.6rem; max-height: 260px; overflow-y: auto;">
-          ${stats.matchHistory && stats.matchHistory.length > 0 ? stats.matchHistory.map(mh => `
-            <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; background: rgba(0,0,0,0.25); border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
-              <div>
-                <div style="font-weight: 700; color: #fff;">vs ${escapeHtml(mh.opponent)} <span style="font-size: 0.8rem; color: var(--text-dim);">(${mh.score})</span></div>
-                <div style="font-size: 0.75rem; color: var(--text-dim);">${escapeHtml(mh.date)} • ${escapeHtml(mh.note || 'Thi đấu tròn vai')}</div>
-              </div>
-              <div style="display: flex; align-items: center; gap: 1rem;">
-                <div style="font-size: 0.85rem;">
-                  ${mh.goals > 0 ? `<span style="color: var(--accent-ruby); font-weight: 700;">⚽ ${mh.goals}</span> ` : ''}
-                  ${mh.assists > 0 ? `<span style="color: var(--accent-cyan); font-weight: 700;">👟 ${mh.assists}</span>` : ''}
-                </div>
-                <div style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 900; color: ${this.getRatingColor(mh.rating)};">
-                  ${mh.rating}/10
-                </div>
-              </div>
-            </div>
-          `).join('') : '<p style="color: var(--text-dim); text-align: center; padding: 1.5rem;">Cầu thủ này chưa tham gia trận đấu nào.</p>'}
-        </div>
+        <div id="profile-match-history" style="display: flex; flex-direction: column; gap: 0.6rem;"></div>
       `;
 
+      root.TNT.pager.reset('profile-history');
+      this.renderMatchHistory(stats.matchHistory || []);
       modal.classList.add('active');
+    },
+
+    renderMatchHistory(history) {
+      const list = document.getElementById('profile-match-history');
+      const view = root.TNT.pager.slice('profile-history', history, { size: 5 });
+      root.TNT.pager.show(list, view, { noun: 'trận', onChange: () => this.renderMatchHistory(history) });
+      if (history.length === 0) {
+        list.innerHTML = '<p style="color: var(--text-dim); text-align: center; padding: 1.5rem;">Cầu thủ này chưa tham gia trận đấu nào.</p>';
+        return;
+      }
+      list.innerHTML = view.items.map(mh => `
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; background: rgba(0,0,0,0.25); border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+          <div>
+            <div style="font-weight: 700; color: #fff;">vs ${escapeHtml(mh.opponent)} <span style="font-size: 0.8rem; color: var(--text-dim);">(${mh.score})</span></div>
+            <div style="font-size: 0.75rem; color: var(--text-dim);">${escapeHtml(mh.date)} • ${escapeHtml(mh.note || 'Thi đấu tròn vai')}</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <div style="font-size: 0.85rem;">
+              ${mh.goals > 0 ? `<span style="color: var(--accent-ruby); font-weight: 700;">⚽ ${mh.goals}</span> ` : ''}
+              ${mh.assists > 0 ? `<span style="color: var(--accent-cyan); font-weight: 700;">👟 ${mh.assists}</span>` : ''}
+            </div>
+            <div style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 900; color: ${this.getRatingColor(mh.rating)};">
+              ${mh.rating}/10
+            </div>
+          </div>
+        </div>
+      `).join('');
     },
 
     closeProfileModal() {

@@ -220,9 +220,7 @@ Object.assign(window.momentsModule, {
     const taggedPlayerIds = Array.from(taggedCheckboxes).map(cb => cb.value);
 
     if (!title || !date) {
-      if (window.appModule && window.appModule.showToast) {
-        window.appModule.showToast('Vui lòng nhập tiêu đề và ngày diễn ra kỷ niệm!', 'warning');
-      }
+      window.showToast('Vui lòng nhập tiêu đề và ngày diễn ra kỷ niệm!', 'warning');
       return;
     }
 
@@ -277,27 +275,17 @@ Object.assign(window.momentsModule, {
 
       if (this.currentEditMomentId) {
         await window.stateManager.updateMoment(this.currentEditMomentId, payload);
-        if (window.appModule && window.appModule.showToast) {
-          window.appModule.showToast('✅ Cập nhật khoảnh khắc thành công!', 'success');
-        }
+        window.showToast('✅ Cập nhật khoảnh khắc thành công!', 'success');
       } else {
         await window.stateManager.addMoment(payload);
-        if (window.appModule && window.appModule.showToast) {
-          window.appModule.showToast('🎉 Đăng khoảnh khắc kỷ niệm mới thành công!', 'success');
-        }
+        window.showToast('🎉 Đăng khoảnh khắc kỷ niệm mới thành công!', 'success');
       }
 
       this.closeCreateMomentModal();
-      this.renderMoments();
     } catch (err) {
       console.error('[MomentsModal] Submit moment error:', err);
-      const errMsg = err.message || 'Lỗi khi lưu khoảnh khắc';
-      if (window.showToast) {
-        window.showToast('❌ ' + errMsg, 'error');
-      } else if (window.appModule && window.appModule.showToast) {
-        window.appModule.showToast('❌ ' + errMsg, 'error');
-      }
-      if (errMsg.toLowerCase().includes('đăng nhập') && window.appModule && window.appModule.openPlayerLoginModal) {
+      window.showToast(err.message || 'Lỗi khi lưu khoảnh khắc', 'error');
+      if (err.requireAuth) {
         window.appModule.openPlayerLoginModal();
       }
     } finally {

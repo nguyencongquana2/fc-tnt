@@ -64,7 +64,7 @@
              title="${escapeHtml(displayName)}${isGuest ? ' (Viện binh / Khách)' : ''} - Kéo để đổi vị trí hoặc bấm để chấm điểm">
           
           <div class="sofascore-avatar-box">
-            <img class="sofascore-avatar-img" src="${avatarSrc}" alt="${escapeHtml(displayName)}">
+            <img class="sofascore-avatar-img" src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(displayName)}">
             ${isGuest 
               ? `<div class="sofa-guest-badge-icon" title="Viện binh / Khách mời">🤝</div>` 
               : `<div class="sofa-official-star-icon" title="Thành viên chính thức FC TNT">⭐</div>`

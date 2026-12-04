@@ -34,7 +34,7 @@ Object.assign(window.matchesModule, {
               ${window.escapeHtml(teamInfo?.name || 'Đội nhà')} <span class="score-win-highlight">${m.homeScore}</span> : <span class="score-loss-highlight">${m.awayScore}</span> ${escapedOpponent}
             </div>
             <div class="match-detail-header-sub">
-              <span>📅 ${m.date}</span>
+              <span>📅 ${window.escapeHtml(m.date)}</span>
               <span>📍 ${escapedVenue}</span>
               <span class="formation-tag">Sân 7 • 3-1-2</span>
               ${escapedNote ? `<span class="note-tag" title="${escapedNote}">💬 ${escapedNote}</span>` : ''}
@@ -272,7 +272,7 @@ Object.assign(window.matchesModule, {
                     }
                     ${ps.note ? `<div class="sub-speech-indicator" title="Nhận xét: ${window.escapeHtml(ps.note)}">💬</div>` : ''}
                     <div class="sub-avatar-wrap">
-                      <img class="sub-avatar" src="${avatarSrc}" alt="${window.escapeHtml(displayName)}">
+                      <img class="sub-avatar" src="${window.escapeHtml(avatarSrc)}" alt="${window.escapeHtml(displayName)}">
                       <span class="sub-rating-badge ${ratingClass}">${rating.toFixed(1)}</span>
                     </div>
                     <div class="sub-name">${window.escapeHtml(displayName)}</div>
@@ -342,7 +342,7 @@ Object.assign(window.matchesModule, {
                    title="Bấm để xem/chỉnh sửa điểm & nhận xét">
                 <div class="review-card-top">
                   <div style="display: flex; align-items: center; gap: 0.65rem;">
-                    <img class="review-avatar" src="${p.avatar}" alt="${window.escapeHtml(displayName)}">
+                    <img class="review-avatar" src="${window.escapeHtml(p.avatar)}" alt="${window.escapeHtml(displayName)}">
                     <div>
                       <div class="review-player-name">
                         ${window.escapeHtml(displayName)} #${p.number}

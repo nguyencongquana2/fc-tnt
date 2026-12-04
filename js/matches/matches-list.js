@@ -34,8 +34,9 @@ Object.assign(window.matchesModule, {
     const liveBannerContainer = document.getElementById('matches-live-active-banner');
     if (liveBannerContainer) {
       if (liveDraft) {
-        const mins = Math.floor((liveDraft.timerSeconds || 0) / 60);
-        const secs = (liveDraft.timerSeconds || 0) % 60;
+        const seconds = this.getDraftSeconds(liveDraft);
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
         const timeStr = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
         const opponentName = liveDraft.opponent || 'Đối thủ';
         const homeScore = liveDraft.homeScore || 0;
@@ -43,7 +44,7 @@ Object.assign(window.matchesModule, {
         const isRunning = !!liveDraft.timerRunning;
 
         liveBannerContainer.innerHTML = `
-          <div class="live-active-match-card" onclick="window.matchesModule.openLiveMatchCompanion()">
+          <div class="live-active-match-card" onclick="window.matchesModule.openLiveCompanionModal()">
             <div class="live-card-pulse-badge">
               <span class="live-indicator-dot"></span>
               <span>${isRunning ? 'TRẬN ĐẤU ĐANG DIỄN RA TRỰC TIẾP' : 'BẢN NHÁP TRẬN ĐẤU ĐANG TẠM DỪNG'}</span>
@@ -64,6 +65,9 @@ Object.assign(window.matchesModule, {
               <button class="btn btn-emerald btn-sm live-pulse-btn">
                 ⚽ Tiếp tục trợ lý sân cỏ & ghi bàn →
               </button>
+              ${window.stateManager?.isAdmin ? `
+                <button type="button" class="btn btn-secondary btn-sm live-discard-btn"
+                  onclick="event.stopPropagation(); window.matchesModule.discardLiveMatch()">🗑️ Hủy trận nháp</button>` : ''}
             </div>
           </div>
         `;
@@ -73,6 +77,9 @@ Object.assign(window.matchesModule, {
         liveBannerContainer.style.display = 'none';
       }
     }
+
+    const view = window.TNT.pager.slice('matches', matches, { size: 6 });
+    window.TNT.pager.show(container, view, { noun: 'trận', onChange: () => this.renderMatches() });
 
     if (matches.length === 0) {
       container.innerHTML = `
@@ -85,7 +92,7 @@ Object.assign(window.matchesModule, {
       return;
     }
 
-    container.innerHTML = matches.map(m => {
+    container.innerHTML = view.items.map(m => {
       try {
         const resultClass = m.result === 'WIN' ? 'result-win' : m.result === 'DRAW' ? 'result-draw' : 'result-loss';
         const resultText = m.result === 'WIN' ? 'THẮNG' : m.result === 'DRAW' ? 'HÒA' : 'THUA';

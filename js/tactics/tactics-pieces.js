@@ -330,7 +330,7 @@ Object.assign(window.tacticsModule, {
         squadSelect.innerHTML = `
           <option value="">-- Chọn cầu thủ FC TNT --</option>
           ${players.map(pl => `
-            <option value="${pl.id}">#${pl.number} ${pl.nickname || pl.name} (${pl.position || 'Cầu thủ'})</option>
+            <option value="${pl.id}">#${pl.number} ${window.escapeHtml(pl.nickname || pl.name)} (${window.escapeHtml(pl.position || 'Cầu thủ')})</option>
           `).join('')}
         `;
       } else {

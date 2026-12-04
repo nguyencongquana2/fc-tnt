@@ -12,7 +12,10 @@ Object.assign(window.tacticsModule, {
       if (this._socketEventsBound) return;
       this._socketEventsBound = true;
 
-      this.socket.emit('join_tactics_room');
+      // Mỗi lần mất mạng rồi nối lại, máy chủ coi là kết nối mới nên phải vào phòng lại.
+      this.socket.on('connect', () => {
+        if (window.appModule.currentTab === 'tactics') this.joinTacticsRoom();
+      });
 
       this.socket.on('tactics_piece_moved', (data) => {
         if (!data || !data.id) return;
@@ -83,24 +86,15 @@ Object.assign(window.tacticsModule, {
       });
 
       this.socket.on('tactics_comment_added', (data) => {
-        if (!data || data.tacticId !== this.activeTacticId) return;
-        const tactic = window.stateManager ? window.stateManager.getTacticById(this.activeTacticId) : null;
-        if (tactic) {
-          if (!tactic.comments) tactic.comments = [];
-          if (!tactic.comments.some(c => c.id === data.comment.id)) {
-            tactic.comments.push(data.comment);
-          }
-          this.renderComments(tactic);
-        }
+        if (!data?.comment) return;
+        window.stateManager.applyTacticComment(data.tacticId, data.comment);
+        this.renderActiveComments(data.tacticId);
       });
 
       this.socket.on('tactics_comment_deleted', (data) => {
-        if (!data || data.tacticId !== this.activeTacticId) return;
-        const tactic = window.stateManager ? window.stateManager.getTacticById(this.activeTacticId) : null;
-        if (tactic && Array.isArray(tactic.comments)) {
-          tactic.comments = tactic.comments.filter(c => c.id !== data.commentId);
-          this.renderComments(tactic);
-        }
+        if (!data?.commentId) return;
+        window.stateManager.removeTacticComment(data.tacticId, data.commentId);
+        this.renderActiveComments(data.tacticId);
       });
 
       this.socket.on('tactics_piece_edited', (data) => {
@@ -113,6 +107,10 @@ Object.assign(window.tacticsModule, {
         }
       });
     }
+  },
+
+  renderActiveComments(tacticId) {
+    if (tacticId === this.activeTacticId) this.renderComments(window.stateManager.getTacticById(tacticId));
   },
 
   joinTacticsRoom() {

@@ -73,6 +73,9 @@
         players = allPlayers.filter(p => isGuestCheck(p));
       }
 
+      const view = root.TNT.pager.slice('players', players, { size: 12, filter: this.currentFilter });
+      root.TNT.pager.show(container, view, { noun: 'cầu thủ', onChange: () => this.renderPlayers() });
+
       if (players.length === 0) {
         const emptyMsg = this.currentFilter === 'guest'
           ? 'Chưa có cầu thủ khách mời nào. Bấm "+ Thêm Khách / Viện Binh" khi có bạn bè đi đá cùng.'
@@ -94,7 +97,7 @@
         return;
       }
 
-      container.innerHTML = players.map(p => {
+      container.innerHTML = view.items.map(p => {
         const stats = statsMap[p.id] || { matchesPlayed: 0, avgRating: 0, totalGoals: 0, totalAssists: 0, motmCount: 0 };
         const canEditAvatar = window.stateManager ? window.stateManager.canEditPlayerAvatar(p.id) : false;
         const isGuest = isGuestCheck(p);
@@ -142,14 +145,14 @@
 
               ${canEditAvatar ? `
                 <div style="position: relative; cursor: pointer;" onclick="window.playersModule.quickUploadAvatar('${p.id}', event)" title="Bấm để tải ảnh đại diện từ điện thoại/máy tính">
-                  <img class="player-avatar-large" src="${avatarSrc}" alt="${primaryDisplayName}" onerror="this.src='https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80'">
+                  <img class="player-avatar-large" src="${escapeHtml(avatarSrc)}" alt="${primaryDisplayName}" onerror="this.src='https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80'">
                   <div style="position: absolute; bottom: -2px; right: -2px; background: var(--accent-emerald); color: #000; font-size: 0.65rem; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border: 2px solid #111; box-shadow: 0 2px 4px rgba(0,0,0,0.6);">
                     📷
                   </div>
                 </div>
               ` : `
                 <div style="position: relative;">
-                  <img class="player-avatar-large" src="${avatarSrc}" alt="${primaryDisplayName}" onerror="this.src='https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80'">
+                  <img class="player-avatar-large" src="${escapeHtml(avatarSrc)}" alt="${primaryDisplayName}" onerror="this.src='https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80'">
                 </div>
               `}
             </div>
@@ -235,33 +238,10 @@
       const confirmMsg = `Xác nhận chuyển "${player.nickname || player.name}" thành Thành Viên Chính Thức của FC TNT?\n(Toàn bộ số trận, bàn thắng, kiến tạo trước đó sẽ được giữ nguyên!)`;
       if (!confirm(confirmMsg)) return;
 
-      try {
-        const res = await fetch(`/api/players/${id}/promote`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-admin-token': window.stateManager.getAdminToken()
-          },
-          body: JSON.stringify({})
-        });
-        const data = await res.json();
-        if (data && !data.error) {
-          player.isGuest = false;
-          player.invitedBy = '';
-          window.stateManager.saveData();
-          if (typeof root.showToast === 'function') {
-            root.showToast(`🎉 Chúc mừng ${player.name} đã trở thành Thành Viên Chính Thức của FC TNT!`, 'success');
-          }
-          this.renderPlayers();
-          if (window.awardsModule && typeof window.awardsModule.renderAwards === 'function') {
-            window.awardsModule.renderAwards();
-          }
-        } else {
-          if (typeof root.showToast === 'function') root.showToast(data.error || 'Có lỗi khi thăng hạng!', 'error');
-        }
-      } catch (err) {
-        if (typeof root.showToast === 'function') root.showToast('Lỗi kết nối khi thăng hạng cầu thủ!', 'error');
-      }
+      await root.TNT.ui.attempt(
+        () => window.stateManager.promotePlayer(id, {}),
+        `🎉 Chúc mừng ${player.name} đã trở thành Thành Viên Chính Thức của FC TNT!`
+      );
     }
   };
 

@@ -6,140 +6,97 @@
 (function (root) {
   'use strict';
 
-  const API_BASE = '/api';
-
   root.TNTStateMixins = root.TNTStateMixins || {};
 
   root.TNTStateMixins.matches = {
     getMatches() {
-      return (this.data.matches || []).sort((a, b) => new Date(b.date) - new Date(a.date));
+      return [...this.data.matches].sort((a, b) => new Date(b.date) - new Date(a.date));
     },
 
     getMatchById(id) {
       return (this.data.matches || []).find(m => m.id === id);
     },
 
-    async addMatch(match) {
-      const newMatch = {
-        ...match,
-        id: match.id || ('m_' + Date.now()),
-        playerStats: match.playerStats || []
-      };
-      if (!this.data.matches) this.data.matches = [];
-      this.data.matches.unshift(newMatch);
-      this.saveData();
-
-      // Chỉ coi là thành công sau khi server xác nhận đã ghi bền vững.
-      const syncResult = await this._syncToServer(`${API_BASE}/matches`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-admin-token': this.getAdminToken()
-        },
-        body: JSON.stringify(newMatch)
-      }, 'addMatch');
-
-      if (!syncResult?.ok) {
-        // Trường hợp hiếm: MongoDB đã ghi nhưng điện thoại mất response.
-        // Kiểm tra theo id trước khi rollback để tránh báo lỗi/ghi trùng.
-        if (!syncResult?.requireAuth) {
-          const verification = await this._syncToServer(`${API_BASE}/matches`, {
-            method: 'GET',
-            headers: { 'Accept': 'application/json' }
-          }, 'verifyAddMatch');
-          const verifiedMatch = verification?.ok && Array.isArray(verification.data)
-            ? verification.data.find(item => item.id === newMatch.id)
-            : null;
-
-          if (verifiedMatch) {
-            const verifiedIndex = (this.data.matches || []).findIndex(m => m.id === newMatch.id);
-            if (verifiedIndex !== -1) this.data.matches[verifiedIndex] = verifiedMatch;
-            else this.data.matches.unshift(verifiedMatch);
-            this.saveData();
-            return verifiedMatch;
-          }
-        }
-
-        // Gỡ bản optimistic để nó không hiển thị như một bản đã lưu.
-        // Caller Live vẫn giữ nguyên draft để người dùng thử lại.
-        this.data.matches = (this.data.matches || []).filter(m => m.id !== newMatch.id);
-        this.saveData();
-
-        const error = new Error(syncResult?.error || 'Không thể lưu trận đấu lên máy chủ.');
-        error.status = syncResult?.status || 0;
-        error.requireAuth = Boolean(syncResult?.requireAuth);
-        error.retryable = Boolean(syncResult?.retryable);
-        throw error;
-      }
-
-      const persistedMatch = syncResult.data && syncResult.data.id
-        ? syncResult.data
-        : newMatch;
-      const persistedIndex = (this.data.matches || []).findIndex(m => m.id === newMatch.id);
-      if (persistedIndex !== -1) {
-        this.data.matches[persistedIndex] = persistedMatch;
-      } else {
-        // WebSocket có thể đã thay state trong lúc chờ response.
-        this.data.matches.unshift(persistedMatch);
-      }
-      this.saveData();
-
-      return persistedMatch;
+    /** Nhận bản trận đấu máy chủ vừa trả về. */
+    adoptMatch(match) {
+      const index = this.data.matches.findIndex(m => m.id === match.id);
+      if (index === -1) this.data.matches.unshift(match);
+      else this.data.matches[index] = match;
+      this.commit('matches');
+      return match;
     },
 
-    async updateMatch(id, updatedFields) {
-      const index = (this.data.matches || []).findIndex(m => m.id === id);
-      if (index !== -1) {
-        this.data.matches[index] = { ...this.data.matches[index], ...updatedFields };
-        this.saveData();
+    async addMatch(match) {
+      // Mã cố định: bấm lưu lại sau khi mất phản hồi mạng thì máy chủ nhận ra trận đã lưu, không tạo trùng.
+      const newMatch = { ...match, id: match.id || `m_${Date.now()}` };
+      let result = await this.write('POST', '/matches', newMatch);
+      if (result.status === 0) result = await this.write('POST', '/matches', newMatch);
+      this.assertSaved(result);
+      return this.adoptMatch(result.data);
+    },
 
-        const headers = { 'Content-Type': 'application/json' };
-        const adminToken = (typeof this.getAdminToken === 'function') ? this.getAdminToken() : '';
-        if (adminToken) headers['x-admin-token'] = adminToken;
+    /**
+     * Sửa trận: hiển thị ngay, gửi đúng các trường vừa đổi, hoàn lại nếu máy chủ từ chối.
+     * Các lần sửa liên tiếp của một trận được gửi lần lượt để bản cũ không ghi đè bản mới.
+     */
+    async updateMatch(id, changes) {
+      const current = this.getMatchById(id);
+      if (!current) throw new Error('Không tìm thấy trận đấu!');
 
-        const treasurerToken = (typeof this.getTreasurerToken === 'function')
-          ? this.getTreasurerToken()
-          : (sessionStorage.getItem('fc_tnt_treasurer_token') || localStorage.getItem('fc_tnt_treasurer_token') || '');
-        if (treasurerToken) headers['x-treasurer-token'] = treasurerToken;
+      this._matchEdits = this._matchEdits || new Map();
+      const edits = this._matchEdits.get(id) || { confirmed: current, queue: Promise.resolve() };
+      this._matchEdits.set(id, edits);
 
-        // Gửi API cập nhật lên server MongoDB
-        this._syncToServer(`${API_BASE}/matches/${id}`, {
-          method: 'PUT',
-          headers,
-          body: JSON.stringify(this.data.matches[index])
-        }, 'updateMatch');
+      this.markChanged();
+      this.adoptMatch({ ...current, ...changes });
 
-        return this.data.matches[index];
+      const request = edits.queue.then(() => this.write('PUT', `/matches/${encodeURIComponent(id)}`, changes));
+      edits.queue = request;
+      const result = await request;
+
+      if (result.ok) edits.confirmed = result.data;
+      if (edits.queue === request) {
+        this._matchEdits.delete(id);
+        this.adoptMatch(edits.confirmed);
       }
-      return null;
+      this.assertSaved(result);
+      return result.data;
     },
 
     async deleteMatch(id) {
-      this.data.matches = (this.data.matches || []).filter(m => m.id !== id);
-      this.saveData();
-
-      // Gửi API xóa lên server MongoDB
-      this._syncToServer(`${API_BASE}/matches/${id}`, {
-        method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-admin-token': this.getAdminToken()
-        }
-      }, 'deleteMatch');
+      const result = await this.write('DELETE', `/matches/${encodeURIComponent(id)}`);
+      this.assertSaved(result);
+      this.data.matches = this.data.matches.filter(m => m.id !== id);
+      this.commit('matches');
     },
 
     async clearAllMatches() {
+      const result = await this.write('DELETE', '/matches');
+      this.assertSaved(result);
       this.data.matches = [];
-      this.saveData();
+      this.commit('matches');
+    },
 
-      // Gửi API xóa tất cả trận lên server MongoDB
-      this._syncToServer(`${API_BASE}/matches`, {
-        method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-admin-token': this.getAdminToken()
-        }
-      }, 'clearAllMatches');
+    // =========================================================================
+    // TIỀN SÂN: trạng thái "đã nộp" do máy chủ giữ, client chỉ gửi đúng thay đổi của mình
+    // =========================================================================
+
+    async _changeFinance(method, id, action, body) {
+      const result = await this.write(method, `/matches/${encodeURIComponent(id)}/finance${action}`, body);
+      this.assertSaved(result);
+      return this.adoptMatch(result.data);
+    },
+
+    saveMatchFinance(id, finance) {
+      return this._changeFinance('PUT', id, '', finance);
+    },
+
+    setMatchPayment(id, playerId, isPaid) {
+      return this._changeFinance('PATCH', id, '/toggle-payment', { playerId, isPaid });
+    },
+
+    setAllMatchPayments(id, isPaid) {
+      return this._changeFinance('PATCH', id, '/payments', { isPaid });
     },
 
     getTeamOverview() {

@@ -4,14 +4,12 @@
  */
 
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) {
-    // Node.js
-    module.exports = factory();
-  } else {
-    // Browser Global
-    root.OFFICIAL_PLAYERS = factory();
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api; // Node.js
+  if (root) { // Trình duyệt
+    root.OFFICIAL_PLAYERS = api;
   }
-})(typeof self !== 'undefined' ? self : this, function () {
+})(typeof window !== 'undefined' ? window : null, function () {
   return [
     { id: 'p_1', name: 'Quân Kun', nickname: 'Quân Kun', number: 5, position: 'DF', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80', phone: '0987654321', bankCode: 'VCB', bankAccountNumber: '9392139587', bankAccountName: 'NGUYEN CONG QUAN', joinDate: '2025-01-01', note: 'Hậu vệ cánh trái', fundBalance: 0 },
     { id: 'p_2', name: 'Vinh Lê', nickname: 'Vinh Lê', number: 6, position: 'MF', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80', phone: '0912345678', bankCode: 'VCB', bankAccountNumber: '1012345678', bankAccountName: 'LE QUANG VINH', joinDate: '2025-01-01', note: 'Tiền vệ trung tâm điều tiết', fundBalance: 0 },

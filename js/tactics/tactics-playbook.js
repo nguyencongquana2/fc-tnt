@@ -16,6 +16,9 @@ Object.assign(window.tacticsModule, {
       ? allTactics
       : allTactics.filter(t => t.category === filter);
 
+    const view = window.TNT.pager.slice('playbook', tactics, { size: 5, filter });
+    window.TNT.pager.show(container, view, { noun: 'bài', onChange: () => this.renderPlaybookList() });
+
     if (tactics.length === 0) {
       container.innerHTML = `
         <div style="text-align: center; padding: 1.5rem; color: var(--text-muted); font-size: 0.85rem;">
@@ -25,10 +28,10 @@ Object.assign(window.tacticsModule, {
       return;
     }
 
-    const currentUserId = window.stateManager?.currentPlayer?.id;
-    const isAdmin = window.stateManager?.isAdmin;
+    const currentUserId = window.stateManager.currentPlayer?.id;
+    const isAdmin = window.stateManager.isAdmin;
 
-    container.innerHTML = tactics.map(t => {
+    container.innerHTML = view.items.map(t => {
       const isActive = this.activeTacticId === t.id;
       const categoryLabel = {
         corner: 'Phạt Góc',
@@ -166,9 +169,7 @@ Object.assign(window.tacticsModule, {
 
   async toggleLike(tacticId) {
     const res = await window.stateManager.toggleTacticLike(tacticId);
-    if (res.success) {
-      this.renderPlaybookList();
-    }
+    if (!res.success) window.showToast(res.error, 'error');
   },
 
   async deleteTactic(tacticId) {
@@ -216,7 +217,7 @@ Object.assign(window.tacticsModule, {
   },
 
   openSaveModal() {
-    const isMemberOrAdmin = window.stateManager.isAdmin || window.stateManager.playerToken;
+    const isMemberOrAdmin = window.stateManager.isAdmin || window.stateManager.isPlayerLoggedIn();
     if (!isMemberOrAdmin) {
       window.showToast('Vui lòng đăng nhập Thành viên hoặc Quản trị viên để lưu kịch bản chiến thuật!', 'warning');
       if (window.appModule && window.appModule.openPlayerLoginModal) {
@@ -257,6 +258,7 @@ Object.assign(window.tacticsModule, {
     if (res.success) {
       this.activeTacticId = res.tactic.id;
       this.closeSaveModal();
+      window.TNT.pager.reset('playbook'); // Bài mới nằm ở đầu danh sách
       this.renderPlaybookList();
       window.showToast(`🎉 Đã lưu bài chiến thuật "${title}" thành công!`);
     } else {

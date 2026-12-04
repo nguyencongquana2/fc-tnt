@@ -1,8 +1,7 @@
 /**
  * Matches Module - AI Match Rating & Review Coordinator (js/matches/matches-ai.js)
  * Quản lý Modal Chấm Điểm AI (#ai-match-rating-modal), kết nối Gemini API & áp dụng rating vào trận đấu
- * Phân tách các submodule chuyên biệt:
- * - js/matches/matches-ai-client.js: Bộ não phân tích AI cục bộ phía client & Football NLP
+ * - utils/matchRating.js: bộ chấm điểm theo luật, dùng chung với máy chủ (chạy ngay trên máy khi mất kết nối)
  * - js/matches/matches-ai-review.js: Điều khiển UI bảng nhận xét phong độ từng cầu thủ
  */
 
@@ -34,12 +33,6 @@
       if (!m) return;
       this.currentMatchId = m.id;
 
-      // Tránh rò rỉ sự kiện sân cỏ live sang trận đấu khác nếu người dùng mở chấm điểm trận khác
-      if (this.pendingLiveMatchId && this.pendingLiveMatchId !== m.id) {
-        this.pendingLiveEvents = null;
-        this.pendingLiveMatchId = null;
-      }
-
       const modal = document.getElementById('ai-match-rating-modal');
       if (!modal) return;
 
@@ -55,10 +48,10 @@
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
             <div>
               <span style="font-weight: 800; color: #fff; font-size: 1.05rem;">
-                ${teamInfo?.name || 'FC TNT'} <span style="color: var(--accent-emerald);">${m.homeScore}</span> - <span style="color: #f87171;">${m.awayScore}</span> ${m.opponent}
+                ${window.escapeHtml(teamInfo?.name || 'FC TNT')} <span style="color: var(--accent-emerald);">${m.homeScore}</span> - <span style="color: #f87171;">${m.awayScore}</span> ${window.escapeHtml(m.opponent)}
               </span>
               <span style="font-size: 0.8rem; color: var(--text-dim); margin-left: 0.5rem;">
-                📅 ${m.date} • Sơ đồ 3-1-2 • ${startersCount} đá chính • ${subsCount} dự bị
+                📅 ${window.escapeHtml(m.date)} • Sơ đồ 3-1-2 • ${startersCount} đá chính • ${subsCount} dự bị
               </span>
             </div>
             <div style="font-size: 0.78rem; background: rgba(255,255,255,0.08); padding: 0.2rem 0.6rem; border-radius: 999px; color: var(--accent-gold);">
@@ -84,10 +77,12 @@
       if (resultStep) resultStep.style.display = 'none';
       if (btnApply) btnApply.style.display = 'none';
 
-      // Pre-fill existing note if textarea is empty
+      // Giữ nội dung đang viết dở của chính trận này; trận khác thì bắt đầu lại từ diễn biến của trận đó
       const textarea = document.getElementById('ai-match-narration-input');
-      if (textarea && !textarea.value.trim() && m.note) {
-        textarea.value = m.note;
+      if (textarea && (this.aiNarrationMatchId !== m.id || !textarea.value.trim())) {
+        const events = this.getLiveEventLog(m.id);
+        textarea.value = events ? this.buildLiveNarration(m, events) : (m.note || '');
+        this.aiNarrationMatchId = m.id;
       }
 
       modal.classList.add('active');
@@ -97,8 +92,7 @@
       const modal = document.getElementById('ai-match-rating-modal');
       if (modal) modal.classList.remove('active');
       this.currentAiRatingData = null;
-      this.pendingLiveEvents = null;
-      this.pendingLiveMatchId = null;
+      this.aiRatingRequest = null;
     },
 
     saveGeminiKey() {
@@ -164,7 +158,7 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
       if (btnApply) btnApply.style.display = 'none';
     },
 
-    async executeAiRating(liveEventsParam = null) {
+    async executeAiRating() {
       const m = window.stateManager ? window.stateManager.getMatchById(this.currentMatchId) : null;
       if (!m) return;
 
@@ -177,7 +171,7 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
         return;
       }
 
-      const liveEvents = liveEventsParam || (this.pendingLiveMatchId === this.currentMatchId ? this.pendingLiveEvents : null) || null;
+      const liveEvents = this.getLiveEventLog(m.id);
 
       // Prepare player list with details
       const playerList = playerStats.map(ps => {
@@ -214,51 +208,33 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
       if (resultStep) resultStep.style.display = 'none';
       if (btnApply) btnApply.style.display = 'none';
 
-      try {
-        const adminToken = (window.stateManager && typeof window.stateManager.getAdminToken === 'function' ? window.stateManager.getAdminToken() : null)
-          || (window.TNT?.state && typeof window.TNT.state.getAdminToken === 'function' ? window.TNT.state.getAdminToken() : null)
-          || localStorage.getItem('fc_tnt_admin_token') || '';
+      const input = {
+        matchInfo: {
+          opponent: m.opponent,
+          homeScore: m.homeScore,
+          awayScore: m.awayScore,
+          date: m.date,
+          venue: m.venue,
+          result: m.result
+        },
+        playerList,
+        matchNarration: narration,
+        liveEvents
+      };
+      const request = { matchId: m.id };
+      this.aiRatingRequest = request;
 
-        const headers = { 'Content-Type': 'application/json' };
-        if (adminToken) headers['x-admin-token'] = adminToken;
+      const result = await root.TNT.api.post('/ai/rate-match', { ...input, apiKey });
+      if (this.aiRatingRequest !== request) return; // Đã đóng hoặc chuyển sang trận khác trong lúc chờ
 
-        const response = await fetch('/api/ai/rate-match', {
-          method: 'POST',
-          headers,
-          body: JSON.stringify({
-            matchInfo: {
-              opponent: m.opponent,
-              homeScore: m.homeScore,
-              awayScore: m.awayScore,
-              date: m.date,
-              venue: m.venue,
-              result: m.result
-            },
-            playerList,
-            matchNarration: narration,
-            liveEvents,
-            apiKey
-          })
-        });
-
-        let data;
-        if (response.ok) {
-          data = await response.json();
-        } else {
-          const errData = await response.json().catch(() => ({}));
-          throw new Error(errData.error || 'API server returned error');
-        }
-
-        this.currentAiRatingData = data;
-        this.renderAiResultPreview(data);
-
-      } catch (err) {
-        console.warn('[Matches AI] Backend AI API error, falling back to local client evaluation:', err.message || err);
-        // Client-side instant evaluation fallback
-        const mockResult = this.clientSideAiEvaluation(m, playerList, narration, liveEvents);
-        this.currentAiRatingData = mockResult;
-        this.renderAiResultPreview(mockResult);
+      if (result.ok) {
+        this.currentAiRatingData = { ...result.data, matchId: m.id };
+      } else {
+        console.warn('[Matches AI] Máy chủ không chấm được, dùng bộ chấm điểm trên máy:', result.error);
+        showToast(`⚠️ ${result.error || 'Không kết nối được máy chủ'}. Đang dùng bộ chấm điểm có sẵn trên máy.`, 'info');
+        this.currentAiRatingData = { ...root.TNTMatchRating.analyzeMatchWithNLP(input), matchId: m.id };
       }
+      this.renderAiResultPreview(this.currentAiRatingData);
     },
 
     renderAiResultPreview(data) {
@@ -292,7 +268,7 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
               <div class="ai-motm-card">
                 <div class="ai-motm-crown">👑 CẦU THỦ XUẤT SẮC NHẤT TRẬN (MOTM)</div>
                 <div style="display: flex; align-items: center; gap: 0.75rem; margin-top: 0.35rem;">
-                  <img src="${motmPlayer.avatar}" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--accent-gold); object-fit: cover;">
+                  <img src="${escapeHtml(motmPlayer.avatar)}" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--accent-gold); object-fit: cover;">
                   <div>
                     <div style="font-weight: 800; font-size: 1.05rem; color: #fff;">${escapeHtml(motmPlayer.name)} #${motmPlayer.number}</div>
                     <div style="font-size: 0.78rem; color: var(--accent-gold);">${motmPlayer.position} • "${escapeHtml(motmRating.note)}"</div>
@@ -324,7 +300,7 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
           return `
             <div class="ai-player-row">
               <div style="display: flex; align-items: center; gap: 0.5rem; flex: 1.2; min-width: 150px;">
-                <img src="${p.avatar}" style="width: 34px; height: 34px; border-radius: 50%; object-fit: cover;">
+                <img src="${escapeHtml(p.avatar)}" style="width: 34px; height: 34px; border-radius: 50%; object-fit: cover;">
                 <div>
                   <div style="font-weight: 700; font-size: 0.85rem; color: #fff;">${escapeHtml(p.name)} #${p.number}</div>
                   <div style="display: flex; align-items: center; gap: 0.35rem; margin-top: 0.1rem;">
@@ -354,10 +330,11 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
       }
     },
 
-    applyAiRatingsToMatch() {
-      if (!this.currentAiRatingData || !this.currentMatchId) return;
+    async applyAiRatingsToMatch() {
+      if (!this.currentAiRatingData) return;
 
-      const m = window.stateManager ? window.stateManager.getMatchById(this.currentMatchId) : null;
+      const { matchId } = this.currentAiRatingData;
+      const m = window.stateManager ? window.stateManager.getMatchById(matchId) : null;
       if (!m) return;
 
       const aiRatings = this.currentAiRatingData.ratings || [];
@@ -383,22 +360,13 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
       // Update match note with AI commentary if match note was empty
       const updatedNote = m.note || this.currentAiRatingData.matchHeadline || '';
 
-      window.stateManager.updateMatch(this.currentMatchId, {
-        playerStats: updatedStats,
-        note: updatedNote
-      });
-
-      showToast('🎉 Đã áp dụng toàn bộ điểm số & nhận xét AI vào sơ đồ sân 3-1-2!', 'success');
+      const saved = await root.TNT.ui.attempt(
+        () => window.stateManager.updateMatch(matchId, { playerStats: updatedStats, note: updatedNote }),
+        '🎉 Đã áp dụng toàn bộ điểm số & nhận xét AI vào sơ đồ sân 3-1-2!'
+      );
+      if (!saved) return;
       this.closeAiRatingModal();
-      if (window.awardsModule && typeof window.awardsModule.renderAwards === 'function') {
-        window.awardsModule.renderAwards();
-      }
-      if (window.playersModule && typeof window.playersModule.renderPlayers === 'function') {
-        window.playersModule.renderPlayers();
-      }
-      if (window.appModule && typeof window.appModule.renderDashboard === 'function') {
-        window.appModule.renderDashboard();
-      }
+      this.openMatchDetailModal(matchId); // Chấm ngay sau trận Live thì trang chi tiết chưa mở
     }
   });
 

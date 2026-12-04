@@ -12,7 +12,6 @@ window.matchesModule = window.matchesModule || {};
 Object.assign(window.matchesModule, {
   currentMatchId: null,
   currentEditMatchId: null,
-  activeViewMode: 'pitch', // 'pitch' or 'list'
 
   init() {
     this.bindEvents();

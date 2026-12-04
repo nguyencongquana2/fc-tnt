@@ -1,0 +1,61 @@
+import { Router } from 'express';
+import { isDatabaseConnected } from '../../db/connection.ts';
+import { requireDatabase } from '../../middlewares/require-database.ts';
+import { route } from '../../shared/errors.ts';
+import { record } from '../../shared/validate.ts';
+import { isMember, requireAdmin, viewerOf } from '../auth/auth.middleware.ts';
+import { listMatches } from '../matches/match.service.ts';
+import { countMoments, listMoments } from '../moments/moment.service.ts';
+import { listPlayers } from '../players/player.service.ts';
+import { listTactics } from '../tactics/tactic.service.ts';
+import { exportBackup, restoreBackup } from './backup.service.ts';
+import { getTeamInfo, updateTeam } from './team.service.ts';
+
+export function createSystemRouter(): Router {
+  const router = Router();
+
+  // Siêu nhẹ, dùng cho công cụ giám sát uptime.
+  router.get('/health', (_req, res) => {
+    res.json({ status: 'ok', uptime: Math.round(process.uptime()) });
+  });
+  router.get('/status', (_req, res) => {
+    res.json({
+      status: 'online',
+      database: isDatabaseConnected() ? 'MongoDB Connected' : 'Local Fallback Mode',
+      timestamp: new Date().toISOString()
+    });
+  });
+
+  // Dữ liệu khởi tạo. "scope" cho client biết hồ sơ cầu thủ đang đầy đủ hay đã ẩn thông tin riêng tư,
+  // "viewer" cho biết các phiên đăng nhập client gửi kèm còn hiệu lực hay không.
+  router.get('/data', route(async (req, res) => {
+    const viewer = await viewerOf(req);
+    const canSeePrivate = isMember(viewer);
+    const [teamInfo, players, matches, moments, tactics] = await Promise.all([
+      getTeamInfo(), listPlayers(canSeePrivate), listMatches(), listMoments(), listTactics()
+    ]);
+    res.json({
+      scope: canSeePrivate ? 'member' : 'public',
+      databaseConnected: isDatabaseConnected(),
+      viewer: {
+        isAdmin: viewer.isAdmin, isTreasurer: viewer.isTreasurer, playerId: viewer.player?.playerId ?? null
+      },
+      teamInfo, players, matches, moments, tactics,
+      momentsTotal: isDatabaseConnected() ? await countMoments() : moments.length
+    });
+  }));
+
+  router.get('/team', route(async (_req, res) => res.json(await getTeamInfo())));
+  router.put('/team', requireAdmin, requireDatabase, route(async (req, res) => {
+    res.json(await updateTeam(record(req.body)));
+  }));
+
+  router.get('/backup/export', requireAdmin, requireDatabase, route(async (_req, res) => {
+    res.set('Cache-Control', 'no-store').json(await exportBackup());
+  }));
+  router.post('/backup/restore', requireAdmin, requireDatabase, route(async (req, res) => {
+    res.json(await restoreBackup(record(req.body)));
+  }));
+
+  return router;
+}

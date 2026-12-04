@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://fc-tnt.onrender.com/"><img src="https://img.shields.io/badge/🌐_Website_Live-fc--tnt.onrender.com-10b981?style=for-the-badge" alt="Website Live"></a>
-  <img src="https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js">
+  <img src="https://img.shields.io/badge/Node.js-22.18+-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js">
   <img src="https://img.shields.io/badge/Express-4.21-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express">
   <img src="https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB">
   <img src="https://img.shields.io/badge/Socket.IO-Realtime_Sync-010101?style=for-the-badge&logo=socket.io&logoColor=white" alt="Socket.IO">
@@ -43,10 +43,11 @@
 - Quản lý trận đấu đang diễn ra theo thời gian thực (đồng hồ trận đấu, hiệp 1 / hiệp 2, tỉ số, sự kiện thẻ/bàn thắng/thay người).
 - Công nghệ **Socket.IO Real-time Sync**: Đội trưởng bấm sự kiện trên sân, mọi thành viên khác mở web đều cập nhật tức thì mà không cần tải lại trang.
 
-### 4. 🌦️ Radar Thời Tiết 7 Ngày & AI Thẩm Định Sân AKKA
+### 4. 🌦️ Radar Thời Tiết 7 Ngày & Thẩm Định Sân AKKA
 - Dự báo thời tiết tại **Sân bóng đá AKKA (68 Đại Lộ Chu Văn An, Hà Nội)** từ Open-Meteo API.
 - Tự động lọc 2 khung giờ thi đấu vàng: **Slot 1 (20h45 - 22h15)** và **Slot 2 (22h15 - 23h45)**.
-- Chỉ số khả năng thi đấu (MPI 0 - 100%), radar mưa theo giờ và AI tính toán thời gian róc nước của nền đá mi sân AKKA để tư vấn trang phục và loại giày đinh TF chống trơn trượt.
+- Chỉ số khả năng thi đấu (MPI 0 - 100%), radar mưa theo giờ, tình trạng mặt sân và gợi ý loại giày đinh TF chống trơn trượt.
+- **Trợ lý FC TNT**: robot ở góc phải mọi trang, trả lời về thời tiết tại sân, thống kê cầu thủ, kết quả trận đấu, số dư và lịch sử trừ tiền (quỹ chỉ hiện với thành viên đã đăng nhập). Chạy được ngay không cần khóa API.
 
 ### 5. 💰 Sổ Quỹ & Chia Tiền Sân Tự Động (VietQR Payment)
 - Nhập tổng tiền sân và nước uống -> Hệ thống tự động chia đều cho các thành viên tham gia thi đấu.
@@ -79,50 +80,28 @@ FC-TNT/
 │   └── images/           # Logo CLB, logo.svg, hình ảnh nền
 ├── css/                  # [Mô-đun hoá] Giao diện phân tầng (base, matches, live, moments, finance, weather, effects, responsive)
 │   └── style.css         # Master Stylesheet Hub tích hợp toàn bộ module
-├── js/                   # Modules logic phía Client (Single-Page App)
-│   ├── core.js           # [Decoupling] Service Locator & Event Bus trung tâm (window.TNT)
-│   ├── app.js            # Điều hướng tab, modal, toast
-│   ├── state.js          # Quản lý state tập trung (APP_STATE) & Socket.IO
-│   ├── matches.js        # Bộ điều phối trung tâm (Facade) module trận đấu
-│   ├── matches/          # [Mô-đun hoá] Submodules: list, pitch sân 7, AI rating, live match
-│   ├── players.js        # Quản lý danh sách cầu thủ & form thêm/sửa
-│   ├── finance.js        # Công thức chia tiền sân & VietQR
-│   ├── awards.js         # Bảng xếp hạng vinh danh cá nhân
-│   ├── poster.js         # Canvas xuất ảnh poster chia sẻ mạng xã hội
-│   ├── moments.js        # Feed khoảnh khắc & tương tác cộng đồng
-│   ├── weather.js        # Radar thời tiết & AI cố vấn chiến thuật
-│   ├── splash.js         # Màn hình khởi động & game tâng bóng
-│   └── effects.js        # Âm thanh & pháo hoa confetti
+├── js/                   # Giao diện Single-Page App (ES modules, build bằng Vite)
+│   ├── main.js           # Điểm vào: danh sách module theo thứ tự nạp
+│   ├── core.js, api.js   # Service Locator window.TNT, Event Bus và cổng gọi API duy nhất
+│   ├── state.js, state/  # Dữ liệu dùng chung, đồng bộ realtime, phiên đăng nhập
+│   └── <tính năng>.js, <tính năng>/  # players, matches, finance, funds, moments, tactics, weather, poster...
 ├── models/               # Mongoose Schemas (MongoDB)
-│   ├── Player.js         # Cầu thủ & tài khoản ngân hàng
-│   ├── Match.js          # Chi tiết trận đấu & đội hình
-│   ├── LiveMatchDraft.js # Bản nháp trận đấu Live
-│   ├── Moment.js         # Bài đăng khoảnh khắc
-│   ├── ProcessedPayment.js # Lưu vết giao dịch VietQR (TTL Index 30 ngày chống Replay)
-│   └── Team.js           # Cấu hình đội bóng & Admin PIN
-├── routes/               # API Router Backend mô-đun hoá (Modular Monolith)
-│   ├── auth/ & auth.js   # API xác thực PIN, PBKDF2 hash & middleware requireAdmin
-│   ├── funds/ & funds.js # API quản lý quỹ đội bóng, đối soát số dư & giao dịch
-│   ├── matches.js        # API trận đấu & quản lý thu chi quỹ trận
-│   ├── players.js        # API CRUD cầu thủ & avatar
-│   ├── payments.js       # Casso Webhook tự động đối soát VietQR
-│   ├── tactics.js        # API chiến thuật sơ đồ sân bóng
-│   ├── upload.js         # API lưu trữ ảnh Cloudinary an toàn
-│   ├── ai/ & ai.js       # API AI rate match chấm điểm trận đấu & NLP Gemini
-│   ├── liveMatch.js      # API live match sync bản nháp thời gian thực
-│   ├── moments.js        # API khoảnh khắc, cảm xúc & bình luận
-│   └── weather/ & weather.js # API thời tiết Open-Meteo & AI cố vấn mặt sân
-├── utils/                # [DRY - Shared Logic] Mô-đun dùng chung Backend & Frontend (UMD)
-│   ├── officialPlayers.js # Nguồn sự thật duy nhất (SSOT) cho 15 cầu thủ mặc định
-│   ├── playerAliases.js   # Bảng bí danh cầu thủ cho AI NLP & Live Match Voice
-│   └── rateLimiter.js     # Bộ lọc trượt (Sliding Window) chống Brute-force PIN & DoS API
+├── src/                  # Backend TypeScript, Node chạy trực tiếp không cần build
+│   ├── server.ts, app.ts # Khởi động, kết nối MongoDB, gắn các router
+│   ├── modules/          # auth, players, matches, funds, payments, moments, tactics, live-match, ai, weather...
+│   ├── db/               # Kết nối, transaction, dữ liệu ban đầu, bản chụp chỉ-đọc khi mất kết nối
+│   ├── middlewares/      # Giới hạn tần suất, HTTP headers, chặn ghi khi mất database, xử lý lỗi
+│   └── shared/           # Kiểu dữ liệu, kiểm tra đầu vào, lỗi HTTP, realtime
+├── tests/                # Test tự động chạy trên MongoDB trong bộ nhớ
+├── utils/                # Quy tắc và dữ liệu dùng chung Backend & Frontend (UMD)
 ├── scripts/              # Công cụ tiện ích
 │   └── generate_favicons.py # Script Python tự động sinh bộ favicon & logo
 ├── .env.example          # Mẫu biến môi trường (an toàn, không chứa secret)
 ├── index.html            # Khung giao diện chính SPA
 ├── manifest.json         # Cấu hình PWA
 ├── package.json          # Dependencies & npm scripts
-├── server.js             # App Bootstrap tinh gọn
+├── server.js             # Điểm vào của npm start, nạp src/server.ts
+├── vite.config.mjs, eslint.config.mjs, tsconfig.json
 ├── ARCHITECTURE.md       # Tài liệu chi tiết kiến trúc kỹ thuật
 └── FEATURE_ROADMAP.md    # Lộ trình nâng cấp tính năng tương lai
 ```
@@ -134,7 +113,7 @@ FC-TNT/
 ## 🚀 Cài Đặt & Chạy Dưới Local (Getting Started)
 
 ### 1. Yêu cầu môi trường
-- **Node.js**: Phiên bản 18 trở lên
+- **Node.js**: Phiên bản 22.18 trở lên (dự án dùng 24, xem `.node-version`)
 - **MongoDB**: Đã cài cục bộ hoặc có tài khoản MongoDB Atlas (Cloud)
 
 ### 2. Clone mã nguồn & Cài đặt thư viện
@@ -169,9 +148,13 @@ GEMINI_API_KEY=your_gemini_api_key_here
 | `PORT` | Không | `3000` | Cổng HTTP mà server lắng nghe |
 | `MONGODB_URI` | **Có** | `mongodb://localhost:27017/fc_ntn` | Chuỗi kết nối MongoDB (Local hoặc MongoDB Atlas) |
 | `ADMIN_PIN` | **Có** | `your_custom_admin_pin_here` | Mã PIN quyền Quản trị viên (Khuyến nghị: Tối thiểu 6 ký tự bí mật) |
-| `GEMINI_API_KEY` | Tùy chọn | `your_gemini_api_key_here` | API Key Google Gemini (kích hoạt AI chấm điểm trận & cố vấn thời tiết) |
+| `GEMINI_API_KEY` | Tùy chọn | `your_gemini_api_key_here` | API Key Google Gemini (AI chấm điểm trận, giúp Trợ lý hiểu câu hỏi khó) |
 | `TREASURER_PIN` | Tùy chọn | `your_treasurer_pin_here` | Mã PIN phân quyền Thủ quỹ (chỉ thao tác thu/chi quỹ đội) |
-| `JWT_SECRET` | Tùy chọn | `your_super_secret_jwt_key` | Khóa bí mật dùng để ký xác thực token phiên |
+| `JWT_SECRET` | Nên có | `your_super_secret_jwt_key` | Khóa ký token phiên. Để trống thì mọi người phải đăng nhập lại sau mỗi lần deploy |
+| `PUBLIC_FUND_BALANCES` | Tùy chọn | `false` | Đặt `true` để khách chưa đăng nhập cũng xem được sổ quỹ |
+| `GEMINI_MODELS` | Tùy chọn | `gemini-flash-latest,...` | Danh sách model Gemini thử lần lượt |
+| `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` | Tùy chọn | `http://localhost:11434/v1`, `tnt-assistant` | Mô hình tự cài cho Trợ lý theo chuẩn API OpenAI (Ollama, vLLM...), được hỏi trước Gemini |
+| `TRUST_PROXY_HOPS` | Tùy chọn | `1` | Số lớp proxy phía trước máy chủ, dùng để lấy đúng IP người gọi |
 | `CASSO_WEBHOOK_TOKEN`| Tùy chọn | `your_casso_webhook_token` | Token bảo mật đối soát tự động giao dịch nộp tiền VietQR |
 
 > [!IMPORTANT]
@@ -189,6 +172,14 @@ npm run dev
 npm start
 ```
 Mở trình duyệt và truy cập: **`http://localhost:3000`**
+
+Khi phát triển, trình duyệt nạp thẳng mã nguồn nên sửa file rồi tải lại trang là thấy ngay, không cần build.
+
+### 5. Kiểm tra trước khi đẩy code
+```bash
+npm run check   # lint + kiểm tra kiểu + test + build
+```
+Có thể chạy riêng từng bước: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`. Test tự dựng MongoDB trong bộ nhớ (lần đầu sẽ tải MongoDB về máy) và không bao giờ đọc `.env`, nên không chạm vào dữ liệu thật. GitHub Actions chạy đúng các bước này cho mỗi lần push.
 
 ---
 
@@ -213,12 +204,13 @@ Dự án được cấu hình sẵn để triển khai dễ dàng lên các nề
 2. Kết nối với GitHub Repository của dự án.
 3. Cấu hình thông tin:
    - **Environment**: `Node`
-   - **Build Command**: `npm install`
+   - **Build Command**: `npm install --include=dev && npm run build`
    - **Start Command**: `node server.js`
 4. Khai báo các **Environment Variables**:
    - `MONGODB_URI`: Chuỗi kết nối tới MongoDB Atlas (kèm username/password).
    - `ADMIN_PIN`: Mã PIN bảo mật cho Quản trị viên (đặt chuỗi bảo mật riêng của bạn).
    - `GEMINI_API_KEY`: API Key lấy từ Google AI Studio.
+   - `JWT_SECRET`: Chuỗi ngẫu nhiên dài, để phiên đăng nhập còn hiệu lực sau mỗi lần deploy.
    - `NODE_ENV`: `production`
 
 ---

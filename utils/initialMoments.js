@@ -4,14 +4,12 @@
  */
 
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) {
-    // Node.js
-    module.exports = factory();
-  } else {
-    // Browser Global
-    root.INITIAL_MOMENTS = factory();
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api; // Node.js
+  if (root) { // Trình duyệt
+    root.INITIAL_MOMENTS = api;
   }
-})(typeof self !== 'undefined' ? self : this, function () {
+})(typeof window !== 'undefined' ? window : null, function () {
   return [
     {
       id: 'moment_1',

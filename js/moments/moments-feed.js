@@ -27,20 +27,28 @@ Object.assign(window.momentsModule, {
     const container = document.getElementById('moments-feed-container');
     if (!container) return;
 
-    // Tránh gián đoạn nếu đang có video đang phát trực tiếp trong feed
-    const activeVideo = container.querySelector('video');
-    if (activeVideo && !activeVideo.paused && !activeVideo.ended && activeVideo.currentTime > 0) {
+    const state = window.stateManager;
+    const { currentPlayer, isAdmin } = state;
+    const moments = state.getMoments(this.currentCategory);
+    const userKey = state.reactionKey();
+
+    // Chỉ dựng lại toàn bộ khi bài viết, bộ lọc hoặc người xem thay đổi. Bình luận và cảm xúc được cập nhật tại chỗ
+    // để không làm giật trang, ngắt video hay mất nội dung đang gõ.
+    const structure = JSON.stringify([
+      this.currentCategory, userKey, isAdmin, state.hasMoreMoments(), moments.map(m => [m.id, m.updatedAt])
+    ]);
+    if (container.dataset.structure === structure) {
+      moments.forEach(m => this.updateMomentInPlace(m, userKey));
       return;
     }
+    const isSameCategory = container.dataset.category === this.currentCategory;
+    const isVideoPlaying = [...container.querySelectorAll('video')].some(v => !v.paused && !v.ended && v.currentTime > 0);
+    if (isSameCategory && isVideoPlaying) return;
 
-    const moments = window.stateManager ? window.stateManager.getMoments(this.currentCategory) : [];
-    const currentPlayer = window.stateManager ? window.stateManager.currentPlayer : null;
-    const isAdmin = window.stateManager ? window.stateManager.isAdmin : false;
-    const userKey = (currentPlayer && currentPlayer.id) ? currentPlayer.id : (localStorage.getItem('fc_user_guid') || '');
+    container.dataset.structure = structure;
+    container.dataset.category = this.currentCategory;
 
     if (moments.length === 0) {
-      container.removeAttribute('data-rendered-cat');
-      container.removeAttribute('data-user-key');
       container.innerHTML = `
         <div class="empty-feed-card">
           <div style="font-size: 3.5rem; margin-bottom: 0.75rem;">📸</div>
@@ -52,56 +60,28 @@ Object.assign(window.momentsModule, {
             📸 + Đăng Khoảnh Khắc Đầu Tiên
           </button>
         </div>
+        ${this.renderLoadMoreHtml()}
       `;
       return;
     }
-
-    // Kiểm tra cấu trúc DOM feed hiện tại để tránh giật/lag/rebuild vô ích khi gửi/xóa comment hoặc thả reaction
-    const existingCards = container.querySelectorAll('.moment-card');
-    const isCategorySame = container.getAttribute('data-rendered-cat') === String(this.currentCategory);
-    const isUserSame = container.getAttribute('data-user-key') === String(userKey);
-    const isStructureSame = isUserSame && isCategorySame && existingCards.length === moments.length && moments.every((m, idx) => {
-      const card = existingCards[idx];
-      return card && card.id === `moment-card-${m.id}`;
-    });
-
-    if (isStructureSame) {
-      moments.forEach(m => {
-        const reactionGroup = document.getElementById(`reaction-group-${m.id}`);
-        if (reactionGroup) {
-          reactionGroup.innerHTML = this.renderReactionButtonsHtml(m.id, m.reactions || {}, userKey);
-        }
-        const toggleBtn = document.getElementById(`toggle-comments-btn-${m.id}`);
-        if (toggleBtn) {
-          const span = toggleBtn.querySelector('span');
-          const count = (m.comments || []).length;
-          if (span) span.textContent = `${count} bình luận`;
-        }
-        const listEl = document.getElementById(`comments-list-${m.id}`);
-        if (listEl) {
-          const currentCommentEls = listEl.querySelectorAll('.moment-comment-item');
-          const comments = m.comments || [];
-          const commentsSame = currentCommentEls.length === comments.length && comments.every((c, idx) => {
-            const el = currentCommentEls[idx];
-            return el && el.id === `comment-${c.id}`;
-          });
-          if (!commentsSame) {
-            if (comments.length === 0) {
-              listEl.innerHTML = '<div class="no-comments-text">Chưa có bình luận nào. Hãy là người đầu tiên "chém gió"! 👇</div>';
-            } else {
-              listEl.innerHTML = comments.map(c => this.renderSingleCommentHtml(m.id, c)).join('');
-            }
-          }
-        }
-      });
-      return;
-    }
+    const restoreCommentDrafts = this.captureCommentDrafts(container);
 
     // Build comment author UI based on login identity
     let commentAuthorBadgeHtml = '';
     let commentPlaceholder = 'Viết bình luận, chém gió...';
 
-    if (currentPlayer) {
+    if (isAdmin) { // Máy chủ ghi tên Ban Quản Trị khi người gửi có quyền quản trị
+      commentPlaceholder = 'Bình luận với tư cách Ban Quản Trị...';
+      commentAuthorBadgeHtml = `
+        <div class="comment-user-badge admin-badge" title="Đang bình luận với tư cách: Ban Quản Trị">
+          <span class="admin-icon-chip">🛡️</span>
+          <div class="comment-user-info">
+            <span class="comment-user-name">Ban Quản Trị</span>
+            <span class="comment-user-role">Admin</span>
+          </div>
+        </div>
+      `;
+    } else if (currentPlayer) {
       const playerName = this.escapeHtml(currentPlayer.nickname || currentPlayer.name);
       const avatarUrl = this.escapeHtml(currentPlayer.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80');
       const numBadge = currentPlayer.number ? `<span class="comment-user-num">#${this.escapeHtml(currentPlayer.number)}</span>` : '';
@@ -112,17 +92,6 @@ Object.assign(window.momentsModule, {
           <div class="comment-user-info">
             <span class="comment-user-name">${playerName}</span>
             ${numBadge}
-          </div>
-        </div>
-      `;
-    } else if (isAdmin) {
-      commentPlaceholder = 'Bình luận với tư cách Ban Quản Trị...';
-      commentAuthorBadgeHtml = `
-        <div class="comment-user-badge admin-badge" title="Đang bình luận với tư cách: Ban Quản Trị">
-          <span class="admin-icon-chip">🛡️</span>
-          <div class="comment-user-info">
-            <span class="comment-user-name">Ban Quản Trị</span>
-            <span class="comment-user-role">Admin</span>
           </div>
         </div>
       `;
@@ -161,7 +130,7 @@ Object.assign(window.momentsModule, {
             </div>
 
             <div class="moment-header-right">
-              ${window.stateManager && window.stateManager.isAdmin ? `
+              ${isAdmin || (currentPlayer && m.authorId === currentPlayer.id) ? `
                 <div class="moment-action-menu">
                   <button class="btn btn-secondary btn-sm" onclick="window.momentsModule.openCreateMomentModal('${m.id}')" title="Sửa bài viết">
                     ✏️ Sửa
@@ -214,9 +183,7 @@ Object.assign(window.momentsModule, {
           <div class="moment-comments-section" id="comments-section-${m.id}">
             <!-- Comments List -->
             <div class="moment-comments-list" id="comments-list-${m.id}">
-              ${comments.length === 0 ? `
-                <div class="no-comments-text">Chưa có bình luận nào. Hãy là người đầu tiên "chém gió"! 👇</div>
-              ` : comments.map(c => this.renderSingleCommentHtml(m.id, c)).join('')}
+              ${this.renderCommentListHtml(m.id, comments)}
             </div>
 
             <!-- Comment Input Box -->
@@ -230,10 +197,62 @@ Object.assign(window.momentsModule, {
           </div>
         </article>
       `;
-    }).join('');
+    }).join('') + this.renderLoadMoreHtml();
+    restoreCommentDrafts();
+  },
 
-    container.setAttribute('data-rendered-cat', String(this.currentCategory));
-    container.setAttribute('data-user-key', String(userKey));
+  updateMomentInPlace(m, userKey) {
+    const reactionGroup = document.getElementById(`reaction-group-${m.id}`);
+    if (reactionGroup) reactionGroup.innerHTML = this.renderReactionButtonsHtml(m.id, m.reactions || {}, userKey);
+
+    const comments = m.comments || [];
+    const countEl = document.querySelector(`#toggle-comments-btn-${CSS.escape(m.id)} span`);
+    if (countEl) countEl.textContent = `${comments.length} bình luận`;
+
+    const listEl = document.getElementById(`comments-list-${m.id}`);
+    if (!listEl) return;
+    const shownIds = [...listEl.querySelectorAll('.moment-comment-item')].map(el => el.id);
+    const isSame = shownIds.length === comments.length && comments.every((c, i) => shownIds[i] === `comment-${c.id}`);
+    if (!isSame) listEl.innerHTML = this.renderCommentListHtml(m.id, comments);
+  },
+
+  renderCommentListHtml(momentId, comments) {
+    return comments.length === 0
+      ? '<div class="no-comments-text">Chưa có bình luận nào. Hãy là người đầu tiên "chém gió"! 👇</div>'
+      : comments.map(c => this.renderSingleCommentHtml(momentId, c)).join('');
+  },
+
+  /** Nhớ khung bình luận đang mở và nội dung đang gõ để trả lại sau khi dựng lại bảng tin. */
+  captureCommentDrafts(container) {
+    const openIds = [...container.querySelectorAll('.moment-comments-section.active')].map(el => el.id);
+    const drafts = [...container.querySelectorAll('.comment-content-input')].filter(el => el.value).map(el => [el.id, el.value]);
+    const focusedId = container.contains(document.activeElement) ? document.activeElement.id : '';
+    return () => {
+      openIds.forEach(id => document.getElementById(id)?.classList.add('active'));
+      drafts.forEach(([id, value]) => {
+        const input = document.getElementById(id);
+        if (input) input.value = value;
+      });
+      if (focusedId) document.getElementById(focusedId)?.focus({ preventScroll: true });
+    };
+  },
+
+  renderLoadMoreHtml() {
+    if (!window.stateManager.hasMoreMoments()) return '';
+    return `
+      <div style="text-align: center; padding: 0.5rem 0 1.5rem;">
+        <button type="button" class="btn btn-secondary" onclick="window.momentsModule.loadMore(this)">⬇️ Xem thêm kỷ niệm cũ hơn</button>
+      </div>
+    `;
+  },
+
+  async loadMore(button) {
+    button.disabled = true;
+    button.textContent = '⏳ Đang tải...';
+    const loaded = await window.TNT.ui.attempt(() => window.stateManager.loadMoreMoments());
+    if (loaded) return;
+    button.disabled = false;
+    button.textContent = '⬇️ Xem thêm kỷ niệm cũ hơn';
   },
 
   getNormalizedMedia(moment) {
@@ -414,41 +433,17 @@ Object.assign(window.momentsModule, {
   },
 
   async handleReaction(momentId, reactionType, e = null) {
-    const currentPlayer = window.stateManager ? window.stateManager.currentPlayer : null;
-    let userKey = (currentPlayer && currentPlayer.id) ? currentPlayer.id : (localStorage.getItem('fc_user_guid') || '');
-    if (!userKey) {
-      userKey = 'viewer_' + Math.random().toString(36).substring(2, 9);
-      localStorage.setItem('fc_user_guid', userKey);
-    }
-
     if (e && e.target && window.tntEffects && window.tntEffects.spawnFloatingReaction) {
       const btn = e.target.closest('.reaction-btn') || e.target;
       window.tntEffects.spawnFloatingReaction(btn, reactionType);
     }
-
-    if (window.stateManager && window.stateManager.toggleReaction) {
-      const updatedReactions = await window.stateManager.toggleReaction(momentId, reactionType, userKey);
-      if (updatedReactions) {
-        const group = document.getElementById(`reaction-group-${momentId}`);
-        if (group) {
-          group.innerHTML = this.renderReactionButtonsHtml(momentId, updatedReactions, userKey);
-        }
-        if (window.navigator && window.navigator.vibrate) {
-          window.navigator.vibrate(50);
-        }
-      }
-    }
+    const saved = await window.TNT.ui.attempt(() => window.stateManager.toggleReaction(momentId, reactionType));
+    if (saved) window.navigator.vibrate?.(50);
   },
 
   async deleteMoment(id) {
     if (!confirm('Bạn có chắc chắn muốn xóa khoảnh khắc kỷ niệm này?')) return;
-    if (window.stateManager && window.stateManager.deleteMoment) {
-      await window.stateManager.deleteMoment(id);
-    }
-    if (window.appModule && window.appModule.showToast) {
-      window.appModule.showToast('🗑️ Đã xóa khoảnh khắc!', 'info');
-    }
-    this.renderMoments();
+    await window.TNT.ui.attempt(() => window.stateManager.deleteMoment(id), '🗑️ Đã xóa khoảnh khắc!', 'info');
   },
 
   escapeHtml(str) {

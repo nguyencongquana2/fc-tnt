@@ -106,6 +106,7 @@
       }
 
       this.currentFinanceData = JSON.parse(JSON.stringify(finance));
+      this.hasUnsavedConfig = finance !== match.finance;
       this.renderFinanceModal(match);
       
       const modal = document.getElementById('match-finance-modal');
@@ -143,9 +144,9 @@
 
     // Tính lại chi phí khi thay đổi tiền sân, tiền nước, hoặc người tham gia
     recalculateAndRefresh() {
-      const pitchFee = parseInt(document.getElementById('fin-pitch-fee')?.value || '0', 10);
-      const waterFee = parseInt(document.getElementById('fin-water-fee')?.value || '0', 10);
-      const otherFee = parseInt(document.getElementById('fin-other-fee')?.value || '0', 10);
+      const pitchFee = Math.max(0, parseInt(document.getElementById('fin-pitch-fee')?.value, 10) || 0);
+      const waterFee = Math.max(0, parseInt(document.getElementById('fin-water-fee')?.value, 10) || 0);
+      const otherFee = Math.max(0, parseInt(document.getElementById('fin-other-fee')?.value, 10) || 0);
       const totalAmount = pitchFee + waterFee + otherFee;
 
       const payerSelect = document.getElementById('fin-payer-select');
@@ -164,30 +165,15 @@
       // Làm tròn LÊN đến hàng nghìn đồng
       const splitEach = Math.ceil((totalAmount / count) / 1000) * 1000;
 
-      // Giữ trạng thái isPaid cũ nếu có
-      const oldPaymentsMap = {};
-      if (this.currentFinanceData && this.currentFinanceData.payments) {
-        this.currentFinanceData.payments.forEach(p => {
-          oldPaymentsMap[p.playerId] = p;
-        });
-      }
+      const allPlayers = window.stateManager.getPlayers();
+      const newPayments = selectedPlayerIds.map(playerId => ({
+        playerId,
+        playerName: allPlayers.find(p => p.id === playerId)?.name || 'Cầu thủ',
+        amount: splitEach,
+        ...this.paymentStatusOf(playerId, payerPlayerId)
+      }));
 
-      const allPlayers = window.stateManager ? window.stateManager.getPlayers() : [];
-      const newPayments = selectedPlayerIds.map(pId => {
-        const p = allPlayers.find(x => x.id === pId);
-        const isPayer = (pId === payerPlayerId);
-        const old = oldPaymentsMap[pId];
-        const isPaid = isPayer ? true : (old ? old.isPaid : false);
-        return {
-          playerId: pId,
-          playerName: p ? p.name : 'Cầu thủ',
-          amount: splitEach,
-          isPaid: isPaid,
-          paidAt: isPaid ? (old && old.paidAt ? old.paidAt : new Date().toISOString()) : null,
-          note: isPayer ? 'Đã ứng tiền sân' : (old ? old.note : '')
-        };
-      });
-
+      this.hasUnsavedConfig = true;
       this.currentFinanceData = {
         pitchFee,
         waterFee,
@@ -209,10 +195,7 @@
 
     // Render toàn bộ nội dung trong modal
     renderFinanceModal(match) {
-      const isAdmin = window.stateManager ? window.stateManager.isAdmin : false;
-      const isTreasurer = (window.stateManager ? window.stateManager.isTreasurer : false)
-        || (window.TNT && window.TNT.funds && typeof window.TNT.funds.isTreasurer === 'function' ? window.TNT.funds.isTreasurer() : false)
-        || Boolean(sessionStorage.getItem('fc_tnt_treasurer_token') || localStorage.getItem('fc_tnt_treasurer_token'));
+      const { isAdmin, isTreasurer } = window.stateManager;
       const canManageFinance = isAdmin || isTreasurer;
       const allPlayers = window.stateManager ? window.stateManager.getPlayers() : [];
       const fin = this.currentFinanceData;
@@ -239,7 +222,7 @@
           <div>
             <div style="font-size: 0.8rem; text-transform: uppercase; color: var(--accent-gold); font-weight: 700; letter-spacing: 0.5px;">⚽ TRẬN ĐẤU</div>
             <h3 style="margin: 0.2rem 0; color: #fff; font-size: 1.2rem;">FC TNT vs ${window.escapeHtml(match.opponent)}</h3>
-            <div style="color: var(--text-dim); font-size: 0.85rem;">🗓️ ${match.date} (${match.time || '19:30'}) - 🏟️ ${window.escapeHtml(match.venue || 'Sân bóng')}</div>
+            <div style="color: var(--text-dim); font-size: 0.85rem;">🗓️ ${window.escapeHtml(match.date)} (${window.escapeHtml(match.time || '19:30')}) - 🏟️ ${window.escapeHtml(match.venue || 'Sân bóng')}</div>
           </div>
 
           <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
@@ -299,12 +282,12 @@
 
                     <div class="form-group">
                       <label>Số tài khoản:</label>
-                      <input type="text" id="fin-acc-number" value="${fin.payerAccountNumber || ''}" placeholder="Nhập STK..." class="form-control" oninput="window.financeModule.recalculateAndRefresh()">
+                      <input type="text" id="fin-acc-number" value="${window.escapeHtml(fin.payerAccountNumber || '')}" placeholder="Nhập STK..." class="form-control" oninput="window.financeModule.recalculateAndRefresh()">
                     </div>
 
                     <div class="form-group" style="grid-column: span 2;">
                       <label>Tên chủ tài khoản (không dấu):</label>
-                      <input type="text" id="fin-acc-name" value="${fin.payerAccountName || ''}" placeholder="VD: NGUYEN VAN A" class="form-control" oninput="window.financeModule.recalculateAndRefresh()">
+                      <input type="text" id="fin-acc-name" value="${window.escapeHtml(fin.payerAccountName || '')}" placeholder="VD: NGUYEN VAN A" class="form-control" oninput="window.financeModule.recalculateAndRefresh()">
                     </div>
                   </div>
                 </div>
@@ -320,7 +303,7 @@
 
                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
                     <span style="color: var(--text-dim); font-size: 0.85rem;">Ngân hàng:</span>
-                    <strong style="color: var(--accent-gold); font-size: 0.9rem;">${bankDisplayName}</strong>
+                    <strong style="color: var(--accent-gold); font-size: 0.9rem;">${window.escapeHtml(bankDisplayName)}</strong>
                   </div>
 
                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">

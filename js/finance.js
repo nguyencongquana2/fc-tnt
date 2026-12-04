@@ -4,6 +4,7 @@
  * Phân tách thành các sub-module chuyên biệt theo chuẩn Clean Architecture:
  * - js/finance/finance-modal.js: Giao diện Modal, nhập liệu chi phí & tính toán chia tiền
  * - js/finance/finance-checklist.js: Bảng checklist nộp tiền, trừ ví số dư quỹ & xuất báo cáo Zalo
+ * - js/finance/finance-sync.js: Lưu cấu hình, ghi nhận nộp tiền & cập nhật modal đang mở
  * - js/finance/finance-qr.js: Tạo mã VietQR động, định danh chuyển khoản & Socket.IO realtime
  */
 
@@ -15,23 +16,17 @@
       this.currentMatchId = null;
       this.currentFinanceData = null;
       this.selectedQrPlayerId = null;
-      this._socketInitialized = false;
+      this.hasUnsavedConfig = false;
+      this._saveQueue = Promise.resolve();
 
-      if (typeof window !== 'undefined') {
-        setTimeout(() => this.initSocketListeners(), 1200);
-
-        if (root.TNT && root.TNT.bus) {
-          root.TNT.bus.on('auth:treasurer_changed', () => {
-            const modal = document.getElementById('match-finance-modal');
-            if (modal && modal.classList.contains('active') && this.currentMatchId) {
-              const match = window.stateManager ? window.stateManager.getMatchById(this.currentMatchId) : null;
-              if (match && typeof this.renderFinanceModal === 'function') {
-                this.renderFinanceModal(match);
-              }
-            }
-          });
-        }
-      }
+      this.initSocketListeners();
+      root.stateManager.subscribe((_data, types) => {
+        if (types.includes('matches') || types.includes('auth')) this.syncOpenFinance();
+      });
+      root.TNT.bus.on('auth:treasurer_changed', () => {
+        const match = root.stateManager.getMatchById(this.currentMatchId);
+        if (match) this.renderFinanceModal(match);
+      });
     }
   }
 
@@ -41,7 +36,8 @@
       FinanceModule.prototype,
       window.TNTFinanceMixins.modal,
       window.TNTFinanceMixins.checklist,
-      window.TNTFinanceMixins.qr
+      window.TNTFinanceMixins.qr,
+      window.TNTFinanceMixins.sync
     );
   }
 

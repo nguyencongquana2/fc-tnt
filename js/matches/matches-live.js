@@ -15,6 +15,7 @@ Object.assign(window.matchesModule, {
     homeScore: 0,
     awayScore: 0,
     timerSeconds: 0,
+    timerStartedAt: null, // Mốc để đồng hồ = hiện tại - mốc; chỉ có khi đang chạy
     timerInterval: null,
     isTimerRunning: false,
     period: 1, // 1: H1, 2: H2, 3: Full-time
@@ -71,6 +72,7 @@ Object.assign(window.matchesModule, {
     }
     if (shouldSaveDraft) {
       this.saveLiveDraft();
+      this.renderMatches(); // Thẻ "đang diễn ra" theo đúng tỉ số vừa ghi
     }
   },
 
@@ -84,12 +86,16 @@ Object.assign(window.matchesModule, {
 
     const awayInput = document.getElementById('live-away-team-input');
     if (awayInput) {
-      awayInput.value = this.livePitchState.opponent || 'FC Đối Thủ';
-      awayInput.onchange = (e) => {
+      // Không ghi đè chữ đang gõ khi máy khác đồng bộ sang
+      if (document.activeElement !== awayInput) awayInput.value = this.livePitchState.opponent || 'FC Đối Thủ';
+      // Lưu ngay khi gõ: trên điện thoại, bấm nút Lưu không phải lúc nào cũng làm ô nhập mất tiêu điểm
+      awayInput.oninput = (e) => {
         this.livePitchState.opponent = e.target.value.trim() || 'FC Đối Thủ';
         if (opponentLabel) opponentLabel.innerText = 'vs ' + this.livePitchState.opponent;
         this.saveLiveDraft();
       };
+      awayInput.onfocus = () => awayInput.select();
+      awayInput.onblur = () => { awayInput.value = this.livePitchState.opponent; };
     }
 
     const homeScoreEl = document.getElementById('live-home-score');
@@ -110,6 +116,11 @@ Object.assign(window.matchesModule, {
 
     // Cập nhật state nội bộ
     this.applyLiveDraftData(draftData);
+    // Máy quản trị khác thấy thẻ "đang diễn ra" để vào ghi nhận tiếp
+    if (window.stateManager.isAdmin) {
+      this.rememberLiveDraft(draftData);
+      this.renderMatches();
+    }
 
     if (isModalActive) {
       window.showToast('📡 Đã nhận đồng bộ trực tiếp từ thiết bị khác!', 'info');
@@ -117,161 +128,15 @@ Object.assign(window.matchesModule, {
   },
 
   handleRemoteLiveMatchClear() {
-    localStorage.removeItem('fctnt_live_pitch_draft');
-    this.livePitchState.events = [];
-    this.livePitchState.registeredPlayerIds = [];
-    this.livePitchState.homeScore = 0;
-    this.livePitchState.awayScore = 0;
-    this.livePitchState.timerSeconds = 0;
-    this.livePitchState.period = 1;
-    if (typeof this.initLiveRoster === 'function') this.initLiveRoster();
+    this.resetLiveState();
+    this.initLiveRoster();
     this.updateLiveCompanionUI();
+    this.renderMatches();
   },
 
-  getPlayerShortName(p) {
-    if (!p) return '';
-    if (p.nickname && p.nickname.trim()) return p.nickname.trim();
-    return p.name || '';
-  },
-
-  // =========================================================================
-  // EXPORT & AI RATING INTEGRATION
-  // =========================================================================
-  copyLiveSummaryToZalo() {
-    const teamInfo = window.stateManager?.data?.teamInfo;
-    const teamName = teamInfo?.name || 'FC TNT';
-    const opponent = this.livePitchState.opponent;
-    const homeScore = this.livePitchState.homeScore;
-    const awayScore = this.livePitchState.awayScore;
-    const dateStr = new Date().toLocaleDateString('vi-VN');
-
-    // Gom bàn thắng & siêu phẩm
-    const goals = this.livePitchState.events.filter(e => e.type === 'GOAL' || e.type === 'WONDERGOAL');
-    const assists = this.livePitchState.events.filter(e => e.type === 'ASSIST' || e.assistPlayerName);
-    const saves = this.livePitchState.events.filter(e => e.type === 'SAVE');
-    const funny = this.livePitchState.events.filter(e => e.type === 'FUNNY');
-
-    let text = `🔥 [KẾT QUẢ TRẬN ĐẤU ${teamName.toUpperCase()}] 🔥\n`;
-    text += `⚽ ${teamName} ${homeScore} - ${awayScore} ${opponent}\n`;
-    text += `📅 Ngày: ${dateStr} • 📍 Sân: ${this.livePitchState.venue}\n\n`;
-
-    if (goals.length > 0) {
-      text += `⚽ Bàn thắng & Highlight:\n`;
-      goals.forEach(g => {
-        text += `• ${g.minute}' - ${g.type === 'WONDERGOAL' ? '🌟 ' : ''}${g.playerName}${g.assistPlayerName ? ` (Kiến tạo: ${g.assistPlayerName})` : ''}\n`;
-      });
-      text += `\n`;
-    }
-
-    if (saves.length > 0) {
-      text += `🧤 Cứu thua xuất thần: ${saves.map(s => s.playerName).filter(Boolean).join(', ')}\n`;
-    }
-
-    if (funny.length > 0) {
-      text += `😂 Khoảnh khắc tấu hài: ${funny.map(f => `${f.playerName} (${f.note || ''})`).join('; ')}\n`;
-    }
-
-    text += `\n👉 Xem sơ đồ sân & chi tiết điểm số: ${window.location.origin}`;
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => {
-        window.showToast('📋 Đã copy tóm tắt trận đấu! Dán ngay vào nhóm Zalo nhé.');
-      }).catch(() => {
-        prompt('Copy nội dung gửi Zalo:', text);
-      });
-    } else {
-      prompt('Copy nội dung gửi Zalo:', text);
-    }
-  },
-
-  async finishAndGenerateAiRatings() {
-    if (this.livePitchState.events.length === 0) {
-      if (!confirm('Chưa có sự kiện nào được ghi nhận trực tiếp trên sân. Bạn vẫn muốn AI chấm điểm dựa trên kết quả tỉ số chứ?')) {
-        return;
-      }
-    }
-
-    if (this.livePitchState.isTimerRunning && typeof this.toggleLiveTimer === 'function') {
-      this.toggleLiveTimer();
-    }
-
-    // Sao chép sự kiện thực tế để đưa vào đánh giá AI
-    const liveEventsSnapshot = [...this.livePitchState.events];
-    this.pendingLiveEvents = liveEventsSnapshot;
-
-    // Giữ context trước khi save thành công xóa/reset bản nháp Live.
-    const liveContextSnapshot = {
-      opponent: this.livePitchState.opponent || 'FC Đối Thủ',
-      venue: this.livePitchState.venue || 'Sân bóng Tân Triều',
-      homeScore: Number(this.livePitchState.homeScore) || 0,
-      awayScore: Number(this.livePitchState.awayScore) || 0
-    };
-
-    // Chờ MongoDB xác nhận lưu trận trước khi chuyển sang AI.
-    const savedMatch = await this.saveAndPublishLiveMatch(false);
-    if (!savedMatch || !savedMatch.id) {
-      window.showToast('⚠️ Không thể khởi tạo trận đấu để chấm điểm AI', 'error');
-      return;
-    }
-    this.pendingLiveMatchId = savedMatch.id;
-
-    // Tổng hợp narration phong phú từ toàn bộ sự kiện trên sân
-    const teamInfo = window.stateManager?.data?.teamInfo;
-    const teamName = teamInfo?.name || 'FC TNT';
-    const opponent = liveContextSnapshot.opponent;
-    const homeScore = liveContextSnapshot.homeScore;
-    const awayScore = liveContextSnapshot.awayScore;
-    const isWin = homeScore > awayScore;
-    const isLoss = homeScore < awayScore;
-    const resultStr = isWin ? 'Thắng' : isLoss ? 'Thua' : 'Hòa';
-
-    let narration = `Trận đấu giữa ${teamName} và ${opponent} (${resultStr} ${homeScore} - ${awayScore}).\n`;
-    narration += `Địa điểm: ${liveContextSnapshot.venue}.\n\n`;
-
-    if (liveEventsSnapshot.length > 0) {
-      narration += `DIỄN BIẾN THỰC TẾ TRỰC TIẾP TRÊN SÂN:\n`;
-      const sortedEvents = [...liveEventsSnapshot].sort((a, b) => (a.minute || 0) - (b.minute || 0));
-      sortedEvents.forEach(evt => {
-        let assistStr = '';
-        if (evt.assistPlayerName) {
-          assistStr = `(Người kiến tạo: ${evt.assistPlayerName})`;
-        } else if (evt.type === 'GOAL' || evt.type === 'WONDERGOAL') {
-          assistStr = '(Tự dứt điểm, không có kiến tạo)';
-        }
-        narration += `- Phút ${evt.minute}': [${evt.typeLabel || evt.type}] ${evt.playerName || 'Đội bóng'} ${assistStr}${evt.note ? ` - ${evt.note}` : ''}\n`;
-      });
-
-      narration += `\nTỔNG HỢP NỔI BẬT:\n`;
-      const playerHighlights = {};
-      sortedEvents.forEach(evt => {
-        const name = evt.playerName || 'Đội bóng';
-        if (!playerHighlights[name]) playerHighlights[name] = [];
-        playerHighlights[name].push(`${evt.typeLabel || evt.type}${evt.note ? ` (${evt.note})` : ''}`);
-        if (evt.assistPlayerName) {
-          if (!playerHighlights[evt.assistPlayerName]) playerHighlights[evt.assistPlayerName] = [];
-          playerHighlights[evt.assistPlayerName].push(`👟 Kiến tạo cho ${evt.playerName}`);
-        }
-      });
-
-      Object.entries(playerHighlights).forEach(([pName, acts]) => {
-        narration += `• ${pName}: ${acts.join(', ')}\n`;
-      });
-    }
-
-    this.closeLiveCompanionModal(false);
-    this.openAiRatingModal(savedMatch.id);
-
-    // Điền văn bản sự kiện trực tiếp vào ô nhập AI và kích hoạt chấm điểm ngay lập tức
-    const textarea = document.getElementById('ai-match-narration-input');
-    if (textarea) {
-      textarea.value = narration;
-    }
-
-    window.showToast('🤖 AI đang phân tích toàn bộ diễn biến sân cỏ và tự động chấm điểm...', 'info');
-
-    setTimeout(() => {
-      this.executeAiRating(liveEventsSnapshot);
-    }, 250);
+  rememberLiveDraft(draft) {
+    const savedAt = new Date(draft.updatedAt).getTime() || Date.now();
+    localStorage.setItem('fctnt_live_pitch_draft', JSON.stringify({ ...draft, savedAt, pendingSync: false }));
   },
 
   // =========================================================================
@@ -286,11 +151,13 @@ Object.assign(window.matchesModule, {
         awayScore: Number(this.livePitchState.awayScore) || 0,
         timerSeconds: Number(this.livePitchState.timerSeconds) || 0,
         timerRunning: Boolean(this.livePitchState.isTimerRunning),
+        timerStartedAt: this.livePitchState.timerStartedAt,
         period: Number(this.livePitchState.period) || 1,
         events: Array.isArray(this.livePitchState.events) ? this.livePitchState.events : [],
         registeredPlayerIds: Array.isArray(this.livePitchState.registeredPlayerIds) ? this.livePitchState.registeredPlayerIds : [],
         matchId: this.livePitchState.matchId || null,
-        savedAt: Date.now()
+        savedAt: Date.now(),
+        pendingSync: true
       };
 
       // 1. Lưu tức thời tại Local Storage của thiết bị hiện tại
@@ -299,22 +166,16 @@ Object.assign(window.matchesModule, {
       // 2. Đồng bộ lên Cloud Server cho các thiết bị khác (yêu cầu token Admin)
       if (this._syncDebounceTimer) clearTimeout(this._syncDebounceTimer);
       this._syncDebounceTimer = setTimeout(() => {
-        const token = window.stateManager?.getAdminToken ? window.stateManager.getAdminToken() : '';
-        const headers = { 'Content-Type': 'application/json' };
-        if (token) {
-          headers['x-admin-token'] = token;
-        }
-
-        fetch('/api/live-match/sync', {
-          method: 'POST',
-          headers,
-          body: JSON.stringify(draft)
-        }).then(async (res) => {
-          if (!res.ok) {
-            const data = await res.json().catch(() => ({}));
-            console.warn('[LiveMatch] Cloud draft sync rejected:', data.error || `HTTP ${res.status}`);
+        window.TNT.api.post('/live-match/sync', { ...draft, socketId: window.stateManager.socket?.id }).then(result => {
+          if (!result.ok) {
+            console.warn('[LiveMatch] Cloud draft sync rejected:', result.error);
+            return;
           }
-        }).catch(err => console.warn('Cloud live draft sync error:', err.message || err));
+          const local = this.readLocalDraft();
+          if (local?.savedAt === draft.savedAt) {
+            localStorage.setItem('fctnt_live_pitch_draft', JSON.stringify({ ...local, pendingSync: false }));
+          }
+        });
       }, 250);
 
     } catch (e) {
@@ -322,34 +183,34 @@ Object.assign(window.matchesModule, {
     }
   },
 
-  async loadLiveDraft() {
-    // 1. Thử tải từ Cloud Server trước để lấy dữ liệu mới nhất nếu đổi thiết bị
+  readLocalDraft() {
     try {
-      const res = await fetch('/api/live-match/current');
-      if (res.ok) {
-        const data = await res.json();
-        if (data && data.success && data.active && data.draft) {
-          console.log('☁️ Đã khôi phục trận đấu Live từ Cloud Server:', data.draft);
-          this.applyLiveDraftData(data.draft);
-          localStorage.setItem('fctnt_live_pitch_draft', JSON.stringify(data.draft));
-          return;
-        }
-      }
+      const draft = JSON.parse(localStorage.getItem('fctnt_live_pitch_draft'));
+      return draft && Date.now() - (draft.savedAt || 0) < 12 * 3600 * 1000 ? draft : null;
     } catch (err) {
-      console.warn('Cloud live draft fetch failed, switching to local storage:', err);
+      console.warn('[LiveMatch] Bản nháp trên máy bị hỏng:', err);
+      return null;
+    }
+  },
+
+  async loadLiveDraft() {
+    const local = this.readLocalDraft();
+
+    // Máy này còn thay đổi chưa gửi được (mất sóng, tải lại trang ngay sau khi ghi): giữ và gửi tiếp
+    if (local?.pendingSync) {
+      this.applyLiveDraftData(local);
+      this.saveLiveDraft();
+      return;
     }
 
-    // 2. Fallback sang Local Storage
-    try {
-      const raw = localStorage.getItem('fctnt_live_pitch_draft');
-      if (raw) {
-        const draft = JSON.parse(raw);
-        if (draft && (Date.now() - (draft.savedAt || 0) < 12 * 3600 * 1000)) {
-          this.applyLiveDraftData(draft);
-        }
-      }
-    } catch (e) {
-      console.warn('Draft load error:', e);
+    const current = await window.TNT.api.get('/live-match/current');
+    if (current.ok && current.data.active && current.data.draft) {
+      this.applyLiveDraftData(current.data.draft);
+      this.rememberLiveDraft(current.data.draft);
+    } else if (current.ok && current.data.cleared) {
+      this.resetLiveState(); // Máy khác đã lưu xong trận này
+    } else if (local) {
+      this.applyLiveDraftData(local);
     }
   },
 
@@ -359,7 +220,7 @@ Object.assign(window.matchesModule, {
     this.livePitchState.venue = draft.venue || 'Sân bóng';
     this.livePitchState.homeScore = Number(draft.homeScore) || 0;
     this.livePitchState.awayScore = Number(draft.awayScore) || 0;
-    this.livePitchState.timerSeconds = Number(draft.timerSeconds) || 0;
+    this.restoreLiveTimer(draft);
     this.livePitchState.period = Number(draft.period) || 1;
     this.livePitchState.matchId = draft.matchId || null;
     this.livePitchState.events = Array.isArray(draft.events) ? draft.events : [];
@@ -371,7 +232,43 @@ Object.assign(window.matchesModule, {
     this.updateLiveCompanionUI();
   },
 
+  /** Bỏ hẳn trận đang ghi nháp mà không lưu vào lịch sử. Chỉ xóa trên máy này sau khi máy chủ đã xóa xong. */
+  async discardLiveMatch() {
+    const draft = this.readLocalDraft() || this.livePitchState;
+    const opponent = draft.opponent || 'FC Đối Thủ';
+    if (!confirm(
+      `Hủy trận đang ghi nháp với ${opponent}?
+
+`
+      + `Tỉ số ${draft.homeScore} - ${draft.awayScore} và ${(draft.events || []).length} sự kiện sẽ bị xóa trên mọi thiết bị, không lấy lại được.
+`
+      + 'Các trận đã lưu không bị ảnh hưởng.'
+    )) return;
+
+    clearTimeout(this._syncDebounceTimer); // Không để lượt đồng bộ đang chờ tạo lại bản nháp vừa xóa
+    const result = await window.TNT.api.post('/live-match/clear');
+    if (!result.ok) {
+      this.saveLiveDraft();
+      window.showToast(`Chưa hủy được trận nháp: ${result.error}`, 'error');
+      return;
+    }
+    this.resetLiveState();
+    this.initLiveRoster();
+    this.updateLiveCompanionUI();
+    this.closeLiveCompanionModal(false);
+    this.renderMatches();
+    window.showToast('🗑️ Đã hủy trận nháp. Không có gì được lưu vào lịch sử.', 'success');
+  },
+
   clearLiveDraft() {
+    this.resetLiveState();
+    window.TNT.api.post('/live-match/clear').then(result => {
+      if (!result.ok) console.warn('[LiveMatch] Chưa xóa được bản nháp trên máy chủ:', result.error);
+    });
+  },
+
+  /** Đưa trợ lý sân cỏ trên máy này về trạng thái chưa có trận nào. */
+  resetLiveState() {
     if (this._syncDebounceTimer) {
       clearTimeout(this._syncDebounceTimer);
       this._syncDebounceTimer = null;
@@ -382,6 +279,7 @@ Object.assign(window.matchesModule, {
       this.livePitchState.timerInterval = null;
     }
     this.livePitchState.isTimerRunning = false;
+    this.livePitchState.timerStartedAt = null;
     this.livePitchState.events = [];
     this.livePitchState.registeredPlayerIds = [];
     this.livePitchState.opponent = 'FC Đối Thủ';
@@ -391,36 +289,7 @@ Object.assign(window.matchesModule, {
     this.livePitchState.period = 1;
     this.livePitchState.matchId = null;
 
-    const periodBadge = document.getElementById('live-timer-period');
-    const timerBtn = document.getElementById('live-timer-toggle-btn');
-    if (periodBadge) {
-      periodBadge.innerText = '⏱️ CHƯA BẮT ĐẦU';
-      periodBadge.style.color = 'var(--accent-gold)';
-      periodBadge.style.background = 'rgba(245, 158, 11, 0.15)';
-    }
-    if (timerBtn) {
-      timerBtn.innerHTML = '▶️ Bắt Đầu';
-      timerBtn.style.background = 'rgba(16, 185, 129, 0.2)';
-    }
+    this.renderLiveTimerControls();
     if (typeof this.updateTimerDisplay === 'function') this.updateTimerDisplay();
-
-    // Xóa trên Cloud (yêu cầu quyền Admin)
-    const token = window.stateManager?.getAdminToken ? window.stateManager.getAdminToken() : '';
-    const headers = {};
-    if (token) {
-      headers['x-admin-token'] = token;
-    }
-
-    fetch('/api/live-match/clear', {
-      method: 'POST',
-      headers
-    }).then(async (res) => {
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        console.warn('[LiveMatch] Cloud draft clear rejected:', data.error || `HTTP ${res.status}`);
-      }
-    }).catch(err => {
-      console.warn('[LiveMatch] Failed to clear cloud live match draft:', err.message);
-    });
   }
 });

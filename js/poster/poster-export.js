@@ -20,7 +20,7 @@
       if (!canvas) return;
 
       const match = window.stateManager ? window.stateManager.getMatchById(this.currentMatchId) : null;
-      const dateStr = match ? (match.date || 'match').replace(/[\/\\]/g, '-') : 'match';
+      const dateStr = match ? (match.date || 'match').replace(/[/\\]/g, '-') : 'match';
       const oppName = match ? (match.opponent || 'opponent').replace(/\s+/g, '_') : 'opponent';
       const ratioStr = (this.aspectRatio || '1:1').replace(':', 'x');
       const filename = `FC_TNT_Poster_${dateStr}_vs_${oppName}_${ratioStr}.png`;

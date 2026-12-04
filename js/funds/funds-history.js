@@ -6,6 +6,8 @@
 (function (root) {
   'use strict';
 
+  const HISTORY_PAGE_SIZE = 20;
+
   root.TNTFundsMixins = root.TNTFundsMixins || {};
 
   root.TNTFundsMixins.history = {
@@ -14,17 +16,11 @@
     // =========================================================================
     closeHistoryModal() {
       const modal = document.getElementById('modal-funds-history');
-      if (modal) {
-        modal.classList.remove('active');
-        modal.style.display = 'none';
-      }
+      if (!modal?.classList.contains('active')) return;
+      modal.classList.remove('active');
+      modal.style.display = 'none';
       this.historyFilterType = 'all';
       document.body.classList.remove('no-scroll');
-
-      // Đảm bảo số dư và bảng quỹ được làm mới khi đóng modal
-      if (typeof this.renderFundsPage === 'function') {
-        this.renderFundsPage();
-      }
     },
 
     async openHistoryModal(playerId = null) {
@@ -43,6 +39,8 @@
 
       this.historyFilterType = 'all';
       this.rawTransactions = [];
+      this.historyCounts = {};
+      root.TNT.pager.reset('fund-history');
 
       // Hiển thị khung chờ tải
       modal.className = 'modal-backdrop modal-funds-overlay active';
@@ -61,23 +59,13 @@
         </div>
       `;
 
-      try {
-        let url = '/api/funds/transactions?limit=100';
-        if (playerId) url += `&playerId=${encodeURIComponent(playerId)}`;
-        const res = await fetch(url);
-        const data = await res.json();
-        if (data.success && Array.isArray(data.transactions)) {
-          this.rawTransactions = data.transactions;
-        }
-      } catch (err) {
-        console.warn('[Funds] Không thể tải lịch sử giao dịch:', err.message);
+      this.historyPlayerId = playerId;
+      const historyError = await this._loadTransactions();
+      if (historyError) {
+        this.closeHistoryModal();
+        window.showToast(historyError, 'error');
+        return;
       }
-
-      // Đếm số lượng theo loại giao dịch
-      const totalCount = this.rawTransactions.length;
-      const topupCount = this.rawTransactions.filter(t => t.type === 'TOPUP').length;
-      const matchCount = this.rawTransactions.filter(t => t.type === 'MATCH_DEDUCT').length;
-      const adjustCount = this.rawTransactions.filter(t => t.type === 'ADJUSTMENT').length;
 
       modal.innerHTML = `
         <div class="modal-card modal-funds-card modal-funds-card-history">
@@ -99,16 +87,19 @@
             <!-- THANH FILTER PILLS -->
             <div class="history-filter-pills">
               <button type="button" class="history-filter-pill active" data-type="all" onclick="window.TNT.funds.setHistoryFilter('all')">
-                Tất cả (${totalCount})
+                Tất cả (<span></span>)
               </button>
               <button type="button" class="history-filter-pill" data-type="TOPUP" onclick="window.TNT.funds.setHistoryFilter('TOPUP')">
-                🟢 Nạp Quỹ (${topupCount})
+                🟢 Nạp Quỹ (<span></span>)
               </button>
               <button type="button" class="history-filter-pill" data-type="MATCH_DEDUCT" onclick="window.TNT.funds.setHistoryFilter('MATCH_DEDUCT')">
-                🔴 Tiền Sân (${matchCount})
+                🔴 Tiền Sân (<span></span>)
               </button>
               <button type="button" class="history-filter-pill" data-type="ADJUSTMENT" onclick="window.TNT.funds.setHistoryFilter('ADJUSTMENT')">
-                🟡 Điều Chỉnh (${adjustCount})
+                🟡 Điều Chỉnh (<span></span>)
+              </button>
+              <button type="button" class="history-filter-pill" data-type="REFUND" onclick="window.TNT.funds.setHistoryFilter('REFUND')">
+                ↩️ Hoàn Tác (<span></span>)
               </button>
             </div>
 
@@ -136,7 +127,6 @@
           <!-- 3. STICKY FOOTER Ở ĐÁY MODAL -->
           <div class="funds-modal-footer">
             <span style="font-size: 0.8rem; color: var(--text-dim, #94a3b8);" id="history-footer-count">
-              Tổng cộng: ${totalCount} giao dịch
             </span>
             <button type="button" class="btn btn-secondary btn-sm" onclick="window.TNT.funds.closeHistoryModal()">
               Đóng
@@ -151,12 +141,34 @@
       this._renderHistoryRows();
     },
 
+    /** Tải trang giao dịch đang xem; trả về lý do nếu không tải được. */
+    async _loadTransactions() {
+      const request = this._historyRequest = {};
+      const type = this.historyFilterType || 'all';
+      const query = new URLSearchParams({ page: root.TNT.pager.current('fund-history', type), limit: HISTORY_PAGE_SIZE });
+      if (type !== 'all') query.set('type', type);
+      if (this.historyPlayerId) query.set('playerId', this.historyPlayerId);
+
+      const result = await root.TNT.api.get(`/funds/transactions?${query}`);
+      if (request !== this._historyRequest) return ''; // Đã bấm sang trang hoặc bộ lọc khác
+      if (!result.ok) return result.error;
+      this.rawTransactions = result.data.transactions;
+      this.historyCounts = result.data.counts;
+      return '';
+    },
+
+    async _reloadHistory() {
+      const error = await this._loadTransactions();
+      if (error) window.showToast(error, 'error');
+      else this._renderHistoryRows();
+    },
+
     setHistoryFilter(type) {
       this.historyFilterType = type;
       document.querySelectorAll('.history-filter-pill').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-type') === type);
       });
-      this._renderHistoryRows();
+      return this._reloadHistory();
     },
 
     _renderHistoryRows() {
@@ -165,15 +177,19 @@
 
       const esc = window.escapeHtml || (s => s);
       const filter = this.historyFilterType || 'all';
-      const list = (this.rawTransactions || []).filter(t => {
-        if (filter === 'all') return true;
-        return t.type === filter;
-      });
+      const list = this.rawTransactions;
+      const total = this.historyCounts[filter] || 0;
 
+      document.querySelectorAll('.history-filter-pill').forEach(pill => {
+        pill.querySelector('span').textContent = this.historyCounts[pill.dataset.type] || 0;
+      });
       const footerCount = document.getElementById('history-footer-count');
-      if (footerCount) {
-        footerCount.textContent = `Hiển thị: ${list.length} / ${this.rawTransactions.length} giao dịch`;
-      }
+      if (footerCount) footerCount.textContent = `${total} giao dịch`;
+
+      const view = root.TNT.pager.view('fund-history', total, { size: HISTORY_PAGE_SIZE, filter });
+      root.TNT.pager.show(tbody.closest('.history-table-container'), view, {
+        noun: 'giao dịch', onChange: () => this._reloadHistory()
+      });
 
       if (list.length === 0) {
         tbody.innerHTML = `
@@ -196,6 +212,8 @@
         let typeBadge = '<span class="fund-status-badge badge-green">🟢 Nạp quỹ</span>';
         if (t.type === 'MATCH_DEDUCT') typeBadge = '<span class="fund-status-badge badge-red">🔴 Tiền sân</span>';
         if (t.type === 'ADJUSTMENT') typeBadge = '<span class="fund-status-badge badge-yellow">🟡 Điều chỉnh</span>';
+        if (t.type === 'REFUND') typeBadge = '<span class="fund-status-badge badge-yellow">↩️ Hoàn tác</span>';
+        const canReverse = t.type !== 'REFUND' && !t.isReversed;
 
         const player = (window.stateManager && typeof window.stateManager.getPlayerById === 'function' ? window.stateManager.getPlayerById(t.playerId) : null)
           || (Array.isArray(this.playersBalances) ? this.playersBalances.find(p => p.id === t.playerId) : null);
@@ -204,7 +222,7 @@
           : (t.playerNumber !== undefined ? t.playerNumber : '');
 
         const pNumBadge = (playerNum !== '' && playerNum !== null)
-          ? `<span class="fund-player-number-badge" style="width: 24px; height: 24px; font-size: 0.74rem;">${playerNum}</span>`
+          ? `<span class="fund-player-number-badge" style="width: 24px; height: 24px; font-size: 0.74rem;">${esc(playerNum)}</span>`
           : `<span class="fund-player-number-badge" style="width: 24px; height: 24px; font-size: 0.74rem; opacity: 0.7;">⚽</span>`;
 
         const noteRaw = t.note || '-';
@@ -222,7 +240,7 @@
         }
 
         return `
-          <tr>
+          <tr${t.isReversed ? ' style="opacity: 0.55;" title="Giao dịch này đã được hoàn tác"' : ''}>
             <td style="font-size: 0.76rem; color: var(--text-dim, #94a3b8); white-space: nowrap;">${dateStr}</td>
             <td>
               <div class="history-player-cell">
@@ -242,9 +260,11 @@
             </td>
             ${this.isTreasurer() ? `
               <td style="text-align: center; white-space: nowrap;">
-                <button type="button" class="btn-history-delete" onclick="window.TNT.funds.deleteTransaction('${esc(t.id)}')" title="Hoàn tác & Xóa giao dịch này (Chỉ Thủ Quỹ)">
-                  🗑️
-                </button>
+                ${canReverse ? `
+                  <button type="button" class="btn-history-delete" onclick="window.TNT.funds.reverseTransaction('${esc(t.id)}')" title="Hoàn tác giao dịch này (Chỉ Thủ Quỹ)">
+                    ↩️
+                  </button>
+                ` : (t.isReversed ? '<small>Đã hoàn tác</small>' : '')}
               </td>
             ` : ''}
           </tr>
@@ -252,94 +272,37 @@
       }).join('');
     },
 
-    async deleteTransaction(txId) {
+    /** Hoàn tác bằng bút toán đảo: giao dịch gốc vẫn còn trong lịch sử. */
+    async reverseTransaction(txId) {
       if (!this.isTreasurer()) {
-        alert('🔒 Chỉ có Thủ Quỹ mới có quyền hoàn tác và xóa giao dịch!');
+        this.promptTreasurerLogin(() => this.reverseTransaction(txId));
         return;
       }
+      const tx = this.rawTransactions.find(t => t.id === txId);
+      if (!tx || this._isReversing) return;
 
-      const tx = (this.rawTransactions || []).find(t => t.id === txId);
-      if (!tx) {
-        alert('Không tìm thấy thông tin giao dịch!');
-        return;
-      }
-
-      const typeLabel = tx.type === 'TOPUP' ? 'Nạp quỹ' : (tx.type === 'MATCH_DEDUCT' ? 'Trừ tiền sân' : 'Điều chỉnh');
-      const amountStr = this.formatMoney(Math.abs(tx.amount));
-      const reverseEffect = tx.type === 'TOPUP'
-        ? `Số dư của ${tx.playerName || 'cầu thủ'} sẽ bị TRỪ LẠI -${amountStr}`
-        : (tx.type === 'MATCH_DEDUCT'
-          ? `Số dư của ${tx.playerName || 'cầu thủ'} sẽ được HOÀN TRẢ LẠI +${amountStr} (và chuyển lại trạng thái Chưa Nộp trong trận đấu)`
-          : `Số dư sẽ được khôi phục về ${this.formatMoney(tx.balanceBefore)}`);
-
-      const confirmMsg = `⚠️ XÁC NHẬN HOÀN TÁC & XÓA GIAO DỊCH (QUYỀN THỦ QUỸ):\n\n` +
+      const signed = amount => `${amount > 0 ? '+' : ''}${this.formatMoney(amount)}`;
+      const typeLabel = { TOPUP: 'Nạp quỹ', MATCH_DEDUCT: 'Trừ tiền sân', ADJUSTMENT: 'Điều chỉnh' }[tx.type];
+      const confirmed = confirm(
+        `⚠️ XÁC NHẬN HOÀN TÁC GIAO DỊCH:\n\n` +
         `- Cầu thủ: ${tx.playerName || 'Thành viên'}\n` +
-        `- Loại: ${typeLabel} (${tx.amount > 0 ? '+' : ''}${this.formatMoney(tx.amount)})\n` +
+        `- Loại: ${typeLabel} (${signed(tx.amount)})\n` +
         `- Nội dung: ${tx.note || '-'}\n\n` +
-        `👉 TÁC ĐỘNG HOÀN TÁC:\n${reverseEffect}\n\n` +
-        `Giao dịch này sẽ bị XÓA HOÀN TOÀN khỏi sổ quỹ. Bạn có chắc chắn muốn xóa không?`;
+        `👉 Số dư của ${tx.playerName || 'cầu thủ'} sẽ thay đổi ${signed(-tx.amount)}` +
+        `${tx.type === 'MATCH_DEDUCT' ? ' và suất tiền sân tương ứng trở lại Chưa nộp' : ''}.\n` +
+        `Giao dịch gốc vẫn được giữ trong lịch sử, kèm một dòng "Hoàn tác".`
+      );
+      if (!confirmed) return;
 
-      if (!confirm(confirmMsg)) return;
+      this._isReversing = true;
+      const result = await window.stateManager.write('DELETE', `/funds/transaction/${encodeURIComponent(txId)}`);
+      this._isReversing = false;
+      window.showToast(result.ok ? `↩️ ${result.data.message}` : result.error, result.ok ? 'success' : 'error');
+      if (!result.ok) return;
 
-      const treasurerToken = this.getTreasurerToken();
-      if (!treasurerToken) {
-        this.promptTreasurerLogin(() => this.deleteTransaction(txId));
-        return;
-      }
-
-      try {
-        const res = await fetch(`/api/funds/transaction/${encodeURIComponent(txId)}`, {
-          method: 'DELETE',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-treasurer-token': treasurerToken
-          }
-        });
-        const data = await res.json();
-
-        if (res.ok && data.success) {
-          if (window.showToast) {
-            window.showToast(`🗑️ ${data.message}`, 'success');
-          } else {
-            alert(data.message);
-          }
-
-          this.rawTransactions = (this.rawTransactions || []).filter(t => t.id !== txId);
-          this._renderHistoryRows();
-
-          // 1. Cập nhật số dư bảng quỹ và các thẻ thống kê ngay lập tức mà không cần reload
-          if (typeof this.fetchBalances === 'function') {
-            await this.fetchBalances();
-          }
-          if (typeof this.renderFundsPage === 'function') {
-            this.renderFundsPage();
-          }
-
-          // 2. Đồng bộ lại dữ liệu toàn cục cho stateManager & các tab khác
-          if (window.stateManager && typeof window.stateManager.syncWithBackend === 'function') {
-            await window.stateManager.syncWithBackend(true);
-            if (typeof window.stateManager.notify === 'function') {
-              window.stateManager.notify();
-            }
-          }
-          if (window.playersModule && typeof window.playersModule.renderPlayers === 'function') {
-            window.playersModule.renderPlayers();
-          }
-          if (window.matchesModule && typeof window.matchesModule.renderMatches === 'function') {
-            window.matchesModule.renderMatches();
-          }
-
-          // 3. Phát tín hiệu qua Event Bus
-          if (window.TNT && window.TNT.bus) {
-            window.TNT.bus.emit('funds:updated', { deletedId: txId, newBalance: data.newBalance });
-          }
-        } else {
-          alert('Không thể xóa giao dịch: ' + (data.error || 'Lỗi không xác định'));
-        }
-      } catch (err) {
-        console.warn('[Funds] Lỗi xóa giao dịch:', err);
-        alert('Lỗi kết nối khi xóa giao dịch: ' + err.message);
-      }
+      if (result.data.match) window.stateManager.adoptMatch(result.data.match);
+      await this._reloadHistory();
+      await this.afterLedgerChange();
     }
   };
 

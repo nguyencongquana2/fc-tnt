@@ -20,45 +20,12 @@
     selectedDate: null,
     selectedSlot: 'slot_1',
     isLoading: false,
-    isAiTyping: false,
-    chatMessages: [
-      {
-        sender: 'ai',
-        time: 'Vừa xong',
-        text: 'Chào anh em FC TNT! ⚽ Mình là **Trợ Lý Thời Tiết & Thẩm Định Sân AKKA Chu Văn An**.\n\nMình theo dõi sát sao dữ liệu thời tiết từng giờ tại sân (đặc biệt 2 khung **20h45** & **22h15**). Anh em cần hỏi thời tiết hôm nào, mưa lúc mấy giờ thì sân khô, hay nên đi giày đinh gì thì cứ hỏi mình nhé!'
-      }
-    ],
-
     init() {
       this.bindEvents();
       this.fetchForecast();
     },
 
     bindEvents() {
-      // Chat form submit
-      const chatForm = document.getElementById('weather-ai-form');
-      if (chatForm) {
-        chatForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const input = document.getElementById('weather-ai-input');
-          if (input && input.value.trim()) {
-            const q = input.value.trim();
-            input.value = '';
-            this.askAi(q);
-          }
-        });
-      }
-
-      // Quick question chips
-      document.querySelectorAll('.weather-quick-chip').forEach(chip => {
-        chip.addEventListener('click', () => {
-          const question = chip.getAttribute('data-question');
-          if (question) {
-            this.askAi(question);
-          }
-        });
-      });
-
       // Refresh weather button
       const refreshBtn = document.getElementById('weather-refresh-btn');
       if (refreshBtn) {
@@ -81,18 +48,8 @@
       }
 
       try {
-        let data = null;
-        try {
-          const res = await fetch('/api/weather/forecast');
-          if (res.ok) {
-            const json = await res.json();
-            if (json.success) {
-              data = json;
-            }
-          }
-        } catch (e) {
-          console.warn('[Weather] Backend weather API failed, fetching directly from Open-Meteo:', e.message || e);
-        }
+        const result = await root.TNT.api.get('/weather/forecast');
+        let data = result.ok && result.data.success ? result.data : null;
 
         // Fallback: nếu backend chưa chạy hoặc lỗi thì gọi trực tiếp Open-Meteo từ client
         if (!data) {
@@ -107,7 +64,6 @@
         this.render7DayCards();
         this.renderDayDetail();
         this.renderDashboardWidget();
-        this.renderAiChat();
 
         if (isManualRefresh) {
           showToast('🌤️ Đã cập nhật dự báo thời tiết mới nhất tại Sân AKKA!', 'success');
@@ -404,7 +360,7 @@
               <span class="slot-label">22h15:</span>
               <span class="slot-val">${s2.score}đ • ${s2.statusText}</span>
             </div>
-            <span class="btn btn-sm btn-gold weather-cta-btn">🌦️ Xem Dự Báo 7 Ngày & Hỏi AI &rarr;</span>
+            <span class="btn btn-sm btn-gold weather-cta-btn">🌦️ Xem Dự Báo 7 Ngày &rarr;</span>
           </div>
         </div>
       `;

@@ -1,20 +1,17 @@
 /**
  * FC TNT - Shared Player Aliases & Nickname Matching Engine
- * Dùng chung giữa Backend (routes/ai.js) và Frontend (Live Companion & AI Rating)
+ * Dùng chung giữa Backend (src/modules/ai) và Frontend (Live Companion & AI Rating)
  * Đảm bảo Single Source of Truth (SSOT) và tuân thủ nguyên tắc DRY
  */
 
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) {
-    // Node.js CommonJS
-    module.exports = factory();
-  } else {
-    // Browser Global
-    const exports = factory();
-    root.getPlayerAliases = exports.getPlayerAliases;
-    root.FC_TNT_KNOWN_ALIASES = exports.FC_TNT_KNOWN_ALIASES;
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api; // Node.js
+  if (root) { // Trình duyệt
+    root.getPlayerAliases = api.getPlayerAliases;
+    root.FC_TNT_KNOWN_ALIASES = api.FC_TNT_KNOWN_ALIASES;
   }
-})(typeof self !== 'undefined' ? self : this, function () {
+})(typeof window !== 'undefined' ? window : null, function () {
   // Bảng ánh xạ biệt danh phủi đặc trưng của các thành viên FC TNT
   const FC_TNT_KNOWN_ALIASES = [
     { match: ['vinh'], aliases: ['duy vinh', 'vinh lê', 'vinh'] },

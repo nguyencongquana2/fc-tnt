@@ -4,12 +4,12 @@
  */
 
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) {
-    module.exports = factory();
-  } else {
-    root.TNTValidators = factory();
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api; // Node.js
+  if (root) { // Trình duyệt
+    root.TNTValidators = api;
   }
-})(typeof self !== 'undefined' ? self : this, function () {
+})(typeof window !== 'undefined' ? window : null, function () {
   'use strict';
 
   /**
@@ -22,10 +22,8 @@
     const trimmed = avatar.trim();
     if (!trimmed || trimmed.length > maxSizeBytes) return false;
 
-    // Hỗ trợ link ảnh Web HTTP/HTTPS chuẩn (tối đa 2048 ký tự, không chứa khoảng trắng)
-    if (/^https?:\/\//i.test(trimmed)) {
-      return trimmed.length <= 2048 && !/\s/.test(trimmed);
-    }
+    // Link ảnh web HTTP/HTTPS
+    if (/^https?:\/\//i.test(trimmed)) return isValidHttpUrl(trimmed);
 
     // Hỗ trợ Data URI ảnh base64 chuẩn: PNG, JPEG, WEBP, GIF
     const match = trimmed.match(/^data:image\/(jpeg|jpg|png|webp|gif);base64,(.*)$/i);
@@ -37,6 +35,32 @@
     }
 
     return false;
+  }
+
+  /**
+   * Avatar do Quản trị viên nhập: thêm ảnh nội bộ và áo đấu SVG của khách mời (utils/guestJersey.js).
+   * SVG trong thẻ <img> không chạy được script; phần dữ liệu chỉ gồm ký tự do encodeURIComponent sinh ra.
+   */
+  function isValidManagedAvatar(avatar) {
+    if (avatar === '') return true;
+    if (typeof avatar !== 'string') return false;
+    const trimmed = avatar.trim();
+    if (isLocalAsset(trimmed)) return true;
+    if (/^data:image\/svg\+xml;utf8,[A-Za-z0-9%_.!~*'()-]+$/.test(trimmed)) return trimmed.length <= 20000;
+    return isValidAvatar(trimmed);
+  }
+
+  function isLocalAsset(url) {
+    return /^\/?assets\/[\w./-]+$/.test(url) && !url.includes('..');
+  }
+
+  /** Ảnh hoặc video của bài đăng: link web, ảnh nội bộ hoặc tệp base64 đúng định dạng. */
+  function isValidMediaUrl(url) {
+    if (typeof url !== 'string') return false;
+    const trimmed = url.trim();
+    if (isLocalAsset(trimmed) || isValidHttpUrl(trimmed)) return true;
+    const head = trimmed.slice(0, 60).match(/^data:(?:image\/(?:jpeg|jpg|png|webp|gif)|video\/(?:mp4|webm|quicktime));base64,/i);
+    return Boolean(head) && trimmed.length > head[0].length && !/[^A-Za-z0-9+/=]/.test(trimmed.slice(head[0].length));
   }
 
   /**
@@ -95,7 +119,7 @@
     if (!urlStr || typeof urlStr !== 'string') return false;
     const trimmed = urlStr.trim();
     if (!trimmed || trimmed.length > maxLength) return false;
-    if (/\s/.test(trimmed)) return false;
+    if (/[\s"'<>\\`]/.test(trimmed)) return false; // Các ký tự có thể thoát khỏi thuộc tính HTML
     if (/^(javascript|vbscript|data|file|about|blob):/i.test(trimmed)) return false;
     return /^https?:\/\/[a-z0-9]/i.test(trimmed);
   }
@@ -103,6 +127,8 @@
   return {
     isValidAvatar,
     isValidHttpUrl,
+    isValidManagedAvatar,
+    isValidMediaUrl,
     isValidReaction,
     validateCommentInput,
     VALID_REACTION_TYPES

@@ -21,7 +21,7 @@
       this.topupSearchQuery = '';
       this.historyFilterType = 'all';
       this.rawTransactions = [];
-      this.isTreasurerLoggedIn = false;
+      this.accessError = ''; // Lý do chưa xem được sổ quỹ (chưa đăng nhập, mất mạng...)
 
       // Nạp các submodule mixin (topup, history) nếu có
       if (root.TNTFundsMixins) {
@@ -42,38 +42,49 @@
       // Đóng modal khi nhấn ESC
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          if (typeof this.closeTopupModal === 'function') this.closeTopupModal();
-          if (typeof this.closeHistoryModal === 'function') this.closeHistoryModal();
-          this.closeFundsModal();
+          this.closeTopupModal();
+          this.closeHistoryModal();
         }
       });
     }
 
     listenRealtime() {
-      // Tự động đồng bộ số dư quỹ khi có sự kiện Socket.IO từ server
-      if (typeof window !== 'undefined') {
-        window.addEventListener('tnt:data_updated', (e) => {
-          if (e.detail && e.detail.type === 'funds') {
-            this.fetchBalances().then(() => this.renderFundsPage());
-          }
-        });
-      }
+      // Máy chủ báo sổ quỹ vừa đổi (nạp quỹ, trừ tiền sân, hoàn tác) từ bất kỳ thiết bị nào
+      window.addEventListener('tnt:data_updated', (e) => {
+        if (e.detail?.type === 'funds') this.refreshVisiblePage();
+      });
+      // Đăng nhập / đăng xuất làm đổi quyền xem và các nút thao tác
+      window.stateManager.subscribe((_data, types) => {
+        if (types.includes('auth')) this.refreshVisiblePage();
+      });
+    }
+
+    refreshVisiblePage() {
+      if (window.appModule?.currentTab === 'funds') this.renderFundsPage();
     }
 
     // =========================================================================
     // DỮ LIỆU & API SỐ DƯ QUỸ
     // =========================================================================
     async fetchBalances() {
-      try {
-        const res = await fetch('/api/funds/balances');
-        const data = await res.json();
-        if (data.success) {
-          this.summary = data.summary || this.summary;
-          this.playersBalances = data.players || [];
-        }
-      } catch (err) {
-        console.warn('[Funds] Không thể tải dữ liệu số dư quỹ:', err.message);
+      const requestId = this._balancesRequest = (this._balancesRequest || 0) + 1;
+      const result = await root.TNT.api.get('/funds/balances');
+      if (requestId !== this._balancesRequest) return; // Đã có lượt tải mới hơn
+
+      this.accessError = result.ok ? '' : result.error;
+      if (result.ok) {
+        this.summary = result.data.summary;
+        this.playersBalances = result.data.players;
+      } else if (result.requireAuth) {
+        this.playersBalances = [];
       }
+    }
+
+    /** Sau khi thủ quỹ ghi sổ: số dư mới hiện ở mọi màn hình, không phụ thuộc tín hiệu realtime. */
+    async afterLedgerChange() {
+      window.stateManager.refresh('funds');
+      await this.fetchBalances();
+      this.refreshVisiblePage();
     }
 
     setFilterStatus(status) {
@@ -204,6 +215,9 @@
         filtered.sort((a, b) => parseJersey(a) - parseJersey(b));
       }
 
+      const view = root.TNT.pager.slice('funds', filtered, { size: 10, filter: `${this.filterStatus}|${this.sortBy}|${this.searchQuery}` });
+      root.TNT.pager.show(tbody.closest('.funds-table-container'), view, { noun: 'thành viên', onChange: () => this._renderPlayersTable(tbody) });
+
       if (filtered.length === 0) {
         tbody.innerHTML = `
           <tr>
@@ -215,7 +229,7 @@
         return;
       }
 
-      tbody.innerHTML = filtered.map(p => {
+      tbody.innerHTML = view.items.map(p => {
         const bal = Number(p.fundBalance) || 0;
         let badgeClass = 'badge-green';
         let statusText = '🟢 Dồi dào';
@@ -237,7 +251,7 @@
         return `
           <tr class="fund-player-item-row">
             <td class="col-jersey">
-              <span class="fund-player-number-badge">${p.number || '-'}</span>
+              <span class="fund-player-number-badge">${esc(p.number || '-')}</span>
             </td>
             <td class="col-player-info">
               <div class="fund-player-identity">
@@ -262,14 +276,14 @@
             </td>
             <td class="col-actions">
               <div class="funds-action-cell">
-                <button type="button" class="btn-fund-action btn-fund-history" onclick="window.TNT.funds.openHistoryModal('${p.id}')" title="Xem lịch sử biến động số dư">
+                <button type="button" class="btn-fund-action btn-fund-history" onclick="window.TNT.funds.openHistoryModal('${esc(p.id)}')" title="Xem lịch sử biến động số dư">
                   <span>📜</span><span class="mobile-action-text">Lịch sử</span>
                 </button>
                 ${isTreas ? `
-                  <button type="button" class="btn-fund-action btn-fund-topup" onclick="window.TNT.funds.openIndividualTopup('${p.id}')" title="Nạp thêm tiền quỹ">
+                  <button type="button" class="btn-fund-action btn-fund-topup" onclick="window.TNT.funds.openIndividualTopup('${esc(p.id)}')" title="Nạp thêm tiền quỹ">
                     <span>➕</span><span class="mobile-action-text">Nạp quỹ</span>
                   </button>
-                  <button type="button" class="btn-fund-action btn-fund-adjust" onclick="window.TNT.funds.openAdjustModal('${p.id}')" title="Điều chỉnh số dư quỹ">
+                  <button type="button" class="btn-fund-action btn-fund-adjust" onclick="window.TNT.funds.openAdjustModal('${esc(p.id)}')" title="Điều chỉnh số dư quỹ">
                     <span>⚙️</span><span class="mobile-action-text">Sửa</span>
                   </button>
                 ` : ''}
@@ -286,20 +300,25 @@
     async renderFundsPage() {
       const container = document.getElementById('funds-page-container');
       if (!container) return;
-
-      this.closeFundsModal();
       this._renderFundsPageContent(container);
+      await this.fetchBalances();
+      this._renderFundsPageContent(container);
+    }
 
-      try {
-        await this.fetchBalances();
-        this._renderFundsPageContent(container);
-      } catch (err) {
-        console.warn('[Funds] Lỗi cập nhật số dư trang quỹ:', err.message);
-      }
+    _renderLockedPage(container) {
+      container.innerHTML = `
+        <div class="funds-table-container" style="text-align: center; padding: 2.5rem 1rem; color: var(--text-dim, #94a3b8);">
+          <p style="margin-bottom: 1rem;">🔒 ${window.escapeHtml(this.accessError)}</p>
+          <button type="button" class="btn btn-fund-treasurer" onclick="window.TNT.funds.promptTreasurerLogin()">🔑 Mở Khóa Thủ Quỹ</button>
+        </div>
+      `;
     }
 
     _renderFundsPageContent(container) {
-      if (!container) return;
+      if (this.accessError && this.playersBalances.length === 0) {
+        this._renderLockedPage(container);
+        return;
+      }
 
       const isTreas = this.isTreasurer();
       const esc = window.escapeHtml || (s => s);
@@ -468,20 +487,8 @@
       if (tbody) this._renderPlayersTable(tbody);
     }
 
-    closeFundsModal() {
-      const modal = document.getElementById('modal-funds-overview');
-      if (modal) {
-        modal.classList.remove('active');
-        modal.style.display = 'none';
-      }
-    }
-
     formatMoney(amount) {
-      if (root.TNT && root.TNT.utils && typeof root.TNT.utils.formatMoney === 'function') {
-        return root.TNT.utils.formatMoney(amount);
-      }
-      const num = Number(amount) || 0;
-      return num.toLocaleString('vi-VN') + 'đ';
+      return root.TNT.utils.formatMoney(amount);
     }
   }
 

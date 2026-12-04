@@ -67,6 +67,7 @@
       if (id) {
         if (title) title.innerHTML = '✏️ Chỉnh Sửa Cầu Thủ';
         const player = window.stateManager ? window.stateManager.getPlayerById(id) : null;
+        this.formOriginal = player;
         if (player) {
           const nameInput = document.getElementById('player-name');
           const nickInput = document.getElementById('player-nickname');
@@ -124,7 +125,7 @@
       this.currentEditId = null;
     },
 
-    handleSavePlayer(e) {
+    async handleSavePlayer(e) {
       e.preventDefault();
       if (!window.stateManager || !window.stateManager.isAdmin) {
         showToast('Vui lòng đăng nhập Quản trị viên để lưu thông tin!', 'error');
@@ -149,31 +150,28 @@
         bankAccountName: document.getElementById('player-bank-acc-name')?.value.trim() || ''
       };
 
-      if (this.currentEditId) {
-        const existing = window.stateManager ? window.stateManager.getPlayerById(this.currentEditId) : null;
-        if (existing) {
-          if (existing.isGuest !== undefined) playerData.isGuest = existing.isGuest;
-          if (existing.invitedBy) playerData.invitedBy = existing.invitedBy;
-          if (existing.jerseyColor) playerData.jerseyColor = existing.jerseyColor;
-        }
-        window.stateManager.updatePlayer(this.currentEditId, playerData);
-        showToast(`Đã cập nhật cầu thủ: ${playerData.name}`, 'success');
-      } else {
-        window.stateManager.addPlayer(playerData);
-        showToast(`Đã thêm cầu thủ mới: ${playerData.name}`, 'success');
-      }
-
-      this.closePlayerModal();
-      this.renderPlayers();
-      if (window.awardsModule && typeof window.awardsModule.renderAwards === 'function') {
-        window.awardsModule.renderAwards();
-      }
-      if (window.appModule && typeof window.appModule.renderDashboard === 'function') {
-        window.appModule.renderDashboard();
-      }
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      const editId = this.currentEditId;
+      const saved = await root.TNT.ui.attempt(
+        () => (editId
+          ? window.stateManager.updatePlayer(editId, this.changedFields(editId, playerData))
+          : window.stateManager.addPlayer(playerData)),
+        editId ? `Đã cập nhật cầu thủ: ${name}` : `Đã thêm cầu thủ mới: ${name}`
+      );
+      if (submitBtn) submitBtn.disabled = false;
+      if (saved) this.closePlayerModal();
     },
 
-    deletePlayer(id) {
+    /** Các trường người dùng thực sự sửa trên form, để không ghi đè thông tin cầu thủ vừa tự cập nhật. */
+    changedFields(playerId, formData) {
+      const original = this.formOriginal || window.stateManager.getPlayerById(playerId) || {};
+      return Object.fromEntries(
+        Object.entries(formData).filter(([field, value]) => String(value) !== String(original[field] ?? ''))
+      );
+    },
+
+    async deletePlayer(id) {
       if (!window.stateManager || !window.stateManager.isAdmin) {
         showToast('Vui lòng đăng nhập Quản trị viên để xóa cầu thủ!', 'error');
         if (window.appModule && window.appModule.openAdminModal) {
@@ -186,15 +184,7 @@
       if (!player) return;
 
       if (confirm(`Bạn có chắc chắn muốn xóa cầu thủ "${player.name}" khỏi đội bóng không?`)) {
-        window.stateManager.deletePlayer(id);
-        showToast(`Đã xóa cầu thủ ${player.name}`, 'info');
-        this.renderPlayers();
-        if (window.awardsModule && typeof window.awardsModule.renderAwards === 'function') {
-          window.awardsModule.renderAwards();
-        }
-        if (window.appModule && typeof window.appModule.renderDashboard === 'function') {
-          window.appModule.renderDashboard();
-        }
+        await root.TNT.ui.attempt(() => window.stateManager.deletePlayer(id), `Đã xóa cầu thủ ${player.name}`, 'info');
       }
     }
   };

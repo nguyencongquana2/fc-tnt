@@ -101,10 +101,10 @@
                 const balClass = bal >= 0 ? 'text-positive' : 'text-danger';
                 const balPrefix = bal >= 0 ? '+' : '';
                 return `
-                  <div class="topup-player-row ${isPre ? 'active' : ''}" id="topup-row-${p.id}" data-name="${esc(p.name)}" data-nickname="${esc(p.nickname || '')}" data-number="${p.number || ''}">
+                  <div class="topup-player-row ${isPre ? 'active' : ''}" id="topup-row-${esc(p.id)}" data-name="${esc(p.name)}" data-nickname="${esc(p.nickname || '')}" data-number="${esc(p.number || '')}">
                     <div class="topup-player-info">
-                      <input type="checkbox" value="${p.id}" class="topup-chk" id="chk-topup-${p.id}" ${isPre ? 'checked' : ''} onchange="window.TNT.funds.onTopupCheckboxChange(this)">
-                      <span class="fund-player-number-badge topup-number-badge">${p.number || '-'}</span>
+                      <input type="checkbox" value="${esc(p.id)}" class="topup-chk" id="chk-topup-${esc(p.id)}" ${isPre ? 'checked' : ''} onchange="window.TNT.funds.onTopupCheckboxChange(this)">
+                      <span class="fund-player-number-badge topup-number-badge">${esc(p.number || '-')}</span>
                       <img src="${esc(p.avatar || 'assets/images/default-avatar.png')}" alt="" class="fin-table-avatar topup-avatar" onerror="this.src='assets/images/default-avatar.png'">
                       <div class="topup-player-details">
                         <strong class="topup-player-name">
@@ -117,7 +117,7 @@
                     </div>
                     <div class="topup-amount-field">
                       <span class="topup-amount-label">Nạp:</span>
-                      <input type="number" class="form-control topup-amount-input" data-player-id="${p.id}" value="${defaultAmount}" step="10000" oninput="window.TNT.funds.updateTopupSummary()">
+                      <input type="number" class="form-control topup-amount-input" data-player-id="${esc(p.id)}" value="${defaultAmount}" step="10000" oninput="window.TNT.funds.updateTopupSummary()">
                     </div>
                   </div>
                 `;
@@ -251,40 +251,22 @@
       }
 
       const btn = document.getElementById('btn-submit-topup');
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = '⏳ Đang nạp quỹ...';
+      btn.disabled = true;
+      btn.textContent = '⏳ Đang nạp quỹ...';
+
+      const result = await window.stateManager.write('POST', '/funds/topup', { items, bulkNote });
+      if (result.ok) {
+        window.showToast(`🎉 ${result.data.message}`, 'success');
+        this.closeTopupModal();
+        await this.afterLedgerChange();
+      } else {
+        // Mất mạng giữa chừng thì chưa rõ đã ghi hay chưa: phải xem lịch sử trước khi bấm lại.
+        alert(result.status === 0
+          ? `${result.error}\n\nChưa rõ khoản nạp đã được ghi hay chưa. Hãy kiểm tra Lịch sử giao dịch trước khi nạp lại.`
+          : result.error);
       }
-
-      try {
-        const res = await fetch('/api/funds/topup', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-treasurer-token': this.getTreasurerToken()
-          },
-          body: JSON.stringify({ items, bulkNote })
-        });
-        const data = await res.json();
-
-        if (res.ok && data.success) {
-          if (root.showToast) root.showToast(`🎉 ${data.message}`, 'success');
-          else alert(data.message);
-
-          this.closeTopupModal();
-          await this.fetchBalances();
-          this.renderFundsPage();
-        } else {
-          alert(data.error || 'Nạp quỹ thất bại!');
-        }
-      } catch (err) {
-        alert('Lỗi kết nối máy chủ khi nạp quỹ: ' + err.message);
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = '⚡ Xác Nhận Nạp Quỹ';
-        }
-      }
+      btn.disabled = false;
+      btn.textContent = '⚡ Xác Nhận Nạp Quỹ';
     }
   };
 

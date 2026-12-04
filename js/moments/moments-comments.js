@@ -17,8 +17,10 @@ Object.assign(window.momentsModule, {
     );
     const canDelete = isAdmin || isOwner;
 
-    const safeAvatar = (c.avatar && (c.avatar.startsWith('http://') || c.avatar.startsWith('https://') || c.avatar.startsWith('data:image/')))
-      ? this.escapeHtml(c.avatar)
+    // Bình luận không lưu ảnh tải từ máy; lấy ảnh hiện tại của cầu thủ để luôn đúng.
+    const avatar = window.stateManager.getPlayerById(cAuthorId)?.avatar || c.avatar || '';
+    const safeAvatar = /^(https?:\/\/|data:image\/)/.test(avatar)
+      ? this.escapeHtml(avatar)
       : 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
 
     return `
@@ -37,15 +39,6 @@ Object.assign(window.momentsModule, {
         </div>
       </div>
     `;
-  },
-
-  updateCommentCount(momentId) {
-    const moment = window.stateManager ? window.stateManager.getMomentById(momentId) : null;
-    const count = (moment && moment.comments) ? moment.comments.length : 0;
-    const btn = document.getElementById(`toggle-comments-btn-${momentId}`);
-    if (btn) {
-      btn.innerHTML = `💬 <span>${count} bình luận</span>`;
-    }
   },
 
   toggleComments(momentId) {
@@ -77,20 +70,6 @@ Object.assign(window.momentsModule, {
       return;
     }
 
-    const currentPlayer = window.stateManager ? window.stateManager.currentPlayer : null;
-    const isAdmin = window.stateManager ? window.stateManager.isAdmin : false;
-
-    let authorName = 'Khách / CĐV';
-    let avatar = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
-
-    if (currentPlayer) {
-      authorName = currentPlayer.nickname || currentPlayer.name;
-      avatar = currentPlayer.avatar || '';
-    } else if (isAdmin) {
-      authorName = 'Ban Quản Trị';
-      avatar = 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80';
-    }
-
     // Khóa nút để chống double-click / spam
     if (submitBtn) {
       submitBtn.disabled = true;
@@ -99,31 +78,15 @@ Object.assign(window.momentsModule, {
     contentInput.disabled = true;
 
     try {
-      if (!window.stateManager || !window.stateManager.addComment) {
-        throw new Error('Hệ thống dữ liệu chưa sẵn sàng');
-      }
-      const newComment = await window.stateManager.addComment(momentId, authorName, content, avatar);
+      await window.stateManager.addComment(momentId, content);
       contentInput.value = '';
 
       const listEl = document.getElementById(`comments-list-${momentId}`);
-      if (listEl && newComment && !document.getElementById(`comment-${newComment.id}`)) {
-        const noCommentsText = listEl.querySelector('.no-comments-text');
-        if (noCommentsText) noCommentsText.remove();
-        listEl.insertAdjacentHTML('beforeend', this.renderSingleCommentHtml(momentId, newComment));
-        listEl.scrollTop = listEl.scrollHeight;
-      }
-
-      this.updateCommentCount(momentId);
-
-      const sec = document.getElementById(`comments-section-${momentId}`);
-      if (sec && !sec.classList.contains('active')) {
-        sec.classList.add('active');
-      }
+      if (listEl) listEl.scrollTop = listEl.scrollHeight;
+      document.getElementById(`comments-section-${momentId}`)?.classList.add('active');
     } catch (err) {
       console.warn('[Moments] Comment submission error:', err);
-      if (window.showToast) {
-        window.showToast('Không thể gửi bình luận, vui lòng thử lại!', 'error');
-      }
+      window.showToast(err.message || 'Không thể gửi bình luận, vui lòng thử lại!', 'error');
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
@@ -190,48 +153,8 @@ Object.assign(window.momentsModule, {
   },
 
   async executeDeleteComment(momentId, commentId) {
-    if (!window.stateManager || !window.stateManager.deleteComment) return;
     const res = await window.stateManager.deleteComment(momentId, commentId);
-    if (res && res.success) {
-      const commentEl = document.getElementById(`comment-${commentId}`);
-      if (commentEl) commentEl.remove();
-
-      const listEl = document.getElementById(`comments-list-${momentId}`);
-      if (listEl && listEl.children.length === 0) {
-        listEl.innerHTML = '<div class="no-comments-text">Chưa có bình luận nào. Hãy là người đầu tiên "chém gió"! 👇</div>';
-      }
-      this.updateCommentCount(momentId);
-      if (window.showToast) {
-        window.showToast('Đã xóa bình luận thành công.', 'success');
-      }
-    } else {
-      if (window.showToast) {
-        window.showToast((res && res.error) ? res.error : 'Không thể xóa bình luận!', 'error');
-      }
-    }
-  },
-
-  handleRemoteCommentUpdate(extra) {
-    if (!extra || !extra.momentId) return;
-    const { momentId, action, comment, commentId } = extra;
-
-    if (action === 'add_comment' && comment) {
-      const listEl = document.getElementById(`comments-list-${momentId}`);
-      if (listEl && !document.getElementById(`comment-${comment.id}`)) {
-        const noCommentsText = listEl.querySelector('.no-comments-text');
-        if (noCommentsText) noCommentsText.remove();
-        listEl.insertAdjacentHTML('beforeend', this.renderSingleCommentHtml(momentId, comment));
-        listEl.scrollTop = listEl.scrollHeight;
-        this.updateCommentCount(momentId);
-      }
-    } else if (action === 'delete_comment' && commentId) {
-      const commentEl = document.getElementById(`comment-${commentId}`);
-      if (commentEl) commentEl.remove();
-      const listEl = document.getElementById(`comments-list-${momentId}`);
-      if (listEl && listEl.children.length === 0) {
-        listEl.innerHTML = '<div class="no-comments-text">Chưa có bình luận nào. Hãy là người đầu tiên "chém gió"! 👇</div>';
-      }
-      this.updateCommentCount(momentId);
-    }
+    if (res.success) window.showToast('Đã xóa bình luận thành công.', 'success');
+    else window.showToast(res.error || 'Không thể xóa bình luận!', 'error');
   }
 });

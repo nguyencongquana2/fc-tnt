@@ -243,6 +243,36 @@ Object.assign(window.matchesModule, {
     return [rawName, rawNick, `#${p.number}`].filter(Boolean);
   },
 
+  /** Bàn của đối thủ và bàn phản lưới. Trả về true nếu câu nói thuộc loại này. */
+  recordConcededGoal(raw, text, mentions) {
+    const opponent = '(?:đối\\s*thủ|đối\\s*phương|đội\\s*bạn|đội\\s*khách|bên\\s*kia)';
+
+    if (/phản\s*lưới|đốt\s*lưới\s*nhà/.test(raw)) {
+      if (new RegExp(`${opponent}[^,.;]*(?:phản|đốt)\\s*lưới`).test(raw)) {
+        this.recordLiveEvent('NOTE', null, null, `⚽ Đối thủ phản lưới nhà: "${text}"`);
+        this.adjustLiveScore('home', 1);
+        window.showToast('⚽ Đối thủ phản lưới nhà! (+1 bàn cho đội mình)');
+        return true;
+      }
+      const player = mentions[0]?.player;
+      const name = player ? this.getPlayerShortName(player) : 'Đội nhà';
+      this.recordLiveEvent('OWN_GOAL', player ? player.id : null, null, `${name} vô tình phản lưới nhà (OG)`);
+      this.adjustLiveScore('away', 1);
+      window.showToast(`🤦‍♂️ Bàn phản lưới nhà của ${name}! (+1 bàn cho đối thủ)`, 'warning');
+      return true;
+    }
+
+    // "đối thủ ghi bàn", nhưng không phải "Nam lừa qua đối thủ ghi bàn"
+    const scored = new RegExp(`(?<!(?:cướp\\s*bóng|của|qua|lưới|trước|từ|loại)\\s+)${opponent}\\s+(?:(?:đã|vừa|lại|có|được|sút|đánh\\s*đầu)\\s+)*(?:ghi\\s*bàn|ghi|lập\\s*công|vào|bàn|gỡ|nâng\\s*tỉ\\s*số)(?=\\s|[,.;!]|$)`);
+    if (!/(?:suýt|không|chưa|hụt)/.test(raw) && (scored.test(raw) || /(?:mình|đội\s*nhà|chúng\s*ta)\s+(?:bị\s+)?thủng\s*lưới/.test(raw))) {
+      this.recordLiveEvent('NOTE', null, null, `🥅 Đối thủ ghi bàn: "${text}"`);
+      this.adjustLiveScore('away', 1);
+      window.showToast('🥅 Đối thủ ghi bàn! (+1 bàn cho đối thủ)', 'warning');
+      return true;
+    }
+    return false;
+  },
+
   parseVoiceTranscript(text) {
     const raw = text.toLowerCase().trim();
     if (!raw) return;
@@ -259,7 +289,7 @@ Object.assign(window.matchesModule, {
         while ((startIndex = raw.indexOf(alias, startIndex)) !== -1) {
           const prevChar = startIndex > 0 ? raw[startIndex - 1] : ' ';
           const nextChar = startIndex + alias.length < raw.length ? raw[startIndex + alias.length] : ' ';
-          const isWordBoundary = /[\s,.;!?:()\n\r\t\[\]'"]/.test(prevChar) && /[\s,.;!?:()\n\r\t\[\]'"]/.test(nextChar);
+          const isWordBoundary = /[\s,.;!?:()\n\r\t[\]'"]/.test(prevChar) && /[\s,.;!?:()\n\r\t[\]'"]/.test(nextChar);
 
           if (isWordBoundary || startIndex === 0 || startIndex + alias.length === raw.length) {
             mentions.push({
@@ -289,10 +319,14 @@ Object.assign(window.matchesModule, {
     });
 
     // 2. Phân tích ngữ nghĩa bóng đá thông minh (Grammar & Intent Parsing)
-    let handled = false;
+    let handled = this.recordConcededGoal(raw, text, cleanMentions);
+
+    // "suýt ghi bàn", "chưa ghi bàn"... không phải bàn thắng
+    const isNearMiss = /(?:suýt|không|chưa|hụt|tưởng)\s+(?:nữa\s+)?(?:là\s+|thì\s+|được\s+)?(?:ghi\s*bàn|sút\s*vào|lập\s*công|có\s*bàn)/.test(raw);
+    const isSave = /cứu\s*thua|cản\s*phá/.test(raw);
 
     // A. Mẫu: [A] kiến tạo / chuyền / tạt / dọn cỗ cho [B] ghi bàn / sút vào / lập công
-    if (!handled && cleanMentions.length >= 2) {
+    if (!handled && !isNearMiss && cleanMentions.length >= 2) {
       const p1 = cleanMentions[0];
       const p2 = cleanMentions[1];
       const betweenText = raw.substring(p1.endIndex, p2.startIndex);
@@ -317,7 +351,7 @@ Object.assign(window.matchesModule, {
     }
 
     // B. Mẫu: [B] ghi bàn từ đường chuyền / kiến tạo của [A] hoặc [B] ghi bàn, [A] kiến tạo
-    if (!handled && cleanMentions.length >= 2) {
+    if (!handled && !isNearMiss && cleanMentions.length >= 2) {
       const p1 = cleanMentions[0];
       const p2 = cleanMentions[1];
       const betweenText = raw.substring(p1.endIndex, p2.startIndex);
@@ -340,12 +374,11 @@ Object.assign(window.matchesModule, {
     }
 
     // C. Siêu phẩm / Solo qua người
-    if (!handled && (raw.includes('siêu phẩm') || raw.includes('solo') || raw.includes('qua 3 người') || raw.includes('góc chữ a') || raw.includes('móc bóng') || raw.includes('xe đạp chổng ngược') || raw.includes('sút xa đỉnh'))) {
+    if (!handled && !isNearMiss && !isSave && (raw.includes('siêu phẩm') || raw.includes('solo') || raw.includes('qua 3 người') || raw.includes('góc chữ a') || raw.includes('móc bóng') || raw.includes('xe đạp chổng ngược') || raw.includes('sút xa đỉnh'))) {
       const primary = cleanMentions[0]?.player;
       const secondary = cleanMentions[1]?.player;
       if (primary) {
         const pName = this.getPlayerShortName(primary);
-        const assistName = secondary ? this.getPlayerShortName(secondary) : null;
         this.recordLiveEvent('WONDERGOAL', primary.id, secondary ? secondary.id : null, `${pName} lập siêu phẩm: "${text}"`);
         this.adjustLiveScore('home', 1);
         window.showToast(`🌟 Siêu phẩm cho ${pName}! Quá đỉnh!`);
@@ -358,7 +391,7 @@ Object.assign(window.matchesModule, {
     }
 
     // D. Bàn thắng đơn lẻ
-    if (!handled && (raw.includes('ghi bàn') || raw.includes('sút vào') || raw.includes('bàn thắng') || raw.includes('lập công') || raw.includes('vào rồi'))) {
+    if (!handled && !isNearMiss && (raw.includes('ghi bàn') || raw.includes('sút vào') || raw.includes('bàn thắng') || raw.includes('lập công') || raw.includes('vào rồi'))) {
       const primary = cleanMentions[0]?.player;
       const secondary = cleanMentions[1]?.player;
       if (primary) {
@@ -405,7 +438,7 @@ Object.assign(window.matchesModule, {
     }
 
     // H. Bỏ lỡ cơ hội
-    if (!handled && (raw.includes('bỏ lỡ') || raw.includes('đệm ra ngoài') || raw.includes('lên trời') || raw.includes('bắn chim') || raw.includes('gỗ'))) {
+    if (!handled && (isNearMiss || raw.includes('bỏ lỡ') || raw.includes('đệm ra ngoài') || raw.includes('lên trời') || raw.includes('bắn chim') || raw.includes('gỗ'))) {
       const primary = cleanMentions[0]?.player;
       const pName = primary ? this.getPlayerShortName(primary) : 'Cầu thủ';
       this.recordLiveEvent('MISS', primary ? primary.id : null, null, `${pName} bỏ lỡ cơ hội ngon ăn`);

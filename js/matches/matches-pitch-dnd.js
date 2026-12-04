@@ -27,6 +27,23 @@
       isDragging: false
     },
 
+    /** Bản sao để sửa: không đụng vào dữ liệu đang hiển thị, còn hoàn lại được nếu lưu thất bại. */
+    copyPlayerStats(match) {
+      return (match.playerStats || []).map(stat => ({ ...stat }));
+    },
+
+    /** Lưu điểm / đội hình: vẽ lại ngay, nếu máy chủ từ chối thì trả về như cũ và báo lỗi. */
+    async savePlayerStats(playerStats, successMessage, type = 'success') {
+      const matchId = this.currentMatchId;
+      const saved = await root.TNT.ui.attempt(() => {
+        const saving = window.stateManager.updateMatch(matchId, { playerStats });
+        this.renderDetailBody();
+        return saving;
+      }, successMessage, type);
+      if (!saved && this.currentMatchId === matchId) this.renderDetailBody();
+      return saved;
+    },
+
     handleDragStart(e, playerId, fromSlot) {
       if (!window.stateManager || !window.stateManager.isAdmin) {
         if (e.preventDefault) e.preventDefault();
@@ -101,12 +118,13 @@
       const m = window.stateManager ? window.stateManager.getMatchById(this.currentMatchId) : null;
       if (!m) return;
 
-      const stats = m.playerStats || [];
+      const stats = this.copyPlayerStats(m);
       const sourcePs = stats.find(s => s.playerId === sourcePlayerId);
       if (!sourcePs) return;
 
       const sourcePlayer = window.stateManager.getPlayerById(sourcePlayerId);
 
+      let message;
       if (targetPlayerId) {
         // Đã có cầu thủ ở vị trí đích
         const targetPs = stats.find(s => s.playerId === targetPlayerId);
@@ -122,24 +140,23 @@
             targetPs.pitchSlot = null;
           }
 
-          showToast(`🔄 Thay người: ${sourcePlayer?.name || 'Cầu thủ'} vào sân thế chỗ ${targetPlayer?.name || 'đồng đội'}`);
+          message = `🔄 Thay người: ${sourcePlayer?.name || 'Cầu thủ'} vào sân thế chỗ ${targetPlayer?.name || 'đồng đội'}`;
         } else {
           // Đổi vị trí giữa 2 cầu thủ đang trên sân
           sourcePs.pitchSlot = targetSlotId;
           if (targetPs) {
             targetPs.pitchSlot = sourceSlot;
           }
-          showToast(`🔄 Đã hoán đổi vị trí: ${sourcePlayer?.name || ''} ⇄ ${targetPlayer?.name || ''}`);
+          message = `🔄 Đã hoán đổi vị trí: ${sourcePlayer?.name || ''} ⇄ ${targetPlayer?.name || ''}`;
         }
       } else {
         // Kéo vào một vị trí còn trống trên sân
         sourcePs.isStarter = true;
         sourcePs.pitchSlot = targetSlotId;
-        showToast(`⚽ Đã xếp ${sourcePlayer?.name || 'cầu thủ'} vào vị trí trên sân`);
+        message = `⚽ Đã xếp ${sourcePlayer?.name || 'cầu thủ'} vào vị trí trên sân`;
       }
 
-      window.stateManager.updateMatch(this.currentMatchId, { playerStats: stats });
-      if (typeof this.renderDetailBody === 'function') this.renderDetailBody();
+      this.savePlayerStats(stats, message);
     },
 
     handleBenchDragOver(e) {
@@ -175,7 +192,7 @@
       const m = window.stateManager ? window.stateManager.getMatchById(this.currentMatchId) : null;
       if (!m) return;
 
-      const stats = m.playerStats || [];
+      const stats = this.copyPlayerStats(m);
       const sourcePs = stats.find(s => s.playerId === sourcePlayerId);
       if (!sourcePs) return;
 
@@ -185,9 +202,7 @@
       sourcePs.isStarter = false;
       sourcePs.pitchSlot = null;
 
-      window.stateManager.updateMatch(this.currentMatchId, { playerStats: stats });
-      showToast(`🔄 Đã chuyển ${sourcePlayer?.name || 'cầu thủ'} ra băng ghế dự bị`);
-      if (typeof this.renderDetailBody === 'function') this.renderDetailBody();
+      this.savePlayerStats(stats, `🔄 Đã chuyển ${sourcePlayer?.name || 'cầu thủ'} ra băng ghế dự bị`);
     },
 
     handleSubCardDragOver(e) {
@@ -213,7 +228,7 @@
       const m = window.stateManager ? window.stateManager.getMatchById(this.currentMatchId) : null;
       if (!m) return;
 
-      const stats = m.playerStats || [];
+      const stats = this.copyPlayerStats(m);
       const sourcePs = stats.find(s => s.playerId === sourcePlayerId);
       const targetPs = stats.find(s => s.playerId === targetSubPlayerId);
       if (!sourcePs || !targetPs) return;
@@ -230,9 +245,7 @@
         targetPs.isStarter = true;
         targetPs.pitchSlot = prevSlot;
 
-        showToast(`🔄 Thay người: ${targetPlayer?.name || ''} vào sân thế chỗ ${sourcePlayer?.name || ''}`);
-        window.stateManager.updateMatch(this.currentMatchId, { playerStats: stats });
-        if (typeof this.renderDetailBody === 'function') this.renderDetailBody();
+        this.savePlayerStats(stats, `🔄 Thay người: ${targetPlayer?.name || ''} vào sân thế chỗ ${sourcePlayer?.name || ''}`);
       }
     }
   });

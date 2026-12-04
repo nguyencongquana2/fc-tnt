@@ -26,23 +26,36 @@ window.appModule = {
     if (window.momentsModule) window.momentsModule.init();
     if (window.weatherModule) window.weatherModule.init();
     if (window.tacticsModule) window.tacticsModule.init();
+    if (window.assistantModule) window.assistantModule.init();
 
-    // Re-render when state updates
-    if (window.stateManager && typeof window.stateManager.subscribe === 'function') {
-      window.stateManager.subscribe(() => {
-        if (typeof this.updateAuthUI === 'function') this.updateAuthUI();
-        this.renderDashboard();
-        if (window.playersModule) window.playersModule.renderPlayers();
-        if (window.matchesModule) window.matchesModule.renderMatches();
-        if (window.awardsModule) window.awardsModule.renderAwards();
-        if (window.momentsModule) window.momentsModule.renderMoments();
-        if (window.weatherModule) window.weatherModule.renderDashboardWidget();
-        if (window.tacticsModule) window.tacticsModule.renderPlaybookList();
-      });
-    }
+    window.stateManager.subscribe((_data, types) => this.onStateUpdated(types));
 
     // Khôi phục tab trước khi reload (Ưu tiên URL hash > LocalStorage > Dashboard)
     this.restoreActiveTab();
+  },
+
+  // Nhóm dữ liệu mà mỗi tab hiển thị. Tab đang ẩn không cần vẽ lại vì switchTab() sẽ vẽ khi mở.
+  TAB_DATA: {
+    dashboard: ['players', 'matches', 'team'],
+    players: ['players', 'matches', 'auth'],
+    matches: ['players', 'matches', 'team', 'auth'],
+    awards: ['players', 'matches'],
+    moments: ['players', 'moments', 'auth'],
+    tactics: ['tactics', 'auth']
+  },
+
+  onStateUpdated(types) {
+    if (types.includes('auth') || types.includes('players')) this.updateAuthUI();
+    if ((this.TAB_DATA[this.currentTab] || []).some(type => types.includes(type))) this.renderTab(this.currentTab);
+  },
+
+  renderTab(tabName) {
+    if (tabName === 'dashboard') this.renderDashboard();
+    if (tabName === 'awards') window.awardsModule.renderAwards();
+    if (tabName === 'matches') window.matchesModule.renderMatches();
+    if (tabName === 'players') window.playersModule.renderPlayers();
+    if (tabName === 'moments') window.momentsModule.renderMoments();
+    if (tabName === 'tactics') window.tacticsModule.renderPlaybookList();
   },
 
   restoreActiveTab() {
@@ -143,19 +156,11 @@ window.appModule = {
     });
 
     // Refresh view data when switching
-    if (tabName === 'dashboard') this.renderDashboard();
-    if (tabName === 'awards' && window.awardsModule) window.awardsModule.renderAwards();
-    if (tabName === 'matches' && window.matchesModule) window.matchesModule.renderMatches();
-    if (tabName === 'players' && window.playersModule) window.playersModule.renderPlayers();
-    if (tabName === 'moments' && window.momentsModule) window.momentsModule.renderMoments();
-    if (tabName === 'tactics' && window.tacticsModule) {
-      window.tacticsModule.renderPlaybookList();
-      window.tacticsModule.initCanvas();
-    }
+    this.renderTab(tabName);
+    if (tabName === 'tactics') window.tacticsModule.initCanvas();
     if (tabName === 'weather' && window.weatherModule) {
       window.weatherModule.render7DayCards();
       window.weatherModule.renderDayDetail();
-      window.weatherModule.renderAiChat();
     }
     if (tabName === 'funds' && window.TNT && window.TNT.funds && typeof window.TNT.funds.renderFundsPage === 'function') {
       window.TNT.funds.renderFundsPage();
@@ -217,7 +222,7 @@ window.appModule = {
             </div>
             <div class="spotlight-player-info">
               <div class="spotlight-player-name">${window.escapeHtml(topMVP.player.nickname || topMVP.player.name)}</div>
-              <div class="spotlight-player-sub">${topMVP.player.position || 'MF'} #${topMVP.player.number || 0} • ${topMVP.matchesPlayed} trận</div>
+              <div class="spotlight-player-sub">${window.escapeHtml(topMVP.player.position || 'MF')} #${window.escapeHtml(topMVP.player.number || 0)} • ${topMVP.matchesPlayed} trận</div>
             </div>
             <div class="spotlight-stat-pill badge-mvp">
               <span class="stat-val">${topMVP.avgRating}</span>
@@ -240,7 +245,7 @@ window.appModule = {
             </div>
             <div class="spotlight-player-info">
               <div class="spotlight-player-name">${window.escapeHtml(topScorer.player.nickname || topScorer.player.name)}</div>
-              <div class="spotlight-player-sub">${topScorer.player.position || 'FW'} #${topScorer.player.number || 0} • ${topScorer.matchesPlayed} trận</div>
+              <div class="spotlight-player-sub">${window.escapeHtml(topScorer.player.position || 'FW')} #${window.escapeHtml(topScorer.player.number || 0)} • ${topScorer.matchesPlayed} trận</div>
             </div>
             <div class="spotlight-stat-pill badge-scorer">
               <span class="stat-val">${topScorer.totalGoals}</span>
@@ -263,7 +268,7 @@ window.appModule = {
             </div>
             <div class="spotlight-player-info">
               <div class="spotlight-player-name">${window.escapeHtml(topAssist.player.nickname || topAssist.player.name)}</div>
-              <div class="spotlight-player-sub">${topAssist.player.position || 'MF'} #${topAssist.player.number || 0} • ${topAssist.matchesPlayed} trận</div>
+              <div class="spotlight-player-sub">${window.escapeHtml(topAssist.player.position || 'MF')} #${window.escapeHtml(topAssist.player.number || 0)} • ${topAssist.matchesPlayed} trận</div>
             </div>
             <div class="spotlight-stat-pill badge-assist">
               <span class="stat-val">${topAssist.totalAssists}</span>
@@ -284,10 +289,10 @@ window.appModule = {
         recentMatchesContainer.innerHTML = '<p style="color: var(--text-dim);">Chưa có trận đấu nào gần đây.</p>';
       } else {
         recentMatchesContainer.innerHTML = recentMatches.map(m => `
-          <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.85rem; background: rgba(0,0,0,0.25); border-radius: var(--radius-md); border: 1px solid var(--border-subtle); cursor: pointer;" onclick="window.matchesModule.openMatchDetailModal('${m.id}')">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.85rem; background: rgba(0,0,0,0.25); border-radius: var(--radius-md); border: 1px solid var(--border-subtle); cursor: pointer;" onclick="window.matchesModule.openMatchDetailModal('${window.escapeHtml(m.id)}')">
             <div>
-              <div style="font-weight: 700; color: #fff;">vs ${m.opponent}</div>
-              <div style="font-size: 0.75rem; color: var(--text-dim);">${m.date} • ${m.venue}</div>
+              <div style="font-weight: 700; color: #fff;">vs ${window.escapeHtml(m.opponent)}</div>
+              <div style="font-size: 0.75rem; color: var(--text-dim);">${window.escapeHtml(m.date)} • ${window.escapeHtml(m.venue)}</div>
             </div>
             <div style="display: flex; align-items: center; gap: 0.75rem;">
               <span style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 900; color: ${m.homeScore > m.awayScore ? 'var(--accent-emerald)' : m.homeScore === m.awayScore ? 'var(--accent-gold)' : 'var(--accent-ruby)'};">
@@ -302,12 +307,11 @@ window.appModule = {
   },
 
   bindBackupRestore() {
-    // Export Data JSON
     const exportBtn = document.getElementById('export-data-btn');
-    if (exportBtn) {
-      exportBtn.addEventListener('click', () => {
-        const jsonStr = window.stateManager.exportDataJSON();
-        const blob = new Blob([jsonStr], { type: 'application/json' });
+    exportBtn?.addEventListener('click', async () => {
+      exportBtn.disabled = true;
+      await window.TNT.ui.attempt(async () => {
+        const blob = new Blob([await window.stateManager.exportBackup()], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         const teamName = (window.stateManager.data.teamInfo?.name || 'FC').replace(/\s+/g, '_');
@@ -315,44 +319,32 @@ window.appModule = {
         a.download = `FC_TNT_${teamName}_${new Date().toISOString().split('T')[0]}.json`;
         a.click();
         URL.revokeObjectURL(url);
-        window.showToast('📁 Đã xuất file sao lưu dữ liệu thành công!');
-      });
-    }
+      }, '📁 Đã xuất file sao lưu. File có số điện thoại và tài khoản ngân hàng của anh em, hãy giữ kín!');
+      exportBtn.disabled = false;
+    });
 
-    // Import Data JSON
     const importInput = document.getElementById('import-file-input');
     const importBtn = document.getElementById('import-data-btn');
-    if (importBtn && importInput) {
-      importBtn.addEventListener('click', () => importInput.click());
-      importInput.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
+    if (!importBtn || !importInput) return;
+    importBtn.addEventListener('click', () => importInput.click());
+    importInput.addEventListener('change', async () => {
+      const file = importInput.files[0];
+      importInput.value = '';
+      if (!file) return;
+      if (!confirm(`Khôi phục dữ liệu từ "${file.name}"?\n\nHồ sơ cầu thủ, trận đấu, khoảnh khắc và chiến thuật có trong file sẽ trở về như lúc sao lưu. Mật khẩu, số dư quỹ và các khoản đã nộp hiện tại được giữ nguyên.`)) return;
 
-        const reader = new FileReader();
-        reader.onload = (event) => {
-          const res = window.stateManager.importDataJSON(event.target.result);
-          if (res.success) {
-            window.showToast('✅ Đã khôi phục dữ liệu thành công!');
-            setTimeout(() => location.reload(), 800);
-          } else {
-            window.showToast(res.error, 'error');
-          }
-        };
-        reader.readAsText(file);
-      });
-    }
-
-    // Reset Sample Data
-    const resetBtn = document.getElementById('reset-sample-btn');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        if (confirm('Bạn có chắc muốn nạp lại dữ liệu mẫu của đội bóng (Dữ liệu hiện tại sẽ được thay thế)?')) {
-          window.stateManager.resetToSampleData();
-          window.showToast('🔄 Đã nạp lại dữ liệu mẫu!');
-          setTimeout(() => location.reload(), 600);
+      importBtn.disabled = true;
+      await window.TNT.ui.attempt(async () => {
+        const { restored, skipped } = await window.stateManager.importBackup(await file.text());
+        const summary = `${restored.players} cầu thủ, ${restored.matches} trận đấu, ${restored.moments} khoảnh khắc, ${restored.tactics} chiến thuật`;
+        window.showToast(`✅ Đã khôi phục ${summary}.`);
+        if (skipped.length > 0) {
+          console.warn('[App] Các mục không khôi phục được:', skipped);
+          window.showToast(`Bỏ qua ${skipped.length} mục không hợp lệ trong file.`, 'warning');
         }
       });
-    }
+      importBtn.disabled = false;
+    });
   },
 
   bindTeamSettings() {
@@ -374,7 +366,7 @@ window.appModule = {
     }
 
     if (teamForm) {
-      teamForm.addEventListener('submit', (e) => {
+      teamForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!window.stateManager.isAdmin) {
           window.showToast('Chỉ Quản trị viên mới có quyền đổi thông tin đội!', 'error');
@@ -387,10 +379,10 @@ window.appModule = {
           return;
         }
 
-        window.stateManager.updateTeamInfo({ name, slogan });
-        window.showToast('Đã lưu thông tin đội bóng!');
-        document.getElementById('team-modal').classList.remove('active');
-        this.renderDashboard();
+        const saved = await window.TNT.ui.attempt(
+          () => window.stateManager.updateTeamInfo({ name, slogan }), 'Đã lưu thông tin đội bóng!'
+        );
+        if (saved) document.getElementById('team-modal').classList.remove('active');
       });
     }
   }
@@ -408,43 +400,6 @@ if (typeof window !== 'undefined' && window.TNTAppMixins) {
 if (typeof window !== 'undefined' && window.TNT) {
   window.TNT.register('app', window.appModule);
 }
-
-// Global Toast Notification System (Ủy thác qua TNT.ui)
-window.showToast = function (msg, type = 'success') {
-  if (window.TNT && window.TNT.ui && typeof window.TNT.ui.showToast === 'function') {
-    return window.TNT.ui.showToast(msg, type);
-  }
-  const container = document.getElementById('toast-container');
-  if (!container) return;
-
-  const toast = document.createElement('div');
-  toast.className = 'toast';
-  const cleanMsg = (window.TNT && window.TNT.utils && typeof window.TNT.utils.escapeHtml === 'function')
-    ? window.TNT.utils.escapeHtml(msg)
-    : String(msg);
-
-  if (type === 'error') {
-    toast.style.borderColor = '#ef4444';
-    toast.innerHTML = `⚠️ <span>${cleanMsg}</span>`;
-  } else if (type === 'info') {
-    toast.style.borderColor = '#06b6d4';
-    toast.innerHTML = `ℹ️ <span>${cleanMsg}</span>`;
-  } else if (type === 'warning') {
-    toast.style.borderColor = '#f59e0b';
-    toast.innerHTML = `🔔 <span>${cleanMsg}</span>`;
-  } else {
-    toast.innerHTML = `✨ <span>${cleanMsg}</span>`;
-  }
-
-  container.appendChild(toast);
-
-  setTimeout(() => {
-    toast.style.opacity = '0';
-    toast.style.transform = 'translateX(100%)';
-    toast.style.transition = 'all 0.3s ease';
-    setTimeout(() => toast.remove(), 300);
-  }, 3200);
-};
 
 // Start app on DOM Loaded
 document.addEventListener('DOMContentLoaded', () => {

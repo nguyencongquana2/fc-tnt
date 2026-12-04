@@ -57,21 +57,13 @@
       const memoDescEl = document.getElementById('fin-qr-memo-desc');
 
       if (fin.payerAccountNumber && fin.payerBankCode) {
-        const matchShortId = this.currentMatchId ? String(this.currentMatchId).replace(/^(match_|m_)/, '') : '';
-        const allPlayers = window.stateManager ? window.stateManager.getPlayers() : [];
-        
-        let memo = `TNT M${matchShortId}`;
-        let targetPlayer = null;
+        const targetPlayer = this.selectedQrPlayerId
+          ? window.stateManager.getPlayerById(this.selectedQrPlayerId)
+          : null;
+        // Máy chủ đọc lại nội dung này bằng cùng một file nên không tự ghép chuỗi ở đây.
+        const memo = root.TNTPaymentMemo.buildPaymentMemo(this.currentMatchId, targetPlayer?.id);
 
-        if (this.selectedQrPlayerId) {
-          targetPlayer = allPlayers.find(p => p.id === this.selectedQrPlayerId);
-          if (targetPlayer) {
-            const pIdentifier = targetPlayer.number !== undefined ? targetPlayer.number : targetPlayer.id.replace('p_', '');
-            memo = `TNT M${matchShortId} P${pIdentifier}`;
-          }
-        }
-        
-        const qrUrl = `https://img.vietqr.io/image/${fin.payerBankCode}-${fin.payerAccountNumber}-compact2.png?amount=${fin.splitAmountPerPerson}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(fin.payerAccountName || '')}`;
+        const qrUrl = `https://img.vietqr.io/image/${encodeURIComponent(fin.payerBankCode)}-${encodeURIComponent(fin.payerAccountNumber)}-compact2.png?amount=${fin.splitAmountPerPerson}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(fin.payerAccountName || '')}`;
         
         if (qrImg) {
           qrImg.src = qrUrl;
@@ -87,7 +79,7 @@
           if (targetPlayer) {
             memoDescEl.innerHTML = `Mã riêng cho <strong>${window.escapeHtml(targetPlayer.name)}</strong> • Web tự động gạch nợ sau 2 giây!`;
           } else {
-            memoDescEl.innerHTML = `Mã chuyển khoản chung • Ghi số áo để web tự nhận diện!`;
+            memoDescEl.innerHTML = `Mã chung chưa có tên người nộp • Chọn tên của bạn ở ô phía trên để web tự gạch nợ!`;
           }
         }
       } else {
@@ -135,15 +127,7 @@
 
     // Khởi tạo lắng nghe Socket.IO sự kiện nộp tiền realtime
     initSocketListeners() {
-      if (this._socketInitialized) return;
-      const socket = window.stateManager && window.stateManager.socket;
-      if (socket && typeof socket.on === 'function') {
-        this._socketInitialized = true;
-        socket.on('payment_received', (data) => {
-          this.handlePaymentReceived(data);
-        });
-        console.log('⚡ FinanceModule: Đã kết nối lắng nghe Casso Payment Webhook');
-      }
+      window.stateManager.socket?.on('payment_received', data => this.handlePaymentReceived(data));
     },
 
     // Phát âm thanh Ting ting chuông đôi qua Web Audio API (Zero-dependency)
@@ -188,50 +172,17 @@
 
       this.playTingTingSound();
 
-      if (window.showToast) {
-        window.showToast(`💰 Ting ting! Cầu thủ "${data.playerName}" vừa nộp ${formatMoney(data.amount)} tiền sân! Tự động gạch nợ thành công 🎉`, 'success');
-      }
-
-      // Nếu modal tài chính đang mở và đúng trận đấu đó:
-      const modal = document.getElementById('match-finance-modal');
-      if (modal && modal.classList.contains('active') && this.currentFinanceData) {
-        const matchIdClean = String(this.currentMatchId || '').replace(/^(match_|m_)/, '');
-        const eventMatchClean = String(data.matchId || '').replace(/^(match_|m_)/, '');
-
-        if (matchIdClean === eventMatchClean || !data.matchId) {
-          const item = this.currentFinanceData.payments.find(p => p.playerId === data.playerId);
-          if (item) {
-            item.isPaid = true;
-            item.paidAt = new Date().toISOString();
-            item.note = item.note ? `${item.note} • Auto Casso` : 'Auto Casso';
-            this.updateQRAndStatsDisplay();
-            this.renderChecklistTable();
-          }
-        }
-      }
+      window.showToast(`💰 Ting ting! Cầu thủ "${data.playerName}" vừa nộp ${formatMoney(data.amount)} tiền sân! Tự động gạch nợ thành công 🎉`, 'success');
+      // Danh sách đóng tiền tự cập nhật qua tín hiệu "matches" mà máy chủ gửi kèm.
     },
 
     async showCassoGuide() {
-      try {
-        const headers = {};
-        const adminToken = window.stateManager && typeof window.stateManager.getAdminToken === 'function'
-          ? window.stateManager.getAdminToken()
-          : '';
-        if (adminToken) headers['x-admin-token'] = adminToken;
-
-        const res = await fetch('/api/payments/config', { headers });
-        const config = await res.json();
-        if (!res.ok) {
-          alert(config.error || config.message || 'Không thể lấy thông tin cấu hình webhook');
-          return;
-        }
-        const webhookUrl = config.webhookUrl || `${window.location.origin}/api/payments/casso-webhook`;
-        const isConfigured = config.configured;
-
-        window.prompt('Copy thông tin Webhook bên dưới để dán vào Casso.vn:', webhookUrl);
-      } catch (e) {
-        alert('Không thể lấy thông tin cấu hình webhook: ' + e.message);
+      const result = await root.TNT.api.get('/payments/config');
+      if (!result.ok) {
+        window.showToast(result.error, 'error');
+        return;
       }
+      window.prompt(`${result.data.tokenHint}. Copy địa chỉ Webhook bên dưới để dán vào Casso.vn:`, result.data.webhookUrl);
     }
   };
 

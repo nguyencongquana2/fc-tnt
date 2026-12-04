@@ -112,16 +112,18 @@
   <meta name="theme-color" content="#0f172a">
   <link rel="manifest" href="manifest.json">
   <!-- Modular UI Stylesheets -->
-  <link rel="stylesheet" href="css/base.css?v=4.9">
-  <link rel="stylesheet" href="css/matches.css?v=4.5">
-  <link rel="stylesheet" href="css/live.css?v=4.5">
-  <link rel="stylesheet" href="css/moments.css?v=5.2">
-  <link rel="stylesheet" href="css/finance.css?v=4.5">
-  <link rel="stylesheet" href="css/funds.css?v=5.3">
-  <link rel="stylesheet" href="css/weather.css?v=4.5">
-  <link rel="stylesheet" href="css/tactics.css?v=5.3">
-  <link rel="stylesheet" href="css/effects.css?v=4.5">
-  <link rel="stylesheet" href="css/responsive.css?v=4.5">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pager.css">
+  <link rel="stylesheet" href="css/matches.css">
+  <link rel="stylesheet" href="css/live.css">
+  <link rel="stylesheet" href="css/moments.css">
+  <link rel="stylesheet" href="css/finance.css">
+  <link rel="stylesheet" href="css/funds.css">
+  <link rel="stylesheet" href="css/weather.css">
+  <link rel="stylesheet" href="css/tactics.css">
+  <link rel="stylesheet" href="css/assistant.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/responsive.css">
 
   <!-- Standard Favicons for Browsers & Google Search Engine Crawler -->
   <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.ico">
@@ -218,7 +220,7 @@
           📋 <span>Sa Bàn</span>
         </button>
         <button class="tab-btn" data-tab="weather" id="tab-btn-weather"
-          title="Dự báo thời tiết 7 ngày & AI thẩm định mặt sân AKKA">
+          title="Dự báo thời tiết 7 ngày & mặt sân AKKA">
           🌦️ <span>Thời Tiết Sân</span>
         </button>
         <button class="tab-btn" data-tab="moments" id="tab-btn-moments" title="Khoảnh khắc & Kỷ niệm đội bóng">
@@ -237,7 +239,7 @@
         <button class="btn btn-emerald btn-sm" id="auth-login-btn" title="Đăng nhập Cầu thủ / Ban Quản trị / Thủ Quỹ">
           🔑 <span>Đăng Nhập</span>
         </button>
-        <button class="btn btn-gold btn-sm" onclick="window.appModule ? window.appModule.switchTab('funds') : (window.TNT && window.TNT.funds && window.TNT.funds.openFundsModal())" id="btn-open-funds" title="Sổ quỹ đội bóng & Ví số dư thành viên" style="display: none;">
+        <button class="btn btn-gold btn-sm" onclick="window.appModule.switchTab('funds')" id="btn-open-funds" title="Sổ quỹ đội bóng & Ví số dư thành viên" style="display: none;">
           💰 <span>Sổ Quỹ Đội</span>
         </button>
 
@@ -483,6 +485,7 @@
         </div>
       </div>
 
+      <div id="matches-live-active-banner" style="display: none;"></div>
       <div id="matches-list-container" class="matches-list"></div>
     </section>
 
@@ -800,58 +803,6 @@
       <!-- Selected Day Deep-Dive Detail Panel -->
       <div id="weather-selected-day-detail" class="weather-selected-day-detail">
         <!-- Rendered dynamically by js/weather.js -->
-      </div>
-
-      <!-- AI Pitch Advisor Chat Section -->
-      <div class="weather-ai-section">
-        <div class="weather-ai-card">
-          <div class="weather-ai-header">
-            <div class="weather-ai-title-wrap">
-              <div class="ai-sparkle-badge">🤖 AI PITCH ADVISOR</div>
-              <h3 class="weather-ai-title">Hỏi Đáp AI Thẩm Định Mặt Sân AKKA</h3>
-              <p class="weather-ai-subtitle">Hỏi AI về tình hình mưa, thời gian róc nước của cỏ nhân tạo, độ trơn và gợi
-                ý chọn ngày đá tối ưu</p>
-            </div>
-          </div>
-
-          <!-- Quick Suggestion Prompt Chips -->
-          <div class="weather-quick-chips-wrapper">
-            <span class="quick-chip-label">⚡ Câu hỏi nhanh:</span>
-            <div class="quick-chips-list">
-              <button type="button" class="weather-quick-chip"
-                data-question="Tối nay mưa nhỏ lúc 19h thì 22h15 có đá được không?">
-                🌧️ Mưa lúc 19h thì 22h15 róc nước chưa?
-              </button>
-              <button type="button" class="weather-quick-chip"
-                data-question="Tuần này ngày nào đá slot 20h45 thời tiết đẹp nhất?">
-                🏆 Ngày nào tuần này đá 20h45 đẹp nhất?
-              </button>
-              <button type="button" class="weather-quick-chip"
-                data-question="Mặt sân AKKA vừa mưa xong thì nên mang giày loại gì?">
-                👟 Sân vừa mưa xong nên mang giày gì?
-              </button>
-              <button type="button" class="weather-quick-chip"
-                data-question="Tối nay slot 20h45 tại Sân AKKA có dông sét nguy hiểm không?">
-                ⚡ Tối nay có nguy cơ dông sét không?
-              </button>
-            </div>
-          </div>
-
-          <!-- Chat Conversation Body -->
-          <div id="weather-ai-chat-body" class="weather-ai-chat-body">
-            <!-- Messages rendered dynamically by js/weather.js -->
-          </div>
-
-          <!-- Chat Input Bar -->
-          <form id="weather-ai-form" class="weather-ai-input-form">
-            <input type="text" id="weather-ai-input" class="form-control weather-ai-input"
-              placeholder="Nhập câu hỏi về thời tiết sân bóng AKKA (vd: mưa lúc 18h thì 20h45 sân có ướt không)..."
-              autocomplete="off" required>
-            <button type="submit" class="btn btn-primary weather-ai-send-btn">
-              <span>Gửi AI</span> 🚀
-            </button>
-          </form>
-        </div>
       </div>
     </section>
 
@@ -2510,6 +2461,10 @@
       <!-- Sticky Action Bottom Bar -->
       <div class="live-footer-bar">
         <div class="live-footer-actions">
+          <button type="button" class="btn btn-secondary btn-sm live-discard-btn"
+            onclick="window.matchesModule.discardLiveMatch()" title="Bỏ trận đang ghi, không lưu vào lịch sử">
+            🗑️ Hủy Trận
+          </button>
           <button type="button" class="btn btn-secondary btn-sm" onclick="window.matchesModule.copyLiveSummaryToZalo()"
             title="Copy kết quả định dạng Zalo">
             📋 Copy Gửi Zalo
@@ -2568,6 +2523,7 @@
           <button type="button" class="btn btn-secondary" onclick="window.tacticsModule.closeSaveModal()">Hủy</button>
           <button type="submit" class="btn btn-emerald">✓ Lưu Kịch Bản</button>
         </div>
+      </form>
     </div>
   </div>
 
@@ -2605,78 +2561,9 @@
     </div>
   </div>
 
-  <!-- Shared Utilities & Constants (SSOT) -->
-  <script src="utils/officialPlayers.js?v=4.6"></script>
-  <script src="utils/guestJersey.js?v=5.6"></script>
-  <script src="utils/officialTactics.js?v=4.6"></script>
-  <script src="utils/playerAliases.js?v=4.6"></script>
-  <script src="utils/validators.js?v=4.7"></script>
-  <script src="utils/tacticsPieces.js?v=4.7"></script>
-  <!-- Javascript Modules & Core Architecture -->
   <script src="/socket.io/socket.io.js"></script>
-  <script src="js/core.js?v=5.0"></script>
-  <script src="js/state/state-auth.js?v=4.8"></script>
-  <script src="js/state/state-players.js?v=4.8"></script>
-  <script src="js/state/state-matches.js?v=4.9"></script>
-  <script src="js/state/state-social.js?v=5.3"></script>
-  <script src="js/state.js?v=5.2"></script>
-  <script src="js/players/players-form.js?v=5.0"></script>
-  <script src="js/players/players-provision.js?v=5.0"></script>
-  <script src="js/players/players-profile.js?v=5.0"></script>
-  <script src="js/players/players-list.js?v=5.6"></script>
-  <script src="js/players.js?v=5.0"></script>
-  <script src="js/matches/matches-list.js?v=5.0"></script>
-  <script src="js/matches/matches-detail.js?v=5.0"></script>
-  <script src="js/matches/matches-form.js?v=5.1"></script>
-  <script src="js/matches/matches-guest.js?v=5.0"></script>
-  <script src="js/matches/matches-pitch-dnd.js?v=5.0"></script>
-  <script src="js/matches/matches-pitch-edit.js?v=5.0"></script>
-  <script src="js/matches/matches-pitch.js?v=5.0"></script>
-  <script src="js/matches/matches-ai-client.js?v=5.0"></script>
-  <script src="js/matches/matches-ai-review.js?v=5.0"></script>
-  <script src="js/matches/matches-ai.js?v=5.0"></script>
-  <script src="js/matches/matches-live.js?v=4.6"></script>
-  <script src="js/matches/matches-live-save.js?v=1.0"></script>
-  <script src="js/matches/matches-live-timer.js?v=4.5"></script>
-  <script src="js/matches/matches-live-events.js?v=4.5"></script>
-  <script src="js/matches/matches-live-voice.js?v=4.5"></script>
-  <script src="js/matches.js?v=4.5"></script>
-  <script src="js/finance/finance-modal.js?v=5.0"></script>
-  <script src="js/finance/finance-checklist.js?v=5.0"></script>
-  <script src="js/finance/finance-qr.js?v=5.0"></script>
-  <script src="js/finance.js?v=5.0"></script>
-  <script src="js/funds/funds-topup.js?v=5.5"></script>
-  <script src="js/funds/funds-history.js?v=5.5"></script>
-  <script src="js/funds/funds-adjust.js?v=5.5"></script>
-  <script src="js/funds/funds-core.js?v=5.6"></script>
-  <script src="js/finance-funds.js?v=5.5"></script>
-  <script src="js/awards.js?v=4.3"></script>
-  <script src="js/poster/poster-draw.js?v=5.0"></script>
-  <script src="js/poster/poster-elements.js?v=5.0"></script>
-  <script src="js/poster/poster-export.js?v=5.0"></script>
-  <script src="js/poster/poster-core.js?v=5.0"></script>
-  <script src="js/poster.js?v=5.0"></script>
-  <script src="js/moments/moments-feed.js?v=5.5"></script>
-  <script src="js/moments/moments-comments.js?v=5.5"></script>
-  <script src="js/moments/moments-lightbox.js?v=5.5"></script>
-  <script src="js/moments/moments-upload.js?v=5.5"></script>
-  <script src="js/moments/moments-modal.js?v=5.5"></script>
-  <script src="js/moments.js?v=5.5"></script>
-  <script src="js/tactics/tactics-screen.js?v=5.4"></script>
-  <script src="js/tactics/tactics-canvas.js?v=5.4"></script>
-  <script src="js/tactics/tactics-pieces.js?v=5.4"></script>
-  <script src="js/tactics/tactics-playbook.js?v=5.4"></script>
-  <script src="js/tactics/tactics-realtime.js?v=5.4"></script>
-  <script src="js/tactics.js?v=5.4"></script>
-  <script src="js/weather/weather-core.js?v=5.0"></script>
-  <script src="js/weather/weather-radar.js?v=5.0"></script>
-  <script src="js/weather/weather-ai.js?v=5.0"></script>
-  <script src="js/weather.js?v=5.0"></script>
-  <script src="js/splash.js?v=4.3"></script>
-  <script src="js/effects.js?v=4.3"></script>
-  <script src="js/app/app-auth.js?v=5.0"></script>
-  <script src="js/app/app-profile.js?v=5.0"></script>
-  <script src="js/app.js?v=5.0"></script>
+  <!-- Danh sách module nằm trong js/main.js -->
+  <script type="module" src="/js/main.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" role="img" aria-label="Robot trợ lý FC TNT">
+  <defs>
+    <linearGradient id="shell" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d5dde8"/>
+    </linearGradient>
+    <linearGradient id="visor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d2433"/>
+      <stop offset="1" stop-color="#05070c"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .wave { transform-origin: 148px 150px; animation: wave 3.6s ease-in-out infinite; }
+    .eyes { transform-origin: 100px 78px; animation: blink 5s infinite; }
+    @keyframes wave { 0%, 45%, 100% { transform: rotate(0) } 10%, 30% { transform: rotate(12deg) } 20%, 38% { transform: rotate(-8deg) } }
+    @keyframes blink { 0%, 94%, 100% { transform: scaleY(1) } 97% { transform: scaleY(.15) } }
+    @media (prefers-reduced-motion: reduce) { .wave, .eyes { animation: none } }
+  </style>
+  <g stroke="#0b101a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Tay trái buông -->
+    <path d="M58 142 C38 146 24 164 22 184 C21 197 36 202 44 192 C50 183 56 176 66 172 Z" fill="url(#shell)"/>
+    <!-- Tay phải vẫy -->
+    <g class="wave">
+      <path d="M138 150 C154 150 164 140 167 126 C170 111 190 108 193 121 C196 140 176 168 148 174 Z" fill="url(#shell)"/>
+    </g>
+    <!-- Thân -->
+    <path d="M62 138 H140 C150 156 146 186 128 204 C114 215 88 215 74 204 C56 186 52 156 62 138 Z" fill="url(#shell)"/>
+    <!-- Tai nghe -->
+    <rect x="12" y="58" width="24" height="48" rx="12" fill="#1d2433"/>
+    <rect x="164" y="58" width="24" height="48" rx="12" fill="#1d2433"/>
+    <!-- Đầu -->
+    <path d="M100 8 C150 8 176 40 176 80 C176 122 146 142 100 142 C54 142 24 122 24 80 C24 40 50 8 100 8 Z" fill="url(#shell)"/>
+    <path d="M44 72 C44 50 62 46 100 46 C138 46 156 50 156 72 C156 104 142 112 100 112 C58 112 44 104 44 72 Z" fill="url(#visor)"/>
+  </g>
+  <path d="M54 34 C64 22 80 17 94 17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <g class="eyes" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round">
+    <path d="M64 84 C68 71 82 71 86 84"/>
+    <path d="M114 84 C118 71 132 71 136 84"/>
+  </g>
+  <!-- Quả bóng trên ngực -->
+  <g stroke="#0b101a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="101" cy="176" r="20" fill="#fff"/>
+    <path d="M101 167 L110 174 L106 184 H96 L92 174 Z" fill="#10b981"/>
+    <path d="M101 167 V157 M110 174 L119 170 M106 184 L112 192 M96 184 L90 192 M92 174 L83 170" fill="none"/>
+  </g>
+</svg>

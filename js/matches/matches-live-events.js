@@ -16,7 +16,6 @@ Object.assign(window.matchesModule, {
     const tagEl = document.getElementById('live-picker-action-tag');
     const titleEl = document.getElementById('live-picker-title');
     const assistBox = document.getElementById('live-assist-prompt-box');
-    const grid = document.getElementById('live-picker-player-grid');
 
     if (assistBox) assistBox.style.display = 'none';
 
@@ -48,26 +47,28 @@ Object.assign(window.matchesModule, {
     }
     if (titleEl) titleEl.innerText = cfg.title;
 
-    const allPlayers = window.stateManager.getPlayers();
-    let eligiblePlayers = allPlayers.filter(p => (this.livePitchState.registeredPlayerIds || []).includes(p.id));
-    if (eligiblePlayers.length === 0) eligiblePlayers = allPlayers;
-
-    if (grid) {
-      grid.innerHTML = eligiblePlayers.map(p => {
-        const displayName = this.getPlayerShortName(p);
-        return `
-          <div class="live-picker-card" onclick="window.matchesModule.selectPlayerForLiveAction('${p.id}')">
-            <img class="live-picker-avatar" src="${p.avatar}" alt="${window.escapeHtml(displayName)}">
-            <div style="overflow: hidden;">
-              <div class="live-picker-name">${window.escapeHtml(displayName)}</div>
-              <div class="live-picker-sub">#${p.number} • ${p.position}</div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
+    this.renderLivePickerGrid();
     if (overlay) overlay.style.display = 'flex';
+  },
+
+  /** Danh sách chọn: người đã điểm danh, hoặc cả đội nếu chưa điểm danh ai. */
+  renderLivePickerGrid(excludedId = null) {
+    const grid = document.getElementById('live-picker-player-grid');
+    if (!grid) return;
+    const allPlayers = window.stateManager.getPlayers();
+    const present = allPlayers.filter(p => (this.livePitchState.registeredPlayerIds || []).includes(p.id));
+    grid.innerHTML = (present.length > 0 ? present : allPlayers).filter(p => p.id !== excludedId).map(p => {
+      const displayName = window.escapeHtml(this.getPlayerShortName(p));
+      return `
+        <div class="live-picker-card" onclick="window.matchesModule.selectPlayerForLiveAction('${window.escapeHtml(p.id)}')">
+          <img class="live-picker-avatar" src="${window.escapeHtml(p.avatar)}" alt="${displayName}">
+          <div style="overflow: hidden;">
+            <div class="live-picker-name">${displayName}</div>
+            <div class="live-picker-sub">#${Number(p.number) || 0} • ${window.escapeHtml(p.position)}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
   },
 
   closeLivePlayerPicker() {
@@ -97,26 +98,7 @@ Object.assign(window.matchesModule, {
         if (titleEl) titleEl.innerText = '👟 Ai là người kiến tạo đường chuyền?';
         if (assistBox) assistBox.style.display = 'block';
 
-        // Lọc bớt người ghi bàn ra khỏi danh sách kiến tạo (ưu tiên người trong danh sách có mặt)
-        const allPlayers = window.stateManager.getPlayers();
-        let eligiblePlayers = allPlayers.filter(pl => (this.livePitchState.registeredPlayerIds || []).includes(pl.id));
-        if (eligiblePlayers.length === 0) eligiblePlayers = allPlayers;
-
-        const grid = document.getElementById('live-picker-player-grid');
-        if (grid) {
-          grid.innerHTML = eligiblePlayers.filter(pl => pl.id !== playerId).map(pl => {
-            const displayName = this.getPlayerShortName(pl);
-            return `
-              <div class="live-picker-card" onclick="window.matchesModule.selectPlayerForLiveAction('${pl.id}')">
-                <img class="live-picker-avatar" src="${pl.avatar}" alt="${window.escapeHtml(displayName)}">
-                <div style="overflow: hidden;">
-                  <div class="live-picker-name">${window.escapeHtml(displayName)}</div>
-                  <div class="live-picker-sub">#${pl.number} • ${pl.position}</div>
-                </div>
-              </div>
-            `;
-          }).join('');
-        }
+        this.renderLivePickerGrid(playerId); // Người ghi bàn không tự kiến tạo cho mình
         return;
       } else {
         // Bước 2: Đã chọn người kiến tạo
@@ -272,9 +254,9 @@ Object.assign(window.matchesModule, {
         <span class="live-event-minute">${evt.minute}'</span>
         <div class="live-event-body">
           <span class="live-event-badge" style="background: ${evt.badgeColor}22; color: ${evt.badgeColor}; border: 1px solid ${evt.badgeColor}44;">
-            ${evt.typeLabel}
+            ${window.escapeHtml(evt.typeLabel)}
           </span>
-          ${evt.playerAvatar ? `<img src="${evt.playerAvatar}" style="width: 22px; height: 22px; border-radius: 50%; object-fit: cover;">` : ''}
+          ${evt.playerAvatar ? `<img src="${window.escapeHtml(evt.playerAvatar)}" style="width: 22px; height: 22px; border-radius: 50%; object-fit: cover;">` : ''}
           <span style="font-weight: 700; color: #fff;">${window.escapeHtml(evt.playerName || '')}</span>
           ${evt.assistPlayerName ? `<span style="font-size: 0.76rem; color: var(--accent-cyan);">(👟 ${window.escapeHtml(evt.assistPlayerName)})</span>` : ''}
           ${evt.note && evt.note !== `${evt.playerName} ghi bàn` ? `<span style="font-size: 0.78rem; color: #94a3b8; font-style: italic;">• ${window.escapeHtml(evt.note)}</span>` : ''}
@@ -291,6 +273,10 @@ Object.assign(window.matchesModule, {
     if (evt.type === 'GOAL' || evt.type === 'WONDERGOAL') {
       if (confirm(`Sự kiện này là bàn thắng của ${evt.playerName || 'cầu thủ'}. Bạn có muốn giảm 1 bàn của đội nhà trên bảng tỉ số không?`)) {
         this.adjustLiveScore('home', -1);
+      }
+    } else if (evt.type === 'OWN_GOAL') {
+      if (confirm(`Sự kiện này là bàn phản lưới của ${evt.playerName || 'cầu thủ'}. Bạn có muốn giảm 1 bàn của đối thủ trên bảng tỉ số không?`)) {
+        this.adjustLiveScore('away', -1);
       }
     }
 

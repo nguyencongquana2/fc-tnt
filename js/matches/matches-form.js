@@ -12,12 +12,12 @@ Object.assign(window.matchesModule, {
       return;
     }
     this.currentEditMatchId = editId;
+    this.draftMatchId = null;
     const modal = document.getElementById('match-form-modal');
     const title = document.getElementById('match-form-title');
     const form = document.getElementById('match-form');
     if (form) form.reset();
 
-    const playersContainer = document.getElementById('match-lineup-selection');
     const allPlayers = window.stateManager ? window.stateManager.getPlayers() : [];
 
     if (editId) {
@@ -42,32 +42,8 @@ Object.assign(window.matchesModule, {
         if (awayScoreInput) awayScoreInput.value = m.awayScore;
         if (noteInput) noteInput.value = m.note || '';
 
-        const activePlayerIds = (m.playerStats || []).map(ps => ps.playerId);
-        if (playersContainer) {
-          playersContainer.innerHTML = allPlayers.map(p => {
-            const isGuest = window.TNTGuestJersey ? window.TNTGuestJersey.isGuestPlayer(p) : Boolean(p.isGuest);
-            let av = p.avatar;
-            if ((!av || av.includes('unsplash')) && isGuest && window.TNTGuestJersey) {
-              av = window.TNTGuestJersey.generateJerseyDataUri(p.jerseyColor || 'white', p.number || 'K', p.invitedBy);
-            }
-            if (!av) av = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
-
-            const nick = (p.nickname && p.nickname.trim() && p.nickname.trim() !== p.name) ? ` (${p.nickname.trim()})` : '';
-            const isChecked = activePlayerIds.includes(p.id);
-            return `
-              <label class="lineup-item-label ${isChecked ? 'selected-item' : ''} ${isGuest ? 'is-guest-item' : ''}" id="lineup-label-${p.id}">
-                <input type="checkbox" name="selected_players" value="${p.id}" ${isChecked ? 'checked' : ''} onchange="document.getElementById('lineup-label-${p.id}').classList.toggle('selected-item', this.checked)">
-                <img class="lineup-item-avatar" src="${av}" alt="${p.name}">
-                <div style="overflow: hidden;">
-                  <div class="lineup-item-name" style="${isGuest ? 'color: var(--accent-gold);' : ''}">
-                    ${p.name}${nick} ${isGuest ? '<span style="font-size: 0.62rem; background: rgba(245,158,11,0.2); padding: 1px 4px; border-radius: 3px;">Khách</span>' : ''}
-                  </div>
-                  <div style="font-size: 0.68rem; color: var(--text-dim);">#${p.number} • ${p.position} ${isGuest && p.invitedBy ? `(${p.invitedBy})` : ''}</div>
-                </div>
-              </label>
-            `;
-          }).join('');
-        }
+        const activePlayerIds = new Set((m.playerStats || []).map(ps => ps.playerId));
+        this.renderLineupOptions(allPlayers, p => activePlayerIds.has(p.id));
       }
     } else {
       if (title) title.innerHTML = '⚽ Thêm Trận Đấu Mới (Sân 7 • 3-1-2)';
@@ -84,31 +60,8 @@ Object.assign(window.matchesModule, {
       if (homeScoreInput) homeScoreInput.value = '0';
       if (awayScoreInput) awayScoreInput.value = '0';
 
-      if (playersContainer) {
-        playersContainer.innerHTML = allPlayers.map(p => {
-          const isGuest = window.TNTGuestJersey ? window.TNTGuestJersey.isGuestPlayer(p) : Boolean(p.isGuest);
-          let av = p.avatar;
-          if ((!av || av.includes('unsplash')) && isGuest && window.TNTGuestJersey) {
-            av = window.TNTGuestJersey.generateJerseyDataUri(p.jerseyColor || 'white', p.number || 'K', p.invitedBy);
-          }
-          if (!av) av = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
-
-          const nick = (p.nickname && p.nickname.trim() && p.nickname.trim() !== p.name) ? ` (${p.nickname.trim()})` : '';
-          const isChecked = !isGuest; // Khách mặc định không tự động tích vào trận mới
-          return `
-            <label class="lineup-item-label ${isChecked ? 'selected-item' : ''} ${isGuest ? 'is-guest-item' : ''}" id="lineup-label-${p.id}">
-              <input type="checkbox" name="selected_players" value="${p.id}" ${isChecked ? 'checked' : ''} onchange="document.getElementById('lineup-label-${p.id}').classList.toggle('selected-item', this.checked)">
-              <img class="lineup-item-avatar" src="${av}" alt="${p.name}">
-              <div style="overflow: hidden;">
-                <div class="lineup-item-name" style="${isGuest ? 'color: var(--accent-gold);' : ''}">
-                  ${p.name}${nick} ${isGuest ? '<span style="font-size: 0.62rem; background: rgba(245,158,11,0.2); padding: 1px 4px; border-radius: 3px;">Khách</span>' : ''}
-                </div>
-                <div style="font-size: 0.68rem; color: var(--text-dim);">#${p.number} • ${p.position} ${isGuest && p.invitedBy ? `(${p.invitedBy})` : ''}</div>
-              </div>
-            </label>
-          `;
-        }).join('');
-      }
+      // Khách mặc định không tự động tích vào trận mới
+      this.renderLineupOptions(allPlayers, p => !window.TNTGuestJersey.isGuestPlayer(p));
     }
 
     const dz = document.getElementById('match-form-danger-zone');
@@ -117,6 +70,35 @@ Object.assign(window.matchesModule, {
     }
 
     if (modal) modal.classList.add('active');
+  },
+
+  renderLineupOptions(players, isSelected) {
+    const container = document.getElementById('match-lineup-selection');
+    if (container) container.innerHTML = players.map(p => this.renderLineupOption(p, isSelected(p))).join('');
+  },
+
+  renderLineupOption(p, isChecked) {
+    const esc = window.escapeHtml;
+    const isGuest = window.TNTGuestJersey.isGuestPlayer(p);
+    let avatar = p.avatar;
+    if ((!avatar || avatar.includes('unsplash')) && isGuest) {
+      avatar = window.TNTGuestJersey.generateJerseyDataUri(p.jerseyColor || 'white', p.number || 'K', p.invitedBy);
+    }
+    if (!avatar) avatar = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
+    const nickname = (p.nickname || '').trim();
+
+    return `
+      <label class="lineup-item-label ${isChecked ? 'selected-item' : ''} ${isGuest ? 'is-guest-item' : ''}" id="lineup-label-${esc(p.id)}">
+        <input type="checkbox" name="selected_players" value="${esc(p.id)}" ${isChecked ? 'checked' : ''} onchange="this.closest('.lineup-item-label').classList.toggle('selected-item', this.checked)">
+        <img class="lineup-item-avatar" src="${esc(avatar)}" alt="${esc(p.name)}">
+        <div style="overflow: hidden;">
+          <div class="lineup-item-name" style="${isGuest ? 'color: var(--accent-gold);' : ''}">
+            ${esc(p.name)}${nickname && nickname !== p.name ? ` (${esc(nickname)})` : ''} ${isGuest ? '<span style="font-size: 0.62rem; background: rgba(245,158,11,0.2); padding: 1px 4px; border-radius: 3px;">Khách</span>' : ''}
+          </div>
+          <div style="font-size: 0.68rem; color: var(--text-dim);">#${esc(p.number)} • ${esc(p.position)} ${isGuest && p.invitedBy ? `(${esc(p.invitedBy)})` : ''}</div>
+        </div>
+      </label>
+    `;
   },
 
   selectAllLineup(checkAll = true) {
@@ -159,111 +141,60 @@ Object.assign(window.matchesModule, {
       return;
     }
 
-    if (this.currentEditMatchId) {
-      const currentMatch = window.stateManager ? window.stateManager.getMatchById(this.currentEditMatchId) : null;
-      const existingStats = (currentMatch && currentMatch.playerStats) ? currentMatch.playerStats : [];
+    const newStat = (playerId, index) => ({
+      playerId, isStarter: index < 7, rating: 7.0, goals: 0, assists: 0, yellowCards: 0, redCards: 0, note: ''
+    });
+    const editId = this.currentEditMatchId;
+    const existingStats = (editId && window.stateManager.getMatchById(editId)?.playerStats) || [];
+    const matchData = {
+      date: document.getElementById('match-date')?.value,
+      time: document.getElementById('match-time')?.value,
+      opponent,
+      venue: document.getElementById('match-venue')?.value.trim() || 'Sân bóng cỏ nhân tạo',
+      type: document.getElementById('match-type')?.value,
+      formation: '3-1-2',
+      homeScore,
+      awayScore,
+      result,
+      note: document.getElementById('match-note')?.value.trim(),
+      playerStats: selectedPlayerIds.map((id, index) => existingStats.find(ps => ps.playerId === id) || newStat(id, index))
+    };
 
-      const updatedPlayerStats = selectedPlayerIds.map((pId, idx) => {
-        const found = existingStats.find(ps => ps.playerId === pId);
-        return found || {
-          playerId: pId,
-          isStarter: idx < 7,
-          rating: 7.0,
-          goals: 0,
-          assists: 0,
-          yellowCards: 0,
-          redCards: 0,
-          note: ''
-        };
-      });
+    const submitButton = e.currentTarget?.querySelector('button[type="submit"]');
+    const originalButtonText = submitButton?.textContent || '';
+    this.isSavingMatch = true;
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = '⏳ Đang lưu lên máy chủ...';
+    }
 
-      const updatedData = {
-        date: document.getElementById('match-date')?.value,
-        time: document.getElementById('match-time')?.value,
-        opponent,
-        venue: document.getElementById('match-venue')?.value.trim(),
-        type: document.getElementById('match-type')?.value,
-        formation: '3-1-2',
-        homeScore,
-        awayScore,
-        result,
-        note: document.getElementById('match-note')?.value.trim(),
-        playerStats: updatedPlayerStats
-      };
-
-      if (window.stateManager) window.stateManager.updateMatch(this.currentEditMatchId, updatedData);
-      window.showToast('Đã cập nhật thông tin trận đấu!');
-    } else {
-      const playerStats = selectedPlayerIds.map((pId, idx) => ({
-        playerId: pId,
-        isStarter: idx < 7,
-        rating: 7.0,
-        goals: 0,
-        assists: 0,
-        yellowCards: 0,
-        redCards: 0,
-        note: ''
-      }));
-
-      const newMatchData = {
-        date: document.getElementById('match-date')?.value,
-        time: document.getElementById('match-time')?.value,
-        opponent,
-        venue: document.getElementById('match-venue')?.value.trim() || 'Sân bóng cỏ nhân tạo',
-        type: document.getElementById('match-type')?.value,
-        formation: '3-1-2',
-        homeScore,
-        awayScore,
-        result,
-        note: document.getElementById('match-note')?.value.trim(),
-        playerStats
-      };
-
-      const submitButton = e.currentTarget?.querySelector('button[type="submit"]');
-      const originalButtonText = submitButton?.textContent || '';
-      this.isSavingMatch = true;
+    try {
+      if (editId) {
+        await window.stateManager.updateMatch(editId, matchData);
+        window.showToast('Đã cập nhật thông tin trận đấu!');
+      } else {
+        // Giữ nguyên mã trận giữa các lần bấm lại để không tạo trùng khi mất phản hồi mạng.
+        this.draftMatchId = this.draftMatchId || `m_${Date.now()}`;
+        await window.stateManager.addMatch({ ...matchData, id: this.draftMatchId });
+        window.TNT.pager.reset('matches');
+        window.showToast('✅ Đã lưu trận đấu! Giờ bạn có thể chấm điểm chi tiết.');
+      }
+      const openId = editId ? this.currentMatchId : this.draftMatchId;
+      this.draftMatchId = null;
+      this.closeCreateMatchModal();
+      if (openId) this.openMatchDetailModal(openId);
+    } catch (err) {
+      const reason = err.requireAuth
+        ? 'Phiên Quản trị đã hết hạn. Hãy đăng nhập lại rồi bấm Lưu'
+        : `Chưa thể lưu trận đấu: ${err.message}`;
+      window.showToast(`${reason}. Dữ liệu trên form vẫn được giữ.`, 'error');
+    } finally {
+      this.isSavingMatch = false;
       if (submitButton) {
-        submitButton.disabled = true;
-        submitButton.textContent = '⏳ Đang lưu lên máy chủ...';
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
       }
-
-      try {
-        const created = window.stateManager
-          ? await window.stateManager.addMatch(newMatchData)
-          : null;
-        if (!created?.id) {
-          throw new Error('Không nhận được xác nhận lưu từ máy chủ.');
-        }
-
-        window.showToast('✅ Đã lưu trận đấu vào MongoDB! Giờ bạn có thể chấm điểm chi tiết.');
-        this.closeCreateMatchModal();
-        this.renderMatches();
-        this.openMatchDetailModal(created.id);
-      } catch (err) {
-        if (err?.requireAuth && window.stateManager?.logoutAdmin) {
-          window.stateManager.logoutAdmin();
-        }
-        const message = err?.requireAuth
-          ? 'Phiên Quản trị đã hết hạn. Hãy đăng nhập lại rồi bấm Lưu; dữ liệu trên form vẫn được giữ.'
-          : `Chưa thể lưu trận đấu: ${err?.message || 'Lỗi kết nối máy chủ'}. Dữ liệu trên form vẫn được giữ.`;
-        window.showToast(`❌ ${message}`, 'error');
-      } finally {
-        this.isSavingMatch = false;
-        if (submitButton) {
-          submitButton.disabled = false;
-          submitButton.textContent = originalButtonText;
-        }
-      }
-      return;
     }
-
-    this.closeCreateMatchModal();
-    this.renderMatches();
-    if (this.currentMatchId) {
-      this.openMatchDetailModal(this.currentMatchId);
-    }
-    if (window.awardsModule) window.awardsModule.renderAwards();
-    if (window.appModule) window.appModule.renderDashboard();
   },
 
   // =========================================================================
@@ -454,30 +385,24 @@ Object.assign(window.matchesModule, {
     }
   },
 
-  executeDeleteMatch(id) {
-    const m = window.stateManager ? window.stateManager.getMatchById(id) : null;
-    const opponent = m ? m.opponent : 'trận đấu';
-
-    if (window.stateManager) window.stateManager.deleteMatch(id);
-    window.showToast(`🗑️ Đã xóa vĩnh viễn trận gặp "${opponent}"!`, 'info');
-
-    this.closeCreateMatchModal();
-    this.closeMatchDetailModal();
-    this.renderMatches();
-    if (window.awardsModule) window.awardsModule.renderAwards();
-    if (window.playersModule) window.playersModule.renderPlayers();
-    if (window.appModule) window.appModule.renderDashboard();
+  async executeDeleteMatch(id) {
+    const opponent = window.stateManager.getMatchById(id)?.opponent || 'trận đấu';
+    const deleted = await window.TNT.ui.attempt(
+      () => window.stateManager.deleteMatch(id), `🗑️ Đã xóa vĩnh viễn trận gặp "${opponent}"!`, 'info'
+    );
+    if (deleted) this.closeDeletedMatchViews();
   },
 
-  executeClearAllMatches() {
-    if (window.stateManager) window.stateManager.clearAllMatches();
-    window.showToast('🗑️ Đã xóa toàn bộ trận đấu trong mùa giải!', 'info');
+  async executeClearAllMatches() {
+    const deleted = await window.TNT.ui.attempt(
+      () => window.stateManager.clearAllMatches(), '🗑️ Đã xóa toàn bộ trận đấu trong mùa giải!', 'info'
+    );
+    if (deleted) this.closeDeletedMatchViews();
+  },
+
+  closeDeletedMatchViews() {
     this.closeCreateMatchModal();
     this.closeMatchDetailModal();
-    this.renderMatches();
-    if (window.awardsModule) window.awardsModule.renderAwards();
-    if (window.playersModule) window.playersModule.renderPlayers();
-    if (window.appModule) window.appModule.renderDashboard();
   },
 
   // Backward compatibility alias

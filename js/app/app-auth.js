@@ -451,7 +451,7 @@
           badge.style.color = '';
           badge.style.fontWeight = '';
           const name = window.escapeHtml(currentPlayer.nickname || currentPlayer.name);
-          badge.innerHTML = '<img src="' + (currentPlayer.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80') + '" style="width: 20px; height: 20px; border-radius: 50%; object-fit: cover; border: 1px solid #10b981;"> <span>' + name + '</span>';
+          badge.innerHTML = '<img src="' + window.escapeHtml(currentPlayer.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80') + '" style="width: 20px; height: 20px; border-radius: 50%; object-fit: cover; border: 1px solid #10b981;"> <span>' + name + '</span>';
           badge.onclick = () => this.openMyProfileModal();
           badge.title = 'Bấm để xem & chỉnh sửa hồ sơ của bạn';
         } else {

@@ -4,12 +4,12 @@
  */
 
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) {
-    module.exports = factory();
-  } else {
-    root.OFFICIAL_TACTICS = factory();
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api; // Node.js
+  if (root) { // Trình duyệt
+    root.OFFICIAL_TACTICS = api;
   }
-})(typeof self !== 'undefined' ? self : this, function () {
+})(typeof window !== 'undefined' ? window : null, function () {
   return [
     {
       id: 'preset_corner_1',

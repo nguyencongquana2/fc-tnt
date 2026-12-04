@@ -12,10 +12,6 @@ Object.assign(window.matchesModule, {
       return null;
     }
 
-    if (this.livePitchState.isTimerRunning && typeof this.toggleLiveTimer === 'function') {
-      this.toggleLiveTimer();
-    }
-
     const allPlayers = window.stateManager.getPlayers();
     const matchDateTime = new Date();
     const opponent = (this.livePitchState.opponent || 'FC Đối Thủ').trim();
@@ -23,42 +19,41 @@ Object.assign(window.matchesModule, {
     const awayScore = Number(this.livePitchState.awayScore) || 0;
     const result = homeScore > awayScore ? 'WIN' : homeScore < awayScore ? 'LOSS' : 'DRAW';
 
-    let attendingPlayerIds = this.livePitchState.registeredPlayerIds;
-    if (!Array.isArray(attendingPlayerIds) || attendingPlayerIds.length === 0) {
-      const activeFromEvents = new Set();
-      (this.livePitchState.events || []).forEach(event => {
-        if (event.playerId) activeFromEvents.add(event.playerId);
-        if (event.assistPlayerId) activeFromEvents.add(event.assistPlayerId);
-      });
-      attendingPlayerIds = activeFromEvents.size > 0
-        ? Array.from(activeFromEvents)
-        : allPlayers.slice(0, Math.min(allPlayers.length, 7)).map(player => player.id);
+    const events = this.livePitchState.events || [];
+    const eventStats = window.TNTMatchRating.countEventStats(events);
+    const scored = Object.values(eventStats).reduce((sum, stats) => sum + stats.goals, 0);
+    const ownGoals = events.filter(event => event.type === 'OWN_GOAL').length;
+    if ((scored > homeScore || ownGoals > awayScore) && !confirm(
+      `Tỉ số ${homeScore} - ${awayScore} thấp hơn số bàn đã ghi trong diễn biến `
+      + `(${scored} bàn của đội nhà, ${ownGoals} bàn phản lưới).\n\nBạn vẫn muốn lưu với tỉ số này?`)) {
+      return null;
     }
 
-    const attendingPlayers = allPlayers.filter(player => attendingPlayerIds.includes(player.id));
+    if (this.livePitchState.isTimerRunning) this.toggleLiveTimer();
+
+    // Người có mặt theo thứ tự điểm danh; ai có sự kiện mà bị bỏ khỏi điểm danh vẫn được tính
+    const attendingPlayerIds = new Set(this.livePitchState.registeredPlayerIds);
+    events.forEach(event => {
+      if (event.playerId) attendingPlayerIds.add(event.playerId);
+      if (event.assistPlayerId) attendingPlayerIds.add(event.assistPlayerId);
+    });
+    if (attendingPlayerIds.size === 0) allPlayers.slice(0, 7).forEach(player => attendingPlayerIds.add(player.id));
+
+    const attendingPlayers = [...attendingPlayerIds]
+      .map(id => allPlayers.find(player => player.id === id))
+      .filter(Boolean);
     const playerStatsMap = {};
     attendingPlayers.forEach((player, index) => {
       playerStatsMap[player.id] = {
         playerId: player.id,
         isStarter: index < 7,
         rating: 7.0,
-        goals: 0,
-        assists: 0,
+        goals: eventStats[player.id]?.goals || 0,
+        assists: eventStats[player.id]?.assists || 0,
         yellowCards: 0,
         redCards: 0,
-        note: ''
+        note: events.find(event => event.playerId === player.id && event.note)?.note || ''
       };
-    });
-
-    (this.livePitchState.events || []).forEach(event => {
-      if (event.playerId && playerStatsMap[event.playerId]) {
-        if (event.type === 'GOAL' || event.type === 'WONDERGOAL') playerStatsMap[event.playerId].goals += 1;
-        if (event.type === 'ASSIST') playerStatsMap[event.playerId].assists += 1;
-        if (event.note && !playerStatsMap[event.playerId].note) playerStatsMap[event.playerId].note = event.note;
-      }
-      if (event.assistPlayerId && playerStatsMap[event.assistPlayerId]) {
-        playerStatsMap[event.assistPlayerId].assists += 1;
-      }
     });
 
     const localDate = [
@@ -80,7 +75,7 @@ Object.assign(window.matchesModule, {
       homeScore,
       awayScore,
       result,
-      note: `Ghi nhận trực tiếp ngoài sân (${attendingPlayers.length} cầu thủ có mặt • ${(this.livePitchState.events || []).length} sự kiện)`,
+      note: `Ghi nhận trực tiếp ngoài sân (${attendingPlayers.length} cầu thủ có mặt • ${events.length} sự kiện)`,
       playerStats: Object.values(playerStatsMap)
     };
 
@@ -100,12 +95,11 @@ Object.assign(window.matchesModule, {
 
     try {
       const savedMatch = await window.stateManager.addMatch(matchPayload);
-      if (!savedMatch?.id) throw new Error('Máy chủ không trả về xác nhận trận đã lưu.');
 
+      this.keepLiveEventLog(savedMatch.id, events);
+      window.TNT.pager.reset('matches'); // Trận mới nằm ở trang đầu
       this.clearLiveDraft();
-      this.renderMatches();
-      if (window.awardsModule) window.awardsModule.renderAwards();
-      if (window.appModule) window.appModule.renderDashboard();
+      this.renderMatches(); // Gỡ thẻ "đang diễn ra"
 
       if (showSuccessToast) {
         window.showToast('🎉 MongoDB đã xác nhận lưu trận đấu thành công!');
@@ -114,7 +108,6 @@ Object.assign(window.matchesModule, {
       }
       return savedMatch;
     } catch (error) {
-      if (error?.requireAuth && window.stateManager?.logoutAdmin) window.stateManager.logoutAdmin();
       const message = error?.requireAuth
         ? 'Phiên Quản trị trên điện thoại đã hết hạn. Hãy đăng nhập lại; toàn bộ tỉ số và sự kiện Live vẫn được giữ trên máy.'
         : `Chưa lưu được lên MongoDB (${error?.message || 'mất kết nối'}). Bản nháp Live vẫn được giữ, hãy bấm Lưu lại khi có mạng.`;

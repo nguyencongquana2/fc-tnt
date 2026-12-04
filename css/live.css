@@ -962,9 +962,26 @@
 }
 
 .live-footer-actions .btn {
-  flex: 1;
-  min-width: 105px;
+  flex: 1 1 auto; /* Rộng theo chữ, không chia đều, để nhãn dài không bị cắt */
+  padding-inline: 0.75rem;
+  white-space: nowrap;
   justify-content: center;
+}
+
+/* Nút hủy chỉ rộng vừa chữ và tách màu để không bấm nhầm */
+.live-footer-actions .live-discard-btn {
+  flex-grow: 0;
+}
+
+.live-discard-btn {
+  color: #fda4af;
+  border-color: rgba(244, 63, 94, 0.4);
+}
+
+.live-card-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 /* ========================================================================= */
@@ -1214,6 +1231,56 @@
   justify-content: center;
 }
 
+/* Thẻ "trận đang diễn ra" ở đầu tab Trận Đấu */
+.live-active-match-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  cursor: pointer;
+}
 
+.live-card-pulse-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #f87171;
+}
 
+.live-indicator-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ef4444;
+}
 
+.live-card-teams {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 700;
+}
+
+.live-card-score {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--accent-emerald);
+}
+
+.live-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}

@@ -5,16 +5,13 @@
  */
 
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) {
-    // Node.js CommonJS
-    module.exports = factory();
-  } else {
-    // Browser Global
-    const exp = factory();
-    root.DEFAULT_TACTICS_PIECES = exp;
-    root.getDefaultTacticsPieces = exp.getDefaultTacticsPieces;
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api; // Node.js
+  if (root) { // Trình duyệt
+    root.DEFAULT_TACTICS_PIECES = api;
+    root.getDefaultTacticsPieces = api.getDefaultTacticsPieces;
   }
-})(typeof self !== 'undefined' ? self : this, function () {
+})(typeof window !== 'undefined' ? window : null, function () {
   'use strict';
 
   const DEFAULT_HOME_PIECES = [

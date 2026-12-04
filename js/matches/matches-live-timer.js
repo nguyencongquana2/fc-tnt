@@ -4,6 +4,8 @@
  */
 window.matchesModule = window.matchesModule || {};
 
+const MAX_TIMER_SECONDS = 2 * 60 * 60; // Bằng giới hạn phía máy chủ
+
 Object.assign(window.matchesModule, {
   // =========================================================================
   // ROSTER ATTENDANCE (ĐIỂM DANH CẦU THỦ CÓ MẶT THI ĐẤU)
@@ -72,10 +74,10 @@ Object.assign(window.matchesModule, {
       const displayName = (p.nickname && p.nickname.trim()) ? p.nickname.trim() : p.name;
       return `
         <div class="live-roster-card ${isSelected ? 'active' : ''}" onclick="window.matchesModule.togglePlayerInRoster('${p.id}')">
-          <img class="live-roster-avatar" src="${p.avatar}" alt="${window.escapeHtml(displayName)}">
+          <img class="live-roster-avatar" src="${window.escapeHtml(p.avatar)}" alt="${window.escapeHtml(displayName)}">
           <div class="live-roster-card-info">
             <div class="live-roster-card-name">${window.escapeHtml(displayName)}</div>
-            <div class="live-roster-card-sub">#${p.number} • ${p.position}</div>
+            <div class="live-roster-card-sub">#${Number(p.number) || 0} • ${window.escapeHtml(p.position)}</div>
           </div>
           <div class="live-roster-check-icon">✓</div>
         </div>
@@ -178,42 +180,72 @@ Object.assign(window.matchesModule, {
   // MATCH TIMER (ĐỒNG HỒ BẤM GIỜ LIỀN MẠCH SÂN PHỦI)
   // =========================================================================
   toggleLiveTimer() {
+    const live = this.livePitchState;
+    if (live.isTimerRunning) this.pauseLiveTimer();
+    else this.runLiveTimer(Date.now() - live.timerSeconds * 1000);
+    this.saveLiveDraft();
+  },
+
+  /** Đếm theo giờ thật chứ không cộng từng giây: màn hình khóa hay tải lại trang thì đồng hồ vẫn đúng. */
+  runLiveTimer(startedAt) {
+    const live = this.livePitchState;
+    const tick = () => {
+      live.timerSeconds = Math.max(0, Math.floor((Date.now() - live.timerStartedAt) / 1000));
+      this.updateTimerDisplay();
+    };
+    clearInterval(live.timerInterval);
+    live.timerStartedAt = startedAt;
+    live.isTimerRunning = true;
+    live.timerInterval = setInterval(tick, 1000);
+    tick();
+    this.renderLiveTimerControls();
+  },
+
+  pauseLiveTimer() {
+    const live = this.livePitchState;
+    if (live.timerStartedAt) live.timerSeconds = Math.max(0, Math.floor((Date.now() - live.timerStartedAt) / 1000));
+    clearInterval(live.timerInterval);
+    live.timerInterval = null;
+    live.timerStartedAt = null;
+    live.isTimerRunning = false;
+    this.renderLiveTimerControls();
+  },
+
+  /** Số giây của một bản nháp tại thời điểm này. Để quên đồng hồ chạy quá 2 giờ thì lấy mốc đã lưu cuối cùng. */
+  getDraftSeconds(draft) {
+    const saved = Number(draft.timerSeconds) || 0;
+    if (!draft.timerRunning || !draft.timerStartedAt) return saved;
+    const elapsed = Math.floor((Date.now() - draft.timerStartedAt) / 1000);
+    return elapsed >= 0 && elapsed <= MAX_TIMER_SECONDS ? elapsed : saved;
+  },
+
+  restoreLiveTimer(draft) {
+    const live = this.livePitchState;
+    live.timerStartedAt = null;
+    live.timerSeconds = this.getDraftSeconds(draft);
+    const isFresh = draft.timerStartedAt && Date.now() - draft.timerStartedAt <= MAX_TIMER_SECONDS * 1000;
+    if (draft.timerRunning && isFresh) this.runLiveTimer(draft.timerStartedAt);
+    else this.pauseLiveTimer();
+  },
+
+  renderLiveTimerControls() {
+    const live = this.livePitchState;
     const btn = document.getElementById('live-timer-toggle-btn');
     const periodBadge = document.getElementById('live-timer-period');
+    const [label, badge, color, background] = live.isTimerRunning
+      ? ['⏸️ Tạm Dừng', '🟢 ĐANG THI ĐẤU', 'var(--accent-emerald)', 'rgba(16, 185, 129, 0.15)']
+      : live.timerSeconds > 0
+        ? ['▶️ Tiếp Tục', '⏸️ TẠM DỪNG', '#fbbf24', 'rgba(245, 158, 11, 0.15)']
+        : ['▶️ Bắt Đầu', '⏱️ CHƯA BẮT ĐẦU', 'var(--accent-gold)', 'rgba(245, 158, 11, 0.15)'];
 
-    if (this.livePitchState.isTimerRunning) {
-      // Pause
-      clearInterval(this.livePitchState.timerInterval);
-      this.livePitchState.timerInterval = null;
-      this.livePitchState.isTimerRunning = false;
-      if (btn) {
-        btn.innerHTML = '▶️ Tiếp Tục';
-        btn.style.background = 'rgba(16, 185, 129, 0.2)';
-      }
-      if (periodBadge) {
-        periodBadge.innerText = '⏸️ TẠM DỪNG';
-        periodBadge.style.color = '#fbbf24';
-        periodBadge.style.background = 'rgba(245, 158, 11, 0.15)';
-      }
-    } else {
-      // Start
-      this.livePitchState.isTimerRunning = true;
-      if (btn) {
-        btn.innerHTML = '⏸️ Tạm Dừng';
-        btn.style.background = 'rgba(239, 68, 68, 0.25)';
-      }
-      if (periodBadge) {
-        periodBadge.innerText = '🟢 ĐANG THI ĐẤU';
-        periodBadge.style.color = 'var(--accent-emerald)';
-        periodBadge.style.background = 'rgba(16, 185, 129, 0.15)';
-      }
-      this.livePitchState.timerInterval = setInterval(() => {
-        this.livePitchState.timerSeconds++;
-        this.updateTimerDisplay();
-        if (this.livePitchState.timerSeconds % 10 === 0) {
-          this.saveLiveDraft();
-        }
-      }, 1000);
+    if (btn) {
+      btn.innerText = label;
+      btn.style.background = live.isTimerRunning ? 'rgba(239, 68, 68, 0.25)' : 'rgba(16, 185, 129, 0.2)';
+    }
+    if (periodBadge) {
+      periodBadge.innerText = badge;
+      periodBadge.style.color = color;
+      periodBadge.style.background = background;
     }
   },
 
@@ -240,21 +272,9 @@ Object.assign(window.matchesModule, {
 
   resetLiveTimer() {
     if (confirm('Bạn có chắc muốn đặt lại đồng hồ bấm giờ về 00:00?')) {
-      if (this.livePitchState.isTimerRunning) {
-        this.toggleLiveTimer();
-      }
+      this.pauseLiveTimer();
       this.livePitchState.timerSeconds = 0;
-      const periodBadge = document.getElementById('live-timer-period');
-      const btn = document.getElementById('live-timer-toggle-btn');
-      if (periodBadge) {
-        periodBadge.innerText = '⏱️ CHƯA BẮT ĐẦU';
-        periodBadge.style.color = 'var(--accent-gold)';
-        periodBadge.style.background = 'rgba(245, 158, 11, 0.15)';
-      }
-      if (btn) {
-        btn.innerHTML = '▶️ Bắt Đầu';
-        btn.style.background = 'rgba(16, 185, 129, 0.2)';
-      }
+      this.renderLiveTimerControls();
       this.updateTimerDisplay();
       this.saveLiveDraft();
     }

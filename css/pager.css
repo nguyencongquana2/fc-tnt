@@ -1,0 +1,70 @@
+/* Thanh phân trang dùng chung (js/pager.js) */
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.pager[hidden] {
+  display: none;
+}
+
+.pager-anchor {
+  scroll-margin-top: 90px; /* Chừa chỗ cho thanh menu dính trên cùng */
+}
+
+.pager-pages {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pager-btn {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-main);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pager-btn:hover:not(:disabled):not(.active) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.pager-btn:focus-visible {
+  outline: 2px solid var(--accent-emerald);
+  outline-offset: 2px;
+}
+
+.pager-btn.active {
+  border-color: var(--accent-emerald);
+  background: rgba(16, 185, 129, 0.18);
+  color: var(--accent-emerald);
+  cursor: default;
+}
+
+.pager-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pager-dots,
+.pager-info {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.history-table-container + .pager,
+#profile-match-history + .pager,
+.playbook-list + .pager {
+  margin-top: 0.75rem;
+}

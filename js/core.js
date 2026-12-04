@@ -179,6 +179,25 @@
           toast.style.transition = 'all 0.3s ease';
           setTimeout(() => toast.remove(), 300);
         }, 3200);
+      },
+
+      /**
+       * Chạy một thao tác ghi: chỉ báo thành công khi máy chủ đã xác nhận, hiện lý do nếu thất bại
+       * @param {Function} action - Hàm async, ném lỗi khi thất bại
+       * @param {string} successMessage
+       * @param {string} type - Kiểu toast khi thành công
+       * @returns {Promise<boolean>} true nếu thành công
+       */
+      async attempt(action, successMessage = '', type = 'success') {
+        try {
+          await action();
+        } catch (err) {
+          console.warn('[TNT.ui] Thao tác thất bại:', err);
+          TNT.ui.showToast(err.message || 'Có lỗi xảy ra, vui lòng thử lại!', 'error');
+          return false;
+        }
+        if (successMessage) TNT.ui.showToast(successMessage, type);
+        return true;
       }
     }
   };
