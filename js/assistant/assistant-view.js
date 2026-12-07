@@ -93,7 +93,7 @@
       return `
         <div class="assistant-row">
           ${avatar}
-          <div class="assistant-bubble">Xin chào${name}! 👋<br>Tôi là trợ lý của FC TNT.<br>Tôi có thể giúp bạn:</div>
+          <div class="assistant-bubble">Xin chào${name}! <svg class="icon" aria-hidden="true"><use href="#i-hand-stop"/></svg><br>Tôi là trợ lý của FC TNT.<br>Tôi có thể giúp bạn:</div>
         </div>
         <div class="assistant-topics">
           ${this.topics().map(topic => `

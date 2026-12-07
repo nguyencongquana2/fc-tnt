@@ -51,11 +51,11 @@
                 ${window.escapeHtml(teamInfo?.name || 'FC TNT')} <span style="color: var(--accent-emerald);">${m.homeScore}</span> - <span style="color: #f87171;">${m.awayScore}</span> ${window.escapeHtml(m.opponent)}
               </span>
               <span style="font-size: 0.8rem; color: var(--text-dim); margin-left: 0.5rem;">
-                📅 ${window.escapeHtml(m.date)} • Sơ đồ 3-1-2 • ${startersCount} đá chính • ${subsCount} dự bị
+                <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${window.escapeHtml(m.date)} • Sơ đồ 3-1-2 • ${startersCount} đá chính • ${subsCount} dự bị
               </span>
             </div>
             <div style="font-size: 0.78rem; background: rgba(255,255,255,0.08); padding: 0.2rem 0.6rem; border-radius: 999px; color: var(--accent-gold);">
-              ${m.result === 'WIN' ? '🏆 Thắng' : m.result === 'LOSS' ? '💔 Thua' : '🤝 Hòa'}
+              ${m.result === 'WIN' ? '<svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg> Thắng' : m.result === 'LOSS' ? '<svg class="icon" aria-hidden="true"><use href="#i-heart-broken"/></svg> Thua' : '<svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> Hòa'}
             </div>
           </div>
         `;
@@ -253,7 +253,7 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
       const summaryEl = document.getElementById('ai-result-summary');
       const sourceEl = document.getElementById('ai-source-label');
 
-      if (headlineEl) headlineEl.innerText = data.matchHeadline || '⚽ Tổng Quan Màn Trình Diễn';
+      if (headlineEl) headlineEl.innerText = data.matchHeadline || 'Tổng Quan Màn Trình Diễn';
       if (summaryEl) summaryEl.innerText = data.matchSummary || '';
       if (sourceEl) sourceEl.innerText = `Engine: ${data.source || 'FC TNT AI Intelligence'}`;
 
@@ -266,7 +266,7 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
           if (motmPlayer && motmRating) {
             motmBox.innerHTML = `
               <div class="ai-motm-card">
-                <div class="ai-motm-crown">👑 CẦU THỦ XUẤT SẮC NHẤT TRẬN (MOTM)</div>
+                <div class="ai-motm-crown"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> CẦU THỦ XUẤT SẮC NHẤT TRẬN (MOTM)</div>
                 <div style="display: flex; align-items: center; gap: 0.75rem; margin-top: 0.35rem;">
                   <img src="${escapeHtml(motmPlayer.avatar)}" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--accent-gold); object-fit: cover;">
                   <div>
@@ -274,7 +274,7 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
                     <div style="font-size: 0.78rem; color: var(--accent-gold);">${motmPlayer.position} • "${escapeHtml(motmRating.note)}"</div>
                   </div>
                   <div style="margin-left: auto; font-family: var(--font-display); font-size: 1.6rem; font-weight: 900; color: var(--accent-gold);">
-                    ${Number(motmRating.rating).toFixed(1)} ⭐
+                    ${Number(motmRating.rating).toFixed(1)} <svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg>
                   </div>
                 </div>
               </div>
@@ -311,10 +311,10 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
               </div>
 
               <div style="display: flex; align-items: center; gap: 0.5rem;">
-                ${r.goals > 0 ? `<span class="ai-stat-badge stat-badge-goal">⚽ ${r.goals}</span>` : ''}
-                ${r.assists > 0 ? `<span class="ai-stat-badge stat-badge-assist">👟 ${r.assists}</span>` : ''}
-                ${r.yellowCards > 0 ? `<span class="ai-stat-badge stat-badge-card" style="background: rgba(245,158,11,0.2); color: #fbbf24;">🟨 ${r.yellowCards}</span>` : ''}
-                ${r.redCards > 0 ? `<span class="ai-stat-badge stat-badge-card" style="background: rgba(239,68,68,0.2); color: #ef4444;">🟥 ${r.redCards}</span>` : ''}
+                ${r.goals > 0 ? `<span class="ai-stat-badge stat-badge-goal"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> ${r.goals}</span>` : ''}
+                ${r.assists > 0 ? `<span class="ai-stat-badge stat-badge-assist"><svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> ${r.assists}</span>` : ''}
+                ${r.yellowCards > 0 ? `<span class="ai-stat-badge stat-badge-card" style="background: rgba(245,158,11,0.2); color: #fbbf24;"><svg class="icon icon-fill tone-yellow" aria-hidden="true"><use href="#i-rectangle-vertical-f"/></svg> ${r.yellowCards}</span>` : ''}
+                ${r.redCards > 0 ? `<span class="ai-stat-badge stat-badge-card" style="background: rgba(239,68,68,0.2); color: #ef4444;"><svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-rectangle-vertical-f"/></svg> ${r.redCards}</span>` : ''}
                 
                 <span class="sofa-rating-box ${ratingClass}" style="min-width: 38px; text-align: center; font-size: 0.88rem; font-weight: 900; padding: 0.2rem 0.45rem;">
                   ${Number(r.rating).toFixed(1)}
@@ -322,7 +322,7 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
               </div>
 
               <div class="ai-note-text" title="${escapeHtml(r.note)}">
-                💬 ${escapeHtml(r.note)}
+                <svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> ${escapeHtml(r.note)}
               </div>
             </div>
           `;

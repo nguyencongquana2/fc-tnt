@@ -259,13 +259,13 @@
 
       if (statusText) {
         if (progress < 30) {
-          statusText.textContent = '⏳ Đang kết nối phòng thay đồ FC TNT...';
+          statusText.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-hourglass"/></svg> Đang kết nối phòng thay đồ FC TNT...';
         } else if (progress < 65) {
-          statusText.textContent = '📋 Đang đồng bộ bảng vinh danh & chiến thuật...';
+          statusText.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg> Đang đồng bộ bảng vinh danh &amp; chiến thuật...';
         } else if (progress < 90) {
-          statusText.textContent = '👟 Cầu thủ đang xỏ giày và khởi động...';
+          statusText.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> Cầu thủ đang xỏ giày và khởi động...';
         } else {
-          statusText.textContent = '🔥 Đội hình sẵn sàng ra sân!';
+          statusText.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg> Đội hình sẵn sàng ra sân!';
         }
       }
 

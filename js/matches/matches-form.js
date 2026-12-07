@@ -21,7 +21,7 @@ Object.assign(window.matchesModule, {
     const allPlayers = window.stateManager ? window.stateManager.getPlayers() : [];
 
     if (editId) {
-      if (title) title.innerHTML = '✏️ Sửa Thông Tin Trận Đấu (Sân 7 • 3-1-2)';
+      if (title) title.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> Sửa Thông Tin Trận Đấu (Sân 7 • 3-1-2)';
       const m = window.stateManager ? window.stateManager.getMatchById(editId) : null;
       if (m) {
         const dateInput = document.getElementById('match-date');
@@ -46,7 +46,7 @@ Object.assign(window.matchesModule, {
         this.renderLineupOptions(allPlayers, p => activePlayerIds.has(p.id));
       }
     } else {
-      if (title) title.innerHTML = '⚽ Thêm Trận Đấu Mới (Sân 7 • 3-1-2)';
+      if (title) title.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> Thêm Trận Đấu Mới (Sân 7 • 3-1-2)';
       const today = new Date().toISOString().split('T')[0];
       const dateInput = document.getElementById('match-date');
       const timeInput = document.getElementById('match-time');
@@ -165,7 +165,7 @@ Object.assign(window.matchesModule, {
     this.isSavingMatch = true;
     if (submitButton) {
       submitButton.disabled = true;
-      submitButton.textContent = '⏳ Đang lưu lên máy chủ...';
+      submitButton.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-hourglass"/></svg> Đang lưu lên máy chủ...';
     }
 
     try {
@@ -280,13 +280,13 @@ Object.assign(window.matchesModule, {
         infoEl.style.display = 'block';
         infoEl.innerHTML = `
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
-            <span style="font-weight: 800; font-size: 0.95rem; color: #fff;">⚽ vs ${window.escapeHtml(match.opponent)}</span>
+            <span style="font-weight: 800; font-size: 0.95rem; color: #fff;"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> vs ${window.escapeHtml(match.opponent)}</span>
             <span style="font-size: 0.85rem; font-weight: 800; color: var(--accent-emerald); background: rgba(0,0,0,0.3); padding: 0.15rem 0.5rem; border-radius: 4px;">
               ${match.homeScore} - ${match.awayScore}
             </span>
           </div>
           <div style="font-size: 0.78rem; color: var(--text-dim);">
-            📅 Ngày: ${match.date} • 📍 ${window.escapeHtml(match.venue || 'Sân bóng')} • Sân 7 (3-1-2)
+            <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Ngày: ${match.date} • <svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> ${window.escapeHtml(match.venue || 'Sân bóng')} • Sân 7 (3-1-2)
           </div>
         `;
         if (isDanger) {
@@ -333,7 +333,7 @@ Object.assign(window.matchesModule, {
 
     if (!pin) {
       if (errorEl) {
-        errorEl.textContent = '❌ Vui lòng nhập mã PIN!';
+        errorEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-x"/></svg> Vui lòng nhập mã PIN!';
         errorEl.style.display = 'inline';
       }
       return;
@@ -362,7 +362,7 @@ Object.assign(window.matchesModule, {
         }
       } else {
         if (errorEl) {
-          errorEl.textContent = '❌ ' + (res?.error || 'Mã PIN không đúng!');
+          errorEl.textContent = '' + (res?.error || 'Mã PIN không đúng!');
           errorEl.style.display = 'inline';
         }
         if (input) {
@@ -374,7 +374,7 @@ Object.assign(window.matchesModule, {
       }
     } catch (err) {
       if (errorEl) {
-        errorEl.textContent = '❌ Lỗi kết nối xác thực!';
+        errorEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-x"/></svg> Lỗi kết nối xác thực!';
         errorEl.style.display = 'inline';
       }
     } finally {

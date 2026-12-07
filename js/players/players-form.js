@@ -65,7 +65,7 @@
       if (form) form.reset();
 
       if (id) {
-        if (title) title.innerHTML = '✏️ Chỉnh Sửa Cầu Thủ';
+        if (title) title.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> Chỉnh Sửa Cầu Thủ';
         const player = window.stateManager ? window.stateManager.getPlayerById(id) : null;
         this.formOriginal = player;
         if (player) {
@@ -94,7 +94,7 @@
           if (avPreview) avPreview.src = player.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
         }
       } else {
-        if (title) title.innerHTML = '➕ Thêm Cầu Thủ Mới';
+        if (title) title.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Thêm Cầu Thủ Mới';
         const randomAvatars = [
           'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
           'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',

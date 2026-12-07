@@ -207,28 +207,28 @@
       const bankObj = VIET_BANKS.find(b => b.code === fin.payerBankCode);
       const bankDisplayName = bankObj ? bankObj.name : (fin.payerBankCode || 'Vietcombank');
 
-      let roleBadgeHTML = `<span class="auth-role-badge viewer" style="font-size: 0.75rem; padding: 0.25rem 0.6rem;">👁️ Chế độ Thành Viên</span>`;
+      let roleBadgeHTML = `<span class="auth-role-badge viewer" style="font-size: 0.75rem; padding: 0.25rem 0.6rem;"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg> Chế độ Thành Viên</span>`;
       if (isAdmin && isTreasurer) {
-        roleBadgeHTML = `<span class="auth-role-badge admin" style="font-size: 0.75rem; padding: 0.25rem 0.6rem; background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(16, 185, 129, 0.25)); border-color: rgba(245, 158, 11, 0.5);">👑 Quản Trị & 💰 Thủ Quỹ</span>`;
+        roleBadgeHTML = `<span class="auth-role-badge admin" style="font-size: 0.75rem; padding: 0.25rem 0.6rem; background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(16, 185, 129, 0.25)); border-color: rgba(245, 158, 11, 0.5);"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> Quản Trị & <svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Thủ Quỹ</span>`;
       } else if (isAdmin) {
-        roleBadgeHTML = `<span class="auth-role-badge admin" style="font-size: 0.75rem; padding: 0.25rem 0.6rem;">👑 Quyền Quản Trị</span>`;
+        roleBadgeHTML = `<span class="auth-role-badge admin" style="font-size: 0.75rem; padding: 0.25rem 0.6rem;"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> Quyền Quản Trị</span>`;
       } else if (isTreasurer) {
-        roleBadgeHTML = `<span class="auth-role-badge admin" style="font-size: 0.75rem; padding: 0.25rem 0.6rem; background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.5); color: #10b981;">💰 Quyền Thủ Quỹ</span>`;
+        roleBadgeHTML = `<span class="auth-role-badge admin" style="font-size: 0.75rem; padding: 0.25rem 0.6rem; background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.5); color: #10b981;"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Quyền Thủ Quỹ</span>`;
       }
 
       modalBody.innerHTML = `
         <!-- Match Info Header -->
         <div style="background: rgba(30, 41, 59, 0.7); border: 1px solid var(--border-color); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
           <div>
-            <div style="font-size: 0.8rem; text-transform: uppercase; color: var(--accent-gold); font-weight: 700; letter-spacing: 0.5px;">⚽ TRẬN ĐẤU</div>
+            <div style="font-size: 0.8rem; text-transform: uppercase; color: var(--accent-gold); font-weight: 700; letter-spacing: 0.5px;"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> TRẬN ĐẤU</div>
             <h3 style="margin: 0.2rem 0; color: #fff; font-size: 1.2rem;">FC TNT vs ${window.escapeHtml(match.opponent)}</h3>
-            <div style="color: var(--text-dim); font-size: 0.85rem;">🗓️ ${window.escapeHtml(match.date)} (${window.escapeHtml(match.time || '19:30')}) - 🏟️ ${window.escapeHtml(match.venue || 'Sân bóng')}</div>
+            <div style="color: var(--text-dim); font-size: 0.85rem;"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${window.escapeHtml(match.date)} (${window.escapeHtml(match.time || '19:30')}) - <svg class="icon" aria-hidden="true"><use href="#i-building-stadium"/></svg> ${window.escapeHtml(match.venue || 'Sân bóng')}</div>
           </div>
 
           <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
             ${roleBadgeHTML}
             <button class="btn btn-gold btn-sm" onclick="window.financeModule.copyMessengerReport()" id="btn-copy-messenger" style="font-weight: 700; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);">
-              📋 1 Chạm Copy Báo Cáo Messenger
+              <svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg> 1 Chạm Copy Báo Cáo Messenger
             </button>
           </div>
         </div>
@@ -239,7 +239,7 @@
             <div class="fin-card">
               
               ${canManageFinance ? `
-                <h4 class="fin-section-title">💰 1. Thiết Lập Chi Phí Trận</h4>
+                <h4 class="fin-section-title"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> 1. Thiết Lập Chi Phí Trận</h4>
                 
                 <div class="fin-input-grid">
                   <div class="form-group">
@@ -259,7 +259,7 @@
                 </div>
 
                 <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--border-color);">
-                  <h4 class="fin-section-title" style="margin-bottom: 0.75rem;">💳 2. Người Nhận Tiền (Đã Ứng Tiền Sân)</h4>
+                  <h4 class="fin-section-title" style="margin-bottom: 0.75rem;"><svg class="icon" aria-hidden="true"><use href="#i-credit-card"/></svg> 2. Người Nhận Tiền (Đã Ứng Tiền Sân)</h4>
                   
                   <div class="form-group" style="margin-bottom: 0.75rem;">
                     <label>Chọn cầu thủ đã thanh toán:</label>
@@ -293,7 +293,7 @@
                 </div>
               ` : `
                 <!-- Chế độ Thành viên: Thông tin rút gọn chỉ đọc -->
-                <h4 class="fin-section-title">💳 Thông Tin Thanh Toán Tiền Sân</h4>
+                <h4 class="fin-section-title"><svg class="icon" aria-hidden="true"><use href="#i-credit-card"/></svg> Thông Tin Thanh Toán Tiền Sân</h4>
                 
                 <div style="background: rgba(30, 41, 59, 0.6); border: 1px solid var(--border-color); border-radius: 10px; padding: 0.9rem 1rem; margin-bottom: 1rem;">
                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
@@ -321,7 +321,7 @@
               <!-- Khung Mã VietQR -->
               <div style="margin-top: 1.25rem; background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-color); border-radius: 12px; padding: 1rem; text-align: center;">
                 <div style="font-size: 0.85rem; font-weight: 700; color: var(--accent-gold); margin-bottom: 0.5rem; text-transform: uppercase;">
-                  📲 Quét Mã VietQR Chuyển Tiền Tự Điền Số Tiền
+                  <svg class="icon" aria-hidden="true"><use href="#i-qrcode"/></svg> Quét Mã VietQR Chuyển Tiền Tự Điền Số Tiền
                 </div>
 
                 <!-- Lựa chọn người quét QR -->
@@ -343,10 +343,10 @@
                   <div style="font-size: 0.78rem; color: var(--text-dim); margin-bottom: 2px;">Cú pháp chuyển khoản tự động:</div>
                   <div style="display: flex; align-items: center; justify-content: center; gap: 0.4rem;">
                     <code id="fin-qr-memo-content" style="color: var(--accent-cyan); font-weight: 800; font-size: 0.95rem; font-family: monospace; letter-spacing: 0.5px;">TNT</code>
-                    <button type="button" class="btn btn-secondary btn-xs" onclick="window.financeModule.copyMemoText()" title="Sao chép cú pháp" style="font-size: 0.72rem; padding: 1px 6px;">📋 Copy</button>
+                    <button type="button" class="btn btn-secondary btn-xs" onclick="window.financeModule.copyMemoText()" title="Sao chép cú pháp" style="font-size: 0.72rem; padding: 1px 6px;"><svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg> Copy</button>
                   </div>
                   <div id="fin-qr-memo-desc" style="font-size: 0.72rem; color: var(--accent-emerald); margin-top: 3px;">
-                    ✨ Hệ thống tự động gạch nợ sau 2 giây qua Casso Webhook!
+                    <svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg> Hệ thống tự động gạch nợ sau 2 giây qua Casso Webhook!
                   </div>
                 </div>
 
@@ -358,7 +358,7 @@
                 <!-- Nút hỗ trợ Casso -->
                 <div style="margin-top: 0.75rem; display: flex; gap: 0.4rem; justify-content: center;">
                   <button type="button" class="btn btn-secondary btn-sm" onclick="window.financeModule.showCassoGuide()" style="font-size: 0.75rem; padding: 3px 8px;">
-                    ⚡ Kết Nối Casso (0đ)
+                    <svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg> Kết Nối Casso (0đ)
                   </button>
                 </div>
               </div>
@@ -389,18 +389,18 @@
 
               <!-- Header danh sách chia tiền -->
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
-                <h4 class="fin-section-title" style="margin: 0;">👥 3. Danh Sách Đóng Tiền (<span id="fin-display-count">${fin.payments.length}</span>)</h4>
+                <h4 class="fin-section-title" style="margin: 0;"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> 3. Danh Sách Đóng Tiền (<span id="fin-display-count">${fin.payments.length}</span>)</h4>
                 
                 ${canManageFinance ? `
                   <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
                     <button type="button" class="btn btn-gold btn-sm" onclick="window.financeModule.deductFromMemberFunds()" id="btn-deduct-fund" title="Trừ tiền sân vào ví số dư quỹ của các cầu thủ CHƯA NỘP (Quyền Thủ Quỹ)" style="font-weight: 700; box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);">
-                      ⚡ Trừ Ví Số Dư Quỹ <span style="font-size: 0.7rem; opacity: 0.85; padding: 1px 4px; border-radius: 3px; background: rgba(0,0,0,0.25); margin-left: 3px;">👑 Thủ Quỹ</span>
+                      <svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg> Trừ Ví Số Dư Quỹ <span style="font-size: 0.7rem; opacity: 0.85; padding: 1px 4px; border-radius: 3px; background: rgba(0,0,0,0.25); margin-left: 3px;"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> Thủ Quỹ</span>
                     </button>
                     <button type="button" class="btn btn-secondary btn-sm" onclick="window.financeModule.setAllPayments(true)" title="Tất cả đã chuyển">
-                      ✅ Tất Cả Đã Nộp
+                      <svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg> Tất Cả Đã Nộp
                     </button>
                     <button type="button" class="btn btn-secondary btn-sm" onclick="window.financeModule.setAllPayments(false)" title="Reset tất cả">
-                      🔄 Reset
+                      <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg> Reset
                     </button>
                   </div>
                 ` : ''}
@@ -410,7 +410,7 @@
                 <!-- Accordion chọn danh sách cầu thủ tham gia -->
                 <details style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; padding: 0.6rem 0.8rem; margin-bottom: 1rem; font-size: 0.85rem;">
                   <summary style="cursor: pointer; font-weight: 600; color: var(--accent-cyan);">
-                    ⚙️ Tùy chỉnh danh sách người chia (Bấm để thêm/bớt cầu thủ)
+                    <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg> Tùy chỉnh danh sách người chia (Bấm để thêm/bớt cầu thủ)
                   </summary>
                   <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.4rem; margin-top: 0.75rem; max-height: 140px; overflow-y: auto; padding-right: 4px;">
                     ${allPlayers.map(p => {
@@ -421,7 +421,7 @@
                       return `
                       <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; background: rgba(0,0,0,0.2); padding: 4px 6px; border-radius: 4px;" title="${isGuest ? 'Cầu thủ Khách / Viện binh' : 'Thành viên chính thức'}">
                         <input type="checkbox" class="fin-participant-checkbox" value="${p.id}" ${activeParticipantIds.has(p.id) ? 'checked' : ''} onchange="window.financeModule.recalculateAndRefresh()">
-                        <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${isGuest ? '🤝 ' : ''}${window.escapeHtml(p.name)}</span>
+                        <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${isGuest ? '<svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> ' : ''}${window.escapeHtml(p.name)}</span>
                       </label>
                     `;
                     }).join('')}
@@ -454,16 +454,16 @@
         <div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid var(--border-color); flex-wrap: wrap; gap: 0.75rem;">
           <div style="color: var(--text-dim); font-size: 0.85rem;">
             ${canManageFinance ? `
-              💡 <em>Mẹo: Bạn có quyền quản lý tài chính. Chạm vào nút 🔴 Chưa nộp để chuyển sang 🟢 Đã nộp.</em>
+              <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> <em>Mẹo: Bạn có quyền quản lý tài chính. Chạm vào nút <svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-point-f"/></svg> Chưa nộp để chuyển sang <svg class="icon icon-fill tone-green" aria-hidden="true"><use href="#i-point-f"/></svg> Đã nộp.</em>
             ` : `
-              💡 <em>Thành viên quét mã VietQR ở trên để nộp tiền. Ban cán sự sau khi nhận được tiền sẽ xác nhận vào hệ thống.</em>
+              <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> <em>Thành viên quét mã VietQR ở trên để nộp tiền. Ban cán sự sau khi nhận được tiền sẽ xác nhận vào hệ thống.</em>
             `}
           </div>
 
           <div style="display: flex; gap: 0.75rem;">
             <button type="button" class="btn btn-secondary" onclick="window.financeModule.closeFinanceModal()">Đóng</button>
             ${canManageFinance ? `
-              <button type="button" class="btn btn-primary" onclick="window.financeModule.saveCurrentFinance(true)">💾 Lưu Cấu Hình</button>
+              <button type="button" class="btn btn-primary" onclick="window.financeModule.saveCurrentFinance(true)"><svg class="icon" aria-hidden="true"><use href="#i-device-floppy"/></svg> Lưu Cấu Hình</button>
             ` : ''}
           </div>
         </div>

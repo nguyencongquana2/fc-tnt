@@ -86,14 +86,14 @@
           const saveBtn = document.getElementById('my-profile-save-btn');
           if (saveBtn) {
             saveBtn.disabled = true;
-            saveBtn.innerText = '⏳ Đang lưu...';
+            saveBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-hourglass"/></svg> Đang lưu...';
           }
 
           const res = await window.stateManager.updatePlayerProfile(updates);
 
           if (saveBtn) {
             saveBtn.disabled = false;
-            saveBtn.innerText = '💾 Lưu Hồ Sơ';
+            saveBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-device-floppy"/></svg> Lưu Hồ Sơ';
           }
 
           if (res.success) {
@@ -208,13 +208,13 @@
       if (fundStatusEl) {
         if (curFundBal < 0) {
           fundStatusEl.className = 'fund-status-badge badge-red';
-          fundStatusEl.innerText = '🔴 Đang nợ quỹ';
+          fundStatusEl.innerHTML = '<svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-point-f"/></svg> Đang nợ quỹ';
         } else if (curFundBal <= 50000) {
           fundStatusEl.className = 'fund-status-badge badge-yellow';
-          fundStatusEl.innerText = '🟡 Sắp hết (< 50k)';
+          fundStatusEl.innerHTML = '<svg class="icon icon-fill tone-yellow" aria-hidden="true"><use href="#i-point-f"/></svg> Sắp hết (&lt; 50k)';
         } else {
           fundStatusEl.className = 'fund-status-badge badge-green';
-          fundStatusEl.innerText = '🟢 Dồi dào';
+          fundStatusEl.innerHTML = '<svg class="icon icon-fill tone-green" aria-hidden="true"><use href="#i-point-f"/></svg> Dồi dào';
         }
       }
 

@@ -83,7 +83,6 @@
   background: var(--accent-emerald);
   border-color: var(--accent-emerald);
   color: #000;
-  box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
 }
 
 .color-picker-group {
@@ -111,7 +110,6 @@
 .color-dot.active {
   border-color: #fff;
   transform: scale(1.25);
-  box-shadow: 0 0 8px currentColor;
 }
 
 /* Mặt sân bóng 7 người (Interactive 7-a-side Pitch Canvas) */
@@ -303,7 +301,7 @@
 .tactic-piece.dragging {
   cursor: grabbing;
   transform: translate(-50%, -50%) scale(1.18);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7), 0 0 15px currentColor;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7); 
   z-index: 50;
 }
 
@@ -730,7 +728,6 @@ body.no-scroll {
   background: rgba(239, 68, 68, 0.9) !important;
   border-color: rgba(255, 255, 255, 0.4) !important;
   color: #fff !important;
-  box-shadow: 0 0 16px rgba(239, 68, 68, 0.5) !important;
 }
 
 .is-fullscreen .tactics-pitch-fs-toggle-btn:hover {
@@ -927,7 +924,7 @@ body.no-scroll {
   background: rgba(30, 41, 59, 0.95);
   border-color: rgba(16, 185, 129, 0.7);
   transform: scale(1.08);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6), 0 0 12px rgba(16, 185, 129, 0.4);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6); 
 }
 
 .is-fullscreen .tactics-side-btn:active {
@@ -937,7 +934,7 @@ body.no-scroll {
 /* Nút xóa nét cảnh báo vàng cam */
 .is-fullscreen .tactics-side-btn.tactics-side-clear:hover {
   border-color: rgba(245, 158, 11, 0.8);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6), 0 0 12px rgba(245, 158, 11, 0.4);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6); 
 }
 
 /* Nút thoát toàn màn hình (Cột phải - Nền đỏ nổi bật, giải phóng 100% sân) */
@@ -953,7 +950,7 @@ body.no-scroll {
   background: #dc2626 !important;
   border-color: #fff !important;
   transform: scale(1.08);
-  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.6), 0 0 14px rgba(239, 68, 68, 0.5) !important;
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.6) !important; 
 }
 
 /* Trạng thái mờ/disabled khi chưa có nét vẽ hoặc không có nét làm lại */
@@ -1055,7 +1052,7 @@ body.no-scroll {
     border-radius: var(--radius-lg, 16px);
     padding: 1.5rem 1.25rem;
     margin-bottom: 1.25rem;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 25px rgba(16, 185, 129, 0.15);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6); 
     position: relative;
     overflow: hidden;
   }
@@ -1066,7 +1063,6 @@ body.no-scroll {
     border-radius: 50%;
     background: radial-gradient(circle, #059669 0%, #064e3b 100%);
     border: 2px solid #34d399;
-    box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1228,7 +1224,7 @@ body.no-scroll {
   border-radius: 24px;
   padding: 3px 5px 3px 12px;
   z-index: 70;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 16px rgba(16, 185, 129, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7); 
   animation: noteEditorPop 0.16s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   user-select: none;
   pointer-events: auto;

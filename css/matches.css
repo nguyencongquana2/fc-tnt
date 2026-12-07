@@ -60,7 +60,6 @@
 .lineup-item-label.selected-item {
   background: rgba(16, 185, 129, 0.12);
   border-color: rgba(16, 185, 129, 0.5);
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.1);
 }
 
 /* Active Live Match Banner */
@@ -320,7 +319,7 @@
 .sofascore-player-node.drag-over {
   background: rgba(16, 185, 129, 0.35);
   border: 2px dashed #10b981;
-  box-shadow: 0 0 20px var(--accent-emerald-glow);
+  box-shadow: 0 0 0 3px var(--accent-emerald-glow); 
   transform: scale(1.22);
   z-index: 50;
 }
@@ -563,6 +562,7 @@
 }
 
 .sub-player-card {
+  position: relative; /* neo huy hiệu khách và nhận xét ở góc thẻ */
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -899,7 +899,6 @@
   border-radius: 50%;
   background: var(--accent-emerald);
   cursor: pointer;
-  box-shadow: 0 0 10px var(--accent-emerald-glow);
   border: 2px solid #fff;
 }
 
@@ -913,7 +912,6 @@
 
 .award-category-card {
   background: var(--bg-card);
-  backdrop-filter: blur(14px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
   padding: 1.5rem;
@@ -933,7 +931,7 @@
 .award-category-card.card-mvp {
   background: linear-gradient(180deg, rgba(245, 158, 11, 0.1) 0%, rgba(15, 23, 42, 0.75) 30%, var(--bg-card) 100%);
   border: 1px solid rgba(245, 158, 11, 0.35);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(245, 158, 11, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4); 
 }
 .award-category-card.card-mvp:hover {
   border-color: rgba(245, 158, 11, 0.6);
@@ -944,7 +942,7 @@
 .award-category-card.card-scorer {
   background: linear-gradient(180deg, rgba(239, 68, 68, 0.12) 0%, rgba(15, 23, 42, 0.75) 30%, var(--bg-card) 100%);
   border: 1px solid rgba(239, 68, 68, 0.35);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(239, 68, 68, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4); 
 }
 .award-category-card.card-scorer:hover {
   border-color: rgba(239, 68, 68, 0.6);
@@ -955,7 +953,7 @@
 .award-category-card.card-assist {
   background: linear-gradient(180deg, rgba(6, 182, 212, 0.12) 0%, rgba(15, 23, 42, 0.75) 30%, var(--bg-card) 100%);
   border: 1px solid rgba(6, 182, 212, 0.35);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(6, 182, 212, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4); 
 }
 .award-category-card.card-assist:hover {
   border-color: rgba(6, 182, 212, 0.6);
@@ -996,19 +994,16 @@
   background: rgba(245, 158, 11, 0.18);
   color: #fbbf24;
   border: 1px solid rgba(245, 158, 11, 0.45);
-  box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
 }
 .award-tag-pill.pill-scorer {
   background: rgba(239, 68, 68, 0.18);
   color: #fca5a5;
   border: 1px solid rgba(239, 68, 68, 0.45);
-  box-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
 }
 .award-tag-pill.pill-assist {
   background: rgba(6, 182, 212, 0.18);
   color: #67e8f9;
   border: 1px solid rgba(6, 182, 212, 0.45);
-  box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
 }
 
 .award-badge-title {
@@ -1029,17 +1024,14 @@
 
 .award-icon-box.mvp {
   background: linear-gradient(135deg, #f59e0b, #b45309);
-  box-shadow: var(--shadow-gold);
 }
 
 .award-icon-box.scorer {
   background: linear-gradient(135deg, #ef4444, #ea580c);
-  box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
 }
 
 .award-icon-box.assist {
   background: linear-gradient(135deg, #06b6d4, #0d9488);
-  box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
 }
 
 .award-card-header h3 {
@@ -1105,27 +1097,22 @@
 
 .podium-step.rank-1 .podium-avatar-wrap {
   background: linear-gradient(135deg, #fbbf24, #d97706);
-  box-shadow: 0 0 25px rgba(251, 191, 36, 0.6);
 }
 
 /* Thematic Podium Avatar Wraps for Rank 1 */
 .category-scorer .podium-step.rank-1 .podium-avatar-wrap {
   background: linear-gradient(135deg, #ef4444, #f97316);
-  box-shadow: 0 0 25px rgba(239, 68, 68, 0.7);
 }
 .category-assist .podium-step.rank-1 .podium-avatar-wrap {
   background: linear-gradient(135deg, #06b6d4, #10b981);
-  box-shadow: 0 0 25px rgba(6, 182, 212, 0.7);
 }
 
 .podium-step.rank-2 .podium-avatar-wrap {
   background: linear-gradient(135deg, #e2e8f0, #94a3b8);
-  box-shadow: 0 0 15px rgba(226, 232, 240, 0.4);
 }
 
 .podium-step.rank-3 .podium-avatar-wrap {
   background: linear-gradient(135deg, #f97316, #b45309);
-  box-shadow: 0 0 15px rgba(249, 115, 22, 0.4);
 }
 
 .podium-crown {
@@ -1261,7 +1248,6 @@
   border: 1px solid rgba(245, 158, 11, 0.55);
   border-bottom: none;
   color: #fef08a;
-  box-shadow: 0 0 15px rgba(245, 158, 11, 0.25);
 }
 
 .category-scorer .rank-1 .podium-base {
@@ -1269,7 +1255,6 @@
   border: 1px solid rgba(239, 68, 68, 0.65);
   border-bottom: none;
   color: #fee2e2;
-  box-shadow: 0 0 15px rgba(239, 68, 68, 0.35);
 }
 
 .category-assist .rank-1 .podium-base {
@@ -1277,7 +1262,6 @@
   border: 1px solid rgba(6, 182, 212, 0.65);
   border-bottom: none;
   color: #cffafe;
-  box-shadow: 0 0 15px rgba(6, 182, 212, 0.35);
 }
 
 .rank-2 .podium-base {
@@ -1487,18 +1471,17 @@
 .player-footer-btn-promote:hover {
   background: linear-gradient(135deg, rgba(245, 158, 11, 0.35), rgba(16, 185, 129, 0.35)) !important;
   color: #fff !important;
-  box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
 }
 
 /* Official Squad Member Avatar on Pitch (Vibrant & Prestigious Dual-Ring) */
 .sofascore-player-node:not(.is-guest) .sofascore-avatar-box {
   border: 2.5px solid #10b981;
-  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9), 0 0 14px rgba(16, 185, 129, 0.7), 0 4px 12px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.85); 
 }
 
 .sofascore-player-node:not(.is-guest):hover .sofascore-avatar-box {
   border-color: #34d399;
-  box-shadow: 0 0 0 2px #ffffff, 0 0 20px rgba(16, 185, 129, 0.95), 0 4px 16px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 0 0 2px #ffffff, 0 4px 16px rgba(0, 0, 0, 0.9); 
 }
 
 .sofa-official-star-icon {
@@ -1515,7 +1498,7 @@
   align-items: center;
   justify-content: center;
   z-index: 6;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7), 0 0 8px rgba(16, 185, 129, 0.6);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7); 
 }
 
 /* Sofascore Pitch Guest Indicator (Clean & Secondary) */
@@ -1557,12 +1540,11 @@
 .sub-player-card.is-official:hover {
   background: linear-gradient(145deg, rgba(16, 185, 129, 0.18), rgba(15, 23, 42, 0.95));
   border-color: #10b981;
-  box-shadow: 0 0 14px rgba(16, 185, 129, 0.35), 0 4px 12px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6); 
 }
 
 .sub-player-card.is-official .sub-avatar {
   border: 2px solid #10b981;
-  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
 }
 
 .sub-player-card.is-guest {
@@ -1603,7 +1585,6 @@
 
 .player-fifa-card:not(.is-guest) .player-avatar-large {
   border: 2.5px solid var(--accent-emerald);
-  box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
 }
 
 .player-official-badge {
@@ -1643,7 +1624,7 @@
 .player-fifa-card:hover {
   transform: translateY(-5px);
   border-color: rgba(16, 185, 129, 0.4);
-  box-shadow: var(--shadow-glow);
+  box-shadow: var(--shadow-md);
 }
 
 .player-card-bg-number {
@@ -1688,7 +1669,6 @@
   white-space: nowrap;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   transition: all var(--transition-fast, 0.2s ease);
-  backdrop-filter: blur(8px);
   user-select: none;
   cursor: default;
 }
@@ -1844,7 +1824,7 @@
   margin-top: 0.2rem;
   color: #fbbf24;
   letter-spacing: 2px;
-  text-shadow: 0 0 20px rgba(251, 191, 36, 0.35), 0 3px 6px rgba(0, 0, 0, 0.8);
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.8);
 }
 
 .player-name-section {
@@ -1925,9 +1905,7 @@
 .match-card {
   position: relative;
   background: var(--bg-card);
-  backdrop-filter: blur(12px);
   border: 1px solid var(--border-subtle);
-  border-left: 5px solid var(--border-subtle);
   border-radius: var(--radius-xl);
   padding: 1.5rem;
   transition: all var(--transition-fast);
@@ -1940,40 +1918,34 @@
   box-shadow: var(--shadow-md);
 }
 
-/* Match Accent Left Border & Subtle Background Gradient by Result */
+/* Viền và nền nhạt theo kết quả trận (nhãn THẮNG/HÒA/THUA đã nói rõ kết quả) */
 .match-card.match-win {
   border-color: rgba(16, 185, 129, 0.25);
-  border-left: 5px solid #10b981;
   background: linear-gradient(90deg, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.02) 28%, var(--bg-card) 65%);
 }
 
 .match-card.match-win:hover {
   border-color: rgba(16, 185, 129, 0.5);
-  border-left-color: #34d399;
   box-shadow: 0 8px 24px -4px rgba(16, 185, 129, 0.2), var(--shadow-md);
 }
 
 .match-card.match-loss {
   border-color: rgba(244, 63, 94, 0.22);
-  border-left: 5px solid #f43f5e;
   background: linear-gradient(90deg, rgba(244, 63, 94, 0.08) 0%, rgba(244, 63, 94, 0.02) 28%, var(--bg-card) 65%);
 }
 
 .match-card.match-loss:hover {
   border-color: rgba(244, 63, 94, 0.45);
-  border-left-color: #fb7185;
   box-shadow: 0 8px 24px -4px rgba(244, 63, 94, 0.16), var(--shadow-md);
 }
 
 .match-card.match-draw {
   border-color: rgba(245, 158, 11, 0.22);
-  border-left: 5px solid #f59e0b;
   background: linear-gradient(90deg, rgba(245, 158, 11, 0.08) 0%, rgba(245, 158, 11, 0.02) 28%, var(--bg-card) 65%);
 }
 
 .match-card.match-draw:hover {
   border-color: rgba(245, 158, 11, 0.45);
-  border-left-color: #fbbf24;
   box-shadow: 0 8px 24px -4px rgba(245, 158, 11, 0.16), var(--shadow-md);
 }
 
@@ -2289,26 +2261,24 @@
    AI MATCH RATING & PERFORMANCE EVALUATION STYLES
    ========================================================================== */
 .btn-ai-sparkle {
-  background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #8b5cf6 100%);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(6, 182, 212, 0.14);
+  color: #67e8f9;
+  border: 1px solid rgba(6, 182, 212, 0.45);
   font-weight: 800;
-  box-shadow: 0 0 15px rgba(6, 182, 212, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.4);
   transition: all var(--transition-fast);
   position: relative;
   overflow: hidden;
 }
 
 .btn-ai-sparkle:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 0 22px rgba(139, 92, 246, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-  color: #fff;
+  background: rgba(6, 182, 212, 0.24);
+  color: #a5f3fc;
 }
 
 .ai-modal-glass {
   background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(8, 14, 28, 0.98)) !important;
   border: 1px solid rgba(6, 182, 212, 0.3) !important;
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.8), 0 0 35px rgba(6, 182, 212, 0.15) !important;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.8) !important; 
 }
 
 .ai-modal-header {
@@ -2384,7 +2354,7 @@
 
 .ai-textarea:focus {
   border-color: var(--accent-cyan) !important;
-  box-shadow: 0 0 15px rgba(6, 182, 212, 0.3) !important;
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.3) !important; 
   background: rgba(0, 0, 0, 0.6) !important;
 }
 
@@ -2397,21 +2367,20 @@
 }
 
 .btn-ai-action {
-  background: linear-gradient(135deg, #059669 0%, #06b6d4 50%, #3b82f6 100%) !important;
-  color: #fff !important;
+  background: var(--accent-emerald) !important;
+  color: #051910 !important;
   font-weight: 900 !important;
   font-size: 0.95rem !important;
   padding: 0.8rem 2rem !important;
   border-radius: var(--radius-full) !important;
-  box-shadow: 0 0 25px rgba(6, 182, 212, 0.45) !important;
   letter-spacing: 0.5px !important;
-  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  border: 1px solid var(--accent-emerald) !important;
   transition: all var(--transition-fast) !important;
 }
 
 .btn-ai-action:hover {
-  transform: translateY(-2px) scale(1.03) !important;
-  box-shadow: 0 0 35px rgba(6, 182, 212, 0.7) !important;
+  filter: brightness(1.08);
+  transform: translateY(-1px) !important;
 }
 
 /* Pulsing Orb Loading */
@@ -2431,15 +2400,12 @@
 @keyframes aiPulseGlow {
   0% {
     transform: scale(0.95);
-    box-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
   }
   50% {
     transform: scale(1.1);
-    box-shadow: 0 0 30px rgba(139, 92, 246, 0.8), 0 0 15px rgba(6, 182, 212, 0.6);
   }
   100% {
     transform: scale(0.95);
-    box-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
   }
 }
 
@@ -2554,13 +2520,11 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-xl);
   padding: 1.25rem;
-  backdrop-filter: blur(12px);
   transition: all 0.4s ease;
 }
 
 .match-player-reviews-wrapper.review-pulse-highlight {
   border-color: var(--accent-gold);
-  box-shadow: 0 0 25px rgba(245, 158, 11, 0.4), inset 0 0 15px rgba(245, 158, 11, 0.15);
   transform: translateY(-2px);
 }
 
@@ -2659,7 +2623,6 @@
 
 .is-motm-card .review-avatar {
   border-color: var(--accent-gold);
-  box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
 }
 
 .review-player-name {
@@ -2696,8 +2659,8 @@
 
 .review-quote-box {
   background: rgba(0, 0, 0, 0.35);
-  border-left: 3px solid var(--accent-gold);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: var(--radius-sm);
   padding: 0.55rem 0.75rem;
   font-size: 0.8rem;
   line-height: 1.45;
@@ -2867,17 +2830,12 @@
 
 .sofascore-player-node .sofa-motm-star {
   display: inline-block;
-  animation: motmStarSpin 6s linear infinite, motmStarGlow 1.5s ease-in-out infinite alternate;
+  animation: motmStarSpin 6s linear infinite;
 }
 
 @keyframes motmStarSpin {
   0% { transform: scale(1) rotate(0deg); }
   50% { transform: scale(1.2) rotate(180deg); }
   100% { transform: scale(1) rotate(360deg); }
-}
-
-@keyframes motmStarGlow {
-  0% { filter: drop-shadow(0 0 4px #fbbf24); }
-  100% { filter: drop-shadow(0 0 12px #f59e0b) drop-shadow(0 0 20px #ef4444); }
 }
 

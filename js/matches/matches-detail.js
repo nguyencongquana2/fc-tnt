@@ -21,7 +21,7 @@ Object.assign(window.matchesModule, {
 
     if (headerTitle) {
       headerTitle.innerHTML = `
-        <span>⚽ vs ${escapedOpponent} (${m.homeScore} - ${m.awayScore})</span>
+        <span><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> vs ${escapedOpponent} (${m.homeScore} - ${m.awayScore})</span>
       `;
     }
 
@@ -34,28 +34,28 @@ Object.assign(window.matchesModule, {
               ${window.escapeHtml(teamInfo?.name || 'Đội nhà')} <span class="score-win-highlight">${m.homeScore}</span> : <span class="score-loss-highlight">${m.awayScore}</span> ${escapedOpponent}
             </div>
             <div class="match-detail-header-sub">
-              <span>📅 ${window.escapeHtml(m.date)}</span>
-              <span>📍 ${escapedVenue}</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${window.escapeHtml(m.date)}</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> ${escapedVenue}</span>
               <span class="formation-tag">Sân 7 • 3-1-2</span>
-              ${escapedNote ? `<span class="note-tag" title="${escapedNote}">💬 ${escapedNote}</span>` : ''}
+              ${escapedNote ? `<span class="note-tag" title="${escapedNote}"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> ${escapedNote}</span>` : ''}
             </div>
           </div>
           <div class="match-detail-header-actions">
             <button class="btn btn-secondary btn-sm" onclick="window.financeModule.openFinanceModal('${m.id}')" title="Quản lý tiền sân, chia tiền & tạo mã VietQR" style="color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.1); padding: 0.25rem 0.55rem; font-size: 0.78rem;">
-              💰 Tiền Sân
+              <svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Tiền Sân
             </button>
             <button class="btn btn-ai-sparkle btn-sm" onclick="window.matchesModule.openAiRatingModal('${m.id}')" title="Tự động chấm điểm & viết nhận xét bằng AI" style="padding: 0.25rem 0.55rem; font-size: 0.78rem;">
-              🤖 AI Chấm Điểm
+              <svg class="icon" aria-hidden="true"><use href="#i-robot"/></svg> AI Chấm Điểm
             </button>
             <button class="btn btn-secondary btn-sm" onclick="window.matchesModule.scrollToReviews()" title="Xem toàn bộ nhận xét chi tiết của từng cầu thủ" style="padding: 0.25rem 0.55rem; font-size: 0.78rem;">
-              💬 Nhận Xét
+              <svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> Nhận Xét
             </button>
             <button class="btn btn-gold btn-sm" onclick="window.posterModule.openPosterModal('${m.id}')" title="Xuất Poster Ảnh Khoe Mạng Xã Hội" style="padding: 0.25rem 0.55rem; font-size: 0.78rem;">
-              🎨 Poster
+              <svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg> Poster
             </button>
             ${window.stateManager.isAdmin ? `
-              <button class="btn btn-secondary btn-sm" onclick="window.matchesModule.requestEditMatch('${m.id}')" style="padding: 0.25rem 0.55rem; font-size: 0.78rem;">✏️ Sửa</button>
-              <button class="btn btn-danger btn-sm" onclick="window.matchesModule.requestDeleteMatch('${m.id}')" style="padding: 0.25rem 0.55rem; font-size: 0.78rem;">🗑️ Xóa</button>
+              <button class="btn btn-secondary btn-sm" onclick="window.matchesModule.requestEditMatch('${m.id}')" style="padding: 0.25rem 0.55rem; font-size: 0.78rem;"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> Sửa</button>
+              <button class="btn btn-danger btn-sm" onclick="window.matchesModule.requestDeleteMatch('${m.id}')" style="padding: 0.25rem 0.55rem; font-size: 0.78rem;"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg> Xóa</button>
             ` : ''}
           </div>
         </div>
@@ -168,9 +168,9 @@ Object.assign(window.matchesModule, {
         <div>
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem; flex-wrap: wrap; gap: 0.4rem;">
             <span style="font-family: var(--font-display); font-size: 0.85rem; font-weight: 800; color: var(--accent-gold); letter-spacing: 0.5px; display: flex; align-items: center; gap: 0.4rem;">
-              🏟️ SƠ ĐỒ 3-1-2 TRÊN SÂN
+              <svg class="icon" aria-hidden="true"><use href="#i-building-stadium"/></svg> SƠ ĐỒ 3-1-2 TRÊN SÂN
               <span style="background: rgba(16,185,129,0.2); color: var(--accent-emerald); font-size: 0.7rem; padding: 0.15rem 0.45rem; border-radius: 4px; border: 1px solid rgba(16,185,129,0.4);">
-                ✋ Kéo thả để đổi vị trí
+                <svg class="icon" aria-hidden="true"><use href="#i-hand-stop"/></svg> Kéo thả để đổi vị trí
               </span>
             </span>
             <span style="font-size: 0.75rem; color: var(--text-dim);">Bấm để chấm điểm • Kéo để xếp đội hình</span>
@@ -228,12 +228,12 @@ Object.assign(window.matchesModule, {
                ondrop="window.matchesModule.handleBenchDrop(event)">
             <div class="substitutes-bench-header">
               <span style="display: flex; align-items: center; gap: 0.4rem;">
-                🔄 Cầu Thủ Dự Bị (${subs.length})
+                <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg> Cầu Thủ Dự Bị (${subs.length})
               </span>
               <div style="display: flex; align-items: center; gap: 0.4rem;">
                 ${window.stateManager && window.stateManager.isAdmin ? `
                 <button type="button" class="btn btn-secondary btn-sm" onclick="window.matchesModule.requestEditMatch('${m.id}')" title="Thêm hoặc bớt cầu thủ trong trận đấu này (Yêu cầu mã PIN)" style="font-size: 0.72rem; padding: 0.2rem 0.5rem; background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2);">
-                  👥 Thêm / Bớt Cầu Thủ
+                  <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> Thêm / Bớt Cầu Thủ
                 </button>
                 ` : ''}
                 <span style="font-size: 0.72rem; color: var(--accent-gold); text-transform: none; font-weight: normal;">
@@ -267,18 +267,18 @@ Object.assign(window.matchesModule, {
                        ondrop="window.matchesModule.handleSubCardDrop(event, '${p.id}')"
                        onclick="window.matchesModule.openQuickEdit('${p.id}')">
                     ${isGuest 
-                      ? `<span class="sub-guest-badge-icon" title="Viện binh / Khách">🤝</span>` 
-                      : `<span class="sub-official-badge-icon" title="Thành viên chính thức FC TNT">⭐</span>`
+                      ? `<span class="sub-guest-badge-icon" title="Viện binh / Khách"><svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg></span>` 
+                      : `<span class="sub-official-badge-icon" title="Thành viên chính thức FC TNT"><svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg></span>`
                     }
-                    ${ps.note ? `<div class="sub-speech-indicator" title="Nhận xét: ${window.escapeHtml(ps.note)}">💬</div>` : ''}
+                    ${ps.note ? `<div class="sub-speech-indicator" title="Nhận xét: ${window.escapeHtml(ps.note)}"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg></div>` : ''}
                     <div class="sub-avatar-wrap">
                       <img class="sub-avatar" src="${window.escapeHtml(avatarSrc)}" alt="${window.escapeHtml(displayName)}">
                       <span class="sub-rating-badge ${ratingClass}">${rating.toFixed(1)}</span>
                     </div>
                     <div class="sub-name">${window.escapeHtml(displayName)}</div>
                     <div class="sub-pos">#${p.number} • ${p.position} ${isGuest && p.invitedBy ? `<span style="color: var(--accent-gold); font-size: 0.65rem;">(${window.escapeHtml(p.invitedBy)})</span>` : ''}</div>
-                    ${ps.goals > 0 ? `<span style="font-size: 0.72rem; color: var(--accent-ruby); font-weight:700; margin-top:2px;">⚽ ${ps.goals}</span>` : ''}
-                    ${ps.assists > 0 ? `<span style="font-size: 0.72rem; color: var(--accent-cyan); font-weight:700;">👟 ${ps.assists}</span>` : ''}
+                    ${ps.goals > 0 ? `<span style="font-size: 0.72rem; color: var(--accent-ruby); font-weight:700; margin-top:2px;"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> ${ps.goals}</span>` : ''}
+                    ${ps.assists > 0 ? `<span style="font-size: 0.72rem; color: var(--accent-cyan); font-weight:700;"><svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> ${ps.assists}</span>` : ''}
                   </div>
                 `;
               }).join('') : '<p style="grid-column: 1/-1; text-align: center; color: var(--text-dim); font-size: 0.85rem; padding: 1rem;">Không có cầu thủ dự bị (Kéo cầu thủ từ sân vào đây để dự bị)</p>'}
@@ -291,7 +291,7 @@ Object.assign(window.matchesModule, {
       <div class="match-player-reviews-wrapper" id="match-player-reviews-section">
         <div class="match-reviews-header">
           <div style="display: flex; align-items: center; gap: 0.6rem;">
-            <span style="font-size: 1.35rem;">💬</span>
+            <span style="font-size: 1.35rem;"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg></span>
             <div>
               <div style="font-weight: 800; font-size: 1.05rem; color: #fff;">
                 Bảng Nhận Xét & Đánh Giá Phong Độ Cầu Thủ (${playerStats.length} cầu thủ)
@@ -303,7 +303,7 @@ Object.assign(window.matchesModule, {
           </div>
           <div style="display: flex; gap: 0.5rem; align-items: center;">
             <button type="button" class="btn btn-secondary btn-sm" onclick="window.matchesModule.toggleReviewsCollapse()" style="font-size: 0.78rem; padding: 0.35rem 0.85rem;">
-              <span id="reviews-collapse-btn-text">🔽 Thu gọn</span>
+              <span id="reviews-collapse-btn-text"><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg> Thu gọn</span>
             </button>
           </div>
         </div>
@@ -314,7 +314,7 @@ Object.assign(window.matchesModule, {
           <button type="button" class="review-filter-btn" onclick="window.matchesModule.filterReviews('has-note', this)">Có nhận xét (${playerStats.filter(s => s.note && s.note.trim().length > 0).length})</button>
           <button type="button" class="review-filter-btn" onclick="window.matchesModule.filterReviews('starter', this)">Đá chính (7)</button>
           <button type="button" class="review-filter-btn" onclick="window.matchesModule.filterReviews('bench', this)">Dự bị (${playerStats.filter(s => s.isStarter === false).length})</button>
-          ${motmId ? `<button type="button" class="review-filter-btn" onclick="window.matchesModule.filterReviews('motm', this)">👑 MOTM</button>` : ''}
+          ${motmId ? `<button type="button" class="review-filter-btn" onclick="window.matchesModule.filterReviews('motm', this)"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> MOTM</button>` : ''}
         </div>
 
         <div id="match-reviews-grid-body" class="match-reviews-grid">
@@ -346,7 +346,7 @@ Object.assign(window.matchesModule, {
                     <div>
                       <div class="review-player-name">
                         ${window.escapeHtml(displayName)} #${p.number}
-                        ${isMOTM ? '<span class="review-motm-badge">👑 MOTM</span>' : ''}
+                        ${isMOTM ? '<span class="review-motm-badge"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> MOTM</span>' : ''}
                       </div>
                       <div class="review-player-pos">
                         ${p.position} ${realName ? `• ${window.escapeHtml(realName)}` : ''} • ${ps.isStarter !== false ? '<span style="color:var(--accent-emerald); font-weight:700;">Đá chính</span>' : '<span style="color:var(--accent-cyan); font-weight:700;">Dự bị</span>'}
@@ -363,15 +363,15 @@ Object.assign(window.matchesModule, {
 
                 ${(goals > 0 || assists > 0 || yellow > 0 || red > 0) ? `
                   <div class="review-stats-row">
-                    ${goals > 0 ? `<span class="ai-stat-badge stat-badge-goal">⚽ ${goals} Bàn thắng</span>` : ''}
-                    ${assists > 0 ? `<span class="ai-stat-badge stat-badge-assist">👟 ${assists} Kiến tạo</span>` : ''}
-                    ${yellow > 0 ? `<span class="ai-stat-badge" style="background: rgba(245,158,11,0.2); color: #fbbf24;">🟨 ${yellow} Thẻ vàng</span>` : ''}
-                    ${red > 0 ? `<span class="ai-stat-badge" style="background: rgba(239,68,68,0.2); color: #ef4444;">🟥 ${red} Thẻ đỏ</span>` : ''}
+                    ${goals > 0 ? `<span class="ai-stat-badge stat-badge-goal"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> ${goals} Bàn thắng</span>` : ''}
+                    ${assists > 0 ? `<span class="ai-stat-badge stat-badge-assist"><svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> ${assists} Kiến tạo</span>` : ''}
+                    ${yellow > 0 ? `<span class="ai-stat-badge" style="background: rgba(245,158,11,0.2); color: #fbbf24;"><svg class="icon icon-fill tone-yellow" aria-hidden="true"><use href="#i-rectangle-vertical-f"/></svg> ${yellow} Thẻ vàng</span>` : ''}
+                    ${red > 0 ? `<span class="ai-stat-badge" style="background: rgba(239,68,68,0.2); color: #ef4444;"><svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-rectangle-vertical-f"/></svg> ${red} Thẻ đỏ</span>` : ''}
                   </div>
                 ` : ''}
 
                 <div class="review-quote-box">
-                  ${note ? `💬 "${window.escapeHtml(note)}"` : '<span style="color: var(--text-dim); font-style: italic;">Chưa có nhận xét chi tiết. Hãy dùng "🤖 AI Chấm Điểm" để tự động sinh nhận xét.</span>'}
+                  ${note ? `<svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> "${window.escapeHtml(note)}"` : '<span style="color: var(--text-dim); font-style: italic;">Chưa có nhận xét chi tiết. Hãy dùng "<svg class="icon" aria-hidden="true"><use href="#i-robot"/></svg> AI Chấm Điểm" để tự động sinh nhận xét.</span>'}
                 </div>
               </div>
             `;

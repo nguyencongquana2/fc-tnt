@@ -1,0 +1,54 @@
+/**
+ * FC TNT - Lớp truy cập (nạp sau cùng)
+ * Viền focus bàn phím, giảm chuyển động, vùng chọn chữ, con trỏ nhập liệu và chữ số thẳng cột.
+ */
+
+::selection {
+  background: rgba(16, 185, 129, 0.35);
+  color: var(--text-main);
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  caret-color: var(--accent-emerald);
+}
+
+/* Chỉ hiện khi dùng bàn phím. Nạp cuối để thắng các `outline: none` cùng độ ưu tiên. */
+:focus-visible {
+  outline: 2px solid var(--accent-emerald);
+  outline-offset: 2px;
+}
+
+/* Tỉ số, điểm, số tiền, đồng hồ: chữ số rộng đều để thẳng cột và không nhảy khi đổi giá trị */
+.stat-card-value,
+.score-num,
+.score-display,
+.live-score-number,
+.live-timer-display,
+.fund-balance-amount,
+.col-balance,
+.row-stat-value,
+.player-rating-badge,
+.sub-rating-badge,
+.sofa-rating-box,
+.stat-stepper-value,
+.topup-amount-input,
+.slot-score-circle,
+.playability-score,
+.rank-num,
+.fin-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tôn trọng tùy chọn "giảm chuyển động" của hệ điều hành: hiệu ứng chạy tức thì tới trạng thái cuối */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -21,7 +21,7 @@
   flex-direction: column;
   background: linear-gradient(180deg, #0d1527 0%, #080d1a 100%);
   border: 1.5px solid rgba(16, 185, 129, 0.4);
-  box-shadow: 0 0 35px rgba(16, 185, 129, 0.15), 0 20px 40px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8); 
   border-radius: 20px;
   overflow: hidden;
   animation: liveModalPop 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -52,10 +52,13 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  min-width: 0; /* cho tiêu đề trận co lại thay vì ép huy hiệu xuống dòng */
 }
 
 .live-pulse-indicator {
   display: inline-flex;
+  white-space: nowrap;
+  flex-shrink: 0;
   align-items: center;
   gap: 0.4rem;
   background: rgba(239, 68, 68, 0.15);
@@ -100,6 +103,8 @@
 }
 
 .live-wakelock-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
   background: rgba(251, 191, 36, 0.12);
   border: 1px solid rgba(251, 191, 36, 0.4);
   color: #fbbf24;
@@ -170,7 +175,6 @@
   color: var(--accent-emerald);
   letter-spacing: 2px;
   line-height: 1;
-  text-shadow: 0 0 16px rgba(16, 185, 129, 0.45);
 }
 
 .live-timer-period-badge {
@@ -260,17 +264,14 @@
   line-height: 1;
   color: #fff;
   margin: 0.2rem 0;
-  text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
 }
 
 .live-team-score-box.home .live-score-number {
   color: var(--accent-emerald);
-  text-shadow: 0 0 15px rgba(16, 185, 129, 0.35);
 }
 
 .live-team-score-box.away .live-score-number {
   color: #f87171;
-  text-shadow: 0 0 15px rgba(248, 113, 113, 0.35);
 }
 
 .live-score-divider {
@@ -351,7 +352,6 @@
 .live-voice-mic-btn:hover {
   transform: scale(1.05);
   border-color: #06b6d4;
-  box-shadow: 0 0 15px rgba(6, 182, 212, 0.45);
 }
 
 .live-voice-mic-btn .mic-icon {
@@ -363,7 +363,7 @@
 .live-voice-mic-btn.recording {
   background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
   border-color: #fca5a5;
-  box-shadow: 0 0 25px rgba(239, 68, 68, 0.65);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.5); 
   animation: liveMicPulse 1.2s infinite ease-in-out;
 }
 
@@ -470,7 +470,7 @@
 .live-voice-input-edit:focus {
   outline: none;
   border-color: var(--accent-cyan);
-  box-shadow: 0 0 10px rgba(6, 182, 212, 0.3);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.3); 
 }
 
 .live-voice-btn-group {
@@ -504,7 +504,6 @@
   padding: 0.4rem 1.1rem;
   border-radius: 8px;
   cursor: pointer;
-  box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
   transition: all 0.15s ease;
 }
 
@@ -1160,7 +1159,6 @@
 .live-roster-card.active {
   background: rgba(16, 185, 129, 0.15);
   border-color: var(--accent-emerald);
-  box-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
 }
 
 .live-roster-avatar {
@@ -1283,4 +1281,14 @@
   margin-top: 0.3rem;
   font-size: 0.78rem;
   color: var(--text-muted);
+}
+
+/* Màn hẹp: nút giữ sáng chỉ còn icon (màu nút cho biết bật/tắt) để tên đối thủ có chỗ hiển thị */
+@media (max-width: 480px) {
+  #live-wakelock-text {
+    display: none;
+  }
+  .live-wakelock-btn {
+    padding: 0.4rem;
+  }
 }

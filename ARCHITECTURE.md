@@ -22,6 +22,7 @@ Tài liệu tóm tắt cấu trúc kỹ thuật và định hướng tra cứu m
 FC-TNT/
 ├── css/                  # [Mô-đun hoá] Hệ thống giao diện phân tầng
 │   ├── base.css          # Design system, CSS variables, typography, navbar, modal base
+│   ├── icons.css         # Icon SVG Tabler (sprite trong index.html), màu tone-*
 │   ├── pager.css         # Thanh phân trang dùng chung
 │   ├── matches.css       # Sơ đồ sân 7 Sofascore, thẻ cầu thủ & AI rating modal
 │   ├── live.css          # Trợ lý sân cỏ Live Companion & Voice Logger
@@ -31,8 +32,9 @@ FC-TNT/
 │   ├── weather.css       # Radar thời tiết Canvas & dynamic weather particles
 │   ├── assistant.css     # Robot nổi & khung trò chuyện của Trợ lý FC TNT
 │   ├── tactics.css       # Bảng sa bàn sân 7, quân cờ kéo thả, thanh công cụ vẽ & playbook
-│   ├── effects.css       # Hiệu ứng splash screen, 3D tilt, crown shine & neon lasers
+│   ├── effects.css       # Hiệu ứng splash screen, 3D tilt & crown shine
 │   ├── responsive.css    # Tối ưu hóa hiển thị responsive mobile & tablet
+│   ├── accessibility.css # Lớp truy cập nạp cuối: focus bàn phím, giảm chuyển động, chữ số thẳng cột
 │   └── style.css         # Master stylesheet hub hợp nhất toàn bộ bằng @import
 ├── js/                   # Module logic phía Client (SPA)
 │   ├── main.js           # Điểm vào: danh sách DUY NHẤT các module và thứ tự nạp (Vite đọc file này)
@@ -267,6 +269,7 @@ Chứa toàn bộ logic giao diện, nghiệp vụ và tương tác dữ liệu:
 ### `css/` (Giao Diện & Hệ Thống Định Kiểu Phân Tầng)
 Toàn bộ stylesheet được mô-đun hóa chuyên biệt theo từng miền giao diện:
 - `base.css`: Design system, biến màu sắc (`:root`), typography, nút bấm, navbar, modal base, xác thực PIN và footer.
+- `icons.css`: Kiểu cho icon SVG. Bộ Tabler Icons (MIT) nhúng dạng sprite `<symbol id="i-...">` ngay sau `<body>` trong `index.html`; dùng `<svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg>`, icon đặc thêm `icon-fill` và id hậu tố `-f`, màu có nghĩa dùng lớp `tone-*`.
 - `pager.css`: Thanh phân trang dùng chung của `js/pager.js`.
 - `matches.css`: Sơ đồ chiến thuật sân 7 Sofascore (3-1-2), bố cục modal 2 cột, thẻ cầu thủ, kéo thả và AI rating reviews.
 - `live.css`: Giao diện Trợ lý sân cỏ Live Match, đồng hồ bấm giờ, ma trận nút bấm sự kiện và bảng điểm danh đội hình.
@@ -274,8 +277,9 @@ Toàn bộ stylesheet được mô-đun hóa chuyên biệt theo từng miền g
 - `finance.css`: Quản lý quỹ, danh sách nộp tiền, khung mã VietQR chuyển khoản và tia laser quét QR.
 - `weather.css`: Radar thời tiết Canvas, thẻ dự báo 7 ngày và hiệu ứng hạt mưa/nắng/sấm chớp động.
 - `assistant.css`: Robot và khung trò chuyện của Trợ lý; z-index nằm dưới mọi `.modal-overlay`.
-- `effects.css`: Màn hình chào splash screen, minigame tâng bóng, hiệu ứng 3D tilt, vương miện MOTM, neon lasers và poster canvas.
+- `effects.css`: Màn hình chào splash screen, minigame tâng bóng, hiệu ứng 3D tilt, vương miện MOTM và poster canvas.
 - `responsive.css`: Tối ưu hóa toàn diện giao diện trên thiết bị di động và tablet (media queries, bottom nav bar, mobile touch).
+- `accessibility.css`: Lớp truy cập nạp sau cùng: viền `:focus-visible`, tôn trọng `prefers-reduced-motion`, màu vùng chọn chữ, `caret-color` và `tabular-nums` cho tỉ số, điểm, số tiền.
 - `style.css`: File hub trung tâm nhập khẩu toàn bộ bằng `@import` phục vụ tương thích ngược.
 
 ### `assets/` (Tài Nguyên Đồ Họa)

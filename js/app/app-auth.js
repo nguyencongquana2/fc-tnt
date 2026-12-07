@@ -43,10 +43,10 @@
         toggleMgmtPinBtn.addEventListener('click', () => {
           if (mgmtPinInput.type === 'password') {
             mgmtPinInput.type = 'text';
-            toggleMgmtPinBtn.innerText = '🙈';
+            toggleMgmtPinBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-eye-off"/></svg>';
           } else {
             mgmtPinInput.type = 'password';
-            toggleMgmtPinBtn.innerText = '👁️';
+            toggleMgmtPinBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>';
           }
         });
       }
@@ -63,14 +63,14 @@
 
         if (submitMgmtPinBtn) {
           submitMgmtPinBtn.disabled = true;
-          submitMgmtPinBtn.innerText = '⏳ Đang kiểm tra...';
+          submitMgmtPinBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-hourglass"/></svg> Đang kiểm tra...';
         }
 
         const res = await window.stateManager.loginManagementPin(pin);
 
         if (submitMgmtPinBtn) {
           submitMgmtPinBtn.disabled = false;
-          submitMgmtPinBtn.innerText = '🔓 Mở Khóa';
+          submitMgmtPinBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-lock-open"/></svg> Mở Khóa';
         }
 
         if (res.success) {
@@ -125,10 +125,10 @@
         togglePinBtn.addEventListener('click', () => {
           if (pinInput.type === 'password') {
             pinInput.type = 'text';
-            togglePinBtn.innerText = '🙈';
+            togglePinBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-eye-off"/></svg>';
           } else {
             pinInput.type = 'password';
-            togglePinBtn.innerText = '👁️';
+            togglePinBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>';
           }
         });
       }
@@ -149,14 +149,14 @@
           const submitBtn = pinForm.querySelector('button[type="submit"]');
           if (submitBtn) {
             submitBtn.disabled = true;
-            submitBtn.innerText = '⏳ Đang xác thực...';
+            submitBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-hourglass"/></svg> Đang xác thực...';
           }
 
           const res = await window.stateManager.loginAdmin(pin);
 
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.innerText = '🔑 Xác Nhận Mở Khóa';
+            submitBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-key"/></svg> Xác Nhận Mở Khóa';
           }
 
           if (res.success) {
@@ -179,10 +179,10 @@
         togglePlayerPassBtn.addEventListener('click', () => {
           if (playerPassInput.type === 'password') {
             playerPassInput.type = 'text';
-            togglePlayerPassBtn.innerText = '🙈';
+            togglePlayerPassBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-eye-off"/></svg>';
           } else {
             playerPassInput.type = 'password';
-            togglePlayerPassBtn.innerText = '👁️';
+            togglePlayerPassBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>';
           }
         });
       }
@@ -210,14 +210,14 @@
           const submitBtn = playerLoginForm.querySelector('button[type="submit"]');
           if (submitBtn) {
             submitBtn.disabled = true;
-            submitBtn.innerText = '⏳ Đang vào sân...';
+            submitBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-hourglass"/></svg> Đang vào sân...';
           }
 
           const res = await window.stateManager.loginPlayer(username, password, remember);
 
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.innerText = '⚽ Vào Sân Ngay';
+            submitBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> Vào Sân Ngay';
           }
 
           if (res.success) {
@@ -264,7 +264,7 @@
           const submitBtn = document.getElementById('player-change-pass-submit-btn');
           if (submitBtn) {
             submitBtn.disabled = true;
-            submitBtn.innerText = '⏳ Đang đổi...';
+            submitBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-hourglass"/></svg> Đang đổi...';
           }
 
           const res = await window.stateManager.changePlayerPassword(currPass, newPass);
@@ -295,7 +295,7 @@
         pinInput.type = 'password';
       }
       const toggleBtn = document.getElementById('toggle-pin-visibility-btn');
-      if (toggleBtn) toggleBtn.innerText = '👁️';
+      if (toggleBtn) toggleBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>';
 
       if (modal) {
         modal.classList.add('active');
@@ -328,9 +328,9 @@
         mgmtPinInput.type = 'password';
       }
       const toggleBtn = document.getElementById('toggle-player-pass-btn');
-      if (toggleBtn) toggleBtn.innerText = '👁️';
+      if (toggleBtn) toggleBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>';
       const toggleMgmtBtn = document.getElementById('toggle-management-pin-btn');
-      if (toggleMgmtBtn) toggleMgmtBtn.innerText = '👁️';
+      if (toggleMgmtBtn) toggleMgmtBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>';
 
       this.switchLoginTab(defaultTab);
 
@@ -438,7 +438,7 @@
           badge.style.background = '';
           badge.style.color = '';
           badge.style.fontWeight = '';
-          badge.innerHTML = '👑 <span>Quản Trị</span>';
+          badge.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> <span>Quản Trị</span>';
           badge.onclick = null;
           badge.title = 'Bạn đang đăng nhập với quyền Quản trị viên FC TNT';
         } else if (isTreasurer) {
@@ -460,7 +460,7 @@
           badge.style.background = '';
           badge.style.color = '';
           badge.style.fontWeight = '';
-          badge.innerHTML = '👁️ <span>Khách</span>';
+          badge.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg> <span>Khách</span>';
           badge.onclick = null;
           badge.title = 'Chế độ chỉ xem cho khách';
         }

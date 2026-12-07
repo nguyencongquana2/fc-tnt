@@ -82,12 +82,12 @@
           : 'Chưa có cầu thủ nào trong danh sách.';
         container.innerHTML = `
           <div style="grid-column: 1/-1; text-align: center; padding: 3rem; background: var(--bg-card); border-radius: var(--radius-xl);">
-            <div style="font-size: 3rem; margin-bottom: 1rem;">${this.currentFilter === 'guest' ? '🤝' : '🏃‍♂️'}</div>
+            <div style="font-size: 3rem; margin-bottom: 1rem;">${this.currentFilter === 'guest' ? '<svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg>' : '<svg class="icon" aria-hidden="true"><use href="#i-run"/></svg>'}</div>
             <h3>${this.currentFilter === 'guest' ? 'Không có viện binh nào' : 'Chưa có cầu thủ nào trong đội'}</h3>
             <p style="color: var(--text-muted); margin-bottom: 1.5rem;">${emptyMsg}</p>
             ${isAdmin && this.currentFilter === 'guest' ? `
               <button class="btn btn-secondary" onclick="window.matchesModule ? window.matchesModule.openQuickAddGuestModal('players') : null" style="color: var(--accent-gold); border-color: rgba(245, 158, 11, 0.4);">
-                🤝 + Thêm Khách / Viện Binh
+                <svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> + Thêm Khách / Viện Binh
               </button>
             ` : (isAdmin ? `
               <button class="btn btn-primary" onclick="window.playersModule.openPlayerModal()">+ Thêm Cầu Thủ Đầu Tiên</button>
@@ -108,7 +108,7 @@
         const hasFund = !isGuest && (p.fundBalance !== undefined && p.fundBalance !== null);
         const bal = Number(p.fundBalance) || 0;
         const fundBadgeClass = bal < 0 ? 'fund-neg' : (bal <= 50000 ? 'fund-warn' : 'fund-pos');
-        const fundIcon = bal < 0 ? '⚠️' : '💳';
+        const fundIcon = bal < 0 ? '<svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg>' : '<svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg>';
         const fundValText = (bal > 0 ? '+' : '') + (bal / 1000).toFixed(0) + 'k';
 
         // Avatar fallback: Nếu là khách và có jerseyColor, dùng avatar áo đấu SVG
@@ -133,7 +133,7 @@
               <div class="player-card-header-badge">
                 ${isGuest ? `
                   <span class="player-guest-badge" title="Cầu thủ viện binh / khách mời đi đá cùng">
-                    🤝 KHÁCH
+                    <svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> KHÁCH
                   </span>
                 ` : (hasFund ? `
                   <span class="player-fund-pill ${fundBadgeClass}" title="Số dư ví quỹ: ${formatMoney(p.fundBalance)}">
@@ -147,7 +147,7 @@
                 <div style="position: relative; cursor: pointer;" onclick="window.playersModule.quickUploadAvatar('${p.id}', event)" title="Bấm để tải ảnh đại diện từ điện thoại/máy tính">
                   <img class="player-avatar-large" src="${escapeHtml(avatarSrc)}" alt="${primaryDisplayName}" onerror="this.src='https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80'">
                   <div style="position: absolute; bottom: -2px; right: -2px; background: var(--accent-emerald); color: #000; font-size: 0.65rem; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border: 2px solid #111; box-shadow: 0 2px 4px rgba(0,0,0,0.6);">
-                    📷
+                    <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
                   </div>
                 </div>
               ` : `
@@ -163,7 +163,7 @@
               ${isGuest && p.invitedBy ? `<div class="player-guest-sponsor">Bảo lãnh: ${escapeHtml(p.invitedBy)}</div>` : ''}
               ${isGuest && p.note && !p.note.startsWith('Khách của') && p.note !== 'Khách mời' ? `
                 <div style="font-size: 0.68rem; color: #38bdf8; max-width: 140px; margin: 3px auto 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600;" title="Nhận diện: ${escapeHtml(p.note)}">
-                  👓 ${escapeHtml(p.note)}
+                  <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg> ${escapeHtml(p.note)}
                 </div>
               ` : ''}
               <div class="player-jersey-number">${p.number !== undefined && p.number !== null ? p.number : '-'}</div>
@@ -188,36 +188,36 @@
               <div class="player-card-footer" onclick="event.stopPropagation()">
                 ${isGuest ? `
                   <button class="btn btn-secondary btn-sm player-footer-btn-promote" onclick="window.playersModule.promotePlayer('${p.id}', event)" title="Thăng hạng lên thành viên chính thức của FC TNT">
-                    ⭐ <span class="btn-label">Thăng Hạng</span>
+                    <svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg> <span class="btn-label">Thăng Hạng</span>
                   </button>
                 ` : `
                   <button class="btn btn-secondary btn-sm player-footer-btn-photo" onclick="window.playersModule.quickUploadAvatar('${p.id}', event)" title="Tải ảnh đại diện mới từ máy">
-                    📷 <span class="btn-label">Đổi Ảnh</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> <span class="btn-label">Đổi Ảnh</span>
                   </button>
                   <button class="btn btn-secondary btn-sm player-footer-btn-key" onclick="window.playersModule.openProvisionModal('${p.id}')" title="${p.username ? 'Đổi mật khẩu / tài khoản' : 'Cấp tài khoản thành viên'}">
-                    🔑 <span class="btn-label">${p.username ? 'Đổi MK' : 'Cấp TK'}</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-key"/></svg> <span class="btn-label">${p.username ? 'Đổi MK' : 'Cấp TK'}</span>
                   </button>
                 `}
                 <button class="btn btn-secondary btn-sm player-footer-btn-edit" onclick="${isGuest ? `(window.matchesModule ? window.matchesModule.openEditGuestModal('${p.id}') : window.playersModule.openPlayerModal('${p.id}'))` : `window.playersModule.openPlayerModal('${p.id}')`}" title="${isGuest ? 'Chỉnh sửa thông tin khách mời' : 'Chỉnh sửa thông tin'}">
-                  ✏️ <span class="btn-label">Sửa</span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> <span class="btn-label">Sửa</span>
                 </button>
                 <button class="btn btn-danger btn-sm player-footer-btn-del" onclick="window.playersModule.deletePlayer('${p.id}')" title="Xóa">
-                  🗑️
+                  <svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>
                 </button>
               </div>
             ` : (canEditAvatar ? `
               <div class="player-card-footer" onclick="event.stopPropagation()">
                 <button class="btn btn-secondary btn-sm player-footer-btn-photo" onclick="window.playersModule.quickUploadAvatar('${p.id}', event)" title="Tải ảnh đại diện mới của bạn" style="color: var(--accent-emerald);">
-                  📷 <span class="btn-label">Đổi Ảnh</span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> <span class="btn-label">Đổi Ảnh</span>
                 </button>
                 <button class="btn btn-secondary btn-sm player-footer-btn-view" onclick="window.playersModule.viewPlayerProfile('${p.id}')">
-                  👁️ Chi Tiết
+                  <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg> Chi Tiết
                 </button>
               </div>
             ` : `
               <div class="player-card-footer" onclick="event.stopPropagation()">
                 <button class="btn btn-secondary btn-sm player-footer-btn-view" style="width: 100%;" onclick="window.playersModule.viewPlayerProfile('${p.id}')">
-                  👁️ Xem Chi Tiết
+                  <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg> Xem Chi Tiết
                 </button>
               </div>
             `)}

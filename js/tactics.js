@@ -198,7 +198,7 @@ Object.assign(window.tacticsModule, {
 
       const titleEl = document.getElementById('active-tactic-title-display');
       const descEl = document.getElementById('active-tactic-desc-display');
-      if (titleEl) titleEl.innerText = '📋 Bảng Sa Bàn Chiến Thuật Sân 7 & Thảo Luận Thực Chiến';
+      if (titleEl) titleEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg> Bảng Sa Bàn Chiến Thuật Sân 7 &amp; Thảo Luận Thực Chiến';
       if (descEl) descEl.innerText = 'Kéo thả vị trí 14 cầu thủ + bóng, vẽ mũi tên chạy chỗ, đường chuyền và thống nhất bài đánh trước trận.';
 
       if (this.socket) {

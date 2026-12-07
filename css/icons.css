@@ -1,0 +1,44 @@
+/**
+ * FC TNT - Icon SVG
+ * Bộ Tabler Icons (MIT, https://tabler.io/icons) nhúng dạng sprite ngay sau <body> trong index.html.
+ * Cách dùng: <svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg>
+ * Icon đặc: thêm lớp `icon-fill` và dùng id có hậu tố `-f` (vd: #i-star-f). Màu lấy theo màu chữ hoặc lớp `tone-*`.
+ */
+
+.icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Màu có nghĩa: chấm trạng thái, thẻ phạt, huy chương, sao điểm */
+.tone-green { color: var(--accent-emerald); }
+.tone-red { color: #ef4444; }
+.tone-yellow { color: #facc15; }
+.tone-gold { color: var(--accent-gold); }
+.tone-orange { color: #f97316; }
+.tone-purple { color: var(--accent-purple); }
+.tone-blue { color: #3b82f6; }
+.tone-white { color: #f8fafc; }
+.tone-black { color: #0f172a; }
+.tone-silver { color: var(--accent-silver); }
+.tone-bronze { color: var(--accent-bronze); }

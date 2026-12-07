@@ -24,8 +24,8 @@
           <div class="day-detail-header">
             <div>
               <div class="detail-day-title">
-                <span>📅 ${day.displayLabel} (${day.date.split('-').reverse().join('/')})</span>
-                <span class="venue-tag">🏟️ Sân AKKA Chu Văn An</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${day.displayLabel} (${day.date.split('-').reverse().join('/')})</span>
+                <span class="venue-tag"><svg class="icon" aria-hidden="true"><use href="#i-building-stadium"/></svg> Sân AKKA Chu Văn An</span>
               </div>
               <div class="detail-day-sub">Đánh giá chuyên sâu 2 khung giờ thi đấu chính & diễn biến mặt sân cỏ nhân tạo</div>
             </div>
@@ -33,10 +33,10 @@
             <!-- Slot Selector Buttons -->
             <div class="slot-toggle-group">
               <button class="slot-toggle-btn ${this.selectedSlot === 'slot_1' ? 'active' : ''}" onclick="window.weatherModule.selectSlot('slot_1')">
-                ⚽ Slot 20:45 - 22:15
+                <svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> Slot 20:45 - 22:15
               </button>
               <button class="slot-toggle-btn ${this.selectedSlot === 'slot_2' ? 'active' : ''}" onclick="window.weatherModule.selectSlot('slot_2')">
-                🌙 Slot 22:15 - 23:45
+                <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg> Slot 22:15 - 23:45
               </button>
             </div>
           </div>
@@ -58,7 +58,7 @@
 
               <div class="slot-stats-row">
                 <div class="slot-stat-item">
-                  <span class="stat-icon">🌡️</span>
+                  <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-temperature"/></svg></span>
                   <div>
                     <div class="stat-val">${activeSlot.temperature}°C</div>
                     <div class="stat-label">Cảm nhận ${activeSlot.apparentTemperature}°C</div>
@@ -66,7 +66,7 @@
                 </div>
 
                 <div class="slot-stat-item">
-                  <span class="stat-icon">🌧️</span>
+                  <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-cloud-rain"/></svg></span>
                   <div>
                     <div class="stat-val">${activeSlot.rainProbability}%</div>
                     <div class="stat-label">Lượng mưa: ${activeSlot.rainMm} mm</div>
@@ -74,7 +74,7 @@
                 </div>
 
                 <div class="slot-stat-item">
-                  <span class="stat-icon">🌤️</span>
+                  <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></span>
                   <div>
                     <div class="stat-val">${activeSlot.weatherIcon} ${activeSlot.weatherLabel}</div>
                     <div class="stat-label">Trạng thái bầu trời</div>
@@ -84,11 +84,11 @@
 
               <div class="slot-pitch-analysis">
                 <div class="analysis-box">
-                  <div class="analysis-title">🌱 Thẩm định mặt sân AKKA:</div>
+                  <div class="analysis-title"><svg class="icon" aria-hidden="true"><use href="#i-seedling"/></svg> Thẩm định mặt sân AKKA:</div>
                   <div class="analysis-content">${activeSlot.pitchCondition}</div>
                 </div>
                 <div class="analysis-box boot">
-                  <div class="analysis-title">👟 Gợi ý mang giày:</div>
+                  <div class="analysis-title"><svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> Gợi ý mang giày:</div>
                   <div class="analysis-content">${activeSlot.bootAdvice}</div>
                 </div>
               </div>
@@ -98,7 +98,7 @@
           <!-- Hourly Timeline (17h -> 23h Radar) -->
           <div class="hourly-radar-section">
             <div class="radar-title-wrap">
-              <h4 class="radar-title">⏱️ Radar Diễn Biến Theo Giờ (17:00 – 23:00)</h4>
+              <h4 class="radar-title"><svg class="icon" aria-hidden="true"><use href="#i-stopwatch"/></svg> Radar Diễn Biến Theo Giờ (17:00 – 23:00)</h4>
               <span class="radar-sub">Theo dõi thời điểm bắt đầu mưa và thời điểm tạnh ráo để dự đoán sân</span>
             </div>
 
