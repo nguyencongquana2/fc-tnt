@@ -92,10 +92,10 @@ Object.assign(window.matchesModule, {
         const assistBox = document.getElementById('live-assist-prompt-box');
 
         if (tagEl) {
-          tagEl.innerText = `⚽ BÀN THẮNG: ${pShort}`;
+          tagEl.innerText = `BÀN THẮNG: ${pShort}`;
           tagEl.style.color = '#ef4444';
         }
-        if (titleEl) titleEl.innerText = '👟 Ai là người kiến tạo đường chuyền?';
+        if (titleEl) titleEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> Ai là người kiến tạo đường chuyền?';
         if (assistBox) assistBox.style.display = 'block';
 
         this.renderLivePickerGrid(playerId); // Người ghi bàn không tự kiến tạo cho mình
@@ -243,7 +243,7 @@ Object.assign(window.matchesModule, {
     if (this.livePitchState.events.length === 0) {
       list.innerHTML = `
         <div class="live-empty-timeline" id="live-empty-timeline">
-          ⏳ Chưa có sự kiện nào. Hãy bấm nút sự kiện bên trên hoặc giữ Mic để nói!
+          <svg class="icon" aria-hidden="true"><use href="#i-hourglass"/></svg> Chưa có sự kiện nào. Hãy bấm nút sự kiện bên trên hoặc giữ Mic để nói!
         </div>
       `;
       return;
@@ -258,7 +258,7 @@ Object.assign(window.matchesModule, {
           </span>
           ${evt.playerAvatar ? `<img src="${window.escapeHtml(evt.playerAvatar)}" style="width: 22px; height: 22px; border-radius: 50%; object-fit: cover;">` : ''}
           <span style="font-weight: 700; color: #fff;">${window.escapeHtml(evt.playerName || '')}</span>
-          ${evt.assistPlayerName ? `<span style="font-size: 0.76rem; color: var(--accent-cyan);">(👟 ${window.escapeHtml(evt.assistPlayerName)})</span>` : ''}
+          ${evt.assistPlayerName ? `<span style="font-size: 0.76rem; color: var(--accent-cyan);">(<svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> ${window.escapeHtml(evt.assistPlayerName)})</span>` : ''}
           ${evt.note && evt.note !== `${evt.playerName} ghi bàn` ? `<span style="font-size: 0.78rem; color: #94a3b8; font-style: italic;">• ${window.escapeHtml(evt.note)}</span>` : ''}
         </div>
         <button type="button" class="live-event-del-btn" onclick="window.matchesModule.deleteLiveEvent(${idx})" title="Xóa sự kiện">&times;</button>

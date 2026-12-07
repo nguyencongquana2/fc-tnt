@@ -38,7 +38,7 @@
   position: relative !important;
   background: linear-gradient(145deg, rgba(13, 20, 36, 0.98), rgba(20, 30, 50, 0.98)) !important;
   border: 1px solid rgba(245, 158, 11, 0.35) !important;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 35px rgba(245, 158, 11, 0.15) !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9) !important;
   border-radius: 18px !important;
   max-height: 90vh !important;
   display: flex !important;
@@ -255,7 +255,6 @@
   margin-bottom: 0.85rem;
   padding: 0.85rem 1.1rem;
   background: rgba(15, 23, 42, 0.7);
-  backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
@@ -301,7 +300,6 @@
   background: rgba(16, 185, 129, 0.15);
   color: var(--accent-emerald, #10b981);
   border: 1px solid rgba(16, 185, 129, 0.35);
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.15);
   white-space: nowrap;
 }
 
@@ -320,7 +318,6 @@
   border-radius: 999px;
   background: linear-gradient(90deg, #10b981, #f59e0b);
   transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
 }
 
 .funds-stats-pills {
@@ -395,7 +392,6 @@
   margin-bottom: 0.85rem;
   padding: 0.75rem 1rem;
   background: rgba(15, 23, 42, 0.75);
-  backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
 }
@@ -442,7 +438,7 @@
 
 .funds-search-input:focus {
   border-color: rgba(245, 158, 11, 0.5);
-  box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
   background: rgba(10, 16, 30, 0.95);
 }
 
@@ -511,7 +507,6 @@
   background: rgba(245, 158, 11, 0.2);
   color: #fbbf24;
   border-color: rgba(245, 158, 11, 0.5);
-  box-shadow: 0 0 10px rgba(245, 158, 11, 0.18);
 }
 
 /* =========================================================================
@@ -559,7 +554,7 @@
 .funds-sort-select:focus {
   border-color: rgba(245, 158, 11, 0.5);
   background-color: rgba(10, 16, 30, 0.95);
-  box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
   color: #fff;
 }
 
@@ -567,7 +562,6 @@
   border-color: rgba(245, 158, 11, 0.5);
   color: #fbbf24;
   background-color: rgba(245, 158, 11, 0.15);
-  box-shadow: 0 0 8px rgba(245, 158, 11, 0.15);
 }
 
 .funds-sort-box:has(.is-sorted) .funds-sort-icon {
@@ -1171,7 +1165,6 @@
 .topup-player-row.active {
   background: rgba(30, 41, 59, 0.85);
   border-color: rgba(245, 158, 11, 0.45);
-  box-shadow: 0 0 10px rgba(245, 158, 11, 0.1);
 }
 
 .topup-player-info {
@@ -1334,7 +1327,6 @@
   background: rgba(245, 158, 11, 0.2);
   color: #fbbf24;
   border-color: rgba(245, 158, 11, 0.5);
-  box-shadow: 0 0 10px rgba(245, 158, 11, 0.15);
 }
 
 .history-table-container {
@@ -1651,7 +1643,7 @@
     border-right: none !important;
     margin: 0 !important;
     animation: modalSlideUpSheet 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    box-shadow: 0 -12px 45px rgba(0, 0, 0, 0.95), 0 0 25px rgba(245, 158, 11, 0.15) !important;
+    box-shadow: 0 -12px 45px rgba(0, 0, 0, 0.95) !important;
   }
 
   .modal-sheet-drag-handle {

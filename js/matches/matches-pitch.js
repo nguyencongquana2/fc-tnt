@@ -29,7 +29,7 @@
                ondrop="window.matchesModule.handleSlotDrop(event, '${slotId}')"
                style="border: 2px dashed rgba(255,255,255,0.3); border-radius: 50%; width: 52px; height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(0,0,0,0.25); cursor: pointer;"
                title="Kéo cầu thủ vào vị trí này">
-            <span style="font-size: 1.2rem; opacity: 0.6;">➕</span>
+            <span style="font-size: 1.2rem; opacity: 0.6;"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
             <div style="font-size: 0.58rem; color: rgba(255,255,255,0.7); font-weight:700; position: absolute; bottom: -18px; white-space: nowrap;">${roleLabel}</div>
           </div>
         `;
@@ -66,23 +66,23 @@
           <div class="sofascore-avatar-box">
             <img class="sofascore-avatar-img" src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(displayName)}">
             ${isGuest 
-              ? `<div class="sofa-guest-badge-icon" title="Viện binh / Khách mời">🤝</div>` 
-              : `<div class="sofa-official-star-icon" title="Thành viên chính thức FC TNT">⭐</div>`
+              ? `<div class="sofa-guest-badge-icon" title="Viện binh / Khách mời"><svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg></div>` 
+              : `<div class="sofa-official-star-icon" title="Thành viên chính thức FC TNT"><svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg></div>`
             }
-            ${ps.note ? `<div class="sofa-speech-indicator" title="Nhận xét: ${escapeHtml(ps.note)}">💬</div>` : ''}
+            ${ps.note ? `<div class="sofa-speech-indicator" title="Nhận xét: ${escapeHtml(ps.note)}"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg></div>` : ''}
             
-            <!-- HUY HIỆU BÊN PHẢI (⚽ BÀN THẮNG & 👟 KIẾN TẠO CHUẨN SOFASCORE) -->
+            <!-- HUY HIỆU BÊN PHẢI (BÀN THẮNG & KIẾN TẠO CHUẨN SOFASCORE) -->
             <div class="sofa-right-badges">
               ${ps.goals > 0 ? `
                 <div class="sofa-event-badge ${ps.goals === 1 ? 'is-single' : ''}" title="${ps.goals} Bàn Thắng">
-                  <span class="sofa-icon-img">⚽</span>
+                  <span class="sofa-icon-img"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg></span>
                   ${ps.goals > 1 ? `<span class="sofa-badge-count">${ps.goals}</span>` : ''}
                 </div>
               ` : ''}
 
               ${ps.assists > 0 ? `
                 <div class="sofa-event-badge ${ps.assists === 1 ? 'is-single' : ''}" title="${ps.assists} Kiến Tạo">
-                  <span class="sofa-icon-img">👟</span>
+                  <span class="sofa-icon-img"><svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg></span>
                   ${ps.assists > 1 ? `<span class="sofa-badge-count">${ps.assists}</span>` : ''}
                 </div>
               ` : ''}

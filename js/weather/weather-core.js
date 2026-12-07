@@ -15,6 +15,17 @@
     }
   }
 
+  // Máy chủ gửi icon dạng emoji (dùng chung với câu trả lời của Trợ lý); giao diện đổi sang icon SVG
+  const svgIcon = (id, tone) => `<svg class="icon tone-${tone}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+  const ICONS = {
+    clear: svgIcon('sun', 'gold'),
+    cloudy: svgIcon('cloud', 'silver'),
+    rain: svgIcon('cloud-rain', 'blue'),
+    storm: svgIcon('cloud-storm', 'purple')
+  };
+  const EMOJI_TO_ICON = { '☀': ICONS.clear, '🌤': ICONS.clear, '☁': ICONS.cloudy, '⛅': ICONS.cloudy, '🌫': ICONS.cloudy, '🌦': ICONS.rain, '🌧': ICONS.rain, '⛈': ICONS.storm };
+  const toWeatherSvg = icon => EMOJI_TO_ICON[String(icon || '').replace(/️/g, '')] || ICONS.cloudy;
+
   const WeatherCoreMixin = {
     forecastData: null,
     selectedDate: null,
@@ -49,7 +60,7 @@
 
       try {
         const result = await root.TNT.api.get('/weather/forecast');
-        let data = result.ok && result.data.success ? result.data : null;
+        let data = result.ok && result.data.success ? this.useSvgIcons(result.data) : null;
 
         // Fallback: nếu backend chưa chạy hoặc lỗi thì gọi trực tiếp Open-Meteo từ client
         if (!data) {
@@ -74,9 +85,9 @@
         if (container) {
           container.innerHTML = `
             <div class="empty-state-box" style="padding: 2rem;">
-              <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">⚠️</div>
+              <div style="font-size: 2.5rem; margin-bottom: 0.5rem;"><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg></div>
               <p style="color: var(--text-muted);">Không thể tải dữ liệu thời tiết. Vui lòng kiểm tra kết nối mạng!</p>
-              <button class="btn btn-secondary btn-sm" onclick="window.weatherModule.fetchForecast(true)">🔄 Thử Lại</button>
+              <button class="btn btn-secondary btn-sm" onclick="window.weatherModule.fetchForecast(true)"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg> Thử Lại</button>
             </div>
           `;
         }
@@ -250,15 +261,24 @@
       };
     },
 
+    useSvgIcons(data) {
+      for (const day of data.days || []) {
+        day.weatherIcon = toWeatherSvg(day.weatherIcon);
+        for (const slot of Object.values(day.slots || {})) slot.weatherIcon = toWeatherSvg(slot.weatherIcon);
+        for (const hour of day.eveningTimeline || []) hour.weatherIcon = toWeatherSvg(hour.weatherIcon);
+      }
+      return data;
+    },
+
     parseWmo(code) {
-      if (code === 0) return { label: 'Quang đãng', icon: '☀️' };
-      if (code === 1 || code === 2) return { label: 'Ít mây', icon: '🌤️' };
-      if (code === 3) return { label: 'Nhiều mây', icon: '☁️' };
-      if (code >= 51 && code <= 55) return { label: 'Mưa phùn', icon: '🌦️' };
-      if (code >= 61 && code <= 65) return { label: 'Mưa rào', icon: '🌧️' };
-      if (code >= 80 && code <= 82) return { label: 'Mưa to', icon: '🌧️' };
-      if (code >= 95) return { label: 'Dông sét', icon: '⛈️' };
-      return { label: 'Bình thường', icon: '⛅' };
+      if (code === 0) return { label: 'Quang đãng', icon: ICONS.clear };
+      if (code === 1 || code === 2) return { label: 'Ít mây', icon: ICONS.clear };
+      if (code === 3) return { label: 'Nhiều mây', icon: ICONS.cloudy };
+      if (code >= 51 && code <= 55) return { label: 'Mưa phùn', icon: ICONS.rain };
+      if (code >= 61 && code <= 65) return { label: 'Mưa rào', icon: ICONS.rain };
+      if (code >= 80 && code <= 82) return { label: 'Mưa to', icon: ICONS.rain };
+      if (code >= 95) return { label: 'Dông sét', icon: ICONS.storm };
+      return { label: 'Bình thường', icon: ICONS.cloudy };
     },
 
     selectDate(dateStr) {
@@ -317,8 +337,8 @@
             </div>
 
             <div class="weather-card-footer">
-              <span class="rain-prob">💧 ${day.dailyRainProbMax || 0}%</span>
-              <span class="playability-score ${scoreBadgeClass}">🏆 ${avgScore}/100</span>
+              <span class="rain-prob"><svg class="icon" aria-hidden="true"><use href="#i-droplet"/></svg> ${day.dailyRainProbMax || 0}%</span>
+              <span class="playability-score ${scoreBadgeClass}"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg> ${avgScore}/100</span>
             </div>
           </div>
         `;
@@ -339,7 +359,7 @@
       widgetEl.innerHTML = `
         <div class="dash-weather-banner" onclick="window.appModule.switchTab('weather')">
           <div class="weather-banner-left">
-            <div class="weather-live-badge">🔴 LIVE VỆ TINH SÂN AKKA</div>
+            <div class="weather-live-badge"><svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-point-f"/></svg> LIVE VỆ TINH SÂN AKKA</div>
             <div class="weather-banner-headline">
               <span class="weather-big-icon">${today.weatherIcon}</span>
               <div>
@@ -360,7 +380,7 @@
               <span class="slot-label">22h15:</span>
               <span class="slot-val">${s2.score}đ • ${s2.statusText}</span>
             </div>
-            <span class="btn btn-sm btn-gold weather-cta-btn">🌦️ Xem Dự Báo 7 Ngày &rarr;</span>
+            <span class="btn btn-sm btn-gold weather-cta-btn"><svg class="icon" aria-hidden="true"><use href="#i-cloud-rain"/></svg> Xem Dự Báo 7 Ngày &rarr;</span>
           </div>
         </div>
       `;

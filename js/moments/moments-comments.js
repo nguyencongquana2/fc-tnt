@@ -90,7 +90,7 @@ Object.assign(window.momentsModule, {
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = 'Gửi 💬';
+        submitBtn.innerHTML = 'Gửi <svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg>';
       }
       contentInput.disabled = false;
       contentInput.focus();

@@ -54,21 +54,21 @@
 
           if (submitBtn) {
             submitBtn.disabled = true;
-            submitBtn.innerText = hasAccount ? '⏳ Đang đặt lại...' : '⏳ Đang cấp...';
+            submitBtn.innerHTML = hasAccount ? '<svg class="icon" aria-hidden="true"><use href="#i-hourglass"/></svg> Đang đặt lại...' : '<svg class="icon" aria-hidden="true"><use href="#i-hourglass"/></svg> Đang cấp...';
           }
 
           const res = await window.stateManager.provisionPlayer(playerId, username, tempPassword);
 
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.innerText = hasAccount ? '🔄 Đặt Lại Mật Khẩu' : '⚡ Cấp Tài Khoản';
+            submitBtn.innerHTML = hasAccount ? '<svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg> Đặt Lại Mật Khẩu' : '<svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg> Cấp Tài Khoản';
           }
 
           if (res.success) {
             showToast('🎉 ' + res.message, 'success');
             const resultTitle = document.getElementById('provision-result-title');
             if (resultTitle) {
-              resultTitle.innerText = hasAccount ? '✅ Đã đặt lại mật khẩu thành công!' : '✅ Cấp tài khoản thành công!';
+              resultTitle.innerHTML = hasAccount ? '<svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg> Đã đặt lại mật khẩu thành công!' : '<svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg> Cấp tài khoản thành công!';
             }
             if (resultCard && shareTextarea) {
               shareTextarea.value = res.shareText;
@@ -115,8 +115,8 @@
 
       if (hasAccount) {
         // TRƯỜNG HỢP: ĐÃ CÓ TÀI KHOẢN (ĐẶT LẠI MẬT KHẨU)
-        if (modalTitle) modalTitle.innerText = '🔄 Đặt Lại Mật Khẩu Cầu Thủ';
-        if (submitBtn) submitBtn.innerText = '🔄 Đặt Lại Mật Khẩu';
+        if (modalTitle) modalTitle.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg> Đặt Lại Mật Khẩu Cầu Thủ';
+        if (submitBtn) submitBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg> Đặt Lại Mật Khẩu';
         if (userInp) userInp.value = player.username;
 
         if (hasCustomPassword) {
@@ -125,7 +125,7 @@
           }
           if (warningBanner) {
             warningBanner.style.display = 'block';
-            warningBanner.innerHTML = `⚠️ <strong>Lưu ý quan trọng:</strong> Cầu thủ <strong>${escapeHtml(player.name)}</strong> đã tự đổi mật khẩu cá nhân.<br>Chỉ thực hiện đặt lại mật khẩu tạm thời khi cầu thủ <strong>bị quên mật khẩu</strong> và nhờ Ban Quản Trị hỗ trợ!`;
+            warningBanner.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg> <strong>Lưu ý quan trọng:</strong> Cầu thủ <strong>${escapeHtml(player.name)}</strong> đã tự đổi mật khẩu cá nhân.<br>Chỉ thực hiện đặt lại mật khẩu tạm thời khi cầu thủ <strong>bị quên mật khẩu</strong> và nhờ Ban Quản Trị hỗ trợ!`;
           }
           if (passLabel) passLabel.innerText = 'Mật khẩu tạm thời mới (Sẽ ghi đè mật khẩu hiện tại)';
         } else {
@@ -134,14 +134,14 @@
           }
           if (warningBanner) {
             warningBanner.style.display = 'block';
-            warningBanner.innerHTML = `ℹ️ Cầu thủ <strong>${escapeHtml(player.name)}</strong> chưa đổi mật khẩu lần đầu. Bạn có thể cấp lại mật khẩu khởi tạo tạm thời mới nếu cầu thủ chưa nhận được.`;
+            warningBanner.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#i-info-circle"/></svg> Cầu thủ <strong>${escapeHtml(player.name)}</strong> chưa đổi mật khẩu lần đầu. Bạn có thể cấp lại mật khẩu khởi tạo tạm thời mới nếu cầu thủ chưa nhận được.`;
           }
           if (passLabel) passLabel.innerText = 'Mật khẩu khởi tạo tạm thời mới';
         }
       } else {
         // TRƯỜNG HỢP: CẤP MỚI TÀI KHOẢN LẦN ĐẦU
-        if (modalTitle) modalTitle.innerText = '🔑 Cấp Tài Khoản Cho Cầu Thủ';
-        if (submitBtn) submitBtn.innerText = '⚡ Cấp Tài Khoản';
+        if (modalTitle) modalTitle.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-key"/></svg> Cấp Tài Khoản Cho Cầu Thủ';
+        if (submitBtn) submitBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg> Cấp Tài Khoản';
         if (passLabel) passLabel.innerText = 'Mật khẩu khởi tạo tạm thời';
         if (stEl) {
           stEl.innerText = 'Trạng thái: Chưa cấp tài khoản';
@@ -193,7 +193,7 @@
         showToast('📋 Đã sao chép thông tin tài khoản! Giờ bạn có thể dán vào Zalo gửi cho anh em.', 'success');
         if (copyBtn) {
           const originalText = copyBtn.innerText;
-          copyBtn.innerText = '✅ Đã Sao Chép!';
+          copyBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg> Đã Sao Chép!';
           setTimeout(() => copyBtn.innerText = originalText, 2500);
         }
       }).catch(() => {

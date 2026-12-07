@@ -29,10 +29,10 @@
 
       if (grid.style.display === 'none') {
         grid.style.display = 'grid';
-        if (btnText) btnText.innerText = '🔽 Thu gọn';
+        if (btnText) btnText.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg> Thu gọn';
       } else {
         grid.style.display = 'none';
-        if (btnText) btnText.innerText = '▶️ Mở rộng xem nhận xét';
+        if (btnText) btnText.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-player-play"/></svg> Mở rộng xem nhận xét';
       }
     },
 
@@ -46,7 +46,7 @@
       if (grid && grid.style.display === 'none') {
         grid.style.display = 'grid';
         const btnText = document.getElementById('reviews-collapse-btn-text');
-        if (btnText) btnText.innerText = '🔽 Thu gọn';
+        if (btnText) btnText.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg> Thu gọn';
       }
 
       const cards = document.querySelectorAll('.match-review-card');

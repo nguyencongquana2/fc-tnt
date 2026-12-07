@@ -56,7 +56,7 @@
                   <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
                     <strong style="color: var(--text-main); font-size: 0.95rem;">${window.escapeHtml(p.playerName)}</strong>
                     ${isPayer ? '<span class="badge" style="background: rgba(245, 158, 11, 0.2); color: var(--accent-gold); font-size: 0.7rem; padding: 2px 6px; border-radius: 4px;">Người ứng tiền</span>' : ''}
-                    ${isGuest ? `<span class="badge" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.35); font-size: 0.68rem; padding: 1px 5px; border-radius: 4px;" title="${p.isPaid ? 'Cầu thủ Khách (Đã nộp)' : (player && player.invitedBy ? 'Cầu thủ Khách có bảo lãnh: Sẽ trừ vào ví người bảo lãnh khi trừ quỹ' : 'Cầu thủ Khách: Vui lòng nộp qua VietQR hoặc tiền mặt')}">🤝 Khách${player && player.invitedBy ? ` (${window.escapeHtml(player.invitedBy)})` : ''}</span>` : ''}
+                    ${isGuest ? `<span class="badge" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.35); font-size: 0.68rem; padding: 1px 5px; border-radius: 4px;" title="${p.isPaid ? 'Cầu thủ Khách (Đã nộp)' : (player && player.invitedBy ? 'Cầu thủ Khách có bảo lãnh: Sẽ trừ vào ví người bảo lãnh khi trừ quỹ' : 'Cầu thủ Khách: Vui lòng nộp qua VietQR hoặc tiền mặt')}"><svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> Khách${player && player.invitedBy ? ` (${window.escapeHtml(player.invitedBy)})` : ''}</span>` : ''}
                   </div>
                   ${p.note ? `<div style="font-size: 0.72rem; color: var(--text-dim); margin-top: 1px;">${window.escapeHtml(p.note)}</div>` : ''}
                 </div>
@@ -66,7 +66,7 @@
             <td style="text-align: right;">
               ${isPayer ? `
                 <span class="fin-toggle-paid-btn btn-paid" style="cursor: default; opacity: 0.95; user-select: none;" title="Người ứng tiền mặc định đã hoàn tất">
-                  🟢 ĐÃ ỨNG TIỀN
+                  <svg class="icon icon-fill tone-green" aria-hidden="true"><use href="#i-point-f"/></svg> ĐÃ ỨNG TIỀN
                 </span>
               ` : `
                 <div style="display: inline-flex; align-items: center; gap: 0.35rem; justify-content: flex-end;">
@@ -78,7 +78,7 @@
                       title="Tạo mã VietQR riêng cho cầu thủ này"
                       style="padding: 2px 7px; font-size: 0.75rem; border-radius: 4px;"
                     >
-                      📱 QR
+                      <svg class="icon" aria-hidden="true"><use href="#i-qrcode"/></svg> QR
                     </button>
                   ` : ''}
                   ${canManage ? `
@@ -88,7 +88,7 @@
                       onclick="window.financeModule.togglePlayerPayment('${p.playerId}')"
                       title="Nhấp để đổi trạng thái nộp tiền"
                     >
-                      ${p.isPaid ? '🟢 ĐÃ NỘP' : '🔴 CHƯA NỘP'}
+                      ${p.isPaid ? '<svg class="icon icon-fill tone-green" aria-hidden="true"><use href="#i-point-f"/></svg> ĐÃ NỘP' : '<svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-point-f"/></svg> CHƯA NỘP'}
                     </button>
                   ` : `
                     <span 
@@ -96,7 +96,7 @@
                       style="cursor: default; opacity: 0.9; user-select: none;"
                       title="Trạng thái xác nhận bởi Quản Trị Viên / Thủ Quỹ"
                     >
-                      ${p.isPaid ? '🟢 ĐÃ NỘP' : '🔴 CHƯA NỘP'}
+                      ${p.isPaid ? '<svg class="icon icon-fill tone-green" aria-hidden="true"><use href="#i-point-f"/></svg> ĐÃ NỘP' : '<svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-point-f"/></svg> CHƯA NỘP'}
                     </span>
                   `}
                 </div>
@@ -344,7 +344,7 @@
         const btn = document.getElementById('btn-copy-messenger');
         if (btn) {
           const originalText = btn.innerHTML;
-          btn.innerHTML = '✅ Đã Copy Tin Nhắn!';
+          btn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg> Đã Copy Tin Nhắn!';
           btn.style.background = 'var(--accent-emerald)';
           setTimeout(() => { btn.innerHTML = originalText; btn.style.background = ''; }, 2500);
         }

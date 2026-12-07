@@ -26,7 +26,7 @@ Object.assign(window.matchesModule, {
       }
       this.livePitchState.isRecordingVoice = false;
       if (micBtn) micBtn.classList.remove('recording');
-      if (statusText) statusText.innerText = '🎙️ Đã dừng thu! Bấm "Ghi Nhận"';
+      if (statusText) statusText.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-microphone"/></svg> Đã dừng thu! Bấm "Ghi Nhận"';
       return;
     }
 
@@ -37,7 +37,7 @@ Object.assign(window.matchesModule, {
         inputEdit.focus();
         inputEdit.placeholder = 'Nhập câu sự kiện (hoặc bấm biểu tượng Mic 🎙️ trên bàn phím điện thoại)...';
       }
-      if (statusText) statusText.innerText = '⌨️ Dùng Mic bàn phím';
+      if (statusText) statusText.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg> Dùng Mic bàn phím';
       if (transcriptText) transcriptText.innerText = 'Trình duyệt chưa hỗ trợ Speech API trực tiếp.';
       window.showToast('Bạn có thể nhập câu lệnh hoặc dùng phím Micro 🎙️ trên bàn phím điện thoại!', 'info');
       return;
@@ -65,7 +65,7 @@ Object.assign(window.matchesModule, {
       this.livePitchState.isRecordingVoice = true;
 
       if (micBtn) micBtn.classList.add('recording');
-      if (statusText) statusText.innerText = '🔴 Đang nghe... Hãy nói sự kiện sân cỏ';
+      if (statusText) statusText.innerHTML = '<svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-point-f"/></svg> Đang nghe... Hãy nói sự kiện sân cỏ';
       if (transcriptText) {
         transcriptText.style.display = 'block';
         transcriptText.innerText = 'Đang nhận diện...';
@@ -78,7 +78,7 @@ Object.assign(window.matchesModule, {
       recognition.onstart = () => {
         this.livePitchState.isRecordingVoice = true;
         if (micBtn) micBtn.classList.add('recording');
-        if (statusText) statusText.innerText = '🔴 Đang nghe... Hãy nói sự kiện sân cỏ';
+        if (statusText) statusText.innerHTML = '<svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-point-f"/></svg> Đang nghe... Hãy nói sự kiện sân cỏ';
         // Tự động dừng sau 12 giây nếu người dùng không bấm nút dừng
         speechTimeout = setTimeout(() => {
           if (this.livePitchState.isRecordingVoice && this.livePitchState.speechRecognition) {
@@ -118,7 +118,7 @@ Object.assign(window.matchesModule, {
 
         if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
           window.showToast('Quyền Micro bị từ chối! Hãy bấm vào biểu tượng 🔒 trên thanh địa chỉ để BẬT Micro.', 'error');
-          if (statusText) statusText.innerText = '⚠️ Quyền Micro bị chặn';
+          if (statusText) statusText.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg> Quyền Micro bị chặn';
         } else if (event.error === 'no-speech') {
           if (statusText) statusText.innerText = 'Chưa nghe thấy, hãy nói lại!';
         } else if (event.error === 'network') {
@@ -126,7 +126,7 @@ Object.assign(window.matchesModule, {
           if (statusText) statusText.innerText = 'Lỗi mạng, hãy gõ nhanh';
         } else if (event.error === 'audio-capture') {
           window.showToast('Không tìm thấy thiết bị thu âm Micro hoặc Micro đang bận bởi ứng dụng khác!', 'error');
-          if (statusText) statusText.innerText = '⚠️ Micro đang bận';
+          if (statusText) statusText.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg> Micro đang bận';
         } else {
           if (statusText) statusText.innerText = 'Chạm mic để nói sự kiện...';
         }
@@ -138,7 +138,7 @@ Object.assign(window.matchesModule, {
         this.livePitchState.isRecordingVoice = false;
         const currentVal = inputEdit ? inputEdit.value.trim() : '';
         if (statusText) {
-          statusText.innerText = currentVal ? '✅ Bấm "Ghi Nhận" để xác nhận' : 'Chạm mic để nói sự kiện...';
+          statusText.innerHTML = currentVal ? '<svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg> Bấm "Ghi Nhận" để xác nhận' : 'Chạm mic để nói sự kiện...';
         }
         if (transcriptText && !currentVal) {
           transcriptText.style.display = 'none';
@@ -169,7 +169,7 @@ Object.assign(window.matchesModule, {
         inputEdit.focus();
         inputEdit.placeholder = 'Nhập câu sự kiện (hoặc dùng mic bàn phím)...';
       }
-      if (statusText) statusText.innerText = '⌨️ Đang gõ...';
+      if (statusText) statusText.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg> Đang gõ...';
     } else {
       controlsRow.style.display = 'none';
       if (statusText) statusText.innerText = 'Chạm mic để nói sự kiện...';
@@ -222,7 +222,7 @@ Object.assign(window.matchesModule, {
     this.parseVoiceTranscript(textToSubmit);
 
     if (micBtn) micBtn.classList.remove('recording');
-    if (statusText) statusText.innerText = '🎙️ Chạm Mic & Nói Tự Nhiên (Tiếng Việt)';
+    if (statusText) statusText.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-microphone"/></svg> Chạm Mic &amp; Nói Tự Nhiên (Tiếng Việt)';
     if (transcriptText) transcriptText.innerText = `Đã ghi nhận: "${textToSubmit}"`;
     if (inputEdit) inputEdit.value = '';
     if (controlsRow) controlsRow.style.display = 'none';

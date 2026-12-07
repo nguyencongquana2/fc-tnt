@@ -15,7 +15,7 @@ window.awardsModule = {
       'mvp-container',
       leaderboards.topRatings,
       'avgRating',
-      '⭐',
+      '<svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg>',
       'Điểm TB',
       'mvp'
     );
@@ -25,7 +25,7 @@ window.awardsModule = {
       'scorers-container',
       leaderboards.topScorers,
       'totalGoals',
-      '⚽',
+      '<svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg>',
       'Bàn',
       'scorer'
     );
@@ -35,7 +35,7 @@ window.awardsModule = {
       'assists-container',
       leaderboards.topAssists,
       'totalAssists',
-      '👟',
+      '<svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg>',
       'Kiến tạo',
       'assist'
     );
@@ -51,7 +51,7 @@ window.awardsModule = {
     if (!list || list.length === 0) {
       container.innerHTML = `
         <div style="text-align: center; padding: 2.5rem 1rem; color: var(--text-dim);">
-          <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📊</div>
+          <div style="font-size: 2.5rem; margin-bottom: 0.5rem;"><svg class="icon" aria-hidden="true"><use href="#i-chart-bar"/></svg></div>
           Chưa có đủ dữ liệu trận đấu để trao giải danh mục này.
         </div>
       `;
@@ -66,8 +66,8 @@ window.awardsModule = {
     const isMvp = categoryType === 'mvp';
     const isScorer = categoryType === 'scorer';
     const isAssist = categoryType === 'assist';
-    const rank1Crown = isScorer ? '🔥' : (isAssist ? '🎯' : '👑');
-    const rank1BaseLabel = isScorer ? '⚽ 1' : (isAssist ? '🎯 1' : '🏆 1');
+    const rank1Crown = isScorer ? '<svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg>' : (isAssist ? '<svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>' : '<svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg>');
+    const rank1BaseLabel = isScorer ? '<svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> 1' : (isAssist ? '<svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> 1' : '<svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg> 1');
     const unitText = isMvp ? 'Điểm' : (isScorer ? 'Bàn' : 'Kiến tạo');
 
     let podiumHtml = `
@@ -85,7 +85,7 @@ window.awardsModule = {
                 <span>${top2[statKey]}</span> <span>${statIcon}</span>
               </div>
             </div>
-            <div class="podium-base">🥈 2</div>
+            <div class="podium-base"><svg class="icon tone-silver" aria-hidden="true"><use href="#i-medal"/></svg> 2</div>
           </div>
         ` : '<div class="podium-step rank-2"><div class="podium-base">-</div></div>'}
 
@@ -120,7 +120,7 @@ window.awardsModule = {
                 <span>${top3[statKey]}</span> <span>${statIcon}</span>
               </div>
             </div>
-            <div class="podium-base">🥉 3</div>
+            <div class="podium-base"><svg class="icon tone-bronze" aria-hidden="true"><use href="#i-medal"/></svg> 3</div>
           </div>
         ` : '<div class="podium-step rank-3"><div class="podium-base">-</div></div>'}
       </div>
@@ -177,9 +177,9 @@ window.awardsModule = {
     tableBody.innerHTML = view.items.map((st, indexInPage) => {
       const index = view.offset + indexInPage;
       let rankBadge = `#${index + 1}`;
-      if (index === 0) rankBadge = '🥇 Top 1';
-      else if (index === 1) rankBadge = '🥈 Top 2';
-      else if (index === 2) rankBadge = '🥉 Top 3';
+      if (index === 0) rankBadge = '<svg class="icon tone-gold" aria-hidden="true"><use href="#i-medal"/></svg> Top 1';
+      else if (index === 1) rankBadge = '<svg class="icon tone-silver" aria-hidden="true"><use href="#i-medal"/></svg> Top 2';
+      else if (index === 2) rankBadge = '<svg class="icon tone-bronze" aria-hidden="true"><use href="#i-medal"/></svg> Top 3';
 
       const displayName = (st.player.nickname && st.player.nickname.trim()) ? st.player.nickname.trim() : st.player.name;
       const realName = (st.player.name && st.player.name.trim() && st.player.name.trim().toLowerCase() !== displayName.toLowerCase()) ? st.player.name.trim() : '';
@@ -200,7 +200,7 @@ window.awardsModule = {
           <td style="padding: 1rem; text-align: center; font-weight: 700;">${st.matchesPlayed}</td>
           <td style="padding: 1rem; text-align: center; font-weight: 800; color: var(--accent-ruby);">${st.totalGoals}</td>
           <td style="padding: 1rem; text-align: center; font-weight: 800; color: var(--accent-cyan);">${st.totalAssists}</td>
-          <td style="padding: 1rem; text-align: center; font-weight: 800; color: var(--accent-gold);">${st.motmCount} 🏆</td>
+          <td style="padding: 1rem; text-align: center; font-weight: 800; color: var(--accent-gold);">${st.motmCount} <svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg></td>
           <td style="padding: 1rem; text-align: center; font-family: var(--font-display); font-size: 1.15rem; font-weight: 900; color: ${window.playersModule ? window.playersModule.getRatingColor(st.avgRating) : 'var(--accent-emerald)'};">
             ${st.avgRating > 0 ? st.avgRating : '--'}
           </td>

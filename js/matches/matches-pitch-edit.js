@@ -66,22 +66,22 @@
             <div style="display: flex; justify-content: space-around; background: rgba(0,0,0,0.3); padding: 0.75rem; border-radius: var(--radius-md); margin-bottom: 0.85rem;">
               <div style="text-align: center;">
                 <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Điểm Trận</div>
-                <div style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 900; color: var(--accent-emerald);">${Number(ps.rating || 7.0).toFixed(1)} ⭐</div>
+                <div style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 900; color: var(--accent-emerald);">${Number(ps.rating || 7.0).toFixed(1)} <svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg></div>
               </div>
               <div style="text-align: center;">
                 <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Bàn Thắng</div>
-                <div style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 900; color: var(--accent-ruby);">${ps.goals || 0} ⚽</div>
+                <div style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 900; color: var(--accent-ruby);">${ps.goals || 0} <svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg></div>
               </div>
               <div style="text-align: center;">
                 <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Kiến Tạo</div>
-                <div style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 900; color: var(--accent-cyan);">${ps.assists || 0} 👟</div>
+                <div style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 900; color: var(--accent-cyan);">${ps.assists || 0} <svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg></div>
               </div>
             </div>
 
-            ${ps.note ? `<div style="font-size: 0.82rem; color: var(--text-main); font-style: italic; background: rgba(255,255,255,0.03); padding: 0.5rem 0.75rem; border-radius: var(--radius-sm); margin-bottom: 0.85rem;">💬 "${escapeHtml(ps.note)}"</div>` : ''}
+            ${ps.note ? `<div style="font-size: 0.82rem; color: var(--text-main); font-style: italic; background: rgba(255,255,255,0.03); padding: 0.5rem 0.75rem; border-radius: var(--radius-sm); margin-bottom: 0.85rem;"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> "${escapeHtml(ps.note)}"</div>` : ''}
 
             <div style="text-align: center; font-size: 0.78rem; color: var(--text-dim); padding-top: 0.4rem; border-top: 1px dashed rgba(255,255,255,0.08);">
-              🔒 <em>Đăng nhập Quản trị viên để chấm điểm & điều chỉnh.</em>
+              <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> <em>Đăng nhập Quản trị viên để chấm điểm & điều chỉnh.</em>
             </div>
           </div>
         `;
@@ -115,21 +115,21 @@
 
           <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem;">
             <div class="stat-stepper">
-              <span class="stat-stepper-label">⚽ Bàn:</span>
+              <span class="stat-stepper-label"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> Bàn:</span>
               <button type="button" class="stat-stepper-btn" onclick="window.matchesModule.stepStat(this, -1)">-</button>
               <span class="stat-stepper-value" id="quick-goals" style="color: var(--accent-ruby);">${ps.goals || 0}</span>
               <button type="button" class="stat-stepper-btn" onclick="window.matchesModule.stepStat(this, 1)">+</button>
             </div>
 
             <div class="stat-stepper">
-              <span class="stat-stepper-label">👟 Kiến tạo:</span>
+              <span class="stat-stepper-label"><svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> Kiến tạo:</span>
               <button type="button" class="stat-stepper-btn" onclick="window.matchesModule.stepStat(this, -1)">-</button>
               <span class="stat-stepper-value" id="quick-assists" style="color: var(--accent-cyan);">${ps.assists || 0}</span>
               <button type="button" class="stat-stepper-btn" onclick="window.matchesModule.stepStat(this, 1)">+</button>
             </div>
 
             <div class="stat-stepper">
-              <span class="stat-stepper-label">🟨 Thẻ:</span>
+              <span class="stat-stepper-label"><svg class="icon icon-fill tone-yellow" aria-hidden="true"><use href="#i-rectangle-vertical-f"/></svg> Thẻ:</span>
               <button type="button" class="stat-stepper-btn" onclick="window.matchesModule.stepStat(this, -1)">-</button>
               <span class="stat-stepper-value" id="quick-yellow" style="color: #fbbf24;">${ps.yellowCards || 0}</span>
               <button type="button" class="stat-stepper-btn" onclick="window.matchesModule.stepStat(this, 1)">+</button>
@@ -142,10 +142,10 @@
 
           <div style="display: flex; justify-content: space-between; gap: 0.5rem;">
             <button class="btn btn-secondary btn-sm" onclick="window.matchesModule.toggleStarter('${playerId}')" style="font-size: 0.78rem;">
-              ${ps.isStarter !== false ? 'Chuyển Dự Bị 🔄' : 'Đưa Vào Sân ⚽'}
+              ${ps.isStarter !== false ? 'Chuyển Dự Bị <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>' : 'Đưa Vào Sân <svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg>'}
             </button>
             <button class="btn btn-primary btn-sm" onclick="window.matchesModule.saveQuickEdit('${playerId}')">
-              💾 Lưu Điểm
+              <svg class="icon" aria-hidden="true"><use href="#i-device-floppy"/></svg> Lưu Điểm
             </button>
           </div>
         </div>

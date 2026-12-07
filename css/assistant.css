@@ -200,7 +200,7 @@
 }
 
 .is-error .assistant-bubble {
-  border-left: 3px solid var(--accent-ruby);
+  border: 1px solid rgba(244, 63, 94, 0.45);
 }
 
 .assistant-model {

@@ -50,11 +50,11 @@
         <div class="modal-card modal-funds-card modal-funds-card-history">
           <div class="modal-sheet-drag-handle"></div>
           <div class="modal-header funds-modal-header">
-            <h3 style="margin: 0; font-size: 1.15rem; color: #fff; font-weight: 800;">📜 Đang tải lịch sử giao dịch...</h3>
+            <h3 style="margin: 0; font-size: 1.15rem; color: #fff; font-weight: 800;"><svg class="icon" aria-hidden="true"><use href="#i-script"/></svg> Đang tải lịch sử giao dịch...</h3>
             <button type="button" class="modal-close-btn" onclick="window.TNT.funds.closeHistoryModal()">&times;</button>
           </div>
           <div class="modal-body funds-modal-body" style="padding: 2.5rem; text-align: center; color: var(--text-dim, #94a3b8);">
-            ⏳ Đang nạp danh sách biến động số dư từ máy chủ...
+            <svg class="icon" aria-hidden="true"><use href="#i-hourglass"/></svg> Đang nạp danh sách biến động số dư từ máy chủ...
           </div>
         </div>
       `;
@@ -73,7 +73,7 @@
           <!-- 1. MODAL HEADER Ở TRÊN CÙNG -->
           <div class="modal-header funds-modal-header">
             <div style="display: flex; align-items: center; gap: 0.65rem;">
-              <span style="font-size: 1.4rem;">📜</span>
+              <span style="font-size: 1.4rem;"><svg class="icon" aria-hidden="true"><use href="#i-script"/></svg></span>
               <div>
                 <h3 style="margin: 0; font-size: 1.15rem; color: #fff; font-weight: 800;">Lịch Sử Biến Động Số Dư</h3>
                 <span style="font-size: 0.76rem; color: var(--text-dim, #94a3b8);">Nhật ký thu chi & biến động ví toàn đội bóng</span>
@@ -90,16 +90,16 @@
                 Tất cả (<span></span>)
               </button>
               <button type="button" class="history-filter-pill" data-type="TOPUP" onclick="window.TNT.funds.setHistoryFilter('TOPUP')">
-                🟢 Nạp Quỹ (<span></span>)
+                <svg class="icon icon-fill tone-green" aria-hidden="true"><use href="#i-point-f"/></svg> Nạp Quỹ (<span></span>)
               </button>
               <button type="button" class="history-filter-pill" data-type="MATCH_DEDUCT" onclick="window.TNT.funds.setHistoryFilter('MATCH_DEDUCT')">
-                🔴 Tiền Sân (<span></span>)
+                <svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-point-f"/></svg> Tiền Sân (<span></span>)
               </button>
               <button type="button" class="history-filter-pill" data-type="ADJUSTMENT" onclick="window.TNT.funds.setHistoryFilter('ADJUSTMENT')">
-                🟡 Điều Chỉnh (<span></span>)
+                <svg class="icon icon-fill tone-yellow" aria-hidden="true"><use href="#i-point-f"/></svg> Điều Chỉnh (<span></span>)
               </button>
               <button type="button" class="history-filter-pill" data-type="REFUND" onclick="window.TNT.funds.setHistoryFilter('REFUND')">
-                ↩️ Hoàn Tác (<span></span>)
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-back-up"/></svg> Hoàn Tác (<span></span>)
               </button>
             </div>
 
@@ -195,7 +195,7 @@
         tbody.innerHTML = `
           <tr>
             <td colspan="${this.isTreasurer() ? 7 : 6}" style="text-align: center; padding: 2.5rem 1rem; color: var(--text-dim, #94a3b8); font-size: 0.88rem;">
-              🔍 Không tìm thấy giao dịch nào phù hợp với bộ lọc hiện tại.
+              <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> Không tìm thấy giao dịch nào phù hợp với bộ lọc hiện tại.
             </td>
           </tr>
         `;
@@ -209,10 +209,10 @@
           hour: '2-digit', minute: '2-digit'
         });
 
-        let typeBadge = '<span class="fund-status-badge badge-green">🟢 Nạp quỹ</span>';
-        if (t.type === 'MATCH_DEDUCT') typeBadge = '<span class="fund-status-badge badge-red">🔴 Tiền sân</span>';
-        if (t.type === 'ADJUSTMENT') typeBadge = '<span class="fund-status-badge badge-yellow">🟡 Điều chỉnh</span>';
-        if (t.type === 'REFUND') typeBadge = '<span class="fund-status-badge badge-yellow">↩️ Hoàn tác</span>';
+        let typeBadge = '<span class="fund-status-badge badge-green"><svg class="icon icon-fill tone-green" aria-hidden="true"><use href="#i-point-f"/></svg> Nạp quỹ</span>';
+        if (t.type === 'MATCH_DEDUCT') typeBadge = '<span class="fund-status-badge badge-red"><svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-point-f"/></svg> Tiền sân</span>';
+        if (t.type === 'ADJUSTMENT') typeBadge = '<span class="fund-status-badge badge-yellow"><svg class="icon icon-fill tone-yellow" aria-hidden="true"><use href="#i-point-f"/></svg> Điều chỉnh</span>';
+        if (t.type === 'REFUND') typeBadge = '<span class="fund-status-badge badge-yellow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-back-up"/></svg> Hoàn tác</span>';
         const canReverse = t.type !== 'REFUND' && !t.isReversed;
 
         const player = (window.stateManager && typeof window.stateManager.getPlayerById === 'function' ? window.stateManager.getPlayerById(t.playerId) : null)
@@ -223,7 +223,7 @@
 
         const pNumBadge = (playerNum !== '' && playerNum !== null)
           ? `<span class="fund-player-number-badge" style="width: 24px; height: 24px; font-size: 0.74rem;">${esc(playerNum)}</span>`
-          : `<span class="fund-player-number-badge" style="width: 24px; height: 24px; font-size: 0.74rem; opacity: 0.7;">⚽</span>`;
+          : `<span class="fund-player-number-badge" style="width: 24px; height: 24px; font-size: 0.74rem; opacity: 0.7;"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg></span>`;
 
         const noteRaw = t.note || '-';
         const sponsorMatch = noteRaw.match(/^(.*?)\s*\((Bảo\s*lãnh[^)]+)\)/i);
@@ -233,7 +233,7 @@
           const sponsorText = sponsorMatch[2].trim();
           noteContentHtml = `
             <div class="history-note-main">${esc(mainText)}</div>
-            <div class="history-note-badge" title="${esc(noteRaw)}">🤝 ${esc(sponsorText)}</div>
+            <div class="history-note-badge" title="${esc(noteRaw)}"><svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> ${esc(sponsorText)}</div>
           `;
         } else {
           noteContentHtml = `<div class="history-note-main">${esc(noteRaw)}</div>`;
@@ -262,7 +262,7 @@
               <td style="text-align: center; white-space: nowrap;">
                 ${canReverse ? `
                   <button type="button" class="btn-history-delete" onclick="window.TNT.funds.reverseTransaction('${esc(t.id)}')" title="Hoàn tác giao dịch này (Chỉ Thủ Quỹ)">
-                    ↩️
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-back-up"/></svg>
                   </button>
                 ` : (t.isReversed ? '<small>Đã hoàn tác</small>' : '')}
               </td>

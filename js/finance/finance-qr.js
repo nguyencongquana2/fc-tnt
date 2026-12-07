@@ -86,7 +86,7 @@
         if (qrImg) qrImg.style.display = 'none';
         if (qrHint) {
           qrHint.style.display = 'flex';
-          qrHint.innerHTML = '<span>⚠️ Vui lòng nhập Số tài khoản & chọn Ngân hàng để tạo mã QR</span>';
+          qrHint.innerHTML = '<span><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg> Vui lòng nhập Số tài khoản & chọn Ngân hàng để tạo mã QR</span>';
         }
       }
     },

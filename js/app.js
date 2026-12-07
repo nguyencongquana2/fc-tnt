@@ -200,7 +200,7 @@ window.appModule = {
 
     if (totalMatchesEl) totalMatchesEl.innerText = overview.totalMatches;
     if (winRateEl) winRateEl.innerText = `${overview.winRate}% (${overview.wins}T-${overview.draws}H-${overview.losses}B)`;
-    if (totalGoalsEl) totalGoalsEl.innerText = `${overview.goalsFor} ⚽`;
+    if (totalGoalsEl) totalGoalsEl.innerText = `${overview.goalsFor}`;
     if (totalPlayersEl) totalPlayersEl.innerText = overview.totalPlayers;
 
     // Update Dashboard Mini Spotlight (Top MVP, Top Scorer, Top Assist)
@@ -218,7 +218,7 @@ window.appModule = {
           <div class="spotlight-player-row">
             <div class="spotlight-avatar-box wrap-mvp">
               <img src="${window.escapeHtml(topMVP.player.avatar)}" alt="${window.escapeHtml(topMVP.player.name)}">
-              <span class="spotlight-avatar-crown">👑</span>
+              <span class="spotlight-avatar-crown"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg></span>
             </div>
             <div class="spotlight-player-info">
               <div class="spotlight-player-name">${window.escapeHtml(topMVP.player.nickname || topMVP.player.name)}</div>
@@ -226,7 +226,7 @@ window.appModule = {
             </div>
             <div class="spotlight-stat-pill badge-mvp">
               <span class="stat-val">${topMVP.avgRating}</span>
-              <span class="stat-icon">⭐ Điểm</span>
+              <span class="stat-icon"><svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg> Điểm</span>
             </div>
           </div>
         `;
@@ -241,7 +241,7 @@ window.appModule = {
           <div class="spotlight-player-row">
             <div class="spotlight-avatar-box wrap-scorer">
               <img src="${window.escapeHtml(topScorer.player.avatar)}" alt="${window.escapeHtml(topScorer.player.name)}">
-              <span class="spotlight-avatar-crown">🔥</span>
+              <span class="spotlight-avatar-crown"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg></span>
             </div>
             <div class="spotlight-player-info">
               <div class="spotlight-player-name">${window.escapeHtml(topScorer.player.nickname || topScorer.player.name)}</div>
@@ -249,7 +249,7 @@ window.appModule = {
             </div>
             <div class="spotlight-stat-pill badge-scorer">
               <span class="stat-val">${topScorer.totalGoals}</span>
-              <span class="stat-icon">⚽ Bàn</span>
+              <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> Bàn</span>
             </div>
           </div>
         `;
@@ -264,7 +264,7 @@ window.appModule = {
           <div class="spotlight-player-row">
             <div class="spotlight-avatar-box wrap-assist">
               <img src="${window.escapeHtml(topAssist.player.avatar)}" alt="${window.escapeHtml(topAssist.player.name)}">
-              <span class="spotlight-avatar-crown">🎯</span>
+              <span class="spotlight-avatar-crown"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>
             </div>
             <div class="spotlight-player-info">
               <div class="spotlight-player-name">${window.escapeHtml(topAssist.player.nickname || topAssist.player.name)}</div>
@@ -272,7 +272,7 @@ window.appModule = {
             </div>
             <div class="spotlight-stat-pill badge-assist">
               <span class="stat-val">${topAssist.totalAssists}</span>
-              <span class="stat-icon">👟 Kiến tạo</span>
+              <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> Kiến tạo</span>
             </div>
           </div>
         `;

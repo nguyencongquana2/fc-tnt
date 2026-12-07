@@ -9,17 +9,17 @@ Object.assign(window.momentsModule, {
   getCategoryMeta(cat) {
     switch (cat) {
       case 'party':
-        return { label: 'Ăn Nhậu / Liên Hoan', emoji: '🍻', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.15)' };
+        return { label: 'Ăn Nhậu / Liên Hoan', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-beer"/></svg>', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.15)' };
       case 'match':
-        return { label: 'Sau Trận Đấu', emoji: '⚽', color: '#10b981', bg: 'rgba(16, 185, 129, 0.15)' };
+        return { label: 'Sau Trận Đấu', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg>', color: '#10b981', bg: 'rgba(16, 185, 129, 0.15)' };
       case 'trip':
-        return { label: 'Du Đấu / Du Lịch', emoji: '🚗', color: '#06b6d4', bg: 'rgba(6, 182, 212, 0.15)' };
+        return { label: 'Du Đấu / Du Lịch', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-car"/></svg>', color: '#06b6d4', bg: 'rgba(6, 182, 212, 0.15)' };
       case 'jersey':
-        return { label: 'Áo Đấu Mới', emoji: '👕', color: '#8b5cf6', bg: 'rgba(139, 92, 246, 0.15)' };
+        return { label: 'Áo Đấu Mới', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-shirt-sport"/></svg>', color: '#8b5cf6', bg: 'rgba(139, 92, 246, 0.15)' };
       case 'birthday':
-        return { label: 'Sinh Nhật Thành Viên', emoji: '🎂', color: '#f43f5e', bg: 'rgba(244, 63, 94, 0.15)' };
+        return { label: 'Sinh Nhật Thành Viên', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-cake"/></svg>', color: '#f43f5e', bg: 'rgba(244, 63, 94, 0.15)' };
       default:
-        return { label: 'Kỷ Niệm Đội Bóng', emoji: '🌟', color: '#cbd5e1', bg: 'rgba(255, 255, 255, 0.1)' };
+        return { label: 'Kỷ Niệm Đội Bóng', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>', color: '#cbd5e1', bg: 'rgba(255, 255, 255, 0.1)' };
     }
   },
 
@@ -51,13 +51,13 @@ Object.assign(window.momentsModule, {
     if (moments.length === 0) {
       container.innerHTML = `
         <div class="empty-feed-card">
-          <div style="font-size: 3.5rem; margin-bottom: 0.75rem;">📸</div>
+          <div style="font-size: 3.5rem; margin-bottom: 0.75rem;"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></div>
           <h3 style="font-size: 1.25rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem;">Chưa có khoảnh khắc nào trong mục này</h3>
           <p style="color: var(--text-muted); font-size: 0.9rem; max-width: 420px; margin: 0 auto 1.25rem;">
             Hãy lưu lại những hình ảnh ăn uống, liên hoan, du đấu và kỷ niệm tuyệt vời của FC TNT ngay bây giờ!
           </p>
           <button class="btn btn-primary" onclick="window.momentsModule.openCreateMomentModal()">
-            📸 + Đăng Khoảnh Khắc Đầu Tiên
+            <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> + Đăng Khoảnh Khắc Đầu Tiên
           </button>
         </div>
         ${this.renderLoadMoreHtml()}
@@ -74,7 +74,7 @@ Object.assign(window.momentsModule, {
       commentPlaceholder = 'Bình luận với tư cách Ban Quản Trị...';
       commentAuthorBadgeHtml = `
         <div class="comment-user-badge admin-badge" title="Đang bình luận với tư cách: Ban Quản Trị">
-          <span class="admin-icon-chip">🛡️</span>
+          <span class="admin-icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
           <div class="comment-user-info">
             <span class="comment-user-name">Ban Quản Trị</span>
             <span class="comment-user-role">Admin</span>
@@ -102,7 +102,7 @@ Object.assign(window.momentsModule, {
           <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" class="comment-user-avatar guest" alt="Khách">
           <div class="comment-user-info">
             <span class="comment-user-name">Khách / CĐV</span>
-            <button type="button" class="btn-prompt-login" onclick="window.appModule && window.appModule.openPlayerLoginModal ? window.appModule.openPlayerLoginModal() : null" title="Đăng nhập để hiện tên và số áo">Đăng nhập ⚽</button>
+            <button type="button" class="btn-prompt-login" onclick="window.appModule && window.appModule.openPlayerLoginModal ? window.appModule.openPlayerLoginModal() : null" title="Đăng nhập để hiện tên và số áo">Đăng nhập <svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg></button>
           </div>
         </div>
       `;
@@ -124,8 +124,8 @@ Object.assign(window.momentsModule, {
               </span>
               <h2 class="moment-title">${this.escapeHtml(m.title)}</h2>
               <div class="moment-meta">
-                <span>📅 ${this.escapeHtml(m.date)}</span>
-                ${m.location ? `<span>• 📍 ${this.escapeHtml(m.location)}</span>` : ''}
+                <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${this.escapeHtml(m.date)}</span>
+                ${m.location ? `<span>• <svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> ${this.escapeHtml(m.location)}</span>` : ''}
               </div>
             </div>
 
@@ -133,10 +133,10 @@ Object.assign(window.momentsModule, {
               ${isAdmin || (currentPlayer && m.authorId === currentPlayer.id) ? `
                 <div class="moment-action-menu">
                   <button class="btn btn-secondary btn-sm" onclick="window.momentsModule.openCreateMomentModal('${m.id}')" title="Sửa bài viết">
-                    ✏️ Sửa
+                    <svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> Sửa
                   </button>
                   <button class="btn btn-danger btn-sm" onclick="window.momentsModule.deleteMoment('${m.id}')" title="Xóa bài viết">
-                    🗑️ Xóa
+                    <svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg> Xóa
                   </button>
                 </div>
               ` : ''}
@@ -153,7 +153,7 @@ Object.assign(window.momentsModule, {
           <!-- Tagged Players -->
           ${taggedPlayers.length > 0 ? `
             <div class="moment-tagged-players">
-              <span class="tagged-label">👥 Cùng tham gia:</span>
+              <span class="tagged-label"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> Cùng tham gia:</span>
               <div class="tagged-chips-wrap">
                 ${taggedPlayers.map(p => `
                   <div class="tagged-player-chip" title="${this.escapeHtml(p.name)} (#${this.escapeHtml(p.number || '')})">
@@ -175,7 +175,7 @@ Object.assign(window.momentsModule, {
             </div>
 
             <button class="toggle-comments-btn" id="toggle-comments-btn-${m.id}" onclick="window.momentsModule.toggleComments('${m.id}')">
-              💬 <span>${comments.length} bình luận</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> <span>${comments.length} bình luận</span>
             </button>
           </div>
 
@@ -191,7 +191,7 @@ Object.assign(window.momentsModule, {
               <div class="comment-inputs-row">
                 ${commentAuthorBadgeHtml}
                 <input type="text" class="form-control comment-content-input" id="comment-content-${m.id}" placeholder="${commentPlaceholder}" required autocomplete="off">
-                <button type="submit" class="btn btn-primary btn-sm comment-submit-btn">Gửi 💬</button>
+                <button type="submit" class="btn btn-primary btn-sm comment-submit-btn">Gửi <svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg></button>
               </div>
             </form>
           </div>
@@ -218,7 +218,7 @@ Object.assign(window.momentsModule, {
 
   renderCommentListHtml(momentId, comments) {
     return comments.length === 0
-      ? '<div class="no-comments-text">Chưa có bình luận nào. Hãy là người đầu tiên "chém gió"! 👇</div>'
+      ? '<div class="no-comments-text">Chưa có bình luận nào. Hãy là người đầu tiên "chém gió"! <svg class="icon" aria-hidden="true"><use href="#i-hand-finger-down"/></svg></div>'
       : comments.map(c => this.renderSingleCommentHtml(momentId, c)).join('');
   },
 
@@ -241,18 +241,18 @@ Object.assign(window.momentsModule, {
     if (!window.stateManager.hasMoreMoments()) return '';
     return `
       <div style="text-align: center; padding: 0.5rem 0 1.5rem;">
-        <button type="button" class="btn btn-secondary" onclick="window.momentsModule.loadMore(this)">⬇️ Xem thêm kỷ niệm cũ hơn</button>
+        <button type="button" class="btn btn-secondary" onclick="window.momentsModule.loadMore(this)"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg> Xem thêm kỷ niệm cũ hơn</button>
       </div>
     `;
   },
 
   async loadMore(button) {
     button.disabled = true;
-    button.textContent = '⏳ Đang tải...';
+    button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-hourglass"/></svg> Đang tải...';
     const loaded = await window.TNT.ui.attempt(() => window.stateManager.loadMoreMoments());
     if (loaded) return;
     button.disabled = false;
-    button.textContent = '⬇️ Xem thêm kỷ niệm cũ hơn';
+    button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg> Xem thêm kỷ niệm cũ hơn';
   },
 
   getNormalizedMedia(moment) {
@@ -418,16 +418,16 @@ Object.assign(window.momentsModule, {
 
     return `
       <button class="reaction-btn ${hasBeer ? 'active' : ''}" onclick="window.momentsModule.handleReaction('${momentId}', 'beer', event)" title="Cạn ly bia">
-        🍻 <span class="reaction-count">${reactions.beer || 0}</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-beer"/></svg> <span class="reaction-count">${reactions.beer || 0}</span>
       </button>
       <button class="reaction-btn ${hasHeart ? 'active' : ''}" onclick="window.momentsModule.handleReaction('${momentId}', 'heart', event)" title="Thả tim">
-        ❤️ <span class="reaction-count">${reactions.heart || 0}</span>
+        <svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-heart-f"/></svg> <span class="reaction-count">${reactions.heart || 0}</span>
       </button>
       <button class="reaction-btn ${hasFootball ? 'active' : ''}" onclick="window.momentsModule.handleReaction('${momentId}', 'football', event)" title="Đam mê bóng đá">
-        ⚽ <span class="reaction-count">${reactions.football || 0}</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> <span class="reaction-count">${reactions.football || 0}</span>
       </button>
       <button class="reaction-btn ${hasFire ? 'active' : ''}" onclick="window.momentsModule.handleReaction('${momentId}', 'fire', event)" title="Rực lửa">
-        🔥 <span class="reaction-count">${reactions.fire || 0}</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg> <span class="reaction-count">${reactions.fire || 0}</span>
       </button>
     `;
   },

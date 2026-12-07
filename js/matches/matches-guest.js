@@ -29,9 +29,9 @@
       if (!modal) return;
 
       const titleEl = document.getElementById('quick-guest-modal-title');
-      if (titleEl) titleEl.innerHTML = '🤝 Thêm Viện Binh / Khách Đi Đá Cùng';
+      if (titleEl) titleEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> Thêm Viện Binh / Khách Đi Đá Cùng';
       const descEl = document.getElementById('quick-guest-modal-desc');
-      if (descEl) descEl.innerHTML = '💡 Thêm nhanh bạn của anh em đi đá cùng. Tự động sinh avatar áo đấu nhận diện, không lo rác danh sách đội bóng chính thức!';
+      if (descEl) descEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> Thêm nhanh bạn của anh em đi đá cùng. Tự động sinh avatar áo đấu nhận diện, không lo rác danh sách đội bóng chính thức!';
       const submitBtn = document.getElementById('quick-guest-submit-btn');
       if (submitBtn) submitBtn.innerHTML = '✓ Xác Nhận Thêm Viện Binh';
 
@@ -92,9 +92,9 @@
       if (!modal) return;
 
       const titleEl = document.getElementById('quick-guest-modal-title');
-      if (titleEl) titleEl.innerHTML = '✏️ Chỉnh Sửa Viện Binh / Khách Mời';
+      if (titleEl) titleEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> Chỉnh Sửa Viện Binh / Khách Mời';
       const descEl = document.getElementById('quick-guest-modal-desc');
-      if (descEl) descEl.innerHTML = '💡 Chỉnh sửa thông tin khách: họ và tên, biệt danh, người bảo lãnh, vị trí và màu áo nhận diện.';
+      if (descEl) descEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> Chỉnh sửa thông tin khách: họ và tên, biệt danh, người bảo lãnh, vị trí và màu áo nhận diện.';
       const submitBtn = document.getElementById('quick-guest-submit-btn');
       if (submitBtn) submitBtn.innerHTML = '✓ Lưu Thông Tin Khách';
 

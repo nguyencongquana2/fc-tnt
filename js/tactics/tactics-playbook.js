@@ -57,11 +57,11 @@ Object.assign(window.tacticsModule, {
           </div>
           <div class="playbook-item-desc">${window.escapeHtml(t.description || 'Chưa có mô tả chi tiết')}</div>
           <div class="playbook-item-footer">
-            <span>👤 ${window.escapeHtml(t.author ? t.author.name : 'FC TNT')}</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg> ${window.escapeHtml(t.author ? t.author.name : 'FC TNT')}</span>
             <div style="display: flex; gap: 0.6rem; align-items: center;">
-              <span>💬 ${t.comments ? t.comments.length : 0}</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> ${t.comments ? t.comments.length : 0}</span>
               <button type="button" class="tactic-like-btn ${isLiked ? 'liked' : ''}" onclick="event.stopPropagation(); window.tacticsModule.toggleLike('${t.id}')" title="Yêu thích bài này">
-                ❤️ <span>${t.likes ? t.likes.length : 0}</span>
+                <svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-heart-f"/></svg> <span>${t.likes ? t.likes.length : 0}</span>
               </button>
             </div>
           </div>
@@ -142,7 +142,7 @@ Object.assign(window.tacticsModule, {
       return `
         <div class="tactic-comment-bubble" id="tactic-comment-${c.id}">
           <div class="tactic-comment-header">
-            <span class="tactic-comment-author">⚽ ${window.escapeHtml(c.authorName)}</span>
+            <span class="tactic-comment-author"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> ${window.escapeHtml(c.authorName)}</span>
             <div style="display: flex; align-items: center; gap: 0.4rem;">
               <span class="tactic-comment-time">${timeStr}</span>
               ${canDelete ? `<button type="button" class="tactic-comment-del-btn" onclick="window.tacticsModule.deleteComment('${tactic.id}', '${c.id}')" title="Xóa góp ý">✕</button>` : ''}
@@ -184,7 +184,7 @@ Object.assign(window.tacticsModule, {
 
         const titleEl = document.getElementById('active-tactic-title-display');
         const descEl = document.getElementById('active-tactic-desc-display');
-        if (titleEl) titleEl.innerText = '📋 Bảng Sa Bàn Chiến Thuật Sân 7 & Thảo Luận Thực Chiến';
+        if (titleEl) titleEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg> Bảng Sa Bàn Chiến Thuật Sân 7 &amp; Thảo Luận Thực Chiến';
         if (descEl) descEl.innerText = 'Kéo thả vị trí 14 cầu thủ + bóng, vẽ mũi tên chạy chỗ, đường chuyền và thống nhất bài đánh trước trận.';
       }
       this.renderPlaybookList();

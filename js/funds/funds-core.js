@@ -222,7 +222,7 @@
         tbody.innerHTML = `
           <tr>
             <td colspan="5" style="text-align: center; padding: 2.5rem 1rem; color: var(--text-dim, #94a3b8); font-size: 0.88rem;">
-              🔍 Không tìm thấy thành viên nào phù hợp với bộ lọc hiện tại.
+              <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> Không tìm thấy thành viên nào phù hợp với bộ lọc hiện tại.
             </td>
           </tr>
         `;
@@ -232,18 +232,18 @@
       tbody.innerHTML = view.items.map(p => {
         const bal = Number(p.fundBalance) || 0;
         let badgeClass = 'badge-green';
-        let statusText = '🟢 Dồi dào';
+        let statusText = '<svg class="icon icon-fill tone-green" aria-hidden="true"><use href="#i-point-f"/></svg> Dồi dào';
         let balColor = 'var(--accent-emerald, #10b981)';
         let balPrefix = '+';
 
         if (bal < 0) {
           badgeClass = 'badge-red';
-          statusText = '🔴 Đang nợ quỹ';
+          statusText = '<svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-point-f"/></svg> Đang nợ quỹ';
           balColor = '#f87171';
           balPrefix = '';
         } else if (bal <= 50000) {
           badgeClass = 'badge-yellow';
-          statusText = bal === 0 ? '⚪ Hết quỹ' : '🟡 Sắp hết';
+          statusText = bal === 0 ? '<svg class="icon icon-fill tone-silver" aria-hidden="true"><use href="#i-point-f"/></svg> Hết quỹ' : '<svg class="icon icon-fill tone-yellow" aria-hidden="true"><use href="#i-point-f"/></svg> Sắp hết';
           balColor = bal === 0 ? '#94a3b8' : 'var(--accent-gold, #f59e0b)';
           balPrefix = bal === 0 ? '' : '+';
         }
@@ -277,14 +277,14 @@
             <td class="col-actions">
               <div class="funds-action-cell">
                 <button type="button" class="btn-fund-action btn-fund-history" onclick="window.TNT.funds.openHistoryModal('${esc(p.id)}')" title="Xem lịch sử biến động số dư">
-                  <span>📜</span><span class="mobile-action-text">Lịch sử</span>
+                  <span><svg class="icon" aria-hidden="true"><use href="#i-script"/></svg></span><span class="mobile-action-text">Lịch sử</span>
                 </button>
                 ${isTreas ? `
                   <button type="button" class="btn-fund-action btn-fund-topup" onclick="window.TNT.funds.openIndividualTopup('${esc(p.id)}')" title="Nạp thêm tiền quỹ">
-                    <span>➕</span><span class="mobile-action-text">Nạp quỹ</span>
+                    <span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="mobile-action-text">Nạp quỹ</span>
                   </button>
                   <button type="button" class="btn-fund-action btn-fund-adjust" onclick="window.TNT.funds.openAdjustModal('${esc(p.id)}')" title="Điều chỉnh số dư quỹ">
-                    <span>⚙️</span><span class="mobile-action-text">Sửa</span>
+                    <span><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="mobile-action-text">Sửa</span>
                   </button>
                 ` : ''}
               </div>
@@ -308,8 +308,8 @@
     _renderLockedPage(container) {
       container.innerHTML = `
         <div class="funds-table-container" style="text-align: center; padding: 2.5rem 1rem; color: var(--text-dim, #94a3b8);">
-          <p style="margin-bottom: 1rem;">🔒 ${window.escapeHtml(this.accessError)}</p>
-          <button type="button" class="btn btn-fund-treasurer" onclick="window.TNT.funds.promptTreasurerLogin()">🔑 Mở Khóa Thủ Quỹ</button>
+          <p style="margin-bottom: 1rem;"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> ${window.escapeHtml(this.accessError)}</p>
+          <button type="button" class="btn btn-fund-treasurer" onclick="window.TNT.funds.promptTreasurerLogin()"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg> Mở Khóa Thủ Quỹ</button>
         </div>
       `;
     }
@@ -353,19 +353,19 @@
         <!-- 1. TOP SUMMARY CARDS (3 THẺ GRADIENT CÓ WATERMARK) -->
         <div class="funds-summary-grid">
           <div class="funds-summary-box box-total">
-            <div class="box-watermark">💰</div>
+            <div class="box-watermark"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></div>
             <span class="box-label">Tổng Quỹ Hiện Có</span>
             <strong class="box-value ${calcTotalFund >= 0 ? 'text-positive' : 'text-danger'}">
               ${this.formatMoney(calcTotalFund)}
             </strong>
           </div>
           <div class="funds-summary-box box-positive">
-            <div class="box-watermark">🟢</div>
+            <div class="box-watermark"><svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg></div>
             <span class="box-label">Tổng Dư Có Sẵn</span>
             <strong class="box-value text-positive">${this.formatMoney(calcPositiveFund)}</strong>
           </div>
           <div class="funds-summary-box box-negative">
-            <div class="box-watermark">🔴</div>
+            <div class="box-watermark"><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg></div>
             <span class="box-label">Tổng Anh Em Đang Nợ</span>
             <strong class="box-value ${negativeClass}">${negativeDisplay}</strong>
           </div>
@@ -375,7 +375,7 @@
         <div class="funds-health-card">
           <div class="funds-health-header">
             <div class="funds-health-title">
-              <span style="font-size: 1.1rem;">🛡️</span>
+              <span style="font-size: 1.1rem;"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
               <div>
                 <strong>Chỉ Số An Toàn Quỹ Đội</strong>
                 <span class="funds-health-sub">Tỉ lệ thành viên có số dư dương trong ví cá nhân</span>
@@ -387,9 +387,9 @@
             <div class="funds-progress-fill" style="width: ${coveragePercent}%;"></div>
           </div>
           <div class="funds-stats-pills">
-            <span class="funds-stat-pill pill-good">🟢 Dồi dào: <strong>${goodPlayers}</strong></span>
-            <span class="funds-stat-pill pill-low">🟡 Sắp hết (< 50k): <strong>${lowPlayers}</strong></span>
-            <span class="funds-stat-pill pill-debt">🔴 Đang nợ: <strong>${debtPlayers}</strong></span>
+            <span class="funds-stat-pill pill-good"><svg class="icon icon-fill tone-green" aria-hidden="true"><use href="#i-point-f"/></svg> Dồi dào: <strong>${goodPlayers}</strong></span>
+            <span class="funds-stat-pill pill-low"><svg class="icon icon-fill tone-yellow" aria-hidden="true"><use href="#i-point-f"/></svg> Sắp hết (< 50k): <strong>${lowPlayers}</strong></span>
+            <span class="funds-stat-pill pill-debt"><svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-point-f"/></svg> Đang nợ: <strong>${debtPlayers}</strong></span>
           </div>
         </div>
 
@@ -397,7 +397,7 @@
         <div class="funds-toolbar">
           <div class="funds-toolbar-left">
             <div class="funds-search-box">
-              <span class="funds-search-icon">🔍</span>
+              <span class="funds-search-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
               <input type="text" class="funds-search-input" placeholder="Tìm theo tên, số áo..." value="${esc(this.searchQuery)}" oninput="window.TNT.funds.onSearchInput(this.value)">
               <button type="button" class="funds-search-clear-btn" style="${this.searchQuery ? 'display:flex;' : 'display:none;'}" onclick="window.TNT.funds.clearSearch()" title="Xóa tìm kiếm">&times;</button>
             </div>
@@ -415,13 +415,13 @@
                 <span class="pill-title">Tất cả</span> <strong class="pill-count">(${totalPlayers})</strong>
               </button>
               <button type="button" class="funds-filter-pill pill-good ${this.filterStatus === 'good' ? 'active' : ''}" data-filter="good" onclick="window.TNT.funds.setFilterStatus('good')">
-                <span class="pill-dot">🟢</span> <span class="pill-title">Dồi dào</span> <strong class="pill-count">(${goodPlayers})</strong>
+                <span class="pill-dot"><svg class="icon icon-fill tone-green" aria-hidden="true"><use href="#i-point-f"/></svg></span> <span class="pill-title">Dồi dào</span> <strong class="pill-count">(${goodPlayers})</strong>
               </button>
               <button type="button" class="funds-filter-pill pill-low ${this.filterStatus === 'low' ? 'active' : ''}" data-filter="low" onclick="window.TNT.funds.setFilterStatus('low')">
-                <span class="pill-dot">🟡</span> <span class="pill-title">Sắp hết</span> <strong class="pill-count">(${lowPlayers})</strong>
+                <span class="pill-dot"><svg class="icon icon-fill tone-yellow" aria-hidden="true"><use href="#i-point-f"/></svg></span> <span class="pill-title">Sắp hết</span> <strong class="pill-count">(${lowPlayers})</strong>
               </button>
               <button type="button" class="funds-filter-pill pill-debt ${this.filterStatus === 'debt' ? 'active' : ''}" data-filter="debt" onclick="window.TNT.funds.setFilterStatus('debt')">
-                <span class="pill-dot">🔴</span> <span class="pill-title">Đang nợ</span> <strong class="pill-count">(${debtPlayers})</strong>
+                <span class="pill-dot"><svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-point-f"/></svg></span> <span class="pill-title">Đang nợ</span> <strong class="pill-count">(${debtPlayers})</strong>
               </button>
             </div>
           </div>
@@ -429,26 +429,26 @@
           <div class="funds-toolbar-actions ${isTreas ? 'is-treasurer' : 'not-treasurer'}">
             ${isTreas ? `
               <button type="button" class="btn btn-fund-topup-main" onclick="window.TNT.funds.openTopupModal()">
-                <span>➕</span> <span class="btn-text-full">Nạp / Thu Tiền</span><span class="btn-text-short">Nạp Quỹ</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span> <span class="btn-text-full">Nạp / Thu Tiền</span><span class="btn-text-short">Nạp Quỹ</span>
               </button>
               <button type="button" class="btn btn-fund-history-main" onclick="window.TNT.funds.openHistoryModal()">
-                <span>📜</span> <span class="btn-text-full">Lịch Sử Giao Dịch</span><span class="btn-text-short">Lịch Sử</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#i-script"/></svg></span> <span class="btn-text-full">Lịch Sử Giao Dịch</span><span class="btn-text-short">Lịch Sử</span>
               </button>
               <button type="button" class="btn btn-fund-zalo" onclick="window.TNT.funds.copyZaloReport()" title="Sao chép báo cáo chi tiết gửi Zalo">
-                <span>📋</span> <span class="btn-text-full">Copy Zalo</span><span class="btn-text-short">Báo Cáo</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg></span> <span class="btn-text-full">Copy Zalo</span><span class="btn-text-short">Báo Cáo</span>
               </button>
               <button type="button" class="btn btn-fund-treasurer-active" onclick="window.TNT.funds.logoutTreasurer()" title="Bấm để khóa quyền Thủ Quỹ">
-                <span>🔐</span> <span class="btn-text-full">Khóa Thủ Quỹ</span><span class="btn-text-short">Khóa Quỹ</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span> <span class="btn-text-full">Khóa Thủ Quỹ</span><span class="btn-text-short">Khóa Quỹ</span>
               </button>
             ` : `
               <button type="button" class="btn btn-fund-treasurer" onclick="window.TNT.funds.promptTreasurerLogin()">
-                <span>🔑</span> <span class="btn-text-full">Mở Khóa Thủ Quỹ</span><span class="btn-text-short">Mở Khóa Thủ Quỹ</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg></span> <span class="btn-text-full">Mở Khóa Thủ Quỹ</span><span class="btn-text-short">Mở Khóa Thủ Quỹ</span>
               </button>
               <button type="button" class="btn btn-fund-history-main" onclick="window.TNT.funds.openHistoryModal()">
-                <span>📜</span> <span class="btn-text-full">Lịch Sử Giao Dịch</span><span class="btn-text-short">Lịch Sử</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#i-script"/></svg></span> <span class="btn-text-full">Lịch Sử Giao Dịch</span><span class="btn-text-short">Lịch Sử</span>
               </button>
               <button type="button" class="btn btn-fund-zalo" onclick="window.TNT.funds.copyZaloReport()" title="Sao chép báo cáo chi tiết gửi Zalo">
-                <span>📋</span> <span class="btn-text-full">Copy Zalo</span><span class="btn-text-short">Báo Cáo</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg></span> <span class="btn-text-full">Copy Zalo</span><span class="btn-text-short">Báo Cáo</span>
               </button>
             `}
           </div>

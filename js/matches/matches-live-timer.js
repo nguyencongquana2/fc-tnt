@@ -150,7 +150,7 @@ Object.assign(window.matchesModule, {
         const btn = document.getElementById('live-wakelock-toggle');
         const text = document.getElementById('live-wakelock-text');
         if (btn) btn.classList.add('active');
-        if (text) text.innerText = 'Màn hình: LUÔN SÁNG ☀️';
+        if (text) text.innerText = 'Giữ sáng: BẬT';
 
         this.livePitchState.wakeLockSentinel.addEventListener('release', () => {
           this.livePitchState.wakeLockSentinel = null;
@@ -233,17 +233,17 @@ Object.assign(window.matchesModule, {
     const btn = document.getElementById('live-timer-toggle-btn');
     const periodBadge = document.getElementById('live-timer-period');
     const [label, badge, color, background] = live.isTimerRunning
-      ? ['⏸️ Tạm Dừng', '🟢 ĐANG THI ĐẤU', 'var(--accent-emerald)', 'rgba(16, 185, 129, 0.15)']
+      ? ['<svg class="icon" aria-hidden="true"><use href="#i-player-pause"/></svg> Tạm Dừng', '<svg class="icon icon-fill" aria-hidden="true"><use href="#i-point-f"/></svg> ĐANG THI ĐẤU', 'var(--accent-emerald)', 'rgba(16, 185, 129, 0.15)']
       : live.timerSeconds > 0
-        ? ['▶️ Tiếp Tục', '⏸️ TẠM DỪNG', '#fbbf24', 'rgba(245, 158, 11, 0.15)']
-        : ['▶️ Bắt Đầu', '⏱️ CHƯA BẮT ĐẦU', 'var(--accent-gold)', 'rgba(245, 158, 11, 0.15)'];
+        ? ['<svg class="icon" aria-hidden="true"><use href="#i-player-play"/></svg> Tiếp Tục', '<svg class="icon" aria-hidden="true"><use href="#i-player-pause"/></svg> TẠM DỪNG', '#fbbf24', 'rgba(245, 158, 11, 0.15)']
+        : ['<svg class="icon" aria-hidden="true"><use href="#i-player-play"/></svg> Bắt Đầu', '<svg class="icon" aria-hidden="true"><use href="#i-stopwatch"/></svg> CHƯA BẮT ĐẦU', 'var(--accent-gold)', 'rgba(245, 158, 11, 0.15)'];
 
     if (btn) {
-      btn.innerText = label;
+      btn.innerHTML = label; // nhãn tĩnh trong mã, an toàn
       btn.style.background = live.isTimerRunning ? 'rgba(239, 68, 68, 0.25)' : 'rgba(16, 185, 129, 0.2)';
     }
     if (periodBadge) {
-      periodBadge.innerText = badge;
+      periodBadge.innerHTML = badge;
       periodBadge.style.color = color;
       periodBadge.style.background = background;
     }
@@ -255,7 +255,7 @@ Object.assign(window.matchesModule, {
     }
     const periodBadge = document.getElementById('live-timer-period');
     if (periodBadge) {
-      periodBadge.innerText = '🏁 ĐÃ KẾT THÚC';
+      periodBadge.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg> ĐÃ KẾT THÚC';
       periodBadge.style.color = '#f87171';
       periodBadge.style.background = 'rgba(239, 68, 68, 0.15)';
     }

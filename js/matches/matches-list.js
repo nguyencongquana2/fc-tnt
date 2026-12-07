@@ -56,18 +56,18 @@ Object.assign(window.matchesModule, {
                 <span class="live-team-name">${window.escapeHtml(opponentName)}</span>
               </div>
               <div class="live-card-meta">
-                <span class="live-time-chip">⏱️ ${timeStr}</span>
-                <span class="live-events-count">⚡ ${liveDraft.events ? liveDraft.events.length : 0} sự kiện</span>
-                <span class="live-venue-chip">📍 ${window.escapeHtml(liveDraft.venue || 'Sân bóng')}</span>
+                <span class="live-time-chip"><svg class="icon" aria-hidden="true"><use href="#i-stopwatch"/></svg> ${timeStr}</span>
+                <span class="live-events-count"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg> ${liveDraft.events ? liveDraft.events.length : 0} sự kiện</span>
+                <span class="live-venue-chip"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> ${window.escapeHtml(liveDraft.venue || 'Sân bóng')}</span>
               </div>
             </div>
             <div class="live-card-cta">
               <button class="btn btn-emerald btn-sm live-pulse-btn">
-                ⚽ Tiếp tục trợ lý sân cỏ & ghi bàn →
+                <svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> Tiếp tục trợ lý sân cỏ & ghi bàn →
               </button>
               ${window.stateManager?.isAdmin ? `
                 <button type="button" class="btn btn-secondary btn-sm live-discard-btn"
-                  onclick="event.stopPropagation(); window.matchesModule.discardLiveMatch()">🗑️ Hủy trận nháp</button>` : ''}
+                  onclick="event.stopPropagation(); window.matchesModule.discardLiveMatch()"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg> Hủy trận nháp</button>` : ''}
             </div>
           </div>
         `;
@@ -84,7 +84,7 @@ Object.assign(window.matchesModule, {
     if (matches.length === 0) {
       container.innerHTML = `
         <div style="grid-column: 1/-1; text-align: center; padding: 3rem 1rem; color: var(--text-muted); background: var(--bg-card); border-radius: var(--radius-lg); border: 1px dashed var(--border-subtle);">
-          <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">⚽</div>
+          <div style="font-size: 2.5rem; margin-bottom: 0.5rem;"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg></div>
           <p style="font-size: 1.1rem; margin-bottom: 1rem;">Chưa có trận đấu nào được ghi nhận.</p>
           <button class="btn btn-primary" onclick="window.matchesModule.openCreateMatchModal()">+ Thêm Trận Đấu Đầu Tiên</button>
         </div>
@@ -130,13 +130,13 @@ Object.assign(window.matchesModule, {
           <div class="match-card ${cardResultClass}" onclick="window.matchesModule.openMatchDetailModal('${escapedId}')">
             <div class="match-card-top-bar">
               <div class="match-meta-left">
-                <span class="match-date-badge">📅 ${escapedDate} ${escapedTime ? `• ${escapedTime}` : ''}</span>
-                <span class="match-venue">📍 ${escapedVenue} (Sân 7 • 3-1-2)</span>
+                <span class="match-date-badge"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${escapedDate} ${escapedTime ? `• ${escapedTime}` : ''}</span>
+                <span class="match-venue"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> ${escapedVenue} (Sân 7 • 3-1-2)</span>
               </div>
               
               <div class="match-meta-right" onclick="event.stopPropagation()">
                 <button class="btn btn-secondary btn-sm match-finance-btn" onclick="window.financeModule.openFinanceModal('${escapedId}')" title="Quản lý tiền sân, chia tiền & tạo mã VietQR" style="padding: 0.25rem 0.55rem; color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.1); font-size: 0.78rem;">
-                  💰 Tiền Sân ${financeTotalCount > 0 ? `(${financePaidCount}/${financeTotalCount})` : ''}
+                  <svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Tiền Sân ${financeTotalCount > 0 ? `(${financePaidCount}/${financeTotalCount})` : ''}
                 </button>
                 <span class="match-result-badge ${resultClass}">${resultText}</span>
               </div>
@@ -145,7 +145,7 @@ Object.assign(window.matchesModule, {
             <div class="match-scoreboard">
               <div class="team-box home">
                 <span class="team-title">${window.escapeHtml(teamInfo?.name || 'FC TNT')}</span>
-                <div class="brand-icon-box">⚽</div>
+                <div class="brand-icon-box"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg></div>
               </div>
 
               <div class="score-display">
@@ -155,31 +155,31 @@ Object.assign(window.matchesModule, {
               </div>
 
               <div class="team-box away">
-                <div class="brand-icon-box away-brand">🛡️</div>
+                <div class="brand-icon-box away-brand"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div>
                 <span class="team-title">${escapedOpponent}</span>
               </div>
             </div>
 
             <div class="match-card-bottom">
               <div class="match-note-text">
-                ${escapedNote ? `💬 "${escapedNote}"` : `⚽ ${totalGoals} bàn • 👟 ${totalAssists} kiến tạo • Sơ đồ sân 7 (3-1-2)`}
+                ${escapedNote ? `<svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> "${escapedNote}"` : `<svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> ${totalGoals} bàn • <svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> ${totalAssists} kiến tạo • Sơ đồ sân 7 (3-1-2)`}
               </div>
 
               <div class="match-bottom-details">
                 ${motmPlayer ? `
                   <div class="motm-badge-preview">
                     ${motmPlayer.avatar ? `<img class="motm-avatar-small" src="${window.escapeHtml(motmPlayer.avatar)}" alt="${window.escapeHtml(motmName)}">` : ''}
-                    <span>👑 MOTM: <strong>${window.escapeHtml(motmName)}</strong> (${highestRating.toFixed(1)}⭐)</span>
+                    <span><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> MOTM: <strong>${window.escapeHtml(motmName)}</strong> (${highestRating.toFixed(1)}<svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg>)</span>
                   </div>
                 ` : `
                   <div style="font-size: 0.78rem; color: var(--text-dim); display: flex; gap: 0.6rem;">
-                    <span>⚽ ${totalGoals} bàn</span>
-                    <span>👟 ${totalAssists} kiến tạo</span>
+                    <span><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> ${totalGoals} bàn</span>
+                    <span><svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> ${totalAssists} kiến tạo</span>
                   </div>
                 `}
                 
                 <div class="match-view-detail-btn">
-                  🏟️ Xem Sơ Đồ 3-1-2 & Chấm Điểm →
+                  <svg class="icon" aria-hidden="true"><use href="#i-building-stadium"/></svg> Xem Sơ Đồ 3-1-2 & Chấm Điểm →
                 </div>
               </div>
             </div>

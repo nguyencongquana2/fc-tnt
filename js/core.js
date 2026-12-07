@@ -156,19 +156,20 @@
 
         const toast = document.createElement('div');
         toast.className = 'toast';
-        const cleanMsg = TNT.utils.escapeHtml(msg);
+        // Icon theo loại thông báo đã nói lên trạng thái, nên bỏ emoji ở đầu câu
+        const cleanMsg = TNT.utils.escapeHtml(String(msg).replace(/^(?:\p{Extended_Pictographic}️?(?:‍\p{Extended_Pictographic}️?)*\s*)+/u, ''));
 
         if (type === 'error') {
           toast.style.borderColor = '#ef4444';
-          toast.innerHTML = `⚠️ <span>${cleanMsg}</span>`;
+          toast.innerHTML = `<svg class="icon tone-red" aria-hidden="true"><use href="#i-alert-triangle"/></svg> <span>${cleanMsg}</span>`;
         } else if (type === 'info') {
           toast.style.borderColor = '#06b6d4';
-          toast.innerHTML = `ℹ️ <span>${cleanMsg}</span>`;
+          toast.innerHTML = `<svg class="icon tone-blue" aria-hidden="true"><use href="#i-info-circle"/></svg> <span>${cleanMsg}</span>`;
         } else if (type === 'warning') {
           toast.style.borderColor = '#f59e0b';
-          toast.innerHTML = `🔔 <span>${cleanMsg}</span>`;
+          toast.innerHTML = `<svg class="icon tone-yellow" aria-hidden="true"><use href="#i-bell"/></svg> <span>${cleanMsg}</span>`;
         } else {
-          toast.innerHTML = `✨ <span>${cleanMsg}</span>`;
+          toast.innerHTML = `<svg class="icon tone-green" aria-hidden="true"><use href="#i-circle-check"/></svg> <span>${cleanMsg}</span>`;
         }
 
         container.appendChild(toast);

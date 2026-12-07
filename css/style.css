@@ -3,6 +3,7 @@
  * Hợp nhất các mô-đun CSS theo phân tầng giao diện
  */
 @import url('./base.css?v=4.5');
+@import url('./icons.css');
 @import url('./pager.css');
 @import url('./matches.css?v=4.5');
 @import url('./live.css?v=4.5');
@@ -14,3 +15,4 @@
 @import url('./assistant.css');
 @import url('./effects.css?v=4.5');
 @import url('./responsive.css?v=4.5');
+@import url('./accessibility.css');

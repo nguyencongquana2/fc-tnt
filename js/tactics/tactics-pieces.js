@@ -144,7 +144,7 @@ Object.assign(window.tacticsModule, {
       el.style.top = `${p.y}%`;
 
       if (p.team === 'ball') {
-        el.innerHTML = `⚽`;
+        el.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg>`;
       } else {
         el.innerHTML = `
           <span>${window.escapeHtml(String(p.number))}</span>
@@ -316,8 +316,8 @@ Object.assign(window.tacticsModule, {
 
     if (titleEl) {
       titleEl.innerText = piece.team === 'home'
-        ? `🟢 Đổi Tên Cầu Thủ FC TNT (#${piece.number})`
-        : `🔴 Đổi Tên Cầu Thủ Đội Bạn (#${piece.number})`;
+        ? `Đổi Tên Cầu Thủ FC TNT (#${piece.number})`
+        : `Đổi Tên Cầu Thủ Đội Bạn (#${piece.number})`;
     }
 
     if (numInput) numInput.value = piece.number;

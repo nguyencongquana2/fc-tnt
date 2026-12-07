@@ -52,7 +52,7 @@
           <!-- 1. MODAL HEADER (CỐ ĐỊNH Ở TRÊN) -->
           <div class="modal-header funds-modal-header">
             <div style="display: flex; align-items: center; gap: 0.65rem;">
-              <span style="font-size: 1.4rem;">➕</span>
+              <span style="font-size: 1.4rem;"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
               <div>
                 <h3 style="margin: 0; font-size: 1.15rem; color: #fff; font-weight: 800;">Nạp Quỹ Đội Bóng</h3>
                 <span style="font-size: 0.76rem; color: var(--text-dim, #94a3b8);">Nạp số dư ví cá nhân để tự động trừ tiền sân sau trận</span>
@@ -84,7 +84,7 @@
             <!-- THANH CÔNG CỤ TÌM KIẾM & CHỌN NHANH -->
             <div class="topup-select-toolbar">
               <div class="topup-search-box">
-                <span class="topup-search-icon">🔍</span>
+                <span class="topup-search-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
                 <input type="text" class="topup-search-input" placeholder="Tìm nhanh cầu thủ để tick..." oninput="window.TNT.funds.onTopupSearch(this.value)">
               </div>
               <div class="topup-select-actions">
@@ -133,7 +133,7 @@
               <span>Tổng tiền: <strong id="topup-summary-total" style="color: var(--accent-gold, #f59e0b);">0đ</strong></span>
             </div>
             <button type="button" class="btn btn-submit-topup" id="btn-submit-topup" onclick="window.TNT.funds.submitTopup()">
-              ⚡ Xác Nhận Nạp Quỹ
+              <svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg> Xác Nhận Nạp Quỹ
             </button>
           </div>
         </div>
@@ -252,7 +252,7 @@
 
       const btn = document.getElementById('btn-submit-topup');
       btn.disabled = true;
-      btn.textContent = '⏳ Đang nạp quỹ...';
+      btn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-hourglass"/></svg> Đang nạp quỹ...';
 
       const result = await window.stateManager.write('POST', '/funds/topup', { items, bulkNote });
       if (result.ok) {
@@ -266,7 +266,7 @@
           : result.error);
       }
       btn.disabled = false;
-      btn.textContent = '⚡ Xác Nhận Nạp Quỹ';
+      btn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg> Xác Nhận Nạp Quỹ';
     }
   };
 

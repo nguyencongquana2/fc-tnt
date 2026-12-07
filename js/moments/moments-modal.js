@@ -43,7 +43,7 @@ Object.assign(window.momentsModule, {
     }
 
     if (editId) {
-      if (title) title.innerText = '✏️ Chỉnh Sửa Khoảnh Khắc';
+      if (title) title.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> Chỉnh Sửa Khoảnh Khắc';
       const m = window.stateManager ? window.stateManager.getMomentById(editId) : null;
       if (m) {
         document.getElementById('moment-input-title').value = m.title || '';
@@ -61,7 +61,7 @@ Object.assign(window.momentsModule, {
         }
       }
     } else {
-      if (title) title.innerText = '📸 Đăng Khoảnh Khắc / Kỷ Niệm Mới';
+      if (title) title.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> Đăng Khoảnh Khắc / Kỷ Niệm Mới';
       const now = new Date();
       const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
       const dateInput = document.getElementById('moment-input-date');
@@ -193,10 +193,10 @@ Object.assign(window.momentsModule, {
             ` : `
               <video src="${this.escapeHtml(item.url)}#t=0.5" muted preload="metadata"></video>
             `}
-            <span class="media-type-badge video">🎬 Video ${item.duration ? `(${this.escapeHtml(item.duration)})` : ''}</span>
+            <span class="media-type-badge video"><svg class="icon" aria-hidden="true"><use href="#i-movie"/></svg> Video ${item.duration ? `(${this.escapeHtml(item.duration)})` : ''}</span>
           ` : `
             <img src="${this.escapeHtml(item.url)}" alt="Ảnh xem trước">
-            <span class="media-type-badge">📸 Ảnh</span>
+            <span class="media-type-badge"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> Ảnh</span>
           `}
           <div class="media-preview-actions">
             ${idx > 0 ? `<button type="button" class="media-action-btn" onclick="window.momentsModule.moveMediaItem(${idx}, -1)" title="Chuyển sang trái">◀</button>` : ''}
@@ -226,7 +226,7 @@ Object.assign(window.momentsModule, {
 
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.innerHTML = '⏳ Đang xử lý tải lên...';
+      submitBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-hourglass"/></svg> Đang xử lý tải lên...';
     }
 
     const progressWrap = document.getElementById('moment-upload-progress');
@@ -291,7 +291,7 @@ Object.assign(window.momentsModule, {
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = '📸 Lưu & Đăng Khoảnh Khắc';
+        submitBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> Lưu & Đăng Khoảnh Khắc';
       }
       if (progressWrap) {
         progressWrap.style.display = 'none';

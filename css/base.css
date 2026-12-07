@@ -13,7 +13,6 @@
   --bg-secondary: #111928;
   --bg-card: rgba(22, 31, 49, 0.75);
   --bg-card-hover: rgba(30, 42, 66, 0.9);
-  --bg-glass: rgba(18, 26, 42, 0.65);
   --bg-input: #0e1522;
 
   --border-subtle: rgba(255, 255, 255, 0.08);
@@ -40,13 +39,12 @@
 
   --text-main: #f8fafc;
   --text-muted: #94a3b8;
-  --text-dim: #64748b;
+  /* ≥ 4.5:1 trên mọi nền thẻ (#0a0f18 → #1e293b) */
+  --text-dim: #8090a6;
 
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.6);
-  --shadow-glow: 0 0 20px rgba(16, 185, 129, 0.25);
-  --shadow-gold: 0 0 25px rgba(245, 158, 11, 0.3);
 
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -80,11 +78,6 @@ body {
   overflow-x: hidden;
   max-width: 100%;
   position: relative;
-  background-image:
-    radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.07) 0%, transparent 40%),
-    radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.04) 0%, transparent 60%);
-  background-attachment: fixed;
 }
 
 /* Tự động tối ưu tỉ lệ thu nhỏ ~80-85% trên máy tính/laptop để giao diện cực kỳ gọn gàng, sắc nét */
@@ -155,7 +148,6 @@ body {
   align-items: center;
   justify-content: center;
   font-size: 1.5rem;
-  box-shadow: 0 0 15px var(--accent-emerald-glow);
 }
 
 .brand-title {
@@ -164,9 +156,7 @@ body {
   font-size: 1.3rem;
   letter-spacing: 0.2px;
   white-space: nowrap;
-  background: linear-gradient(to right, #ffffff, #a7f3d0);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--text-main);
 }
 
 .brand-subtitle {
@@ -427,7 +417,6 @@ body {
   align-items: center;
   justify-content: center;
   font-size: 2.75rem;
-  box-shadow: 0 0 30px var(--accent-emerald-glow);
   border: 2px solid rgba(255, 255, 255, 0.2);
 }
 
@@ -437,9 +426,7 @@ body {
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  background: linear-gradient(to right, #ffffff, #6ee7b7);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--text-main);
 }
 
 .hero-team-slogan {
@@ -459,7 +446,6 @@ body {
 
 .stat-card {
   background: var(--bg-card);
-  backdrop-filter: blur(12px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 1.25rem;
@@ -471,28 +457,6 @@ body {
 .stat-card:hover {
   transform: translateY(-3px);
   border-color: rgba(255, 255, 255, 0.2);
-}
-
-.stat-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(to right, var(--accent-emerald), transparent);
-}
-
-.stat-card.gold::before {
-  background: linear-gradient(to right, var(--accent-gold), transparent);
-}
-
-.stat-card.cyan::before {
-  background: linear-gradient(to right, var(--accent-cyan), transparent);
-}
-
-.stat-card.purple::before {
-  background: linear-gradient(to right, var(--accent-purple), transparent);
 }
 
 .stat-card-header {
@@ -582,26 +546,19 @@ body {
 
 .spotlight-icon-badge.mvp {
   background: linear-gradient(135deg, #f59e0b, #b45309);
-  box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
 }
 .spotlight-icon-badge.scorer {
   background: linear-gradient(135deg, #ef4444, #ea580c);
-  box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
 }
 .spotlight-icon-badge.assist {
   background: linear-gradient(135deg, #06b6d4, #0d9488);
-  box-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
 }
 
 /* 1. Spotlight MVP (Royal Gold) */
 .stat-card.spotlight-mvp {
   background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(15, 23, 42, 0.85) 60%, var(--bg-card) 100%);
   border: 1px solid rgba(245, 158, 11, 0.35);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(245, 158, 11, 0.08);
-}
-.stat-card.spotlight-mvp::before {
-  background: linear-gradient(to right, #fbbf24, #f59e0b, transparent);
-  height: 3px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 .stat-card.spotlight-mvp:hover {
   border-color: rgba(245, 158, 11, 0.7);
@@ -616,11 +573,7 @@ body {
 .stat-card.spotlight-scorer {
   background: linear-gradient(135deg, rgba(239, 68, 68, 0.14) 0%, rgba(15, 23, 42, 0.85) 60%, var(--bg-card) 100%);
   border: 1px solid rgba(239, 68, 68, 0.35);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(239, 68, 68, 0.08);
-}
-.stat-card.spotlight-scorer::before {
-  background: linear-gradient(to right, #ef4444, #f97316, transparent);
-  height: 3px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 .stat-card.spotlight-scorer:hover {
   border-color: rgba(239, 68, 68, 0.7);
@@ -635,11 +588,7 @@ body {
 .stat-card.spotlight-assist {
   background: linear-gradient(135deg, rgba(6, 182, 212, 0.14) 0%, rgba(15, 23, 42, 0.85) 60%, var(--bg-card) 100%);
   border: 1px solid rgba(6, 182, 212, 0.35);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(6, 182, 212, 0.08);
-}
-.stat-card.spotlight-assist::before {
-  background: linear-gradient(to right, #06b6d4, #10b981, transparent);
-  height: 3px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 .stat-card.spotlight-assist:hover {
   border-color: rgba(6, 182, 212, 0.7);
@@ -675,15 +624,12 @@ body {
 
 .spotlight-avatar-box.wrap-mvp {
   background: linear-gradient(135deg, #fbbf24, #d97706);
-  box-shadow: 0 0 15px rgba(245, 158, 11, 0.45);
 }
 .spotlight-avatar-box.wrap-scorer {
   background: linear-gradient(135deg, #ef4444, #f97316);
-  box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
 }
 .spotlight-avatar-box.wrap-assist {
   background: linear-gradient(135deg, #06b6d4, #10b981);
-  box-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
 }
 
 .spotlight-avatar-crown {
@@ -810,7 +756,6 @@ body {
   background: rgba(16, 185, 129, 0.15);
   color: #34d399;
   border: 1px solid rgba(16, 185, 129, 0.4);
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
   cursor: pointer;
 }
 
@@ -823,15 +768,12 @@ body {
   background: rgba(245, 158, 11, 0.15);
   color: #fbbf24;
   border: 1px solid rgba(245, 158, 11, 0.4);
-  box-shadow: 0 0 12px rgba(245, 158, 11, 0.2);
-  animation: pulseGold 2s infinite ease-in-out;
 }
 
 .auth-role-badge.treasurer {
   background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.25));
   color: #fbbf24;
   border: 1px solid rgba(245, 158, 11, 0.5);
-  box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
   cursor: pointer;
 }
 
@@ -841,14 +783,6 @@ body {
   transform: translateY(-1px);
 }
 
-@keyframes pulseGold {
-  0%, 100% {
-    box-shadow: 0 0 8px rgba(245, 158, 11, 0.15);
-  }
-  50% {
-    box-shadow: 0 0 16px rgba(245, 158, 11, 0.35);
-  }
-}
 
 .btn-gold {
   background: linear-gradient(135deg, #f59e0b, #d97706);

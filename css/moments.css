@@ -44,7 +44,6 @@
   background: linear-gradient(135deg, var(--accent-emerald) 0%, #059669 100%);
   color: #031e13;
   border-color: var(--accent-emerald);
-  box-shadow: 0 0 16px var(--accent-emerald-glow);
 }
 
 .moments-feed-container {
@@ -60,7 +59,6 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
-  backdrop-filter: blur(16px);
   box-shadow: var(--shadow-md);
   transition: var(--transition-smooth);
 }
@@ -305,7 +303,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6), 0 0 20px rgba(16, 185, 129, 0.4);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6); 
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -446,7 +444,6 @@
   background: rgba(245, 158, 11, 0.2);
   border-color: #f59e0b;
   color: #fbbf24;
-  box-shadow: 0 0 12px var(--accent-gold-glow);
 }
 
 .toggle-comments-btn {
@@ -623,7 +620,6 @@
   border-radius: 50%;
   object-fit: cover;
   border: 1.5px solid var(--accent-emerald, #10b981);
-  box-shadow: 0 0 6px rgba(16, 185, 129, 0.35);
   flex-shrink: 0;
 }
 
@@ -1010,7 +1006,7 @@
   width: 92%;
   background: linear-gradient(155deg, rgba(24, 34, 53, 0.96) 0%, rgba(13, 20, 36, 0.98) 100%);
   border: 1px solid rgba(239, 68, 68, 0.25);
-  box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.85), 0 0 35px rgba(239, 68, 68, 0.15);
+  box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.85); 
   border-radius: 20px;
   padding: 1.5rem;
   overflow: hidden;
@@ -1044,17 +1040,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 24px rgba(239, 68, 68, 0.22);
-  animation: pulseGlow 2.5s infinite ease-in-out;
-}
-
-@keyframes pulseGlow {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
-  }
-  50% {
-    box-shadow: 0 0 32px rgba(239, 68, 68, 0.4);
-  }
 }
 
 .delete-confirm-icon-pulse .trash-icon {
@@ -1103,7 +1088,7 @@
 
 .delete-comment-preview-box {
   background: rgba(8, 12, 22, 0.65);
-  border-left: 3px solid #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.35);
   border-radius: 10px;
   padding: 0.8rem 1rem;
   margin-bottom: 1.25rem;
