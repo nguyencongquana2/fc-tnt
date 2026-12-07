@@ -186,6 +186,8 @@
   function dismissSplash(immediate = false) {
     if (isDismissed) return;
     isDismissed = true;
+    // Báo cho hình nền sân bắt đầu kẻ vạch (css/pitch-bg.css)
+    document.documentElement.classList.add('splash-done');
     try {
       sessionStorage.setItem(SPLASH_SESSION_KEY, '1');
     } catch (e) {

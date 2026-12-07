@@ -23,6 +23,7 @@ FC-TNT/
 ├── css/                  # [Mô-đun hoá] Hệ thống giao diện phân tầng
 │   ├── base.css          # Design system, CSS variables, typography, navbar, modal base
 │   ├── icons.css         # Icon SVG Tabler (sprite trong index.html), màu tone-*
+│   ├── pitch-bg.css      # Hình nền sân cỏ đêm (sọc cỏ, đường kẻ sân tự vẽ, vệt đèn)
 │   ├── pager.css         # Thanh phân trang dùng chung
 │   ├── matches.css       # Sơ đồ sân 7 Sofascore, thẻ cầu thủ & AI rating modal
 │   ├── live.css          # Trợ lý sân cỏ Live Companion & Voice Logger
@@ -268,6 +269,7 @@ Chứa toàn bộ logic giao diện, nghiệp vụ và tương tác dữ liệu:
 Toàn bộ stylesheet được mô-đun hóa chuyên biệt theo từng miền giao diện:
 - `base.css`: Design system, biến màu sắc (`:root`), typography, nút bấm, navbar, modal base, xác thực PIN và footer.
 - `icons.css`: Kiểu cho icon SVG. Bộ Tabler Icons (MIT) nhúng dạng sprite `<symbol id="i-...">` ngay sau `<body>` trong `index.html`; dùng `<svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg>`, icon đặc thêm `icon-fill` và id hậu tố `-f`, màu có nghĩa dùng lớp `tone-*`.
+- `pitch-bg.css`: Hình nền "Sân cỏ đêm" cho khối `.pitch-bg` ngay đầu `<body>`. Đường kẻ sân tự vẽ khi `js/splash.js` thêm `html.splash-done`; vệt đèn quét chậm chỉ dùng `transform`; tắt hiệu ứng khi người dùng bật giảm chuyển động.
 - `pager.css`: Thanh phân trang dùng chung của `js/pager.js`.
 - `matches.css`: Sơ đồ chiến thuật sân 7 Sofascore (3-1-2), bố cục modal 2 cột, thẻ cầu thủ, kéo thả và AI rating reviews.
 - `live.css`: Giao diện Trợ lý sân cỏ Live Match, đồng hồ bấm giờ, ma trận nút bấm sự kiện và bảng điểm danh đội hình.
