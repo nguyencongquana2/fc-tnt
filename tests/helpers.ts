@@ -15,8 +15,7 @@ Object.assign(process.env, {
   NODE_ENV: 'test',
   ADMIN_PIN: 'admin-test-pin',
   TREASURER_PIN: 'treasurer-test-pin',
-  JWT_SECRET: 'test-secret',
-  CASSO_WEBHOOK_TOKEN: 'casso-test-token'
+  JWT_SECRET: 'test-secret'
 });
 for (const name of ['GEMINI_API_KEY', 'GOOGLE_API_KEY', 'PUBLIC_FUND_BALANCES', 'RENDER', 'ALLOWED_ORIGINS']) {
   delete process.env[name];

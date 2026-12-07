@@ -101,9 +101,6 @@ const matchSchema = new mongoose.Schema({
     otherFee: { type: Number, default: 0 },
     payerPlayerId: { type: String, default: '' },
     payerName: { type: String, default: '' },
-    payerBankCode: { type: String, default: 'MB' },
-    payerAccountNumber: { type: String, default: '' },
-    payerAccountName: { type: String, default: '' },
     splitAmountPerPerson: { type: Number, default: 0 },
     note: { type: String, default: '' },
     payments: [{

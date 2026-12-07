@@ -1,0 +1,101 @@
+/**
+ * FC TNT - Hình nền "Sân cỏ đêm" (khối .pitch-bg ngay đầu <body> trong index.html)
+ * - Sọc cỏ cắt xen kẽ rất nhạt, đường kẻ sân mờ, tối dần về hai mép.
+ * - Đường kẻ sân tự vẽ một lần khi màn hình chào đóng (js/splash.js thêm class html.splash-done).
+ * - Vệt đèn sân quét rất chậm. Chỉ dùng transform/opacity nên không vẽ lại trang.
+ * - Chế độ giảm chuyển động: kẻ sẵn đường sân, tắt vệt đèn.
+ */
+
+.pitch-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, #0c1a17 0 9vw, #0a1512 9vw 18vw);
+}
+
+/* Tối dần về mép để chữ và thẻ ở giữa luôn nổi */
+.pitch-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, transparent 35%, rgba(6, 10, 16, 0.85) 100%);
+}
+
+/* Đường kẻ sân */
+.pitch-bg-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pitch-bg-lines .ln {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.pitch-bg-lines .spot {
+  fill: rgba(255, 255, 255, 0.09);
+  opacity: 1;
+}
+
+/* Trước khi màn hình chào đóng: chưa kẻ vạch */
+html:not(.splash-done) .pitch-bg-lines .ln {
+  stroke-dashoffset: 1;
+}
+
+html:not(.splash-done) .pitch-bg-lines .spot {
+  opacity: 0;
+}
+
+/* Kẻ vạch lần lượt: biên sân → giữa sân → vòng cấm → góc sân → chấm phạt đền */
+html.splash-done .pitch-bg-lines .ln {
+  transition: stroke-dashoffset 2.2s cubic-bezier(0.65, 0, 0.35, 1) var(--draw-delay, 0s);
+}
+
+html.splash-done .pitch-bg-lines .spot {
+  transition: opacity 0.8s ease 2.2s;
+}
+
+/* Vệt đèn sân quét chậm qua mặt cỏ */
+.pitch-bg-light {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: -50%;
+  width: 200%;
+  background: linear-gradient(100deg, transparent 42%, rgba(200, 255, 230, 0.055) 50%, transparent 58%);
+  animation: pitch-floodlight 40s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes pitch-floodlight {
+  from {
+    transform: translateX(-22%);
+  }
+  to {
+    transform: translateX(22%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pitch-bg-light {
+    animation: none;
+  }
+
+  html:not(.splash-done) .pitch-bg-lines .ln,
+  html.splash-done .pitch-bg-lines .ln {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  html:not(.splash-done) .pitch-bg-lines .spot {
+    opacity: 1;
+  }
+}

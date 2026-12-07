@@ -15,7 +15,6 @@ import { createFundsRouter } from './modules/funds/fund.routes.ts';
 import { createLiveMatchRouter } from './modules/live-match/live-match.routes.ts';
 import { createMatchesRouter } from './modules/matches/match.routes.ts';
 import { createMomentsRouter } from './modules/moments/moment.routes.ts';
-import { createPaymentsRouter } from './modules/payments/payment.routes.ts';
 import { createPlayersRouter } from './modules/players/player.routes.ts';
 import { createSystemRouter } from './modules/system/system.routes.ts';
 import { createTacticsRouter } from './modules/tactics/tactic.routes.ts';
@@ -52,7 +51,6 @@ export function createApp(): Express {
   app.use('/api/players', createPlayersRouter());
   app.use('/api/matches', createMatchesRouter());
   app.use('/api/funds', createFundsRouter());
-  app.use('/api/payments', createPaymentsRouter());
   app.use('/api/moments', createMomentsRouter());
   app.use('/api/tactics', createTacticsRouter());
   app.use('/api/live-match', createLiveMatchRouter());

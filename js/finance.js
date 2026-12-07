@@ -1,11 +1,9 @@
 /**
  * FC TNT - Finance Module (js/finance.js - Facade Pattern)
- * Quản lý tiền sân, chia tiền đầu người, tự tạo mã VietQR và checklist đối soát
- * Phân tách thành các sub-module chuyên biệt theo chuẩn Clean Architecture:
+ * Tiền sân từng trận: nhập chi phí, chia đều cho người ra sân và trừ thẳng vào quỹ.
  * - js/finance/finance-modal.js: Giao diện Modal, nhập liệu chi phí & tính toán chia tiền
- * - js/finance/finance-checklist.js: Bảng checklist nộp tiền, trừ ví số dư quỹ & xuất báo cáo Zalo
- * - js/finance/finance-sync.js: Lưu cấu hình, ghi nhận nộp tiền & cập nhật modal đang mở
- * - js/finance/finance-qr.js: Tạo mã VietQR động, định danh chuyển khoản & Socket.IO realtime
+ * - js/finance/finance-checklist.js: Danh sách chia tiền, trừ quỹ & xuất báo cáo Zalo
+ * - js/finance/finance-sync.js: Lưu cấu hình, ghi nhận thay đổi & cập nhật modal đang mở
  */
 
 (function (root) {
@@ -15,11 +13,9 @@
     constructor() {
       this.currentMatchId = null;
       this.currentFinanceData = null;
-      this.selectedQrPlayerId = null;
       this.hasUnsavedConfig = false;
       this._saveQueue = Promise.resolve();
 
-      this.initSocketListeners();
       root.stateManager.subscribe((_data, types) => {
         if (types.includes('matches') || types.includes('auth')) this.syncOpenFinance();
       });
@@ -36,7 +32,6 @@
       FinanceModule.prototype,
       window.TNTFinanceMixins.modal,
       window.TNTFinanceMixins.checklist,
-      window.TNTFinanceMixins.qr,
       window.TNTFinanceMixins.sync
     );
   }

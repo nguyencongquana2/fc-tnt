@@ -114,6 +114,7 @@
   <!-- Modular UI Stylesheets -->
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/pitch-bg.css">
   <link rel="stylesheet" href="css/pager.css">
   <link rel="stylesheet" href="css/matches.css">
   <link rel="stylesheet" href="css/live.css">
@@ -217,7 +218,6 @@
     <symbol id="i-player-play" viewBox="0 0 24 24"><path d="M7 4v16l13 -8l-13 -8"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></symbol>
     <symbol id="i-point-f" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 1 -4.995 5.217l-.005 -.217l.005 -.217a5 5 0 0 1 4.995 -4.783z"/></symbol>
-    <symbol id="i-qrcode" viewBox="0 0 24 24"><path d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"/><path d="M7 17l0 .01"/><path d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"/><path d="M7 7l0 .01"/><path d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"/><path d="M17 7l0 .01"/><path d="M14 14l3 0"/><path d="M20 14l0 .01"/><path d="M14 14l0 3"/><path d="M14 20l3 0"/><path d="M17 17l3 0"/><path d="M20 17l0 3"/></symbol>
     <symbol id="i-rectangle-vertical-f" viewBox="0 0 24 24"><path d="M17 2h-10a3 3 0 0 0 -3 3v14a3 3 0 0 0 3 3h10a3 3 0 0 0 3 -3v-14a3 3 0 0 0 -3 -3z"/></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></symbol>
     <symbol id="i-robot" viewBox="0 0 24 24"><path d="M6 6a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -4"/><path d="M12 2v2"/><path d="M9 12v9"/><path d="M15 12v9"/><path d="M5 16l4 -2"/><path d="M15 14l4 2"/><path d="M9 18h6"/><path d="M10 8v.01"/><path d="M14 8v.01"/></symbol>
@@ -256,6 +256,26 @@
     <symbol id="i-world" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></symbol>
   </svg>
+
+  <!-- Hình nền sân cỏ đêm: sọc cỏ, đường kẻ sân tự vẽ, vệt đèn sân (css/pitch-bg.css) -->
+  <div class="pitch-bg" aria-hidden="true">
+    <svg class="pitch-bg-lines" viewBox="-20 -20 1090 720" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <path class="ln" pathLength="1" d="M0 0 H1050 V680 H0 Z"/>
+      <path class="ln" pathLength="1" style="--draw-delay: .25s" d="M525 0 V680"/>
+      <path class="ln" pathLength="1" style="--draw-delay: .45s" d="M525 248.5 A91.5 91.5 0 1 1 525 431.5 A91.5 91.5 0 1 1 525 248.5"/>
+      <path class="ln" pathLength="1" style="--draw-delay: .6s" d="M0 138.5 H165 V541.5 H0"/>
+      <path class="ln" pathLength="1" style="--draw-delay: .6s" d="M1050 138.5 H885 V541.5 H1050"/>
+      <path class="ln" pathLength="1" style="--draw-delay: .8s" d="M0 248.5 H55 V431.5 H0"/>
+      <path class="ln" pathLength="1" style="--draw-delay: .8s" d="M1050 248.5 H995 V431.5 H1050"/>
+      <path class="ln" pathLength="1" style="--draw-delay: .95s" d="M165 267 A91.5 91.5 0 0 1 165 413"/>
+      <path class="ln" pathLength="1" style="--draw-delay: .95s" d="M885 267 A91.5 91.5 0 0 0 885 413"/>
+      <path class="ln" pathLength="1" style="--draw-delay: 1.1s" d="M0 10 A10 10 0 0 0 10 0 M1040 0 A10 10 0 0 0 1050 10 M0 670 A10 10 0 0 1 10 680 M1040 680 A10 10 0 0 1 1050 670"/>
+      <circle class="spot" cx="525" cy="340" r="4"/>
+      <circle class="spot" cx="110" cy="340" r="4"/>
+      <circle class="spot" cx="940" cy="340" r="4"/>
+    </svg>
+    <div class="pitch-bg-light"></div>
+  </div>
 
   <!-- ========================================== -->
   <!-- MATCHDAY SPORT SPLASH SCREEN & PRELOADER   -->
@@ -1488,7 +1508,7 @@
             style="background: rgba(30, 41, 59, 0.5); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.8rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">
             <div
               style="font-size: 0.8rem; font-weight: 700; color: var(--accent-gold); margin-bottom: 0.5rem; text-transform: uppercase;">
-              <svg class="icon" aria-hidden="true"><use href="#i-credit-card"/></svg> Tài Khoản Ngân Hàng (Tự tạo mã VietQR khi ứng tiền sân)
+              <svg class="icon" aria-hidden="true"><use href="#i-credit-card"/></svg> Tài Khoản Ngân Hàng
             </div>
             <div class="form-row">
               <div class="form-group">

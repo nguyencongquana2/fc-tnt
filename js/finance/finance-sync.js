@@ -1,6 +1,6 @@
 /**
  * FC TNT - Finance Sync Submodule (js/finance/finance-sync.js)
- * Giữ modal tiền sân khớp với máy chủ: lưu cấu hình, ghi nhận nộp tiền và nhận thay đổi từ thiết bị khác
+ * Giữ modal tiền sân khớp với máy chủ: lưu cấu hình, ghi nhận trừ quỹ và nhận thay đổi từ thiết bị khác
  */
 
 (function (root) {
@@ -18,7 +18,7 @@
         : { isPaid: false, paidAt: null, note: '' };
     },
 
-    /** Dữ liệu trận vừa đổi (người khác bấm, ngân hàng báo có tiền): cập nhật modal đang mở, giữ phần đang sửa dở. */
+    /** Dữ liệu trận vừa đổi (người khác vừa lưu hoặc trừ quỹ): cập nhật modal đang mở, giữ phần đang sửa dở. */
     syncOpenFinance() {
       if (!this.currentMatchId || !this.currentFinanceData) return;
       const match = window.stateManager.getMatchById(this.currentMatchId);
@@ -37,7 +37,7 @@
       }
 
       if (configOf(this.currentFinanceData) === before) {
-        this.updateQRAndStatsDisplay();
+        this.updateStatsDisplay();
         this.renderChecklistTable();
       } else {
         this.renderFinanceModal(match);

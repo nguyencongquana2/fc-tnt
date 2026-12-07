@@ -69,19 +69,3 @@ export const {
     sanitized: { authorName: string; content: string; avatar: string };
   };
 };
-
-export interface ParsedMemo {
-  matchCode: string | null;
-  matchDate: string | null;
-  jerseyNumber: number | null;
-  playerCode: string | null;
-  nameWords: string[];
-}
-
-export const { parsePaymentMemo, matchCodeOf, findPlayerByMemo } = require('../../utils/paymentMemo.js') as {
-  parsePaymentMemo(description: unknown): ParsedMemo | null;
-  matchCodeOf(matchId: string): string;
-  findPlayerByMemo(memo: ParsedMemo, players: Player[]):
-    | { player: Player; reason: null }
-    | { player: null; reason: 'NOT_FOUND' | 'AMBIGUOUS' };
-};

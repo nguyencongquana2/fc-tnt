@@ -95,10 +95,6 @@
       return this._changeFinance('PATCH', id, '/toggle-payment', { playerId, isPaid });
     },
 
-    setAllMatchPayments(id, isPaid) {
-      return this._changeFinance('PATCH', id, '/payments', { isPaid });
-    },
-
     getTeamOverview() {
       const matches = this.getMatches();
       const players = this.getPlayers ? this.getPlayers() : (this.data.players || []);
