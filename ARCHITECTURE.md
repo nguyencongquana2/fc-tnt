@@ -248,7 +248,7 @@ Chứa toàn bộ logic giao diện, nghiệp vụ và tương tác dữ liệu:
   - `funds/funds-topup.js`: Quản lý Modal Nạp Quỹ / Thu Tiền (#modal-funds-topup), nhập số tiền hàng loạt (bulk inputs) và tính tổng tức thì.
   - `funds/funds-history.js`: Quản lý Modal Lịch Sử Biến Động (#modal-funds-history), lọc loại giao dịch (nạp quỹ, trừ tiền sân, điều chỉnh), nhật ký chi tiết và tính năng độc quyền cho Thủ Quỹ: hoàn tác giao dịch bằng bút toán đảo (giao dịch gốc vẫn còn trong lịch sử), số dư trên mọi màn hình cập nhật ngay.
   - `funds/funds-adjust.js`: Xác thực mã PIN Thủ Quỹ, điều chỉnh số dư ví cá nhân thủ công kèm lý do và chức năng sao chép báo cáo chi tiết gửi Zalo 1 chạm.
-- `awards.js`: Bảng vinh danh cá nhân (Top ghi bàn, Vua kiến tạo, Cầu thủ xuất sắc nhất MOTM, Găng tay vàng).
+- `awards.js`: Bảng vinh danh cá nhân (Top ghi bàn, Vua kiến tạo, Cầu thủ xuất sắc nhất MOTM, Găng tay vàng). Chọn kỳ tổng kết theo tháng, năm hoặc tất cả; kỳ đang xem lưu ở `localStorage` (`fc_tnt_awards_period`).
 - `poster.js` & `poster/`: [Mô-đun hoá] Bộ tạo poster ảnh thi đấu Full HD, điều phối qua Facade trung tâm (~45 dòng) và phân tách thành 4 submodule chuyên biệt:
   - `poster/poster-core.js`: Quản lý trạng thái poster, mở/đóng Modal (#poster-generator-modal), tiền tải avatar và điều phối luồng vẽ theo 2 tỉ lệ (1:1 / 9:16).
   - `poster/poster-draw.js`: Engine vẽ Canvas layout gồm nền gradient đa theme, ánh sáng Neon Stadium, header, footer và khối bo góc.
@@ -295,7 +295,7 @@ Toàn bộ stylesheet được mô-đun hóa chuyên biệt theo từng miền g
 - `tacticsPieces.js`: Nguồn sự thật duy nhất (SSOT) cho 15 quân cờ sân 7 và bóng mặc định, dùng chung giữa `src/modules/tactics/` và `js/tactics/tactics-pieces.js`.
 - `playerAliases.js`: Bảng ánh xạ từ khóa/biệt danh phủi (`FC_TNT_KNOWN_ALIASES`) và thuật toán chuẩn hóa tên cầu thủ (`getPlayerAliases`). Phục vụ phân tích giọng nói (Voice-to-Event) ở frontend và NLP rating trận đấu của Gemini AI ở backend.
 - `matchRating.js`: Bộ chấm điểm theo luật (`analyzeMatchWithNLP`), đếm bàn thắng và kiến tạo từ sự kiện Live (`countEventStats`), quy tắc số liệu cuối cùng (`reconcileStats`): AI không được làm mất bàn thắng, kiến tạo đã lưu. Máy chủ dùng khi không có Gemini, trình duyệt dùng khi mất kết nối.
-- `playerStats.js`: `computePlayerStats` và `rankPlayerStats`. Trang Vinh danh, hồ sơ cầu thủ và Trợ lý dùng chung nên luôn ra cùng con số.
+- `playerStats.js`: `computePlayerStats`, `rankPlayerStats`, cùng `filterMatchesByPeriod` / `listMatchPeriods` để tổng kết theo kỳ (`all`, `YYYY`, `YYYY-MM`). Trang Vinh danh, hồ sơ cầu thủ và Trợ lý dùng chung nên luôn ra cùng con số.
 - `paymentMemo.js`: Tạo và đọc nội dung chuyển khoản tiền sân. Mã QR và webhook dùng chung file này nên không thể lệch cú pháp.
 - `privateFields.js`: Danh sách trường cầu thủ chỉ dành cho người đã đăng nhập.
 - `validators.js`: Bộ kiểm chuẩn dữ liệu đầu vào (URL Scheme an toàn chống javascript:/vbscript:/data:, Avatar 2.5MB, Comment, Reactions) dùng chung UMD.

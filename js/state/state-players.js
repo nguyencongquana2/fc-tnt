@@ -69,12 +69,14 @@
     },
 
     // --- STATS & COMPUTATIONS ---
-    getPlayerOverallStats() {
-      return root.TNTPlayerStats.computePlayerStats(this.getPlayers(), this.getMatches());
+    getPlayerOverallStats(matches = this.getMatches()) {
+      return root.TNTPlayerStats.computePlayerStats(this.getPlayers(), matches);
     },
 
-    getLeaderboards(includeGuests = false) {
-      const stats = this.getPlayerOverallStats();
+    /** Kỳ tổng kết: 'all', 'YYYY' hoặc 'YYYY-MM' (xem utils/playerStats.js). */
+    getLeaderboards(includeGuests = false, period = 'all') {
+      const matches = root.TNTPlayerStats.filterMatchesByPeriod(this.getMatches(), period);
+      const stats = this.getPlayerOverallStats(matches);
       return root.TNTPlayerStats.rankPlayerStats(
         includeGuests ? stats : stats.filter(s => !root.TNTGuestJersey.isGuestPlayer(s.player))
       );

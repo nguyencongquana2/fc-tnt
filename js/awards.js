@@ -3,12 +3,167 @@
  */
 
 window.awardsModule = {
+  // Kỳ tổng kết đang xem: 'month' | 'year' | 'all'; periodKey là 'YYYY-MM' hoặc 'YYYY' (rỗng = kỳ mới nhất)
+  periodType: 'all',
+  periodKey: '',
+  PERIOD_STORAGE_KEY: 'fc_tnt_awards_period',
+
   init() {
+    this.restorePeriod();
+    this.bindPeriodControls();
     this.renderAwards();
   },
 
+  restorePeriod() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(this.PERIOD_STORAGE_KEY) || 'null');
+      if (saved && ['month', 'year', 'all'].includes(saved.type)) {
+        this.periodType = saved.type;
+        this.periodKey = String(saved.key || '');
+      }
+    } catch { /* bỏ qua giá trị hỏng */ }
+  },
+
+  bindPeriodControls() {
+    document.querySelectorAll('.awards-period-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.periodType === this.periodType) return;
+        this.periodType = btn.dataset.periodType;
+        this.periodKey = ''; // đổi loại kỳ thì xem kỳ mới nhất
+        this.onPeriodChanged();
+      });
+    });
+    // Danh sách tháng/năm: mở bằng nút, chọn bằng chuột hoặc phím mũi tên + Enter, Esc để đóng
+    const trigger = document.getElementById('awards-period-trigger');
+    const list = document.getElementById('awards-period-list');
+    if (!trigger || !list) return;
+
+    trigger.addEventListener('click', () => this.togglePeriodList(list.hidden));
+    trigger.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        this.togglePeriodList(true);
+      }
+    });
+    list.addEventListener('click', e => {
+      const option = e.target.closest('[role="option"]');
+      if (option) this.choosePeriodKey(option.dataset.key);
+    });
+    list.addEventListener('keydown', e => {
+      const options = [...list.querySelectorAll('[role="option"]')];
+      const index = options.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const step = e.key === 'ArrowDown' ? 1 : -1;
+        options[(index + step + options.length) % options.length]?.focus();
+      } else if (e.key === 'Home' || e.key === 'End') {
+        e.preventDefault();
+        options[e.key === 'Home' ? 0 : options.length - 1]?.focus();
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (index >= 0) this.choosePeriodKey(options[index].dataset.key);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        this.togglePeriodList(false);
+        trigger.focus();
+      } else if (e.key === 'Tab') {
+        this.togglePeriodList(false);
+      }
+    });
+    document.addEventListener('click', e => {
+      if (!list.hidden && !e.target.closest('#awards-period-picker')) this.togglePeriodList(false);
+    });
+  },
+
+  togglePeriodList(open) {
+    const trigger = document.getElementById('awards-period-trigger');
+    const list = document.getElementById('awards-period-list');
+    if (!trigger || !list) return;
+    list.hidden = !open;
+    trigger.setAttribute('aria-expanded', String(open));
+    if (open) (list.querySelector('[aria-selected="true"]') || list.querySelector('[role="option"]'))?.focus();
+  },
+
+  choosePeriodKey(key) {
+    this.togglePeriodList(false);
+    document.getElementById('awards-period-trigger')?.focus();
+    if (!key || key === this.periodKey) return;
+    this.periodKey = key;
+    this.onPeriodChanged();
+  },
+
+  onPeriodChanged() {
+    try {
+      localStorage.setItem(this.PERIOD_STORAGE_KEY, JSON.stringify({ type: this.periodType, key: this.periodKey }));
+    } catch { /* trình duyệt chặn lưu trữ */ }
+    window.TNT.pager.reset('leaderboard');
+    this.renderAwards();
+  },
+
+  periodLabel(key) {
+    const [year, month] = String(key).split('-');
+    if (month) return `Tháng ${Number(month)}/${year}`;
+    return year ? `Năm ${year}` : 'Tất cả';
+  },
+
+  /** Đồng bộ nút chọn và danh sách tháng/năm với dữ liệu trận hiện có; trả về kỳ cần tính. */
+  syncPeriodControls() {
+    const periods = window.TNTPlayerStats.listMatchPeriods(window.stateManager.getMatches());
+    const options = this.periodType === 'month' ? periods.months : this.periodType === 'year' ? periods.years : [];
+    if (this.periodType !== 'all' && !options.some(o => o.key === this.periodKey)) {
+      this.periodKey = options[0] ? options[0].key : '';
+    }
+
+    document.querySelectorAll('.awards-period-btn').forEach(btn => {
+      const active = btn.dataset.periodType === this.periodType;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    const current = options.find(o => o.key === this.periodKey);
+    const picker = document.getElementById('awards-period-picker');
+    const list = document.getElementById('awards-period-list');
+    if (picker && list) {
+      const wasOpen = !list.hidden;
+      picker.hidden = options.length === 0;
+      document.getElementById('awards-period-current').textContent = current ? this.periodLabel(current.key) : '';
+      document.getElementById('awards-period-current-count').textContent = current ? `${current.count} trận` : '';
+      // Khóa kỳ chỉ gồm chữ số và '-' (từ listMatchPeriods) nên chèn thẳng vào HTML an toàn
+      list.innerHTML = options.map(o => {
+        const selected = o.key === this.periodKey;
+        return `
+          <li role="option" tabindex="-1" data-key="${o.key}" aria-selected="${selected}" class="awards-period-option${selected ? ' is-selected' : ''}">
+            <span class="awards-period-option-label">${this.periodLabel(o.key)}</span>
+            <span class="awards-period-count">${o.count} trận</span>
+            <svg class="icon awards-period-check" aria-hidden="true"><use href="#i-check"/></svg>
+          </li>`;
+      }).join('');
+      // Dữ liệu cập nhật realtime lúc danh sách đang mở: giữ nguyên trạng thái mở
+      this.togglePeriodList(wasOpen && options.length > 0);
+    }
+
+    return current ? { period: current.key, label: this.periodLabel(current.key), count: current.count } : { period: 'all' };
+  },
+
   renderAwards() {
-    const leaderboards = window.stateManager.getLeaderboards();
+    const { period, label, count } = this.syncPeriodControls();
+    const leaderboards = window.stateManager.getLeaderboards(false, period);
+
+    const subtitle = document.getElementById('awards-period-subtitle');
+    if (subtitle) {
+      subtitle.textContent = period === 'all'
+        ? 'Tôn vinh các cầu thủ xuất sắc nhất qua tất cả các trận đấu'
+        : `Tổng kết ${label} • ${count} trận đã chấm điểm`;
+    }
+    const tableSubtitle = document.getElementById('full-stats-subtitle');
+    if (tableSubtitle) {
+      tableSubtitle.textContent = period === 'all'
+        ? 'Xếp hạng theo Điểm trung bình và Đóng góp bàn thắng'
+        : `Xếp hạng theo Điểm trung bình và Đóng góp bàn thắng • ${label}`;
+    }
+    // Tổng kết theo kỳ chỉ liệt kê người có ra sân trong kỳ đó
+    if (period !== 'all') leaderboards.allStats = leaderboards.allStats.filter(s => s.matchesPlayed > 0);
 
     // 1. Render MVP (Cầu Thủ Xuất Sắc Nhất - Điểm TB Cao Nhất)
     this.renderCategoryPodiumAndList(

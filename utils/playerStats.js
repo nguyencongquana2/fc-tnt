@@ -76,5 +76,29 @@
     };
   }
 
-  return { computePlayerStats, rankPlayerStats };
+  /**
+   * Kỳ tổng kết: 'all' (mọi trận), 'YYYY' (một năm) hoặc 'YYYY-MM' (một tháng).
+   * Ngày trận lưu dạng 'YYYY-MM-DD' nên chỉ cần so tiền tố.
+   */
+  function filterMatchesByPeriod(matches, period = 'all') {
+    if (!period || period === 'all') return matches;
+    return matches.filter(match => String(match.date || '').startsWith(period + '-'));
+  }
+
+  /** Các tháng và năm có trận đã chấm điểm, mới nhất trước, kèm số trận của từng kỳ. */
+  function listMatchPeriods(matches) {
+    const months = new Map();
+    const years = new Map();
+    for (const match of matches) {
+      const found = /^(\d{4})-(\d{2})-\d{2}/.exec(String(match.date || ''));
+      if (!found || !(match.playerStats || []).length) continue;
+      const [, year, month] = found;
+      months.set(year + '-' + month, (months.get(year + '-' + month) || 0) + 1);
+      years.set(year, (years.get(year) || 0) + 1);
+    }
+    const newestFirst = map => [...map].sort((a, b) => b[0].localeCompare(a[0])).map(([key, count]) => ({ key, count }));
+    return { months: newestFirst(months), years: newestFirst(years) };
+  }
+
+  return { computePlayerStats, rankPlayerStats, filterMatchesByPeriod, listMatchPeriods };
 });
