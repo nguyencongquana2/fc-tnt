@@ -51,9 +51,6 @@ export interface MatchFinance {
   otherFee: number;
   payerPlayerId: string;
   payerName: string;
-  payerBankCode: string;
-  payerAccountNumber: string;
-  payerAccountName: string;
   splitAmountPerPerson: number;
   note: string;
   payments: Payment[];
@@ -224,11 +221,4 @@ export interface LiveMatchDraft {
   registeredPlayerIds: unknown[];
   matchId: string | null;
   updatedAt: Date;
-}
-
-export interface ProcessedPayment {
-  transactionId: string;
-  amount?: number;
-  description?: string;
-  processedAt?: Date;
 }

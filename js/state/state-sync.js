@@ -170,9 +170,6 @@
       this.socket.on('disconnect', () => this.updateRealtimeIndicator(false));
 
       this.socket.on('data_updated', payload => this.onDataUpdated(payload || {}));
-      this.socket.on('payment_needs_review', payload => {
-        root.showToast(`Chuyển khoản ${root.formatMoney(payload?.amount)} cần đối soát thủ công: ${payload?.reason || 'không rõ người nộp'}`, 'warning');
-      });
 
       this.socket.on('live_match_synced', draft => root.matchesModule?.handleRemoteLiveMatchSync?.(draft));
       this.socket.on('live_match_cleared', () => root.matchesModule?.handleRemoteLiveMatchClear?.());

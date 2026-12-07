@@ -47,11 +47,6 @@ export function mergeFinance(current: MatchFinance, input: unknown): MatchFinanc
     otherFee: has('otherFee') ? money(body.otherFee) : current.otherFee,
     payerPlayerId: has('payerPlayerId') ? text(body.payerPlayerId, 80) : current.payerPlayerId,
     payerName: has('payerName') ? text(body.payerName, 100) : current.payerName,
-    payerBankCode: has('payerBankCode') ? text(body.payerBankCode, 20).replace(/\W/g, '') : current.payerBankCode,
-    payerAccountNumber: has('payerAccountNumber')
-      ? text(body.payerAccountNumber, 40).replace(/[^\w.-]/g, '')
-      : current.payerAccountNumber,
-    payerAccountName: has('payerAccountName') ? text(body.payerAccountName, 100) : current.payerAccountName,
     splitAmountPerPerson: has('splitAmountPerPerson') ? money(body.splitAmountPerPerson) : current.splitAmountPerPerson,
     note: has('note') ? text(body.note, 1000) : current.note,
     payments: current.payments

@@ -6,7 +6,7 @@
 import { createRequire } from 'node:module';
 import type { Model } from 'mongoose';
 import type {
-  FundTransaction, LiveMatchDraft, Match, Moment, Player, ProcessedPayment, Tactic, Team
+  FundTransaction, LiveMatchDraft, Match, Moment, Player, Tactic, Team
 } from '../shared/types.ts';
 
 const require = createRequire(import.meta.url);
@@ -18,4 +18,3 @@ export const MomentModel = require('../../models/Moment.js') as Model<Moment>;
 export const TacticModel = require('../../models/Tactic.js') as Model<Tactic>;
 export const LiveMatchDraftModel = require('../../models/LiveMatchDraft.js') as Model<LiveMatchDraft>;
 export const FundTransactionModel = require('../../models/FundTransaction.js') as Model<FundTransaction>;
-export const ProcessedPaymentModel = require('../../models/ProcessedPayment.js') as Model<ProcessedPayment>;

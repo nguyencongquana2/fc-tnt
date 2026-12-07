@@ -21,7 +21,7 @@
 
 ## 📖 Giới Thiệu (Overview)
 
-**FC TNT** là ứng dụng web quản lý bóng đá phong trào (phủi) hiện đại, chuyên nghiệp, tối ưu cho sân bóng 7 người. Ứng dụng giải quyết toàn bộ các bài toán thường nhật của một đội bóng phong trào: từ xếp đội hình chiến thuật, chấm điểm phong độ bằng AI, đồng bộ diễn biến trận đấu trực tiếp liên thiết bị, chia tiền sân nhanh với VietQR, đến dự báo thời tiết sân đấu và lưu giữ kỷ niệm anh em.
+**FC TNT** là ứng dụng web quản lý bóng đá phong trào (phủi) hiện đại, chuyên nghiệp, tối ưu cho sân bóng 7 người. Ứng dụng giải quyết toàn bộ các bài toán thường nhật của một đội bóng phong trào: từ xếp đội hình chiến thuật, chấm điểm phong độ bằng AI, đồng bộ diễn biến trận đấu trực tiếp liên thiết bị, tự trừ tiền sân vào quỹ từng người, đến dự báo thời tiết sân đấu và lưu giữ kỷ niệm anh em.
 
 Ứng dụng hoạt động theo kiến trúc **Single-Page Application (SPA)** nhẹ, mượt mà trên cả trình duyệt máy tính lẫn điện thoại di động (hỗ trợ PWA).
 
@@ -49,10 +49,10 @@
 - Chỉ số khả năng thi đấu (MPI 0 - 100%), radar mưa theo giờ, tình trạng mặt sân và gợi ý loại giày đinh TF chống trơn trượt.
 - **Trợ lý FC TNT**: robot ở góc phải mọi trang, trả lời về thời tiết tại sân, thống kê cầu thủ, kết quả trận đấu, số dư và lịch sử trừ tiền (quỹ chỉ hiện với thành viên đã đăng nhập). Chạy được ngay không cần khóa API.
 
-### 5. 💰 Sổ Quỹ & Chia Tiền Sân Tự Động (VietQR Payment)
+### 5. 💰 Sổ Quỹ & Chia Tiền Sân Tự Động
+- Anh em nộp tiền vào quỹ trước, thủ quỹ ghi nhận trong mục Quỹ đội.
 - Nhập tổng tiền sân và nước uống -> Hệ thống tự động chia đều cho các thành viên tham gia thi đấu.
-- Tạo mã **VietQR** chuyển khoản tức thì kèm cú pháp nộp tiền chuẩn xác.
-- Theo dõi trạng thái đã đóng / chưa đóng tiền của từng người. Tích hợp Casso Webhook tự động đối soát giao dịch nộp tiền.
+- Một nút **Trừ Quỹ** trừ phần của từng người (khách có bảo lãnh thì trừ vào người bảo lãnh). Trừ nhầm thì hoàn tác trong Lịch sử quỹ.
 
 ### 6. 🏆 Bảng Vinh Danh & Thống Kê Phong Độ (Hall of Fame)
 - Đồng bộ trực quan 3 bảng xếp hạng: **Điểm trung bình (MVP)**, **Vua phá lưới (Chiếc Giày Vàng)** và **Vua kiến tạo (Nhạc Trưởng)**.
@@ -153,7 +153,6 @@ GEMINI_API_KEY=your_gemini_api_key_here
 | `GEMINI_MODELS` | Tùy chọn | `gemini-flash-latest,...` | Danh sách model Gemini thử lần lượt |
 | `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` | Tùy chọn | `http://localhost:11434/v1`, `tnt-assistant` | Mô hình tự cài cho Trợ lý theo chuẩn API OpenAI (Ollama, vLLM...), được hỏi trước Gemini |
 | `TRUST_PROXY_HOPS` | Tùy chọn | `1` | Số lớp proxy phía trước máy chủ, dùng để lấy đúng IP người gọi |
-| `CASSO_WEBHOOK_TOKEN`| Tùy chọn | `your_casso_webhook_token` | Token bảo mật đối soát tự động giao dịch nộp tiền VietQR |
 
 > [!IMPORTANT]
 > **Quy chuẩn bảo mật dự án:**

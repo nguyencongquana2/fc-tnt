@@ -1,6 +1,6 @@
 /**
  * FC TNT - Finance & Split Bill Module
- * Expense Cards, Player Payments Tracking, VietQR Container & Laser Scanner Line
+ * Expense Cards & Player Payments Tracking
  */
 /* ==========================================================================
    FINANCE & SPLIT BILL MODULE STYLES
@@ -19,6 +19,23 @@
     min-height: 280px;
     max-height: 440px;
     overflow-x: auto;
+  }
+}
+
+/* Điện thoại: bỏ cột số thứ tự, ảnh đại diện và thu gọn lề để cột trạng thái không bị cắt */
+@media (max-width: 480px) {
+  .fin-table th:first-child,
+  .fin-table td:first-child,
+  .fin-payment-row td img {
+    display: none;
+  }
+  .fin-table th,
+  .fin-table td {
+    padding-left: 0.4rem;
+    padding-right: 0.4rem;
+  }
+  .fin-toggle-paid-btn {
+    padding: 0.3rem 0.55rem;
   }
 }
 
@@ -149,6 +166,11 @@
   gap: 0.3rem;
   transition: all 0.2s ease;
   user-select: none;
+  white-space: nowrap;
+}
+
+span.fin-toggle-paid-btn:hover {
+  transform: none;
 }
 
 .fin-toggle-paid-btn.btn-paid {
@@ -172,34 +194,3 @@
   background: rgba(244, 63, 94, 0.25);
   transform: scale(1.03);
 }
-
-
-/* ==========================================================================
-   QR LASER SCANNER LINE (VIETQR / MOMO)
-   ========================================================================== */
-#fin-qr-code-box,
-.fin-qr-wrapper {
-  position: relative !important;
-  overflow: hidden !important;
-}
-
-.qr-laser-scanner-line {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, transparent 0%, #10b981 50%, transparent 100%);
-  box-shadow: 0 0 12px 3px #10b981, 0 0 25px 6px rgba(6, 182, 212, 0.6);
-  pointer-events: none;
-  z-index: 10;
-  animation: qrLaserScan 3s ease-in-out infinite alternate;
-}
-
-@keyframes qrLaserScan {
-  0% { top: 4%; opacity: 0.3; }
-  15% { opacity: 1; }
-  85% { opacity: 1; }
-  100% { top: 94%; opacity: 0.3; }
-}
-

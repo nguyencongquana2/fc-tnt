@@ -14,7 +14,6 @@ import '../utils/matchRating.js';
 import '../utils/playerStats.js';
 import '../utils/validators.js';
 import '../utils/tacticsPieces.js';
-import '../utils/paymentMemo.js';
 import '../utils/privateFields.js';
 
 // Lõi và lớp dữ liệu
@@ -56,7 +55,6 @@ import './matches.js';
 // Tiền sân
 import './finance/finance-modal.js';
 import './finance/finance-checklist.js';
-import './finance/finance-qr.js';
 import './finance/finance-sync.js';
 import './finance.js';
 

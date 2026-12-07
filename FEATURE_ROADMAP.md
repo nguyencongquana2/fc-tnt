@@ -32,13 +32,12 @@ Tài liệu này tổng hợp toàn bộ các tính năng cốt lõi của hệ 
 
 ---
 
-### 💰 3. Quản Lý Tiền Sân, Chia Tiền & Tạo Mã VietQR Động ✅ *(Đã hoàn thiện)*
+### 💰 3. Quản Lý Tiền Sân, Chia Tiền & Trừ Quỹ ✅ *(Đã hoàn thiện)*
 * **Mục đích**: Xử lý bài toán tế nhị về tài chính sau mỗi trận đấu một cách công bằng, minh bạch và tiện lợi nhất.
 * **Tính năng chi tiết**:
   - **Bảng kê chi phí trận đấu**: Nhập tiền thuê sân, tiền nước uống, tiền bóng, tiền phụ phí phát sinh.
   - **Chia tiền tự động**: Tự động chia đều tổng số tiền cho danh sách các cầu thủ thực tế có mặt ra sân.
-  - **Theo dõi trạng thái đóng tiền**: Đánh dấu trực quan ai đã nộp (`Đã thanh toán`), ai còn nợ (`Chưa thanh toán`).
-  - **Tạo mã VietQR chuyển khoản 1-chạm**: Tự động sinh mã VietQR chuẩn ngân hàng kèm số tiền chính xác và nội dung chuyển khoản (VD: `FC TNT Tien san tran 21-09`), hỗ trợ quét mã chuyển khoản tức thì qua mọi app ngân hàng.
+  - **Trừ quỹ 1 chạm**: Trừ phần tiền sân của từng người vào ví quỹ; khách có bảo lãnh trừ vào người bảo lãnh, khách không bảo lãnh thu tiền mặt.
 
 ---
 
@@ -182,7 +181,7 @@ Tài liệu này tổng hợp toàn bộ các tính năng cốt lõi của hệ 
     - Cơ chế bắt buộc đổi mật khẩu mới trong lần đầu đăng nhập, mã hóa chuẩn bảo mật `bcrypt` lưu trên MongoDB.
   - **Trang hồ sơ cá nhân (Player Profile Hub)**:
     - Cầu thủ tự cập nhật ảnh đại diện cá nhân, biệt danh, số áo ưa thích, vị trí sở trường, chân thuận, chiều cao/cân nặng.
-    - Cấu hình thông tin ngân hàng cá nhân (VietQR cá nhân) phục vụ hoàn quỹ hoặc nhận thưởng nóng sau trận.
+    - Cấu hình thông tin ngân hàng cá nhân phục vụ hoàn quỹ hoặc nhận thưởng nóng sau trận.
     - Thống kê thành tích cá nhân tổng hợp: Số trận ra sân, bàn thắng, kiến tạo, điểm phong độ trung bình do AI Gemini chấm và các nhận xét gần nhất.
   - **Phân quyền vai trò (RBAC)**:
     - 👑 **Admin / Đội trưởng**: Toàn quyền quản trị trận đấu, lịch thi đấu, tiền sân, quỹ đội và cấp/khóa tài khoản.

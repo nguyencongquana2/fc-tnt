@@ -264,20 +264,6 @@
   }
 
   // ==========================================
-  // 7. QR LASER SCANNER INJECTOR
-  // ==========================================
-  function injectQRLaserScanner() {
-    const qrBoxes = document.querySelectorAll('#fin-qr-code-box, .fin-qr-wrapper');
-    qrBoxes.forEach(box => {
-      if (!box.querySelector('.qr-laser-scanner-line')) {
-        const laser = document.createElement('div');
-        laser.className = 'qr-laser-scanner-line';
-        box.appendChild(laser);
-      }
-    });
-  }
-
-  // ==========================================
   // INITIALIZE ENGINE
   // ==========================================
   function initEffects() {
@@ -285,12 +271,10 @@
     injectPitchRadar();
     initWeatherAmbientFx();
     initGlobalRippleEffect();
-    injectQRLaserScanner();
 
     // Quan sát thay đổi DOM để kích hoạt hiệu ứng tự động
     const observer = new MutationObserver(() => {
       injectPitchRadar();
-      injectQRLaserScanner();
     });
 
     observer.observe(document.body, { childList: true, subtree: true });
@@ -301,7 +285,6 @@
         document.querySelectorAll('[data-animated="true"]').forEach(el => el.removeAttribute('data-animated'));
         triggerStatsCounter();
         injectPitchRadar();
-        injectQRLaserScanner();
       }, 100);
     });
 
@@ -320,8 +303,7 @@
     triggerStatsCounter,
     injectPitchRadar,
     applyWeatherParticles,
-    spawnFloatingReaction,
-    injectQRLaserScanner
+    spawnFloatingReaction
   };
 
   if (window.TNT) {

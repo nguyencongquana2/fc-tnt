@@ -2,7 +2,7 @@ import type { Match, MatchFinance } from '../../shared/types.ts';
 
 const EMPTY_FINANCE: MatchFinance = {
   totalAmount: 0, pitchFee: 0, waterFee: 0, otherFee: 0,
-  payerPlayerId: '', payerName: '', payerBankCode: 'MB', payerAccountNumber: '', payerAccountName: '',
+  payerPlayerId: '', payerName: '',
   splitAmountPerPerson: 0, note: '', payments: []
 };
 

@@ -6,13 +6,13 @@ Tài liệu tóm tắt cấu trúc kỹ thuật và định hướng tra cứu m
 
 ## 1. Mục Đích Dự Án & Tech Stack
 
-- **Mục đích**: Ứng dụng web quản lý toàn diện cho đội bóng đá phủi **FC TNT**, bao gồm: quản lý danh sách cầu thủ, lập đội hình & sơ đồ chiến thuật sân 7 (3-1-2) chuẩn phong cách Sofascore, cập nhật trận đấu trực tiếp (Live Match), bảng vinh danh cá nhân, quản lý thu chi & chia quỹ trận đấu tích hợp mã VietQR, góc kỷ niệm (Moments), và dự báo thời tiết sân đấu cùng AI cố vấn chiến thuật.
+- **Mục đích**: Ứng dụng web quản lý toàn diện cho đội bóng đá phủi **FC TNT**, bao gồm: quản lý danh sách cầu thủ, lập đội hình & sơ đồ chiến thuật sân 7 (3-1-2) chuẩn phong cách Sofascore, cập nhật trận đấu trực tiếp (Live Match), bảng vinh danh cá nhân, quản lý quỹ đội & tự trừ tiền sân từng trận, góc kỷ niệm (Moments), và dự báo thời tiết sân đấu cùng AI cố vấn chiến thuật.
 - **Tech Stack**:
   - **Backend**: Node.js 22.18+ chạy trực tiếp TypeScript (không cần build), Express.js, MongoDB (Mongoose ODM).
   - **Realtime Sync**: Socket.IO (đồng bộ dữ liệu tức thì giữa các thiết bị khi có thay đổi).
   - **Frontend**: Vanilla HTML5, CSS3, JavaScript (ES modules), mô hình Single-Page Application (SPA) không dùng framework. Vite gộp và nén khi build production.
   - **Kiểm tra tự động**: ESLint, TypeScript, `node:test` trên MongoDB trong bộ nhớ, GitHub Actions (`npm run check`).
-  - **Dịch vụ tích hợp**: AI chấm điểm trận (Gemini), Trợ lý FC TNT (bộ luật, thêm Gemini hoặc mô hình tự cài khi cần), VietQR API, Open-Meteo.
+  - **Dịch vụ tích hợp**: AI chấm điểm trận (Gemini), Trợ lý FC TNT (bộ luật, thêm Gemini hoặc mô hình tự cài khi cần), Open-Meteo.
 
 ---
 
@@ -28,7 +28,7 @@ FC-TNT/
 │   ├── matches.css       # Sơ đồ sân 7 Sofascore, thẻ cầu thủ & AI rating modal
 │   ├── live.css          # Trợ lý sân cỏ Live Companion & Voice Logger
 │   ├── moments.css       # Bảng tin khoảnh khắc, photo grid Facebook & lightbox
-│   ├── finance.css       # Thu chi quỹ trận, VietQR container & laser scanner
+│   ├── finance.css       # Modal tiền sân & danh sách chia tiền
 │   ├── funds.css         # Sổ quỹ đội bóng, modal nạp quỹ linh hoạt & bảng số dư ví
 │   ├── weather.css       # Radar thời tiết Canvas & dynamic weather particles
 │   ├── assistant.css     # Robot nổi & khung trò chuyện của Trợ lý FC TNT
@@ -83,11 +83,10 @@ FC-TNT/
 │   │   ├── players-provision.js # Modal cấp tài khoản & đặt lại mật khẩu (#admin-provision-modal)
 │   │   └── players-profile.js   # Modal chi tiết hồ sơ (#player-profile-modal) & nén ảnh Canvas
 │   ├── finance.js        # [Facade] Bộ điều phối trung tâm chia tiền sân (~45 dòng)
-│   ├── finance/          # [Mô-đun hoá] Phân tách nghiệp vụ chia tiền sân & VietQR
+│   ├── finance/          # [Mô-đun hoá] Phân tách nghiệp vụ chia tiền sân
 │   │   ├── finance-modal.js      # Giao diện Modal (#match-finance-modal), form chi phí & tính toán
-│   │   ├── finance-checklist.js  # Bảng checklist nộp tiền, trừ ví số dư quỹ & xuất báo cáo Zalo
-│   │   ├── finance-sync.js       # Lưu cấu hình, ghi nhận nộp tiền & cập nhật modal đang mở khi máy khác thay đổi
-│   │   └── finance-qr.js         # Tạo mã VietQR động, định danh chuyển khoản & Socket.IO realtime
+│   │   ├── finance-checklist.js  # Danh sách chia tiền, trừ quỹ & xuất báo cáo Zalo
+│   │   └── finance-sync.js       # Lưu cấu hình, ghi nhận trừ quỹ & cập nhật modal đang mở khi máy khác thay đổi
 │   ├── finance-funds.js  # Bộ điều phối trung tâm (Facade) phân hệ Sổ Quỹ Đội & Ví Thành Viên
 │   ├── funds/            # [Mô-đun hoá] Phân tách nghiệp vụ sổ quỹ chi tiết
 │   │   ├── funds-core.js     # Trạng thái số dư, render bảng chính & thanh chỉ số an toàn
@@ -121,7 +120,6 @@ FC-TNT/
 ├── models/               # Mongoose Schemas (MongoDB)
 │   ├── Player.js         # Hồ sơ cầu thủ & số dư quỹ (fundBalance)
 │   ├── FundTransaction.js # Lịch sử biến động số dư ví thành viên (Top-up, Match deduct, Adjust)
-│   ├── ProcessedPayment.js # Nhật ký ID giao dịch Casso đã xử lý (chống Replay Attack Webhook, TTL 30 ngày)
 │   ├── Match.js          # Lịch sử trận đấu & đội hình
 │   ├── LiveMatchDraft.js # Bản nháp trận đấu Live đồng bộ realtime
 │   ├── Moment.js         # Bài đăng khoảnh khắc & bình luận
@@ -136,7 +134,6 @@ FC-TNT/
 │   │   ├── players/      # Cầu thủ, ẩn thông tin riêng tư với khách, tác giả bình luận
 │   │   ├── matches/      # Trận đấu, danh sách nộp tiền sân (match-finance)
 │   │   ├── funds/        # Sổ quỹ: fund.service (nạp, điều chỉnh, hoàn tác), match-deduction (trừ ví), fund-ledger
-│   │   ├── payments/     # Webhook Casso: đọc nội dung chuyển khoản, gạch nợ, báo đối soát tay
 │   │   ├── moments/      # Khoảnh khắc có phân trang; ảnh base64 cũ được phục vụ qua đường dẫn riêng
 │   │   ├── tactics/      # Kịch bản sa bàn, thảo luận, phòng họp Socket.IO (tactics-room)
 │   │   ├── live-match/   # Bản nháp trận đang đá đồng bộ nhiều máy
@@ -159,7 +156,6 @@ FC-TNT/
 │   ├── playerAliases.js   # Từ điển alias và phân giải tên cầu thủ cho AI NLP & Voice
 │   ├── matchRating.js     # Bộ chấm điểm theo luật; giữ bàn thắng, kiến tạo đã lưu khi AI chấm
 │   ├── playerStats.js     # Thống kê cầu thủ & bảng xếp hạng (trang Vinh danh và Trợ lý dùng chung)
-│   ├── paymentMemo.js    # Tạo và đọc nội dung chuyển khoản tiền sân (QR và webhook dùng chung)
 │   ├── privateFields.js  # Các trường cầu thủ không gửi cho khách
 │   └── validators.js      # Bộ kiểm chuẩn dữ liệu đầu vào (URL Scheme an toàn, Avatar, Comment, Reactions) dùng chung UMD
 ├── .env                  # Biến môi trường (MONGODB_URI, GEMINI_API_KEY, ADMIN_PIN)
@@ -180,14 +176,14 @@ Mỗi nghiệp vụ tách ba lớp: `*.routes.ts` chỉ nhận request và kiể
 - **Tiền chỉ đổi qua một cửa**: `postEntry()` trong `funds/fund.service.ts` là nơi duy nhất thay đổi `fundBalance`, luôn kèm một dòng `FundTransaction` trong cùng transaction. `PUT /players` và khôi phục sao lưu không sửa được số dư.
 - **Hoàn tác không xóa lịch sử**: ghi một bút toán `REFUND` ngược dấu, mỗi giao dịch chỉ hoàn tác được một lần; suất tiền sân tương ứng trở lại chưa nộp.
 - **Trạng thái nộp tiền do máy chủ giữ**: client gửi cấu hình chi phí (`PUT /matches/:id/finance`) hoặc từng thay đổi (`PATCH .../toggle-payment`, `PATCH .../payments`), không gửi cả danh sách đã nộp.
-- **Webhook Casso** chỉ tự gạch nợ khi xác định được duy nhất một người; còn lại báo `payment_needs_review` cho quản trị và thủ quỹ.
+- **Tiền sân trừ thẳng vào quỹ**: `POST /funds/deduct-match` trừ suất của từng người (khách có bảo lãnh thì trừ ví người bảo lãnh). Khách không có bảo lãnh thì ghi nhận đã thu tiền mặt bằng `PATCH .../toggle-payment`.
 - **Quyền**: `requireAdmin`, `requireTreasurer`, `requireAdminOrTreasurer` trong `auth/auth.middleware.ts`. Đổi PIN hoặc mật khẩu thu hồi các phiên cũ.
 - **Thông tin riêng tư** (SĐT, số tài khoản, số dư) chỉ trả cho người đã đăng nhập; danh sách trường ở `utils/privateFields.js`.
 - **Mất kết nối MongoDB**: đọc từ bản chụp gần nhất, mọi thao tác ghi trả 503 để người dùng biết chưa lưu.
 
 ### `models/` (Dữ liệu & Mongoose Schemas)
 Chứa các định nghĩa Schema cấu trúc dữ liệu lưu trong MongoDB:
-- `Player.js`: Hồ sơ cầu thủ (họ tên, biệt danh, số áo, vị trí, ảnh đại diện, thông tin ngân hàng VietQR, trạng thái khách mời `isGuest`) và hệ thống tài khoản thành viên (`username`, `passwordHash` PBKDF2, `mustChangePassword`, `role`, `fundBalance`, `accountStatus`, `preferredFoot`, `height`, `weight`, `bio`, `lastLogin`).
+- `Player.js`: Hồ sơ cầu thủ (họ tên, biệt danh, số áo, vị trí, ảnh đại diện, thông tin ngân hàng, trạng thái khách mời `isGuest`) và hệ thống tài khoản thành viên (`username`, `passwordHash` PBKDF2, `mustChangePassword`, `role`, `fundBalance`, `accountStatus`, `preferredFoot`, `height`, `weight`, `bio`, `lastLogin`).
 - `Match.js`: Chi tiết trận đấu (ngày giờ, đối thủ, sân đấu, sơ đồ sân 7, bàn thắng, kiến tạo, điểm rating, MOTM, chi phí trận).
 - `FundTransaction.js`: Nhật ký giao dịch biến động số dư quỹ (nạp quỹ `TOPUP`, trừ tiền sân sau trận `MATCH_DEDUCT`, điều chỉnh `ADJUSTMENT`, hoàn quỹ `REFUND`).
 - `LiveMatchDraft.js`: Lưu trữ trạng thái tạm thời của trận đấu đang live/chưa kết thúc để đồng bộ thời gian thực.
@@ -237,11 +233,10 @@ Chứa toàn bộ logic giao diện, nghiệp vụ và tương tác dữ liệu:
   - `players/players-form.js`: Quản lý Modal thêm/sửa thông tin cầu thủ chính thức (#player-modal), tự động chuyển hướng sang modal sửa khách gọn nhẹ (#quick-add-guest-modal) khi chỉnh sửa viện binh/khách mời.
   - `players/players-provision.js`: Quản lý Modal cấp tài khoản thành viên (#admin-provision-modal), tạo mật khẩu ngẫu nhiên, gợi ý username & sao chép thông tin gửi Zalo.
   - `players/players-profile.js`: Quản lý Modal hồ sơ chi tiết (#player-profile-modal), hiển thị huy hiệu Khách mời, người bảo lãnh, thẻ nổi bật đặc điểm nhận diện (VD: Đeo kính, người cao), xem lịch sử chấm điểm từng trận và Engine nén ảnh đại diện Canvas tự động.
-- `finance.js` & `finance/`: [Mô-đun hoá] Nghiệp vụ tính tiền sân & chia bill, điều phối qua Facade trung tâm (~57 dòng) và phân tách thành 4 submodule chuyên biệt:
+- `finance.js` & `finance/`: [Mô-đun hoá] Nghiệp vụ tính tiền sân & chia bill, điều phối qua Facade trung tâm (~57 dòng) và phân tách thành 3 submodule chuyên biệt:
   - `finance/finance-modal.js`: Giao diện Modal (#match-finance-modal), nhập liệu chi phí, tự động tính chia đầu người & làm tròn. Hỗ trợ phân quyền liên thông cho cả Quản trị viên (Admin) và Thủ Quỹ (Treasurer).
-  - `finance/finance-checklist.js`: Bảng checklist nộp tiền, 1-chạm xác nhận đã nộp, trừ thẳng vào ví số dư quỹ (trải nghiệm 1-chạm quyền Thủ Quỹ không lặp lại mã PIN) & xuất báo cáo Messenger/Zalo.
-  - `finance/finance-sync.js`: Gửi lần lượt các thay đổi tiền sân và cập nhật modal đang mở khi máy khác hoặc ngân hàng ghi nhận, vẫn giữ phần đang sửa dở.
-  - `finance/finance-qr.js`: Sinh mã VietQR động theo từng cầu thủ, phát âm thanh "Ting ting" 🔔 độc lập qua Web Audio API & tự động gạch nợ realtime qua Casso Webhook Socket.IO.
+  - `finance/finance-checklist.js`: Danh sách chia tiền (Đã trừ / Chưa trừ / Đã ứng tiền), nút Trừ Quỹ (trừ ví người bảo lãnh cho khách), ghi nhận tiền mặt cho khách không có bảo lãnh & xuất báo cáo Zalo.
+  - `finance/finance-sync.js`: Gửi lần lượt các thay đổi tiền sân và cập nhật modal đang mở khi máy khác ghi nhận, vẫn giữ phần đang sửa dở.
 - `finance-funds.js` & `funds/`: [Mô-đun hoá] Phân hệ Sổ Quỹ Đội & Ví Thành Viên, điều phối qua Facade trung tâm và phân tách thành 4 submodule chuyên biệt:
   - `funds/funds-core.js`: Quản lý trạng thái số dư, render bảng danh sách ví, thanh chỉ số an toàn quỹ đội (Coverage Bar), bộ lọc Filter Pills và tính năng sắp xếp đa chiều (Click header cột số dư ví / số áo trên Desktop kết hợp hộp chọn sắp xếp trên Mobile & Toolbar). Tự động lọc riêng biệt chỉ hiển thị thành viên chính thức, loại bỏ hoàn toàn viện binh/khách mời.
   - `funds/funds-topup.js`: Quản lý Modal Nạp Quỹ / Thu Tiền (#modal-funds-topup), nhập số tiền hàng loạt (bulk inputs) và tính tổng tức thì.
@@ -274,7 +269,7 @@ Toàn bộ stylesheet được mô-đun hóa chuyên biệt theo từng miền g
 - `matches.css`: Sơ đồ chiến thuật sân 7 Sofascore (3-1-2), bố cục modal 2 cột, thẻ cầu thủ, kéo thả và AI rating reviews.
 - `live.css`: Giao diện Trợ lý sân cỏ Live Match, đồng hồ bấm giờ, ma trận nút bấm sự kiện và bảng điểm danh đội hình.
 - `moments.css`: Bảng tin khoảnh khắc, lưới ảnh Facebook, biểu cảm cảm xúc, bình luận và lightbox xem ảnh Full HD.
-- `finance.css`: Quản lý quỹ, danh sách nộp tiền, khung mã VietQR chuyển khoản và tia laser quét QR.
+- `finance.css`: Modal tiền sân và danh sách chia tiền.
 - `weather.css`: Radar thời tiết Canvas, thẻ dự báo 7 ngày và hiệu ứng hạt mưa/nắng/sấm chớp động.
 - `assistant.css`: Robot và khung trò chuyện của Trợ lý; z-index nằm dưới mọi `.modal-overlay`.
 - `effects.css`: Màn hình chào splash screen, minigame tâng bóng, hiệu ứng 3D tilt, vương miện MOTM và poster canvas.
@@ -297,7 +292,6 @@ Toàn bộ stylesheet được mô-đun hóa chuyên biệt theo từng miền g
 - `playerAliases.js`: Bảng ánh xạ từ khóa/biệt danh phủi (`FC_TNT_KNOWN_ALIASES`) và thuật toán chuẩn hóa tên cầu thủ (`getPlayerAliases`). Phục vụ phân tích giọng nói (Voice-to-Event) ở frontend và NLP rating trận đấu của Gemini AI ở backend.
 - `matchRating.js`: Bộ chấm điểm theo luật (`analyzeMatchWithNLP`), đếm bàn thắng và kiến tạo từ sự kiện Live (`countEventStats`), quy tắc số liệu cuối cùng (`reconcileStats`): AI không được làm mất bàn thắng, kiến tạo đã lưu. Máy chủ dùng khi không có Gemini, trình duyệt dùng khi mất kết nối.
 - `playerStats.js`: `computePlayerStats`, `rankPlayerStats`, cùng `filterMatchesByPeriod` / `listMatchPeriods` để tổng kết theo kỳ (`all`, `YYYY`, `YYYY-MM`). Trang Vinh danh, hồ sơ cầu thủ và Trợ lý dùng chung nên luôn ra cùng con số.
-- `paymentMemo.js`: Tạo và đọc nội dung chuyển khoản tiền sân. Mã QR và webhook dùng chung file này nên không thể lệch cú pháp.
 - `privateFields.js`: Danh sách trường cầu thủ chỉ dành cho người đã đăng nhập.
 - `validators.js`: Bộ kiểm chuẩn dữ liệu đầu vào (URL Scheme an toàn chống javascript:/vbscript:/data:, Avatar 2.5MB, Comment, Reactions) dùng chung UMD.
 
@@ -341,10 +335,10 @@ Khi cần can thiệp vào một tính năng, tra cứu trực tiếp theo bản
 | **API Khoảnh khắc, Cảm xúc, Bình luận** | [src/modules/moments/](src/modules/moments/) | Feed khoảnh khắc, tương tác |
 | **API Thời tiết Sân AKKA** | [src/modules/weather/](src/modules/weather/) | Open-Meteo API, điểm mặt sân theo giờ |
 | **Trợ lý FC TNT: thêm câu hỏi, đổi mô hình** | [src/modules/assistant/](src/modules/assistant/), [src/shared/llm.ts](src/shared/llm.ts) | Xem mục "Trợ lý FC TNT" bên dưới |
-| **Cấu trúc trường dữ liệu MongoDB** | [models/](models/) | Mở model tương ứng (`Match.js`, `Player.js`, `ProcessedPayment.js`...) |
+| **Cấu trúc trường dữ liệu MongoDB** | [models/](models/) | Mở model tương ứng (`Match.js`, `Player.js`, `FundTransaction.js`...) |
 | **Gọi API từ client, State chung, Socket.IO** | [js/api.js](js/api.js), [js/state.js](js/state.js), [js/state/](js/state/) | `TNT.api`, `stateManager.write/refresh/commit` |
 | **Giao diện sân 7 Sofascore, Live Match** | [js/matches.js](js/matches.js) | Giao diện pitch Sofascore & live match |
-| **Chia tiền trận, VietQR & Webhook tự động** | [js/finance.js](js/finance.js), [js/finance/](js/finance/), [src/modules/payments/](src/modules/payments/) | Công thức chia tiền, VietQR cá nhân hóa, Casso Webhook |
+| **Chia tiền trận & trừ quỹ** | [js/finance.js](js/finance.js), [js/finance/](js/finance/), [src/modules/funds/](src/modules/funds/) | Công thức chia tiền, trừ quỹ từng người |
 | **Danh sách cầu thủ phía giao diện** | [js/players.js](js/players.js) | Render danh sách và modal cầu thủ |
 | **Bảng vinh danh, tính toán danh hiệu** | [js/awards.js](js/awards.js) | Top Goals/Assists/MOTM |
 | **Bài đăng kỷ niệm, bình luận phía Client** | [js/moments.js](js/moments.js) | Feed giao diện và tương tác |

@@ -104,10 +104,6 @@ export const uploadRateLimiter = createRateLimiter({
   windowMs: 5 * MINUTE, max: 20,
   message: 'Bạn đã tải lên quá nhiều tệp liên tiếp! Vui lòng thử lại sau 5 phút.'
 });
-export const paymentWebhookLimiter = createRateLimiter({
-  windowMs: MINUTE, max: 60,
-  message: 'Quá nhiều request webhook gửi tới, vui lòng thử lại sau.'
-});
 
 /** Hạn mức theo khóa bất kỳ (mã socket, địa chỉ IP), dùng khi không phải cả request bị giới hạn. */
 export function createQuota({ windowMs, max }: { windowMs: number; max: number }) {
