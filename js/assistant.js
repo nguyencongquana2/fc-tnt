@@ -93,7 +93,18 @@
       return !this.el.panel.hidden;
     },
 
+    /** Khung chat không được che thanh menu: ghi lại mép dưới của thanh menu cho CSS (css/assistant.css). */
+    fitBelowNavbar() {
+      const bottom = document.querySelector('.navbar')?.getBoundingClientRect().bottom ?? 0;
+      this.el.panel.style.setProperty('--navbar-bottom', `${Math.max(0, Math.round(bottom))}px`);
+    },
+
     open() {
+      this.fitBelowNavbar();
+      if (!this._fitBound) {
+        this._fitBound = true;
+        root.addEventListener('resize', () => { if (this.isOpen()) this.fitBelowNavbar(); });
+      }
       this.el.panel.hidden = false;
       this.el.robot.hidden = true;
       this.el.robot.setAttribute('aria-expanded', 'true');

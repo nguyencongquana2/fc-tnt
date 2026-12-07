@@ -59,7 +59,8 @@
   display: flex;
   flex-direction: column;
   width: min(470px, calc(100vw - 2.5rem));
-  height: min(720px, calc(100dvh - 2.5rem));
+  /* --navbar-bottom do js/assistant.js đo: khung luôn nằm dưới thanh menu */
+  height: min(720px, calc(100dvh - var(--navbar-bottom, 0px) - 2.5rem));
   border: 1px solid var(--line);
   background: #111722;
   color: var(--text-main);
@@ -69,7 +70,7 @@
 
 .assistant-panel.is-expanded {
   width: min(920px, calc(100vw - 2.5rem));
-  height: calc(100dvh - 2.5rem);
+  height: calc(100dvh - var(--navbar-bottom, 0px) - 2.5rem);
 }
 
 .assistant-panel::before,
@@ -420,7 +421,7 @@
   .assistant-panel.is-expanded {
     inset: auto 0 0;
     width: 100%;
-    height: calc(100dvh - 2.5rem);
+    height: calc(100dvh - var(--navbar-bottom, 0px) - 0.5rem);
     padding-bottom: env(safe-area-inset-bottom);
   }
 
