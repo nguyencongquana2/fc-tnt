@@ -94,8 +94,6 @@ FC-TNT/
 │   └── shared/           # Kiểu dữ liệu, kiểm tra đầu vào, lỗi HTTP, realtime
 ├── tests/                # Test tự động chạy trên MongoDB trong bộ nhớ
 ├── utils/                # Quy tắc và dữ liệu dùng chung Backend & Frontend (UMD)
-├── scripts/              # Công cụ tiện ích
-│   └── generate_favicons.py # Script Python tự động sinh bộ favicon & logo
 ├── .env.example          # Mẫu biến môi trường (an toàn, không chứa secret)
 ├── index.html            # Khung giao diện chính SPA
 ├── manifest.json         # Cấu hình PWA

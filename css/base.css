@@ -150,6 +150,14 @@ body {
   font-size: 1.5rem;
 }
 
+/* Logo FC TNT trên thanh menu */
+.brand-crest {
+  width: 44px;
+  height: 48px;
+  flex-shrink: 0;
+  display: block;
+}
+
 .brand-title {
   font-family: var(--font-display);
   font-weight: 800;
@@ -408,16 +416,12 @@ body {
   gap: 1.5rem;
 }
 
-.team-badge-large {
-  width: 80px;
-  height: 80px;
-  background: radial-gradient(circle, #10b981 0%, #064e3b 100%);
-  border-radius: var(--radius-lg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.75rem;
-  border: 2px solid rgba(255, 255, 255, 0.2);
+/* Logo FC TNT ở đầu trang Tổng quan (assets/images/tnt-logo.webp) */
+.team-crest-large {
+  width: 83px;
+  height: 90px;
+  flex-shrink: 0;
+  display: block;
 }
 
 .hero-team-name {
