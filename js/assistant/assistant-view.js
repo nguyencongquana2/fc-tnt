@@ -6,7 +6,9 @@
 (function (root) {
   'use strict';
 
-  const ROBOT = '/assets/images/assistant-robot.svg';
+  // Robot Trợ lý: bản đầy đủ có hào quang cho nút nổi, bản cắt sát cho ảnh đại diện nhỏ
+  const ROBOT = '/assets/images/assistant-robot.webp';
+  const ROBOT_AVATAR = '/assets/images/assistant-avatar.webp';
   const TAB_LABELS = {
     weather: 'Mở trang Thời tiết', awards: 'Mở trang Vinh danh', matches: 'Mở trang Trận đấu', funds: 'Mở Sổ quỹ'
   };
@@ -29,7 +31,7 @@
 
   const escape = (value) => root.escapeHtml(value);
   const toHtml = (text) => escape(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
-  const avatar = `<img class="assistant-avatar" src="${ROBOT}" alt="" width="34" height="37">`;
+  const avatar = `<img class="assistant-avatar" src="${ROBOT_AVATAR}" alt="" width="34" height="32">`;
   const headerButton = (action, label, extra = '') =>
     `<button type="button" class="assistant-icon-btn" data-do="${action}" aria-label="${label}" title="${label}" ${extra}>${ICONS[action]}</button>`;
 
@@ -42,11 +44,11 @@
       host.innerHTML = `
         <button type="button" class="assistant-robot" aria-haspopup="dialog" aria-expanded="false" aria-controls="assistant-panel"
           aria-label="Mở Trợ lý FC TNT" title="Hỏi Trợ lý FC TNT">
-          <img src="${ROBOT}" alt="" width="84" height="92">
+          <img src="${ROBOT}" alt="" width="112" height="87">
         </button>
         <section class="assistant-panel" id="assistant-panel" role="dialog" aria-labelledby="assistant-title" hidden>
           <header class="assistant-header">
-            <img src="${ROBOT}" alt="" width="40" height="44">
+            <img src="${ROBOT_AVATAR}" alt="" width="40" height="38">
             <div class="assistant-heading">
               <h2 id="assistant-title">Trợ lý FC TNT</h2>
               <p class="assistant-status">Sẵn sàng hỗ trợ</p>

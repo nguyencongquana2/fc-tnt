@@ -161,8 +161,6 @@ FC-TNT/
 │   ├── paymentMemo.js    # Tạo và đọc nội dung chuyển khoản tiền sân (QR và webhook dùng chung)
 │   ├── privateFields.js  # Các trường cầu thủ không gửi cho khách
 │   └── validators.js      # Bộ kiểm chuẩn dữ liệu đầu vào (URL Scheme an toàn, Avatar, Comment, Reactions) dùng chung UMD
-├── scripts/              # Công cụ tự động hóa
-│   └── generate_favicons.py # Tự động tạo bộ icon favicon & logo
 ├── .env                  # Biến môi trường (MONGODB_URI, GEMINI_API_KEY, ADMIN_PIN)
 ├── .gitignore
 ├── index.html            # Khung giao diện Single-Page Application
@@ -285,7 +283,8 @@ Toàn bộ stylesheet được mô-đun hóa chuyên biệt theo từng miền g
 ### `assets/` (Tài Nguyên Đồ Họa)
 Được phân cấp rõ ràng:
 - `assets/icons/`: Bộ icon favicon đa kích cỡ (`favicon.ico`, `favicon-48.png`, `favicon-192.png`, `favicon.png`, `favicon.svg`, `apple-touch-icon.png`).
-- `assets/images/`: Logo chính thức của đội bóng (`logo.png`, `logo.svg`, `logo-512.png`) và hình ảnh nền.
+- `assets/images/`: Logo đội `tnt-logo.webp` (thanh menu, trang Tổng quan), robot Trợ lý `assistant-robot.webp` (nút nổi) và `assistant-avatar.webp` (ảnh đại diện nhỏ), cùng `logo.png`, `logo-512.png`.
+- Ảnh gốc nằm ở thư mục `Bong_Da/Logo/` (ngoài dự án). Favicon, `apple-touch-icon.png`, logo PNG và các bản WebP đều cắt viền rồi thu nhỏ từ đó. `logo.svg` và `favicon.svg` chỉ bọc ảnh logo để các đường dẫn cũ vẫn hiện đúng logo.
 
 ### `utils/` (Mô-đun Dùng Chung - Nguyên Tắc DRY)
 Áp dụng mẫu Universal Module Definition (UMD) để tái sử dụng mã nguồn đồng thời trên cả Node.js Backend (`module.exports`) và Trình duyệt Frontend (`window` global) mà không phụ thuộc vào bundler. Backend nạp chúng qua `src/shared/shared-utils.ts`:
@@ -299,9 +298,6 @@ Toàn bộ stylesheet được mô-đun hóa chuyên biệt theo từng miền g
 - `paymentMemo.js`: Tạo và đọc nội dung chuyển khoản tiền sân. Mã QR và webhook dùng chung file này nên không thể lệch cú pháp.
 - `privateFields.js`: Danh sách trường cầu thủ chỉ dành cho người đã đăng nhập.
 - `validators.js`: Bộ kiểm chuẩn dữ liệu đầu vào (URL Scheme an toàn chống javascript:/vbscript:/data:, Avatar 2.5MB, Comment, Reactions) dùng chung UMD.
-
-### `scripts/` (Công Cụ Tiện Ích)
-- `generate_favicons.py`: Script Python tự động sinh toàn bộ bộ nhận diện icon và favicon từ vector sang `assets/icons/` và `assets/images/`.
 
 ---
 
@@ -355,7 +351,7 @@ Khi cần can thiệp vào một tính năng, tra cứu trực tiếp theo bản
 | **Xuất ảnh đồ hoạ / Poster trận** | [js/poster.js](js/poster.js) | Xử lý canvas / html2canvas |
 | **Cấu trúc khung HTML, thẻ tab, modal popup** | [index.html](index.html) | Tìm theo `id="tab-..."` hoặc `id="modal-..."` |
 | **Màu sắc, kích thước, hiệu ứng CSS, responsive** | [css/](css/) | Mỗi nhóm giao diện một file, nạp từ `index.html` |
-| **Sinh bộ nhận diện favicon/icon** | [scripts/generate_favicons.py](scripts/generate_favicons.py) | Xuất ảnh vào `assets/icons/` & `assets/images/` |
+| **Logo, robot Trợ lý** | [assets/images/](assets/images/) | Xuất lại từ ảnh gốc trong `Bong_Da/Logo/` khi đổi hình |
 | **Test tự động, CI** | [tests/](tests/), [.github/workflows/ci.yml](.github/workflows/ci.yml) | Thêm ca kiểm thử khi sửa quy tắc về tiền hoặc phân quyền |
 
 ### Trợ lý FC TNT hoạt động thế nào

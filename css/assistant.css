@@ -30,7 +30,7 @@
 
 .assistant-robot img {
   display: block;
-  width: 84px;
+  width: 112px;
   height: auto;
 }
 
@@ -413,7 +413,7 @@
   }
 
   .assistant-robot img {
-    width: 62px;
+    width: 84px;
   }
 
   .assistant-panel,

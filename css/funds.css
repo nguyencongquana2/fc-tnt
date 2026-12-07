@@ -726,9 +726,8 @@
    BẢNG THÀNH VIÊN VÀ SỐ DƯ (FUNDS TABLE & ROWS)
    ========================================================================= */
 .funds-table-container {
-  max-height: 580px;
+  /* Đã phân trang 10 người/trang nên hiện đủ cả trang, không cuộn bên trong */
   overflow-x: auto;
-  overflow-y: auto;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
   background: rgba(10, 16, 30, 0.65);

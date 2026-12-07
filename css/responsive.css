@@ -62,6 +62,11 @@
     min-width: 0 !important;
   }
 
+  .brand-crest {
+    width: 31px;
+    height: 34px;
+  }
+
   .brand-icon-box {
     width: 34px !important;
     height: 34px !important;
@@ -183,11 +188,9 @@
     gap: 0.6rem;
   }
 
-  .team-badge-large {
-    width: 64px;
+  .team-crest-large {
+    width: 59px;
     height: 64px;
-    font-size: 2.2rem;
-    border-radius: var(--radius-md);
     margin: 0 auto;
   }
 
