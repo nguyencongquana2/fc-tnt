@@ -1,9 +1,10 @@
 /** Hiểu câu hỏi bằng luật: nhanh, miễn phí, chạy cả khi không có mô hình ngôn ngữ nào. */
 
+import { ME } from './assistant.types.ts';
 import type { Metric, ToolCall } from './assistant.types.ts';
 import { findDays, findPeriod, findSubjects } from './mentions.ts';
 import type { Named } from './mentions.ts';
-import { has, parseQuestion, stripAccents, without } from './vietnamese.ts';
+import { has, parseQuestion, stripAccents, todayInVietnam, without } from './vietnamese.ts';
 import type { Question } from './vietnamese.ts';
 
 export interface KnownNames {
@@ -54,7 +55,25 @@ const METRIC_WORDS: [Metric, string[]][] = [
   ['rating', ['điểm', 'phong độ', 'hay nhất', 'tốt nhất']]
 ];
 const STATS = ['thống kê', 'chỉ số', 'bao nhiêu trận', 'mấy trận', 'mấy điểm', 'mấy bàn', 'thế nào', 'ra sao'];
-const HELP = ['giúp', 'trợ giúp', 'hướng dẫn', 'làm được gì', 'hỏi gì', 'bạn là ai', 'xin chào', 'chào', 'hello', 'hi', 'alo', 'help'];
+const GREETINGS = ['giúp', 'trợ giúp', 'hướng dẫn', 'hỏi gì', 'xin chào', 'chào', 'hello', 'hi', 'alo', 'help'];
+// Hỏi về chính trợ lý: luôn giới thiệu, kể cả khi câu dài
+const ABOUT_ME = [
+  'bạn là ai', 'bạn là gì', 'bạn tên gì', 'bạn tên là gì', 'bạn làm gì', 'bạn đang làm gì', 'bạn làm được gì', 'làm được gì',
+  'bạn biết gì', 'bạn giúp được gì', 'giới thiệu', 'guardrail', 'guardrails', 'giới hạn của bạn', 'quy tắc của bạn',
+  'bạn có thể làm', 'bot là ai', 'trợ lý là ai', 'who are you'
+];
+// Bóng đá thế giới: ngoài phạm vi, trả lời luôn chứ không để mô hình đoán thành bảng xếp hạng của đội
+const WORLD_FOOTBALL = [
+  'messi', 'ronaldo', 'cr7', 'neymar', 'mbappe', 'haaland', 'pele', 'maradona', 'premier league', 'ngoại hạng anh', 'champions league',
+  'cúp c1', 'world cup', 'euro', 'la liga', 'serie a', 'real madrid', 'barcelona', 'barca', 'man city', 'man united', 'manchester', 'liverpool',
+  'arsenal', 'chelsea', 'quang hải', 'công phượng', 'tuyển việt nam', 'đội tuyển'
+];
+
+/** Câu hỏi về bóng đá thế giới, không phải về FC TNT. */
+export function isWorldFootball(raw: string): boolean {
+  const question = parseQuestion(raw);
+  return WORLD_FOOTBALL.some(phrase => question.plain.includes(` ${stripAccents(phrase)} `));
+}
 
 function metricOf(question: Question): Metric | undefined {
   const rest = without(question, ['bao nhiêu trận']); // Gõ không dấu thì lẫn với "nhiều trận"
@@ -90,20 +109,28 @@ export function compact(call: ToolCall): ToolCall {
 
 export interface Understanding {
   call: ToolCall | null;
+  /** false: bộ luật chỉ đoán từ một dấu hiệu yếu, nên hỏi mô hình trước rồi mới dùng kết quả này. */
+  sure: boolean;
   /** Tên gọi ứng với nhiều người: cần hỏi lại. */
   ambiguous: Named[];
 }
 
-/** previous: lời gọi của câu trả lời trước, để hiểu "còn Quân thì sao?", "thế tháng trước?". */
-export function understand(raw: string, known: KnownNames, previous?: ToolCall | null): Understanding {
+/**
+ * previous: lời gọi của câu trả lời trước, để hiểu "còn Quân thì sao?", "thế tháng trước?".
+ * today: chỉ đổi khi chấm điểm trên dữ liệu có ngày giả định (finetune/eval.ts).
+ */
+export function understand(raw: string, known: KnownNames, previous?: ToolCall | null, today = todayInVietnam()): Understanding {
   const question = parseQuestion(raw);
   const { players, ambiguous } = findSubjects(question, known.players);
-  const period = findPeriod(question);
-  const days = findDays(question);
+  const period = findPeriod(question, today);
+  const days = findDays(question, today);
   const slot = findSlot(question);
   const opponent = findOpponent(question, known.opponents);
   const metric = metricOf(question);
-  const result = (call: ToolCall | null): Understanding => ({ call: call && compact(call), ambiguous });
+  const words = question.text.trim().split(' ').length;
+  const result = (call: ToolCall | null, sure = true): Understanding => ({ call: call && compact(call), sure: sure && call !== null, ambiguous });
+
+  if (players.every(id => id === ME) && ambiguous.length === 0 && has(question, ...ABOUT_ME)) return result({ tool: 'help' });
 
   if (has(question, ...HOW_TO_PAY)) return result(null);
   if (has(question, ...DEBTORS) && players.length === 0) return result({ tool: 'fund_balance', scope: 'debtors' });
@@ -131,10 +158,13 @@ export function understand(raw: string, known: KnownNames, previous?: ToolCall |
 
   const asksStats = Boolean(metric) || has(question, ...STATS);
   if (players.length > 0 || ambiguous.length > 0) {
-    const isFollowUp = previous && !metric && !has(question, 'thống kê', 'chỉ số', 'phong độ')
+    // Hỏi nối tiếp thường ngắn ("còn Quân thì sao?"); câu dài chỉ nhắc tên người thì chưa chắc đã nối tiếp
+    const soundsLikeFollowUp = words <= 6 || has(question, 'còn', 'thì sao', 'thế còn', 'vậy còn');
+    const isFollowUp = previous && soundsLikeFollowUp && !metric && !has(question, 'thống kê', 'chỉ số', 'phong độ')
       && ['player_stats', 'fund_balance', 'fund_history'].includes(previous.tool);
     if (isFollowUp) return result({ ...previous, scope: undefined, players, period: period ?? previous.period });
-    if (asksStats || players.some(id => id !== 'me') || ambiguous.length > 0) return result({ tool: 'player_stats', players, period });
+    // Nhắc tên cầu thủ mà không rõ hỏi gì ("Tiến có đang gánh team không") thì gần như luôn là xem thống kê
+    if (asksStats || players.some(id => id !== ME) || ambiguous.length > 0) return result({ tool: 'player_stats', players, period });
   }
   if (metric && has(question, 'bảng', 'đội', 'cả đội')) return result({ tool: 'leaderboard', metric, period });
   if (opponent || has(question, ...MATCHES)) {
@@ -151,7 +181,7 @@ export function understand(raw: string, known: KnownNames, previous?: ToolCall |
       ? { ...previous, focus: undefined, days: days.length > 0 ? days : previous.days, slot: slot ?? previous.slot }
       : { tool: 'weather', days, slot });
   }
-  if (metric) return result({ tool: 'leaderboard', metric, period });
-  if (has(question, ...HELP)) return result({ tool: 'help' });
+  if (metric) return result({ tool: 'leaderboard', metric, period }, false); // Chỉ có một từ như "bàn", "điểm"
+  if (has(question, ...GREETINGS)) return result({ tool: 'help' }, words <= 5);
   return result(null);
 }

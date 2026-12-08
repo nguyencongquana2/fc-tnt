@@ -4,3 +4,7 @@ node_modules/
 *.log
 dist/
 .cache/
+
+# Kết quả chấm điểm fine-tune (finetune/eval.ts), chỉ để xem trên máy
+finetune/KET-QUA.md
+__pycache__/

@@ -57,6 +57,8 @@ export function findPlayers(question: Question, players: Named[]): Mentions {
 
   const isName = (alias: string, source: string, needle: string): boolean => {
     const plain = stripAccents(alias);
+    // "bạn" luôn là đại từ ("bạn là ai"), kể cả khi có người tên gọi "Bạn ct": muốn hỏi người đó thì gõ đủ tên.
+    if (plain === 'ban') return false;
     if (alias.includes(' ') || (question.accented && !COMMON_WORDS.has(plain)) || capitalized.has(alias)) return true;
     const words = source.trim().split(' ');
     const at = words.indexOf(needle.trim());

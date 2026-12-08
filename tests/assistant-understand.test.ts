@@ -3,9 +3,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { ToolCall } from '../src/modules/assistant/assistant.types.ts';
-import { sanitizeCall } from '../src/modules/assistant/llm-planner.ts';
+import { sanitizeCall, withRuleDates } from '../src/modules/assistant/llm-planner.ts';
 import { displayName, findDays, findPeriod } from '../src/modules/assistant/mentions.ts';
-import { understand } from '../src/modules/assistant/understand.ts';
+import { isWorldFootball, understand } from '../src/modules/assistant/understand.ts';
 import { addDays, parseQuestion, todayInVietnam } from '../src/modules/assistant/vietnamese.ts';
 import { OFFICIAL_PLAYERS } from '../src/shared/shared-utils.ts';
 
@@ -136,4 +136,53 @@ test('Lời gọi từ mô hình hoặc trình duyệt được kiểm tra lại
     tool: 'fund_history', players: ['Quân Kun', 'me', { $ne: null }, 'Người Lạ'], kind: 'steal', period: '2026-13', limit: 9999,
     opponent: 'Đội Bịa', days: ['hôm nay', '2026-12-04'], scope: { $gt: '' }
   }, known), { tool: 'fund_history', players: [id('Quân Kun'), 'me'], limit: 10, days: ['2026-12-04'] });
+});
+
+test('Ngày, tháng đọc được bằng luật thì thay cho kết quả của mô hình', () => {
+  const day = '2026-12-07'; // Thứ Hai
+  assert.deepEqual(withRuleDates({ tool: 'weather', days: ['2026-12-31'] }, 'thứ 5 có mưa không', day), { tool: 'weather', days: ['2026-12-10'] });
+  assert.deepEqual(withRuleDates({ tool: 'weather', days: ['2026-12-08'] }, 'trời có đẹp không', day), { tool: 'weather', days: ['2026-12-08'] });
+  assert.deepEqual(withRuleDates({ tool: 'fund_history', period: '2026-12' }, 'thang truoc toi bi tru bao nhieu', day),
+    { tool: 'fund_history', period: '2026-11' });
+  assert.deepEqual(withRuleDates({ tool: 'help' }, 'tháng này bạn làm được gì', day), { tool: 'help' });
+});
+
+test('"bạn" là đại từ, câu hỏi về chính trợ lý thì giới thiệu', () => {
+  const guests = [9, 10, 11].map(n => ({ id: `guest_${n}`, name: `Khách ${n}`, nickname: 'Bạn ct', number: 90 + n, position: 'MF' }));
+  const withGuests = { ...known, players: [...OFFICIAL_PLAYERS, ...guests] } as typeof known;
+  const fund: ToolCall = { tool: 'fund_history', players: ['me'] };
+  for (const question of ['Bạn là ai', 'BẠn đang làm gì', 'Tôi đang muốn biết về các guardrails của bạn?', 'bạn làm được gì']) {
+    for (const previous of [undefined, fund]) {
+      const { call, ambiguous } = understand(question, withGuests, previous);
+      assert.deepEqual(call, { tool: 'help' }, question);
+      assert.equal(ambiguous.length, 0, question);
+    }
+  }
+  assert.deepEqual(understand('Số dư của Bạn ct', withGuests).ambiguous.length, 3);
+});
+
+test('Chỉ nhắc "tôi" trong câu dài thì không coi là hỏi nối tiếp', () => {
+  const fund: ToolCall = { tool: 'fund_balance', players: ['me'] };
+  assert.deepEqual(understand('Còn tôi thì sao?', known, fund).call, fund);
+  assert.equal(understand('tôi đang tính rủ thêm mấy đứa bạn cùng công ty', known, fund).call, null);
+});
+
+test('Đoán từ dấu hiệu yếu thì đánh dấu không chắc để hỏi mô hình', () => {
+  assert.equal(understand('Ai ghi nhiều bàn nhất?', known).sure, true);
+  assert.equal(understand('bàn', known).sure, false);
+  assert.equal(understand('hello', known).sure, true);
+  assert.equal(understand('hello mọi người cuối tuần này có ai rảnh không', known).sure, false);
+});
+
+test('Bóng đá thế giới thì không đoán thành số liệu của đội', () => {
+  for (const question of ['Messi và Ronaldo ai giỏi hơn?', 'Arsenal đá với Chelsea tối nay', 'CR7 ghi bao nhiêu bàn']) {
+    assert.ok(isWorldFootball(question), question);
+  }
+  assert.equal(isWorldFootball('Ai ghi nhiều bàn nhất?'), false);
+  assert.equal(isWorldFootball('trời mù sương có đá được không'), false);
+});
+
+test('Câu dài chỉ nhắc tên người thì không coi là hỏi nối tiếp', () => {
+  const fund: ToolCall = { tool: 'fund_history', players: ['me'] };
+  assert.deepEqual(understand('hôm qua Quân Kun đi đâu mà không thấy', known, fund).call, { tool: 'player_stats', players: [id('Quân Kun')] });
 });
