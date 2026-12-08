@@ -14,7 +14,7 @@ import { answerBalance, answerHistory } from './fund-answers.ts';
 import { planWithLlm, sanitizeCall } from './llm-planner.ts';
 import { displayName } from './mentions.ts';
 import { answerLeaderboard, answerMatches, answerPlayerStats } from './stats-answers.ts';
-import { understand } from './understand.ts';
+import { isWorldFootball, understand } from './understand.ts';
 import type { KnownNames } from './understand.ts';
 import { has, parseQuestion } from './vietnamese.ts';
 import { answerWeather } from './weather-answers.ts';
@@ -22,11 +22,12 @@ import { answerWeather } from './weather-answers.ts';
 const EXAMPLES = ['Tối nay đá được không?', 'Ai ghi nhiều bàn nhất?', 'Số dư của tôi', 'Lịch sử trừ tiền của tôi'];
 
 const HELP: Answer = {
-  text: 'Mình trả lời được về:\n'
+  text: 'Chào bạn 👋 Mình là trợ lý của FC TNT. Mình trả lời được về:\n'
     + '• 🌤️ **Thời tiết tại sân**: "Thứ 5 slot 22h15 đá được không?"\n'
     + '• ⚽ **Thống kê cầu thủ**: "Quân ghi mấy bàn?", "Ai kiến tạo nhiều nhất tháng này?"\n'
     + '• 📊 **Kết quả trận đấu**: "Trận gần nhất thế nào?"\n'
-    + '• 💰 **Quỹ đội** (cần đăng nhập): "Số dư của tôi", "Tháng trước tôi bị trừ bao nhiêu?"',
+    + '• 💰 **Quỹ đội** (cần đăng nhập): "Số dư của tôi", "Tháng trước tôi bị trừ bao nhiêu?"\n'
+    + '🔒 Mình chỉ đọc số liệu thật của đội, không sửa hay xóa được gì, không tự đoán số và không bàn chuyện ngoài đội.',
   suggestions: EXAMPLES
 };
 
@@ -65,10 +66,14 @@ export async function ask({ question, previous, viewer, takeLlmTurn }: Asking): 
   if (!call && has(parseQuestion(question), 'cảm ơn', 'cám ơn', 'thanks', 'thank you', 'tks')) {
     return { answer: { text: 'Không có gì! Chúc anh em đá hay ⚽' }, call: context, model };
   }
-  if (!call && isLlmConfigured() && takeLlmTurn()) {
+  if (!call && isWorldFootball(question)) {
+    return { answer: { text: 'Mình chỉ theo dõi số liệu của FC TNT thôi, chuyện bóng đá thế giới thì chịu nha ⚽', suggestions: EXAMPLES }, call: null, model };
+  }
+  // Bộ luật không hiểu, hoặc chỉ đoán từ một dấu hiệu yếu: hỏi mô hình. Mô hình lỗi thì vẫn còn kết quả của bộ luật.
+  if ((!call || !understood.sure) && isLlmConfigured() && takeLlmTurn()) {
     const plan = await planWithLlm(question, known, context);
-    if (plan) ({ call, model } = plan);
-    if (plan?.reply) return { answer: { text: plan.reply }, call: null, model };
+    if (plan?.reply) return { answer: { text: plan.reply }, call: null, model: plan.model };
+    if (plan?.call) ({ call, model } = plan);
   }
   if (!call) {
     return {

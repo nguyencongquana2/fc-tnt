@@ -9,7 +9,7 @@ import { askForJson } from '../../shared/llm.ts';
 import { integer, isSafeId, record, text } from '../../shared/validate.ts';
 import { FOCUSES, KINDS, ME, METRICS, SCOPES, SLOTS, TOOLS } from './assistant.types.ts';
 import type { ToolCall } from './assistant.types.ts';
-import { displayName, findPlayers } from './mentions.ts';
+import { displayName, findDays, findPeriod, findPlayers } from './mentions.ts';
 import { compact } from './understand.ts';
 import type { KnownNames } from './understand.ts';
 import { parseQuestion, todayInVietnam, WEEKDAYS, weekdayOf } from './vietnamese.ts';
@@ -43,8 +43,8 @@ export function sanitizeCall(input: unknown, known: KnownNames): ToolCall | null
   });
 }
 
-function systemPrompt(known: KnownNames): string {
-  const today = todayInVietnam();
+/** Dùng chung cho lúc chạy thật và lúc tạo dữ liệu huấn luyện (finetune/dataset.ts), để hai bên luôn khớp nhau. */
+export function systemPrompt(known: KnownNames, today = todayInVietnam()): string {
   return `Bạn là bộ phận hiểu câu hỏi của trợ lý đội bóng phủi FC TNT. Đọc câu hỏi tiếng Việt và trả về DUY NHẤT một đối tượng JSON.
 
 Chọn "tool":
@@ -70,11 +70,27 @@ Cầu thủ: ${known.players.map(displayName).join(', ')}.
 Ví dụ: "ví của Quân Kun còn rủng rỉnh không" → {"tool":"fund_balance","players":["Quân Kun"]}`;
 }
 
+/** Ngày và kỳ mà bộ luật đọc được từ câu hỏi thì tin hơn mô hình: mô hình nhỏ hay tính nhầm "thứ 5 tới" là ngày nào. */
+export function withRuleDates(call: ToolCall, question: string, today = todayInVietnam()): ToolCall {
+  const parsed = parseQuestion(question);
+  if (call.tool === 'weather') {
+    const days = findDays(parsed, today);
+    return days.length > 0 ? { ...call, days } : call;
+  }
+  const period = findPeriod(parsed, today);
+  return period && call.tool !== 'help' ? { ...call, period } : call;
+}
+
+export function userPrompt(question: string, previous: ToolCall | null): string {
+  const context = previous ? `Câu trước đã được hiểu là: ${JSON.stringify({ ...previous, players: undefined })}
+` : '';
+  return `${context}Câu hỏi: ${JSON.stringify(question)}`;
+}
+
 export type Plan = { call: ToolCall; reply?: undefined; model: string } | { call: null; reply: string; model: string };
 
 export async function planWithLlm(question: string, known: KnownNames, previous: ToolCall | null): Promise<Plan | null> {
-  const context = previous ? `Câu trước đã được hiểu là: ${JSON.stringify({ ...previous, players: undefined })}\n` : '';
-  const answer = await askForJson(systemPrompt(known), `${context}Câu hỏi: ${JSON.stringify(question)}`);
+  const answer = await askForJson(systemPrompt(known), userPrompt(question, previous));
   if (!answer) return null;
 
   let parsed: Record<string, unknown>;
@@ -87,5 +103,5 @@ export async function planWithLlm(question: string, known: KnownNames, previous:
   const reply = text(parsed.reply, 600);
   if (parsed.tool === 'chat' && reply) return { call: null, reply, model: answer.model };
   const call = sanitizeCall(parsed, known);
-  return call && { call, model: answer.model };
+  return call && { call: withRuleDates(call, question), model: answer.model };
 }
