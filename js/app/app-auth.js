@@ -33,11 +33,7 @@
         });
       }
 
-      // Quản trị viên đặt mã "Xem quỹ" chung cho anh em
-      const fundViewerPinBtn = document.getElementById('set-fund-viewer-pin-btn');
-      if (fundViewerPinBtn) {
-        fundViewerPinBtn.addEventListener('click', () => this.promptFundViewerPin());
-      }
+      this.bindFundViewerPinModal();
 
       // Xử lý mã PIN Quản trị & Quỹ Đội trong Modal Đăng Nhập Hợp Nhất
       const mgmtPinInput = document.getElementById('management-pin-input');
@@ -297,20 +293,101 @@
       }
     },
 
-    async promptFundViewerPin() {
-      const pin = prompt(
-        '👀 Đặt mã Xem quỹ mới (4 đến 12 ký tự).\n\n' +
-        'Anh em nhập mã này ở mục "Đăng Nhập → Mã PIN" để xem số dư & lịch sử quỹ, không sửa được gì.\n' +
-        'Máy nào đang dùng mã cũ sẽ phải nhập lại mã mới.'
-      );
-      if (pin === null) return;
-      // Ô nhập mã PIN ở cửa sổ đăng nhập chỉ nhận tối đa 12 ký tự
-      if (pin.trim().length < 4 || pin.trim().length > 12) {
-        window.showToast('Mã Xem quỹ phải có từ 4 đến 12 ký tự!', 'error');
+    // =========================================================================
+    // MODAL CẬP NHẬT MÃ "XEM QUỸ" (QUẢN TRỊ VIÊN)
+    // =========================================================================
+    bindFundViewerPinModal() {
+      const modal = document.getElementById('fund-viewer-pin-modal');
+      if (!modal) return;
+      const form = document.getElementById('fund-viewer-pin-form');
+      const input = document.getElementById('fund-viewer-pin-input');
+      const count = document.getElementById('fund-viewer-pin-count');
+      const errorEl = document.getElementById('fund-viewer-pin-error');
+
+      document.getElementById('set-fund-viewer-pin-btn')
+        ?.addEventListener('click', () => this.openFundViewerPinModal());
+      modal.querySelectorAll('[data-fvp-close]').forEach(btn => {
+        btn.addEventListener('click', () => this.closeFundViewerPinModal());
+      });
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) this.closeFundViewerPinModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) this.closeFundViewerPinModal();
+      });
+
+      input.addEventListener('input', () => {
+        count.textContent = `${input.value.trim().length}/12`;
+        errorEl.textContent = '';
+        input.classList.remove('is-invalid');
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pin = input.value.trim();
+        // Ô nhập mã PIN ở cửa sổ đăng nhập chỉ nhận tối đa 12 ký tự
+        if (pin.length < 4 || pin.length > 12) {
+          this._fundViewerPinError('Mã phải có từ 4 đến 12 ký tự.');
+          return;
+        }
+        const submitBtn = document.getElementById('fund-viewer-pin-submit');
+        const label = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-hourglass"/></svg> Đang lưu...';
+        const res = await window.stateManager.setFundViewerPin(pin);
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = label;
+        if (!res.success) {
+          this._fundViewerPinError(res.error || 'Không lưu được mã mới, vui lòng thử lại!');
+          return;
+        }
+        this._showFundViewerPinDone(pin);
+      });
+
+      document.getElementById('fund-viewer-pin-copy').addEventListener('click', () => {
+        const text = document.getElementById('fund-viewer-pin-share').value;
+        window.TNT.utils.copyToClipboard(text, '📋 Đã sao chép, dán vào nhóm Zalo là xong!').catch(() => {
+          document.getElementById('fund-viewer-pin-share').select();
+        });
+      });
+    },
+
+    openFundViewerPinModal() {
+      if (!window.stateManager.isAdmin) {
+        window.showToast('Chỉ Quản trị viên mới đổi được mã Xem quỹ!', 'error');
         return;
       }
-      const res = await window.stateManager.setFundViewerPin(pin);
-      window.showToast(res.success ? '✅ ' + res.message : res.error, res.success ? 'success' : 'error');
+      const modal = document.getElementById('fund-viewer-pin-modal');
+      const input = document.getElementById('fund-viewer-pin-input');
+      document.getElementById('fund-viewer-pin-form').hidden = false;
+      document.getElementById('fund-viewer-pin-done').hidden = true;
+      document.getElementById('fund-viewer-pin-error').textContent = '';
+      document.getElementById('fund-viewer-pin-count').textContent = '0/12';
+      input.value = '';
+      input.classList.remove('is-invalid');
+      modal.classList.add('active');
+      setTimeout(() => input.focus(), 150);
+    },
+
+    closeFundViewerPinModal() {
+      document.getElementById('fund-viewer-pin-modal')?.classList.remove('active');
+    },
+
+    _fundViewerPinError(message) {
+      const input = document.getElementById('fund-viewer-pin-input');
+      document.getElementById('fund-viewer-pin-error').textContent = message;
+      input.classList.add('is-invalid');
+      input.focus();
+    },
+
+    _showFundViewerPinDone(pin) {
+      const teamName = window.stateManager.data.teamInfo?.name || 'FC TNT';
+      document.getElementById('fund-viewer-pin-code').textContent = pin;
+      document.getElementById('fund-viewer-pin-share').value =
+        `💰 Mã xem quỹ ${teamName}: ${pin}\n` +
+        `Vào ${window.location.origin} → Đăng Nhập → tab "Mã PIN" → nhập mã để xem số dư và lịch sử quỹ.`;
+      document.getElementById('fund-viewer-pin-form').hidden = true;
+      document.getElementById('fund-viewer-pin-done').hidden = false;
     },
 
     openAdminModal() {
@@ -484,14 +561,9 @@
           badge.onclick = () => this.openMyProfileModal();
           badge.title = 'Bấm để xem & chỉnh sửa hồ sơ của bạn';
         } else if (isFundViewer) {
-          badge.style.display = 'inline-flex';
-          badge.className = 'auth-role-badge viewer';
-          badge.style.background = '';
-          badge.style.color = '';
-          badge.style.fontWeight = '';
-          badge.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> <span>Xem Quỹ</span>';
-          badge.onclick = () => this.switchTab('funds');
-          badge.title = 'Đang xem sổ quỹ ở chế độ chỉ xem (không sửa được số dư)';
+          // Đã có nút "Sổ Quỹ Đội" bên cạnh, không cần thêm nhãn vai trò
+          badge.style.display = 'none';
+          badge.onclick = null;
         } else {
           badge.style.display = 'inline-flex';
           badge.className = 'auth-role-badge viewer';
