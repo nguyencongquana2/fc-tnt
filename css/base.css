@@ -75,9 +75,18 @@ body {
   color: var(--text-main);
   line-height: 1.5;
   min-height: 100vh;
-  overflow-x: hidden;
+  /* "clip" cắt phần tràn ngang mà không biến body thành khung cuộn riêng. Dùng "hidden" thì thanh menu
+     (position: sticky) bám vào body - thứ không bao giờ cuộn - nên trôi mất khi lướt xuống. */
+  overflow-x: clip;
   max-width: 100%;
   position: relative;
+}
+
+/* Trình duyệt quá cũ không hiểu "clip" (Safari < 16): chặn tràn ngang, chấp nhận thanh menu không dính */
+@supports not (overflow-x: clip) {
+  body {
+    overflow-x: hidden;
+  }
 }
 
 /* Tự động tối ưu tỉ lệ thu nhỏ ~80-85% trên máy tính/laptop để giao diện cực kỳ gọn gàng, sắc nét */
