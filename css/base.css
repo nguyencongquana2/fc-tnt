@@ -244,6 +244,36 @@ body {
   }
 }
 
+/* Máy tính bảng / laptop nhỏ: thu gọn thanh menu dần để không tràn ra ngoài màn hình.
+   Chữ bị ẩn vẫn còn trong title của nút nên di chuột vào là thấy. */
+@media (max-width: 1200px) and (min-width: 769px) {
+  .tab-btn:not(.active) span {
+    display: none;
+  }
+  .tab-btn:not(.active) {
+    padding: 0.45rem 0.6rem;
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 769px) {
+  .nav-actions #export-data-btn span,
+  .nav-actions #import-data-btn span,
+  .nav-actions #auth-logout-btn span {
+    display: none;
+  }
+  .nav-actions #export-data-btn,
+  .nav-actions #import-data-btn,
+  .nav-actions #auth-logout-btn {
+    padding: 0.5rem 0.6rem;
+  }
+}
+
+@media (max-width: 900px) and (min-width: 769px) {
+  .brand-title {
+    display: none;
+  }
+}
+
 .nav-actions {
   display: flex;
   align-items: center;

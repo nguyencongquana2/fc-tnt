@@ -41,7 +41,7 @@
     // =========================================================================
     // MÃ "XEM QUỸ" CHUNG CỦA ĐỘI (CHỈ XEM SỐ DƯ & LỊCH SỬ)
     // =========================================================================
-    /** Đang xem bằng mã chung, không phải thành viên hay thủ quỹ. */
+    /** Đang xem bằng mã chung, không phải thành viên hay thủ quỹ (thoát bằng nút Đăng Xuất trên thanh menu). */
     isFundViewerOnly() {
       const state = window.stateManager;
       return Boolean(state.isFundViewer) && !state.isTreasurer && !state.isAdmin && !state.isPlayerLoggedIn();
@@ -62,12 +62,6 @@
       }
       window.appModule?.updateAuthUI();
       window.showToast('👀 Đã mở sổ quỹ ở chế độ chỉ xem.', 'success');
-    },
-
-    logoutFundViewer() {
-      window.stateManager.logoutFundViewer();
-      window.appModule?.updateAuthUI();
-      window.showToast('🚪 Đã thoát chế độ xem quỹ.', 'info');
     },
 
     // =========================================================================
