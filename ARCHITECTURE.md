@@ -130,7 +130,7 @@ FC-TNT/
 │   ├── app.ts            # createApp(): middleware và danh sách router (test dùng lại đúng hàm này)
 │   ├── realtime-server.ts # Gắn Socket.IO, phòng quản lý, phòng sa bàn
 │   ├── modules/          # Mỗi nghiệp vụ một thư mục: *.routes (HTTP) -> *.service (xử lý) -> *.presenter (dữ liệu trả về)
-│   │   ├── auth/         # PIN Quản trị/Thủ quỹ (pin-roles), phiên cầu thủ, token HMAC, middleware phân quyền
+│   │   ├── auth/         # PIN Quản trị/Thủ quỹ/Xem quỹ (pin-roles), phiên cầu thủ, token HMAC, middleware phân quyền
 │   │   ├── players/      # Cầu thủ, ẩn thông tin riêng tư với khách, tác giả bình luận
 │   │   ├── matches/      # Trận đấu, danh sách nộp tiền sân (match-finance)
 │   │   ├── funds/        # Sổ quỹ: fund.service (nạp, điều chỉnh, hoàn tác), match-deduction (trừ ví), fund-ledger

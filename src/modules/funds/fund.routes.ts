@@ -3,17 +3,21 @@ import type { NextFunction, Request, Response } from 'express';
 import { requireDatabase } from '../../middlewares/require-database.ts';
 import { route, unauthorized } from '../../shared/errors.ts';
 import { record, requireId } from '../../shared/validate.ts';
-import { isMember, requireTreasurer, viewerOf } from '../auth/auth.middleware.ts';
+import { canReadFunds, requireTreasurer, viewerOf } from '../auth/auth.middleware.ts';
 import { areFundBalancesPublic } from '../players/player.presenter.ts';
 import { adjustBalance, listBalances, listTransactions, reverseTransaction, topUp } from './fund.service.ts';
 import { deductMatch } from './match-deduction.service.ts';
 
-/** Sổ quỹ chỉ dành cho thành viên, trừ khi đội chủ động mở công khai bằng PUBLIC_FUND_BALANCES=true. */
+/**
+ * Sổ quỹ dành cho thành viên và người có mã "Xem quỹ", trừ khi đội chủ động mở công khai bằng PUBLIC_FUND_BALANCES=true.
+ * Mọi thao tác ghi sổ bên dưới đều chỉ dành cho Thủ quỹ.
+ */
 function requireFundReader(req: Request, _res: Response, next: NextFunction): void {
   viewerOf(req).then(viewer => {
-    next(areFundBalancesPublic() || isMember(viewer)
+    next(areFundBalancesPublic() || canReadFunds(viewer)
       ? undefined
-      : unauthorized('Vui lòng đăng nhập tài khoản thành viên để xem sổ quỹ đội!', { requirePlayerLogin: true }));
+      : unauthorized('Vui lòng đăng nhập tài khoản thành viên hoặc nhập mã Xem quỹ để xem sổ quỹ đội!',
+        { requirePlayerLogin: true }));
   }, next);
 }
 

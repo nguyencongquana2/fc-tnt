@@ -307,9 +307,20 @@
 
     _renderLockedPage(container) {
       container.innerHTML = `
-        <div class="funds-table-container" style="text-align: center; padding: 2.5rem 1rem; color: var(--text-dim, #94a3b8);">
-          <p style="margin-bottom: 1rem;"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> ${window.escapeHtml(this.accessError)}</p>
-          <button type="button" class="btn btn-fund-treasurer" onclick="window.TNT.funds.promptTreasurerLogin()"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg> Mở Khóa Thủ Quỹ</button>
+        <div class="funds-table-container funds-locked">
+          <p class="funds-locked-reason"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> ${window.escapeHtml(this.accessError)}</p>
+          <form class="funds-viewer-form" onsubmit="event.preventDefault(); window.TNT.funds.submitViewerPin(this)">
+            <label for="funds-viewer-pin" class="funds-viewer-label">Nhập mã Xem quỹ của đội (hỏi thủ quỹ hoặc xem trong nhóm)</label>
+            <div class="funds-viewer-row">
+              <input type="password" id="funds-viewer-pin" class="form-control" name="pin" autocomplete="off" placeholder="Mã xem quỹ..." maxlength="100" required>
+              <button type="submit" class="btn btn-gold"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg> Xem Quỹ</button>
+            </div>
+            <p class="funds-viewer-error" role="alert"></p>
+          </form>
+          <div class="funds-locked-alt">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="window.appModule.openPlayerLoginModal()"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg> Đăng nhập tài khoản</button>
+            <button type="button" class="btn btn-fund-treasurer btn-sm" onclick="window.TNT.funds.promptTreasurerLogin()"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg> Mở Khóa Thủ Quỹ</button>
+          </div>
         </div>
       `;
     }
@@ -441,9 +452,15 @@
                 <span><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span> <span class="btn-text-full">Khóa Thủ Quỹ</span><span class="btn-text-short">Khóa Quỹ</span>
               </button>
             ` : `
-              <button type="button" class="btn btn-fund-treasurer" onclick="window.TNT.funds.promptTreasurerLogin()">
-                <span><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg></span> <span class="btn-text-full">Mở Khóa Thủ Quỹ</span><span class="btn-text-short">Mở Khóa Thủ Quỹ</span>
-              </button>
+              ${this.isFundViewerOnly() ? `
+                <button type="button" class="btn btn-fund-treasurer" onclick="window.TNT.funds.logoutFundViewer()" title="Chế độ chỉ xem: không sửa được số dư. Bấm để thoát.">
+                  <span><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg></span> <span class="btn-text-full">Thoát Xem Quỹ</span><span class="btn-text-short">Thoát</span>
+                </button>
+              ` : `
+                <button type="button" class="btn btn-fund-treasurer" onclick="window.TNT.funds.promptTreasurerLogin()">
+                  <span><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg></span> <span class="btn-text-full">Mở Khóa Thủ Quỹ</span><span class="btn-text-short">Mở Khóa Thủ Quỹ</span>
+                </button>
+              `}
               <button type="button" class="btn btn-fund-history-main" onclick="window.TNT.funds.openHistoryModal()">
                 <span><svg class="icon" aria-hidden="true"><use href="#i-script"/></svg></span> <span class="btn-text-full">Lịch Sử Giao Dịch</span><span class="btn-text-short">Lịch Sử</span>
               </button>

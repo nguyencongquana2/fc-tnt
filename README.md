@@ -148,6 +148,7 @@ GEMINI_API_KEY=your_gemini_api_key_here
 | `ADMIN_PIN` | **Có** | `your_custom_admin_pin_here` | Mã PIN quyền Quản trị viên (Khuyến nghị: Tối thiểu 6 ký tự bí mật) |
 | `GEMINI_API_KEY` | Tùy chọn | `your_gemini_api_key_here` | API Key Google Gemini (AI chấm điểm trận, giúp Trợ lý hiểu câu hỏi khó) |
 | `TREASURER_PIN` | Tùy chọn | `your_treasurer_pin_here` | Mã PIN phân quyền Thủ quỹ (chỉ thao tác thu/chi quỹ đội) |
+| `FUND_VIEWER_PIN` | Tùy chọn | `your_shared_fund_viewer_pin_here` | Mã "Xem quỹ" chung cho cả đội: chỉ xem số dư & lịch sử quỹ. Để trống thì Quản trị viên đặt mã bằng nút "Mã Xem Quỹ" ở trang Tổng Quan |
 | `JWT_SECRET` | Nên có | `your_super_secret_jwt_key` | Khóa ký token phiên. Để trống thì mọi người phải đăng nhập lại sau mỗi lần deploy |
 | `PUBLIC_FUND_BALANCES` | Tùy chọn | `false` | Đặt `true` để khách chưa đăng nhập cũng xem được sổ quỹ |
 | `GEMINI_MODELS` | Tùy chọn | `gemini-flash-latest,...` | Danh sách model Gemini thử lần lượt |
