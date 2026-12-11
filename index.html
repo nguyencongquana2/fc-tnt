@@ -413,17 +413,20 @@
             <p class="hero-team-slogan" id="hero-team-slogan-text">"Đá hết mình - Thắng cùng mừng, Thua cùng uống"</p>
           </div>
         </div>
-        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-          <button class="btn btn-secondary btn-sm admin-only" id="edit-team-btn"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> Đổi Tên Đội</button>
-          <button class="btn btn-secondary btn-sm admin-only" id="set-fund-viewer-pin-btn" title="Đặt mã Xem quỹ chung để anh em xem số dư & lịch sử quỹ"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg> Mã Xem Quỹ</button>
-          <button class="btn btn-emerald admin-only" onclick="window.matchesModule.openLiveCompanionModal()"
-            title="Trợ lý trực tiếp ngoài sân bóng - 1 chạm & giọng nói">
-            <svg class="icon" aria-hidden="true"><use href="#i-building-stadium"/></svg> Trợ Lý Sân Cỏ Live
-          </button>
-          <button class="btn btn-primary admin-only" onclick="window.matchesModule.openCreateMatchModal()"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> + Thêm Trận
-            Đấu
-            Mới</button>
-          <button class="btn btn-gold" onclick="window.appModule.switchTab('awards')"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg> Xem Bảng Trao Thưởng</button>
+        <div class="hero-actions">
+          <!-- Hàng trên: cài đặt của Quản trị viên. Hàng dưới: thao tác chính -->
+          <div class="hero-actions-row admin-only">
+            <button class="btn btn-secondary btn-sm" id="edit-team-btn"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> Đổi Tên Đội</button>
+            <button class="btn btn-secondary btn-sm" id="set-fund-viewer-pin-btn" title="Đặt mã Xem quỹ chung để anh em xem số dư & lịch sử quỹ"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg> Cập Nhật Mã Xem Quỹ</button>
+          </div>
+          <div class="hero-actions-row">
+            <button class="btn btn-emerald admin-only" onclick="window.matchesModule.openLiveCompanionModal()"
+              title="Trợ lý trực tiếp ngoài sân bóng - 1 chạm & giọng nói">
+              <svg class="icon" aria-hidden="true"><use href="#i-building-stadium"/></svg> Trợ Lý Sân Cỏ Live
+            </button>
+            <button class="btn btn-primary admin-only" onclick="window.matchesModule.openCreateMatchModal()"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> + Thêm Trận Đấu Mới</button>
+            <button class="btn btn-gold" onclick="window.appModule.switchTab('awards')"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg> Xem Bảng Trao Thưởng</button>
+          </div>
         </div>
       </div>
 
@@ -1591,6 +1594,62 @@
           <button type="submit" class="btn btn-primary">Lưu Thông Tin</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CẬP NHẬT MÃ XEM QUỸ (chỉ Quản trị viên) -->
+  <div class="modal-overlay" id="fund-viewer-pin-modal">
+    <div class="modal-container fvp-modal" role="dialog" aria-modal="true" aria-labelledby="fvp-title">
+      <div class="modal-header">
+        <h3 class="modal-title" id="fvp-title"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg> Cập Nhật Mã Xem Quỹ</h3>
+        <button type="button" class="modal-close-btn" data-fvp-close aria-label="Đóng">&times;</button>
+      </div>
+
+      <!-- Bước 1: nhập mã mới -->
+      <form id="fund-viewer-pin-form" class="fvp-step" autocomplete="off" novalidate>
+        <div class="modal-body">
+          <div class="fvp-intro">
+            <svg class="icon" aria-hidden="true"><use href="#i-info-circle"/></svg>
+            <p>Mã chung để anh em xem <strong>số dư</strong> và <strong>lịch sử quỹ</strong>, không sửa được gì.
+              Anh em nhập ở <strong>Đăng Nhập → Mã PIN</strong>.</p>
+          </div>
+
+          <label class="form-label" for="fund-viewer-pin-input">Mã xem quỹ mới</label>
+          <input type="text" class="form-control fvp-input" id="fund-viewer-pin-input" maxlength="12"
+            placeholder="Vd: tnt2026" spellcheck="false" autocapitalize="off">
+          <div class="fvp-meta">
+            <span id="fund-viewer-pin-error" class="fvp-error" role="alert"></span>
+            <span id="fund-viewer-pin-count" class="fvp-count">0/12</span>
+          </div>
+
+          <p class="fvp-note">Đổi mã thì máy nào đang dùng mã cũ sẽ phải nhập lại mã mới.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-fvp-close>Hủy</button>
+          <button type="submit" class="btn btn-primary" id="fund-viewer-pin-submit">
+            <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Lưu Mã Mới
+          </button>
+        </div>
+      </form>
+
+      <!-- Bước 2: đã lưu, sao chép tin nhắn gửi nhóm -->
+      <div id="fund-viewer-pin-done" class="fvp-step" hidden>
+        <div class="modal-body">
+          <div class="fvp-success">
+            <svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg>
+            <strong>Đã cập nhật mã xem quỹ</strong>
+            <span class="fvp-code" id="fund-viewer-pin-code"></span>
+          </div>
+          <label class="form-label" for="fund-viewer-pin-share">Tin nhắn gửi nhóm</label>
+          <textarea class="form-control fvp-share" id="fund-viewer-pin-share" rows="4" readonly></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-fvp-close>Xong</button>
+          <button type="button" class="btn btn-gold" id="fund-viewer-pin-copy">
+            <svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg> Sao Chép Tin Nhắn
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
