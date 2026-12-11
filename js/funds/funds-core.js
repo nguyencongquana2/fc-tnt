@@ -452,11 +452,7 @@
                 <span><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span> <span class="btn-text-full">Khóa Thủ Quỹ</span><span class="btn-text-short">Khóa Quỹ</span>
               </button>
             ` : `
-              ${this.isFundViewerOnly() ? `
-                <button type="button" class="btn btn-fund-treasurer" onclick="window.TNT.funds.logoutFundViewer()" title="Chế độ chỉ xem: không sửa được số dư. Bấm để thoát.">
-                  <span><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg></span> <span class="btn-text-full">Thoát Xem Quỹ</span><span class="btn-text-short">Thoát</span>
-                </button>
-              ` : `
+              ${this.isFundViewerOnly() ? '' : `
                 <button type="button" class="btn btn-fund-treasurer" onclick="window.TNT.funds.promptTreasurerLogin()">
                   <span><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg></span> <span class="btn-text-full">Mở Khóa Thủ Quỹ</span><span class="btn-text-short">Mở Khóa Thủ Quỹ</span>
                 </button>
