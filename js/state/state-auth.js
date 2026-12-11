@@ -1,6 +1,6 @@
 /**
  * FC TNT - State Submodule: Auth & Member Session (state-auth.js)
- * Quản lý phiên Quản trị viên, Thủ quỹ, Cầu thủ; cập nhật hồ sơ & cấp tài khoản
+ * Quản lý phiên Quản trị viên, Thủ quỹ, Xem quỹ, Cầu thủ; cập nhật hồ sơ & cấp tài khoản
  */
 
 (function (root) {
@@ -8,6 +8,8 @@
 
   const PLAYER_PROFILE_KEY = 'fc_tnt_player_profile_v1';
   const { tokens, post } = root.TNT.api;
+  // Mã "Xem quỹ" chỉ mở sổ quỹ, không phải phiên thành viên nên không được xem thông tin riêng của đội
+  const MEMBER_ROLES = ['admin', 'treasurer', 'player'];
 
   function readSavedProfile() {
     try {
@@ -24,7 +26,7 @@
     getAdminToken: () => tokens.get('admin'),
     getTreasurerToken: () => tokens.get('treasurer'),
     getPlayerToken: () => tokens.get('player'),
-    hasSession: () => tokens.hasAny(),
+    hasSession: () => tokens.hasAny(MEMBER_ROLES),
 
     isPlayerLoggedIn() {
       return Boolean(this.currentPlayer && this.playerToken);
@@ -39,6 +41,7 @@
     _readRoles() {
       this.isAdmin = Boolean(tokens.get('admin'));
       this.isTreasurer = Boolean(tokens.get('treasurer'));
+      this.isFundViewer = Boolean(tokens.get('fundViewer'));
       this.playerToken = tokens.get('player');
     },
 
@@ -81,6 +84,7 @@
     dropExpiredSessions(viewer) {
       if (this.isAdmin && !viewer.isAdmin) this.logoutAdmin();
       if (this.isTreasurer && !viewer.isTreasurer) this.logoutTreasurer();
+      if (this.isFundViewer && !viewer.isFundViewer) this.logoutFundViewer();
       if (this.playerToken && !viewer.playerId) this.logoutPlayer();
     },
 
@@ -88,7 +92,7 @@
       const result = await post(path, { pin: String(pin || '').trim() });
       if (!result.ok) return { success: false, error: result.error };
       const { role, token, message } = result.data;
-      this._login(role, token, remember);
+      this._login(role === 'viewer' ? 'fundViewer' : role, token, remember);
       return { success: true, role, message };
     },
 
@@ -100,7 +104,12 @@
       return this._loginWithPin('/auth/treasurer/login', pin, remember);
     },
 
-    /** Đăng nhập mã PIN hợp nhất: máy chủ tự nhận diện quyền Quản trị hoặc Thủ Quỹ. */
+    /** Mã "Xem quỹ" chung của đội: chỉ đọc số dư và lịch sử quỹ. */
+    loginFundViewer(pin, remember = true) {
+      return this._loginWithPin('/auth/fund-viewer/login', pin, remember);
+    },
+
+    /** Đăng nhập mã PIN hợp nhất: máy chủ tự nhận diện quyền Quản trị, Thủ Quỹ hoặc Xem quỹ. */
     loginManagementPin(pin, remember = true) {
       return this._loginWithPin('/auth/pin-login', pin, remember);
     },
@@ -111,6 +120,16 @@
 
     logoutTreasurer() {
       this._logout('treasurer');
+    },
+
+    logoutFundViewer() {
+      this._logout('fundViewer');
+    },
+
+    /** Quản trị viên đặt mã "Xem quỹ" mới; máy nào đang dùng mã cũ sẽ phải nhập lại. */
+    async setFundViewerPin(newPin) {
+      const result = await post('/auth/fund-viewer/change-pin', { newPin: String(newPin || '').trim() });
+      return result.ok ? { success: true, message: result.data.message } : { success: false, error: result.error };
     },
 
     // =========================================================================

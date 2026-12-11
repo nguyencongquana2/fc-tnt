@@ -33,6 +33,12 @@
         });
       }
 
+      // Quản trị viên đặt mã "Xem quỹ" chung cho anh em
+      const fundViewerPinBtn = document.getElementById('set-fund-viewer-pin-btn');
+      if (fundViewerPinBtn) {
+        fundViewerPinBtn.addEventListener('click', () => this.promptFundViewerPin());
+      }
+
       // Xử lý mã PIN Quản trị & Quỹ Đội trong Modal Đăng Nhập Hợp Nhất
       const mgmtPinInput = document.getElementById('management-pin-input');
       const toggleMgmtPinBtn = document.getElementById('toggle-management-pin-btn');
@@ -81,6 +87,9 @@
           } else if (res.role === 'treasurer') {
             window.showToast('💰 Đăng nhập Thủ Quỹ thành công! Đã mở quyền quản lý quỹ đội.');
             this.switchTab('funds');
+          } else if (res.role === 'viewer') {
+            window.showToast('👀 Đã mở sổ quỹ ở chế độ chỉ xem.');
+            this.switchTab('funds');
           }
           if (window.matchesModule) window.matchesModule.renderMatches();
           if (window.playersModule) window.playersModule.renderPlayers();
@@ -102,7 +111,7 @@
         });
       }
 
-      // Logout Button (quản lý cả Admin, Thủ Quỹ lẫn Cầu thủ)
+      // Logout Button (quản lý cả Admin, Thủ Quỹ, Cầu thủ lẫn Xem quỹ)
       if (logoutBtn) {
         logoutBtn.addEventListener('click', () => {
           if (window.stateManager.isAdmin) {
@@ -113,6 +122,9 @@
             window.showToast('🚪 Đã đăng xuất quyền Thủ Quỹ.', 'info');
           } else if (window.stateManager.isPlayerLoggedIn()) {
             this.handlePlayerLogout();
+          } else if (window.stateManager.isFundViewer) {
+            window.stateManager.logoutFundViewer();
+            window.showToast('🚪 Đã thoát chế độ xem quỹ.', 'info');
           }
           this.updateAuthUI();
           if (window.matchesModule) window.matchesModule.renderMatches();
@@ -285,6 +297,22 @@
       }
     },
 
+    async promptFundViewerPin() {
+      const pin = prompt(
+        '👀 Đặt mã Xem quỹ mới (4 đến 12 ký tự).\n\n' +
+        'Anh em nhập mã này ở mục "Đăng Nhập → Mã PIN" để xem số dư & lịch sử quỹ, không sửa được gì.\n' +
+        'Máy nào đang dùng mã cũ sẽ phải nhập lại mã mới.'
+      );
+      if (pin === null) return;
+      // Ô nhập mã PIN ở cửa sổ đăng nhập chỉ nhận tối đa 12 ký tự
+      if (pin.trim().length < 4 || pin.trim().length > 12) {
+        window.showToast('Mã Xem quỹ phải có từ 4 đến 12 ký tự!', 'error');
+        return;
+      }
+      const res = await window.stateManager.setFundViewerPin(pin);
+      window.showToast(res.success ? '✅ ' + res.message : res.error, res.success ? 'success' : 'error');
+    },
+
     openAdminModal() {
       const modal = document.getElementById('admin-pin-modal');
       const pinInput = document.getElementById('admin-pin-input');
@@ -421,6 +449,7 @@
       const isPlayer = window.stateManager && typeof window.stateManager.isPlayerLoggedIn === 'function'
         ? window.stateManager.isPlayerLoggedIn()
         : false;
+      const isFundViewer = window.stateManager ? Boolean(window.stateManager.isFundViewer) : false;
       const currentPlayer = window.stateManager ? window.stateManager.currentPlayer : null;
 
       const badge = document.getElementById('auth-role-badge');
@@ -429,7 +458,7 @@
       const fundsBtn = document.getElementById('btn-open-funds');
       const logoutBtn = document.getElementById('auth-logout-btn');
 
-      const isLoggedIn = isAdmin || isTreasurer || isPlayer;
+      const isLoggedIn = isAdmin || isTreasurer || isPlayer || isFundViewer;
 
       if (badge) {
         if (isAdmin) {
@@ -454,6 +483,15 @@
           badge.innerHTML = '<img src="' + window.escapeHtml(currentPlayer.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80') + '" style="width: 20px; height: 20px; border-radius: 50%; object-fit: cover; border: 1px solid #10b981;"> <span>' + name + '</span>';
           badge.onclick = () => this.openMyProfileModal();
           badge.title = 'Bấm để xem & chỉnh sửa hồ sơ của bạn';
+        } else if (isFundViewer) {
+          badge.style.display = 'inline-flex';
+          badge.className = 'auth-role-badge viewer';
+          badge.style.background = '';
+          badge.style.color = '';
+          badge.style.fontWeight = '';
+          badge.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> <span>Xem Quỹ</span>';
+          badge.onclick = () => this.switchTab('funds');
+          badge.title = 'Đang xem sổ quỹ ở chế độ chỉ xem (không sửa được số dư)';
         } else {
           badge.style.display = 'inline-flex';
           badge.className = 'auth-role-badge viewer';
@@ -475,7 +513,7 @@
       }
 
       if (fundsBtn) {
-        fundsBtn.style.display = isTreasurer ? 'inline-flex' : 'none';
+        fundsBtn.style.display = isTreasurer || isFundViewer ? 'inline-flex' : 'none';
       }
 
       if (logoutBtn) {

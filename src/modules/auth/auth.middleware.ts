@@ -11,6 +11,8 @@ import type { PlayerSession } from './player-session.ts';
 export interface Viewer {
   isAdmin: boolean;
   isTreasurer: boolean;
+  /** Đăng nhập bằng mã "Xem quỹ" chung của đội: chỉ đọc sổ quỹ, không phải thành viên. */
+  isFundViewer: boolean;
   player: PlayerSession | null;
 }
 
@@ -31,15 +33,22 @@ export function viewerOf(req: Request): Promise<Viewer> {
     viewer = Promise.all([
       verifyPinToken('admin', req.headers['x-admin-token']),
       verifyPinToken('treasurer', req.headers['x-treasurer-token']),
+      verifyPinToken('viewer', req.headers['x-fund-viewer-token']),
       activePlayerSession(req.headers['x-player-token'])
-    ]).then(([isAdmin, isTreasurer, player]) => ({ isAdmin, isTreasurer, player }));
+    ]).then(([isAdmin, isTreasurer, isFundViewer, player]) => ({ isAdmin, isTreasurer, isFundViewer, player }));
     viewers.set(req, viewer);
   }
   return viewer;
 }
 
+/** Thành viên thấy thông tin riêng của đội. Mã "Xem quỹ" cố ý không tính, vì mã chung dễ lọt ra ngoài. */
 export function isMember(viewer: Viewer): boolean {
   return viewer.isAdmin || viewer.isTreasurer || viewer.player !== null;
+}
+
+/** Đọc số dư và lịch sử quỹ: thành viên, hoặc người có mã "Xem quỹ". */
+export function canReadFunds(viewer: Viewer): boolean {
+  return isMember(viewer) || viewer.isFundViewer;
 }
 
 function guard(allowed: (viewer: Viewer) => boolean, denied: () => HttpError): RequestHandler {

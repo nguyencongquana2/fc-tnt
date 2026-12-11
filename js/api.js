@@ -11,11 +11,13 @@
   const TOKEN_KEYS = {
     admin: 'fc_tnt_admin_token',
     treasurer: 'fc_tnt_treasurer_token',
+    fundViewer: 'fc_tnt_fund_viewer_token',
     player: 'fc_tnt_player_token_v1'
   };
   const TOKEN_HEADERS = {
     admin: 'x-admin-token',
     treasurer: 'x-treasurer-token',
+    fundViewer: 'x-fund-viewer-token',
     player: 'x-player-token'
   };
 
@@ -35,8 +37,8 @@
     isRemembered(role) {
       return Boolean(localStorage.getItem(TOKEN_KEYS[role]));
     },
-    hasAny() {
-      return Object.keys(TOKEN_KEYS).some(role => this.get(role));
+    hasAny(roles = Object.keys(TOKEN_KEYS)) {
+      return roles.some(role => this.get(role));
     },
     headers() {
       const headers = {};

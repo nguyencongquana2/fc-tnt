@@ -204,6 +204,8 @@ export interface Team {
   adminPinHash?: string;
   treasurerPin?: string;
   treasurerPinHash?: string;
+  fundViewerPin?: string;
+  fundViewerPinHash?: string;
 }
 
 export interface LiveMatchDraft {

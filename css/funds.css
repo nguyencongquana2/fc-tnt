@@ -695,6 +695,62 @@
   border: 1px solid rgba(100, 116, 139, 0.35);
 }
 
+/* MÀN HÌNH CHƯA MỞ SỔ QUỸ: NHẬP MÃ "XEM QUỸ" CHUNG CỦA ĐỘI */
+.funds-locked {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--text-dim, #94a3b8);
+}
+
+.funds-locked-reason {
+  margin: 0 0 1.25rem;
+}
+
+.funds-viewer-form {
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.funds-viewer-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.funds-viewer-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.funds-viewer-row .form-control {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.funds-viewer-row .btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.funds-viewer-error {
+  min-height: 1.25rem;
+  margin: 0.4rem 0 0;
+  color: var(--accent-ruby, #f87171);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.funds-locked-alt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
 @media (max-width: 768px) {
   .funds-health-card {
     padding: 0.75rem 0.85rem;

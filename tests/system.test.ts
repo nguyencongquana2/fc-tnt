@@ -87,12 +87,12 @@ describe('Vận hành', () => {
     await addMember('p_1', 'cauthu1');
     const guest = await call('GET', '/api/data');
     assert.equal(guest.body.databaseConnected, true);
-    assert.deepEqual(guest.body.viewer, { isAdmin: false, isTreasurer: false, playerId: null });
+    assert.deepEqual(guest.body.viewer, { isAdmin: false, isTreasurer: false, isFundViewer: false, playerId: null });
     assert.equal(guest.headers.get('cache-control'), 'private, no-cache');
 
     const headers = { ...await login('treasurer'), ...await login('player'), 'x-admin-token': 'token-gia' };
     const member = await call('GET', '/api/data', undefined, headers);
-    assert.deepEqual(member.body.viewer, { isAdmin: false, isTreasurer: true, playerId: 'p_1' });
+    assert.deepEqual(member.body.viewer, { isAdmin: false, isTreasurer: true, isFundViewer: false, playerId: 'p_1' });
   });
 
   test('dữ liệu khởi tạo hợp lệ và không ghi đè khi chạy lại', async () => {

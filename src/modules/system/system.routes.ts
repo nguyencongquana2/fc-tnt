@@ -38,7 +38,8 @@ export function createSystemRouter(): Router {
       scope: canSeePrivate ? 'member' : 'public',
       databaseConnected: isDatabaseConnected(),
       viewer: {
-        isAdmin: viewer.isAdmin, isTreasurer: viewer.isTreasurer, playerId: viewer.player?.playerId ?? null
+        isAdmin: viewer.isAdmin, isTreasurer: viewer.isTreasurer, isFundViewer: viewer.isFundViewer,
+        playerId: viewer.player?.playerId ?? null
       },
       teamInfo, players, matches, moments, tactics,
       momentsTotal: isDatabaseConnected() ? await countMoments() : moments.length

@@ -136,3 +136,72 @@ describe('Hồ sơ cầu thủ', () => {
     assert.equal((await call('PUT', '/api/players/p_1/avatar', { avatar: 'https://a.vn/x" onerror="alert(1)' }, headers)).status, 400);
   });
 });
+
+describe('Mã Xem quỹ', () => {
+  const PIN = 'xemquy2026';
+  let admin: Record<string, string>;
+
+  beforeEach(async () => {
+    await addMember('p_1', 'cauthu1', { phone: '0900000001', fundBalance: 77_000 });
+    admin = await login('admin');
+    assert.equal((await call('POST', '/api/auth/fund-viewer/change-pin', { newPin: PIN }, admin)).status, 200);
+  });
+
+  async function loginViewer(pin = PIN): Promise<Record<string, string>> {
+    const { status, body } = await call('POST', '/api/auth/pin-login', { pin });
+    assert.equal(status, 200);
+    assert.equal(body.role, 'viewer');
+    return { 'x-fund-viewer-token': body.token };
+  }
+
+  test('xem được số dư và lịch sử nhưng không ghi được sổ', async () => {
+    const viewer = await loginViewer();
+    const balances = await call('GET', '/api/funds/balances', undefined, viewer);
+    assert.equal(balances.status, 200);
+    assert.equal(balances.body.players[0].fundBalance, 77_000);
+    assert.equal((await call('GET', '/api/funds/transactions', undefined, viewer)).status, 200);
+
+    const writes = [
+      call('POST', '/api/funds/topup', { items: [{ playerId: 'p_1', amount: 10_000 }] }, viewer),
+      call('POST', '/api/funds/adjust', { playerId: 'p_1', newBalance: 999_000 }, viewer),
+      call('POST', '/api/funds/deduct-match', { matchId: 'm_1', splitAmount: 100_000, participantIds: ['p_1'] }, viewer),
+      call('DELETE', '/api/funds/transaction/tx_1', undefined, viewer)
+    ];
+    for (const reply of await Promise.all(writes)) assert.equal(reply.status, 401);
+    assert.equal((await PlayerModel.findOne({ id: 'p_1' }).lean())?.fundBalance, 77_000);
+    assert.equal((await call('POST', '/api/auth/fund-viewer/login', { pin: process.env.ADMIN_PIN })).status, 401);
+  });
+
+  test('chỉ mở sổ quỹ, không mở thông tin riêng hay quyền thành viên', async () => {
+    const viewer = await loginViewer();
+    const { body } = await call('GET', '/api/data', undefined, viewer);
+    assert.equal(body.scope, 'public');
+    assert.equal(body.viewer.isFundViewer, true);
+    assert.ok(!('phone' in body.players[0]));
+    assert.equal((await call('PUT', '/api/team', { name: 'Hack' }, viewer)).status, 401);
+    assert.equal((await call('POST', '/api/moments', { caption: 'x' }, viewer)).status, 401);
+    assert.equal((await call('GET', '/api/auth/player/me', undefined, viewer)).status, 401);
+  });
+
+  test('chỉ Quản trị viên đặt được mã, và mã không trùng PIN quản lý', async () => {
+    const others = [await login('treasurer'), await login('player'), await loginViewer()];
+    for (const headers of others) {
+      assert.equal((await call('POST', '/api/auth/fund-viewer/change-pin', { newPin: 'khac1234' }, headers)).status, 401);
+    }
+    for (const pin of [process.env.ADMIN_PIN, process.env.TREASURER_PIN]) {
+      const reply = await call('POST', '/api/auth/fund-viewer/change-pin', { newPin: pin }, admin);
+      assert.equal(reply.status, 409);
+      assert.ok(!/Quản trị|Thủ quỹ/i.test(reply.body.error), 'không lộ mã trùng với vai trò nào');
+    }
+    // Bị từ chối vì trùng PIN cũng tính là sai, nên không dò được PIN vai trò khác qua đây
+    assert.equal((await call('POST', '/api/auth/fund-viewer/change-pin', { newPin: 'hoplệ123' }, admin)).status, 429);
+  });
+
+  test('đổi mã thì máy đang dùng mã cũ mất quyền xem', async () => {
+    const viewer = await loginViewer();
+    assert.equal((await call('POST', '/api/auth/fund-viewer/change-pin', { newPin: 'mamoi999' }, admin)).status, 200);
+    assert.equal((await call('GET', '/api/funds/balances', undefined, viewer)).status, 401);
+    assert.equal((await call('POST', '/api/auth/fund-viewer/login', { pin: PIN })).status, 401);
+    assert.equal((await call('GET', '/api/funds/balances', undefined, await loginViewer('mamoi999'))).status, 200);
+  });
+});

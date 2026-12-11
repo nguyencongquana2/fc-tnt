@@ -39,6 +39,38 @@
     },
 
     // =========================================================================
+    // MÃ "XEM QUỸ" CHUNG CỦA ĐỘI (CHỈ XEM SỐ DƯ & LỊCH SỬ)
+    // =========================================================================
+    /** Đang xem bằng mã chung, không phải thành viên hay thủ quỹ. */
+    isFundViewerOnly() {
+      const state = window.stateManager;
+      return Boolean(state.isFundViewer) && !state.isTreasurer && !state.isAdmin && !state.isPlayerLoggedIn();
+    },
+
+    async submitViewerPin(form) {
+      const input = form.elements.pin;
+      const errorEl = form.querySelector('.funds-viewer-error');
+      const button = form.querySelector('button[type="submit"]');
+      errorEl.textContent = '';
+      button.disabled = true;
+      const result = await window.stateManager.loginFundViewer(input.value);
+      button.disabled = false;
+      if (!result.success) {
+        errorEl.textContent = result.error || 'Mã Xem quỹ không đúng!';
+        input.focus();
+        return;
+      }
+      window.appModule?.updateAuthUI();
+      window.showToast('👀 Đã mở sổ quỹ ở chế độ chỉ xem.', 'success');
+    },
+
+    logoutFundViewer() {
+      window.stateManager.logoutFundViewer();
+      window.appModule?.updateAuthUI();
+      window.showToast('🚪 Đã thoát chế độ xem quỹ.', 'info');
+    },
+
+    // =========================================================================
     // ĐIỀU CHỈNH SỐ DƯ CÁ NHÂN THỦ CÔNG (ADJUST MODAL)
     // =========================================================================
     async openAdjustModal(playerId) {

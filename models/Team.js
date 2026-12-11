@@ -24,6 +24,13 @@ const teamSchema = new mongoose.Schema({
   },
   treasurerPinHash: {
     type: String
+  },
+  // Mã "Xem quỹ" chung cho cả đội: chỉ đọc số dư và lịch sử quỹ
+  fundViewerPin: {
+    type: String
+  },
+  fundViewerPinHash: {
+    type: String
   }
 }, {
   timestamps: true
