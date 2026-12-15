@@ -12,6 +12,7 @@ window.appModule = {
   /** Chưa đăng nhập thì chỉ có trang giới thiệu; các tính năng khởi động ngay khi có phiên đầu tiên. */
   init() {
     this.bindAuth();
+    window.TNT.navigation.start();
     if (window.stateManager.hasAccess()) {
       this.start();
       return;
@@ -70,15 +71,8 @@ window.appModule = {
   },
 
   restoreActiveTab() {
-    let initialTab = '';
-
     // 1. Đọc từ URL hash (ví dụ: #moments hoặc #tab-moments)
-    if (window.location.hash) {
-      const hash = window.location.hash.replace(/^#\/?(tab-)?/, '').trim();
-      if (hash && document.getElementById(`tab-${hash}`)) {
-        initialTab = hash;
-      }
-    }
+    let initialTab = window.TNT.navigation.tabInUrl();
 
     // 2. Fallback đọc từ LocalStorage
     if (!initialTab) {
@@ -96,14 +90,6 @@ window.appModule = {
     if (initialTab && initialTab !== 'dashboard') {
       this.switchTab(initialTab, { noScroll: true });
     }
-
-    // 4. Lắng nghe hashchange hỗ trợ Back/Forward trình duyệt
-    window.addEventListener('hashchange', () => {
-      const hash = window.location.hash.replace(/^#\/?(tab-)?/, '').trim();
-      if (hash && document.getElementById(`tab-${hash}`) && hash !== this.currentTab) {
-        this.switchTab(hash, { skipHash: true });
-      }
-    });
   },
 
   bindNavigation() {
@@ -127,14 +113,8 @@ window.appModule = {
       console.warn('[App] Không thể lưu active tab vào LocalStorage:', e.message);
     }
 
-    // Đồng bộ URL hash để tiện bookmark và nhận diện reload
-    if (!options.skipHash && window.location.hash !== `#${tabName}`) {
-      try {
-        history.replaceState(null, '', `#${tabName}`);
-      } catch (e) {
-        console.warn('[App] Không thể cập nhật URL hash:', e.message);
-      }
-    }
+    // Ghi vào lịch sử trình duyệt để nút Back về được tab trước, và để bookmark, tải lại trang
+    if (!options.skipHash) window.TNT.navigation.goToTab(tabName);
 
     // Update Tab Buttons
     document.querySelectorAll('.tab-btn').forEach(btn => {
