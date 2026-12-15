@@ -118,6 +118,7 @@ FC-TNT/
 │   │   ├── assistant-store.js # Lịch sử trò chuyện trên thiết bị, tự xóa khi đăng xuất
 │   │   └── assistant-view.js  # Robot, khung trò chuyện, danh sách lịch sử
 │   ├── landing.js        # Trang giới thiệu cho người chưa đăng nhập
+│   ├── navigation.js     # Nút Back: đóng cửa sổ đang mở, hoặc về tab trước
 │   ├── effects.js        # Hiệu ứng âm thanh & pháo hoa confetti
 ├── models/               # Mongoose Schemas (MongoDB)
 │   ├── Player.js         # Hồ sơ cầu thủ & số dư quỹ (fundBalance)
@@ -262,6 +263,7 @@ Chứa toàn bộ logic giao diện, nghiệp vụ và tương tác dữ liệu:
   - `weather/weather-radar.js`: Hiển thị chi tiết ngày thi đấu, thẩm định 2 khung giờ 20h45 & 22h15, độ ẩm/thoát nước mặt cỏ nhân tạo và Radar diễn biến theo giờ (17:00 – 23:00).
 - `assistant.js` & `assistant/`: Trợ lý FC TNT, robot nổi ở góc phải mọi trang. Client chỉ gửi câu hỏi và vẽ câu trả lời; lịch sử trò chuyện nằm ở `localStorage`, bị xóa ngay khi một phiên đăng nhập đã dùng để hỏi không còn nữa vì câu trả lời có thể chứa số dư.
 - `landing.js`: Trang giới thiệu, màn hình duy nhất khi chưa đăng nhập. `appModule.start()` chỉ chạy khi đã có phiên; mất phiên cuối cùng thì xóa dữ liệu trên máy và mở lại trang. Máy chủ chặn bằng `requireTeamAccess` (mọi `/api` trừ `landing`, `auth`, `health`, `status`), Socket.IO kiểm tra token khi bắt tay, ảnh khoảnh khắc dùng đường dẫn có chữ ký.
+- `navigation.js`: Giữ lịch sử trình duyệt khớp với tab và số cửa sổ đang mở. Nút Back đóng cửa sổ trên cùng trước, hết cửa sổ mới về tab trước.
 - `effects.js`: Hiệu ứng âm thanh và pháo hoa ăn mừng (confetti).
 
 ### `css/` (Giao Diện & Hệ Thống Định Kiểu Phân Tầng)
