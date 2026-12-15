@@ -31,9 +31,8 @@
   --event-color-strength: 55%;
 }
 
-/* Khối luôn tối dù đang ở giao diện sáng: màn hình chào, sân bóng, xem ảnh, poster.
+/* Khối luôn tối dù đang ở giao diện sáng: sân bóng, xem ảnh, poster.
    Biến màu được khai báo lại bên dưới để nhận đúng giá trị tối trong các khối này. */
-#tnt-splash-screen,
 .sofascore-pitch-container,
 .tactics-pitch-wrapper,
 .tactics-pitch-container.is-fullscreen,
@@ -44,7 +43,6 @@
 }
 
 :root,
-#tnt-splash-screen,
 .sofascore-pitch-container,
 .tactics-pitch-wrapper,
 .tactics-pitch-container.is-fullscreen,

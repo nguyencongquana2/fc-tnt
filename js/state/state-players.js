@@ -14,15 +14,15 @@
     },
 
     /**
-     * Thay {p_1} bằng biệt danh và {#p_1} bằng số áo, để mã nguồn gửi xuống trình duyệt không chứa tên thật.
+     * Thay {p_1} bằng biệt danh của cầu thủ, để mã nguồn gửi xuống trình duyệt không chứa tên thật.
      * Trả về null nếu có cầu thủ không còn trong đội.
      */
     fillPlayerNames(template) {
       let isMissing = false;
-      const text = template.replace(/\{(#?)(p_\d+)\}/g, (_match, hash, id) => {
+      const text = template.replace(/\{(p_\d+)\}/g, (_match, id) => {
         const player = this.getPlayerById(id);
         if (!player) isMissing = true;
-        return hash ? player?.number : player?.nickname || player?.name;
+        return player?.nickname || player?.name;
       });
       return isMissing ? null : text;
     },

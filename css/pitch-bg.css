@@ -1,7 +1,7 @@
 /**
  * FC TNT - Hình nền "Sân cỏ đêm" (khối .pitch-bg ngay đầu <body> trong index.html)
  * - Sọc cỏ cắt xen kẽ rất nhạt, đường kẻ sân mờ, tối dần về hai mép.
- * - Đường kẻ sân tự vẽ một lần khi màn hình chào đóng (js/splash.js thêm class html.splash-done).
+ * - Đường kẻ sân tự vẽ một lần khi mở trang.
  * - Vệt đèn sân quét rất chậm. Chỉ dùng transform/opacity nên không vẽ lại trang.
  * - Chế độ giảm chuyển động: kẻ sẵn đường sân, tắt vệt đèn.
  */
@@ -45,22 +45,25 @@
   opacity: 1;
 }
 
-/* Trước khi màn hình chào đóng: chưa kẻ vạch */
-html:not(.splash-done) .pitch-bg-lines .ln {
-  stroke-dashoffset: 1;
-}
-
-html:not(.splash-done) .pitch-bg-lines .spot {
-  opacity: 0;
-}
-
 /* Kẻ vạch lần lượt: biên sân → giữa sân → vòng cấm → góc sân → chấm phạt đền */
-html.splash-done .pitch-bg-lines .ln {
-  transition: stroke-dashoffset 2.2s cubic-bezier(0.65, 0, 0.35, 1) var(--draw-delay, 0s);
+.pitch-bg-lines .ln {
+  animation: pitch-line-draw 2.2s cubic-bezier(0.65, 0, 0.35, 1) var(--draw-delay, 0s) backwards;
 }
 
-html.splash-done .pitch-bg-lines .spot {
-  transition: opacity 0.8s ease 2.2s;
+.pitch-bg-lines .spot {
+  animation: pitch-spot-show 0.8s ease 2.2s backwards;
+}
+
+@keyframes pitch-line-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes pitch-spot-show {
+  from {
+    opacity: 0;
+  }
 }
 
 /* Vệt đèn sân quét chậm qua mặt cỏ */
@@ -85,17 +88,9 @@ html.splash-done .pitch-bg-lines .spot {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pitch-bg-light {
+  .pitch-bg-light,
+  .pitch-bg-lines .ln,
+  .pitch-bg-lines .spot {
     animation: none;
-  }
-
-  html:not(.splash-done) .pitch-bg-lines .ln,
-  html.splash-done .pitch-bg-lines .ln {
-    stroke-dashoffset: 0;
-    transition: none;
-  }
-
-  html:not(.splash-done) .pitch-bg-lines .spot {
-    opacity: 1;
   }
 }

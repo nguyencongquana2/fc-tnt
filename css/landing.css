@@ -4,7 +4,7 @@
  */
 
 html:not(.is-locked) .landing,
-html.is-locked :is(.navbar, .main-wrapper, .assistant, #tnt-splash-screen) {
+html.is-locked :is(.navbar, .main-wrapper, .assistant) {
   display: none !important;
 }
 
