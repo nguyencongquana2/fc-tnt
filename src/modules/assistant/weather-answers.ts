@@ -1,7 +1,7 @@
-/** Trả lời về thời tiết tại sân, chỉ dựa trên dự báo đã tính điểm trong modules/weather/forecast.js. */
+/** Trả lời về thời tiết tại sân, chỉ dựa trên dự báo đã tính điểm trong utils/forecast.js. */
 
-import type { ForecastDay, ForecastSlot } from '../weather/forecast.js';
 import { loadForecast } from '../weather/weather.service.ts';
+import type { ForecastDay, ForecastSlot } from '../weather/weather.types.ts';
 import { SLOTS } from './assistant.types.ts';
 import type { Answer, ToolCall } from './assistant.types.ts';
 import { shortDate } from './vietnamese.ts';

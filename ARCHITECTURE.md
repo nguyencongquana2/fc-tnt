@@ -31,7 +31,7 @@ FC-TNT/
 │   ├── moments.css       # Bảng tin khoảnh khắc, photo grid Facebook & lightbox
 │   ├── finance.css       # Modal tiền sân & danh sách chia tiền
 │   ├── funds.css         # Sổ quỹ đội bóng, modal nạp quỹ linh hoạt & bảng số dư ví
-│   ├── weather.css       # Radar thời tiết Canvas & dynamic weather particles
+│   ├── weather.css       # Thời tiết: thẻ 7 ngày, chi tiết giờ đá & hiệu ứng mưa nắng
 │   ├── assistant.css     # Robot nổi & khung trò chuyện của Trợ lý FC TNT
 │   ├── tactics.css       # Bảng sa bàn sân 7, quân cờ kéo thả, thanh công cụ vẽ & playbook
 │   ├── effects.css       # Hiệu ứng 3D tilt & crown shine
@@ -111,8 +111,8 @@ FC-TNT/
 │   │   └── moments-modal.js       # Form đăng bài (#moment-form-modal), quản lý hàng đợi media & submit
 │   ├── weather.js        # [Facade] Bộ điều phối trung tâm module thời tiết (~45 dòng)
 │   ├── weather/          # [Mô-đun hoá] Phân tách nghiệp vụ thời tiết
-│   │   ├── weather-core.js   # Dữ liệu Open-Meteo, fallback, thẻ 7 ngày & Dashboard widget
-│   │   └── weather-radar.js  # Chi tiết ngày, phân tích 2 slot thi đấu & Radar diễn biến 17h-23h
+│   │   ├── weather-core.js   # Tải dự báo, thẻ 7 ngày & khung ở trang Tổng quan
+│   │   └── weather-radar.js  # Chi tiết ngày, 2 slot thi đấu & diễn biến 17h-24h
 │   ├── assistant.js      # [Facade] Trợ lý FC TNT: robot nổi ở góc phải mọi trang
 │   ├── assistant/        # Giao diện trợ lý
 │   │   ├── assistant-store.js # Lịch sử trò chuyện trên thiết bị, tự xóa khi đăng xuất
@@ -144,7 +144,7 @@ FC-TNT/
 │   │   ├── live-match/   # Bản nháp trận đang đá đồng bộ nhiều máy
 │   │   ├── system/       # /api/data, thông tin đội, lượt truy cập, sao lưu và khôi phục
 │   │   ├── ai/           # Chấm điểm trận: Gemini và bộ quy tắc nội bộ (còn là .js, có .d.ts)
-│   │   ├── weather/      # Open-Meteo và chấm điểm mặt sân theo giờ (forecast còn là .js, có .d.ts)
+│   │   ├── weather/      # Lấy dự báo Open-Meteo, giữ bản gần nhất khi bị từ chối
 │   │   ├── assistant/    # Trợ lý FC TNT: understand (hiểu câu hỏi) -> *-answers (lấy số liệu thật, trả lời)
 │   │   └── upload/       # Chữ ký tải ảnh/video lên Cloudinary
 │   ├── db/               # models.ts (kiểu cho models/), connection (withTransaction), seed, read-snapshot
@@ -160,6 +160,7 @@ FC-TNT/
 │   ├── tacticsPieces.js  # 15 quân cờ sân 7 mặc định & bóng dùng chung Server/Client (SSOT)
 │   ├── officialAliases.js # Bảng biệt danh của anh em, chỉ máy chủ nạp
 │   ├── playerAliases.js   # Phân giải tên cầu thủ cho AI NLP & Voice
+│   ├── forecast.js        # Dự báo sân AKKA: đọc đúng giờ mưa, điểm nên đá, gợi ý giày
 │   ├── matchRating.js     # Bộ chấm điểm theo luật; giữ bàn thắng, kiến tạo đã lưu khi AI chấm
 │   ├── playerStats.js     # Thống kê cầu thủ & bảng xếp hạng (trang Vinh danh và Trợ lý dùng chung)
 │   ├── privateFields.js  # Các trường cầu thủ không gửi cho khách
@@ -260,9 +261,9 @@ Chứa toàn bộ logic giao diện, nghiệp vụ và tương tác dữ liệu:
   - `moments/moments-lightbox.js`: Xem ảnh/video toàn màn hình (Modal Lightbox), chuyển ảnh trước/sau và hỗ trợ phím mũi tên.
   - `moments/moments-upload.js`: Lõi xử lý đa phương tiện: trích xuất metadata thời lượng video, tạo thumbnail, nén ảnh client-side qua HTML5 Canvas & tải lên Cloudinary CDN có chữ ký số.
   - `moments/moments-modal.js`: Điều khiển Modal tạo/sửa bài (#moment-form-modal), gắn thẻ cầu thủ tham gia, quản lý hàng đợi sắp xếp media và gửi bài viết.
-- `weather.js` & `weather/`: [Mô-đun hoá] Radar thời tiết sân AKKA, phân tách thành 2 submodule:
-  - `weather/weather-core.js`: Quản lý kết nối Open-Meteo & API vệ tinh, fallback phía client, lưới thẻ dự báo 7 ngày và widget tổng quan trên Dashboard.
-  - `weather/weather-radar.js`: Hiển thị chi tiết ngày thi đấu, thẩm định 2 khung giờ 20h45 & 22h15, độ ẩm/thoát nước mặt cỏ nhân tạo và Radar diễn biến theo giờ (17:00 – 23:00).
+- `weather.js` & `weather/`: [Mô-đun hoá] Thời tiết sân AKKA. Cách đọc giờ mưa, điểm nên đá và gợi ý giày chỉ nằm ở `utils/forecast.js`, máy chủ và trình duyệt dùng chung. Phân tách thành 2 submodule:
+  - `weather/weather-core.js`: Tải dự báo từ máy chủ (máy chủ không có thì tự hỏi Open-Meteo), lưới thẻ 7 ngày và khung thời tiết ở trang Tổng quan.
+  - `weather/weather-radar.js`: Hiển thị chi tiết ngày thi đấu, 2 khung giờ 20h45 & 22h15, dự đoán mặt sân và diễn biến theo giờ (17:00 – 24:00).
 - `assistant.js` & `assistant/`: Trợ lý FC TNT, robot nổi ở góc phải mọi trang. Client chỉ gửi câu hỏi và vẽ câu trả lời; lịch sử trò chuyện nằm ở `localStorage`, bị xóa ngay khi một phiên đăng nhập đã dùng để hỏi không còn nữa vì câu trả lời có thể chứa số dư.
 - `landing.js`: Trang giới thiệu, màn hình duy nhất khi chưa đăng nhập. `appModule.start()` chỉ chạy khi đã có phiên; mất phiên cuối cùng thì xóa dữ liệu trên máy và mở lại trang. Máy chủ chặn bằng `requireTeamAccess` (mọi `/api` trừ `landing`, `auth`, `health`, `status`), Socket.IO kiểm tra token khi bắt tay, ảnh khoảnh khắc dùng đường dẫn có chữ ký.
 - `navigation.js`: Giữ lịch sử trình duyệt khớp với tab và số cửa sổ đang mở. Nút Back đóng cửa sổ trên cùng trước, hết cửa sổ mới về tab trước.
@@ -279,7 +280,7 @@ Toàn bộ stylesheet được mô-đun hóa chuyên biệt theo từng miền g
 - `live.css`: Giao diện Trợ lý sân cỏ Live Match, đồng hồ bấm giờ, ma trận nút bấm sự kiện và bảng điểm danh đội hình.
 - `moments.css`: Bảng tin khoảnh khắc, lưới ảnh Facebook, biểu cảm cảm xúc, bình luận và lightbox xem ảnh Full HD.
 - `finance.css`: Modal tiền sân và danh sách chia tiền.
-- `weather.css`: Radar thời tiết Canvas, thẻ dự báo 7 ngày và hiệu ứng hạt mưa/nắng/sấm chớp động.
+- `weather.css`: Thẻ dự báo 7 ngày và hiệu ứng hạt mưa/nắng/sấm chớp động.
 - `assistant.css`: Robot và khung trò chuyện của Trợ lý; z-index nằm dưới mọi `.modal-overlay`.
 - `effects.css`: Hiệu ứng 3D tilt, vương miện MOTM và poster canvas.
 - `responsive.css`: Tối ưu hóa toàn diện giao diện trên thiết bị di động và tablet (media queries, bottom nav bar, mobile touch).
@@ -300,6 +301,7 @@ Toàn bộ stylesheet được mô-đun hóa chuyên biệt theo từng miền g
 - `tacticsPieces.js`: Nguồn sự thật duy nhất (SSOT) cho 15 quân cờ sân 7 và bóng mặc định, dùng chung giữa `src/modules/tactics/` và `js/tactics/tactics-pieces.js`.
 - `officialAliases.js`: Bảng biệt danh phủi. Có tên thật nên chỉ máy chủ nạp; trình duyệt nhận qua `/api/data` sau khi đăng nhập.
 - `playerAliases.js`: Thuật toán chuẩn hóa tên cầu thủ (`getPlayerAliases`). Phục vụ phân tích giọng nói (Voice-to-Event) ở frontend và NLP rating trận đấu của Gemini AI ở backend.
+- `forecast.js`: Biến dữ liệu Open-Meteo thành dự báo 7 ngày và điểm nên đá của 2 khung giờ. Open-Meteo ghi mưa từ 20h đến 21h ở mốc 21h, nên giờ `H` phải đọc ở mốc `H + 1`.
 - `matchRating.js`: Bộ chấm điểm theo luật (`analyzeMatchWithNLP`), đếm bàn thắng và kiến tạo từ sự kiện Live (`countEventStats`), quy tắc số liệu cuối cùng (`reconcileStats`): AI không được làm mất bàn thắng, kiến tạo đã lưu. Máy chủ dùng khi không có Gemini, trình duyệt dùng khi mất kết nối.
 - `playerStats.js`: `computePlayerStats`, `rankPlayerStats`, cùng `filterMatchesByPeriod` / `listMatchPeriods` để tổng kết theo kỳ (`all`, `YYYY`, `YYYY-MM`). Trang Vinh danh, hồ sơ cầu thủ và Trợ lý dùng chung nên luôn ra cùng con số.
 - `privateFields.js`: Danh sách trường cầu thủ chỉ dành cho người đã đăng nhập.
@@ -343,7 +345,7 @@ Khi cần can thiệp vào một tính năng, tra cứu trực tiếp theo bản
 | **API Sa bàn chiến thuật, Playbook mẫu** | [src/modules/tactics/](src/modules/tactics/) | Kịch bản sa bàn, thảo luận & bài tập mẫu |
 | **Realtime Whiteboard Socket sa bàn** | [src/modules/tactics/tactics-room.ts](src/modules/tactics/tactics-room.ts) | Điều phối phòng họp chiến thuật trực tiếp |
 | **API Khoảnh khắc, Cảm xúc, Bình luận** | [src/modules/moments/](src/modules/moments/) | Feed khoảnh khắc, tương tác |
-| **API Thời tiết Sân AKKA** | [src/modules/weather/](src/modules/weather/) | Open-Meteo API, điểm mặt sân theo giờ |
+| **API Thời tiết Sân AKKA** | [src/modules/weather/](src/modules/weather/) | Lấy và giữ dự báo Open-Meteo. Cách tính điểm ở [utils/forecast.js](utils/forecast.js) |
 | **Trợ lý FC TNT: thêm câu hỏi, đổi mô hình** | [src/modules/assistant/](src/modules/assistant/), [src/shared/llm.ts](src/shared/llm.ts) | Xem mục "Trợ lý FC TNT" bên dưới |
 | **Cấu trúc trường dữ liệu MongoDB** | [models/](models/) | Mở model tương ứng (`Match.js`, `Player.js`, `FundTransaction.js`...) |
 | **Gọi API từ client, State chung, Socket.IO** | [js/api.js](js/api.js), [js/state.js](js/state.js), [js/state/](js/state/) | `TNT.api`, `stateManager.write/refresh/commit` |
@@ -352,7 +354,7 @@ Khi cần can thiệp vào một tính năng, tra cứu trực tiếp theo bản
 | **Danh sách cầu thủ phía giao diện** | [js/players.js](js/players.js) | Render danh sách và modal cầu thủ |
 | **Bảng vinh danh, tính toán danh hiệu** | [js/awards.js](js/awards.js) | Top Goals/Assists/MOTM |
 | **Bài đăng kỷ niệm, bình luận phía Client** | [js/moments.js](js/moments.js) | Feed giao diện và tương tác |
-| **Dự báo thời tiết phía Client** | [js/weather.js](js/weather.js) | Giao diện radar thời tiết |
+| **Dự báo thời tiết phía Client** | [js/weather.js](js/weather.js) | Giao diện dự báo thời tiết |
 | **Robot và khung trò chuyện** | [js/assistant.js](js/assistant.js), [css/assistant.css](css/assistant.css) | Giao diện Trợ lý FC TNT |
 | **Xuất ảnh đồ hoạ / Poster trận** | [js/poster.js](js/poster.js) | Xử lý canvas / html2canvas |
 | **Cấu trúc khung HTML, thẻ tab, modal popup** | [index.html](index.html) | Tìm theo `id="tab-..."` hoặc `id="modal-..."` |

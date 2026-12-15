@@ -4,6 +4,7 @@
 
 import { createRequire } from 'node:module';
 import type { MatchRatingInput, MatchRatingResult } from '../modules/ai/ai.types.ts';
+import type { ForecastDay, RawForecast } from '../modules/weather/weather.types.ts';
 import type { Match, Moment, Player, Tactic, TacticPiece } from './types.ts';
 
 const require = createRequire(import.meta.url);
@@ -29,6 +30,11 @@ export const { getPlayerAliases } = aliasEngine;
 
 export const { analyzeMatchWithNLP } = require('../../utils/matchRating.js') as {
   analyzeMatchWithNLP(input: MatchRatingInput): MatchRatingResult;
+};
+
+export const { FORECAST_URL, buildForecast } = require('../../utils/forecast.js') as {
+  FORECAST_URL: string;
+  buildForecast(raw: RawForecast, now?: number): ForecastDay[];
 };
 
 type StatsPlayer = Pick<Player, 'id' | 'name' | 'nickname' | 'number' | 'position'>;

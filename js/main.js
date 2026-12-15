@@ -9,6 +9,7 @@
 import '../utils/guestJersey.js';
 import '../utils/playerAliases.js';
 import '../utils/matchRating.js';
+import '../utils/forecast.js';
 import '../utils/playerStats.js';
 import '../utils/validators.js';
 import '../utils/tacticsPieces.js';

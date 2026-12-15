@@ -5,6 +5,7 @@ import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterEach, beforeEach, describe, test } from 'node:test';
 import { addDays, todayInVietnam } from '../src/modules/assistant/vietnamese.ts';
+import { resetForecast } from '../src/modules/weather/weather.service.ts';
 import { addMatch, addMember, useTestApp } from './helpers.ts';
 
 const app = useTestApp();
@@ -139,6 +140,7 @@ describe('Thời tiết', () => {
   };
 
   test('Mất kết nối dự báo thì báo lỗi, không bịa thời tiết', async () => {
+    resetForecast();
     stubWeather(() => new Response('', { status: 503 }));
     const { status, body } = await ask('Tối nay đá được không?');
     assert.equal(status, 502);
@@ -146,6 +148,7 @@ describe('Thời tiết', () => {
   });
 
   test('Trả lời theo đúng dự báo', async () => {
+    resetForecast();
     stubWeather(() => Response.json(fakeForecast()));
     const tonight = (await ask('Tối nay slot 20h45 có dông sét không?')).body.answer.text;
     assert.match(tonight, /⛔ 20h45/);

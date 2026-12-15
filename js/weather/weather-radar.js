@@ -1,6 +1,6 @@
 /**
- * FC TNT - Weather Radar Submodule (js/weather/weather-radar.js)
- * Quản lý giao diện chi tiết ngày thi đấu & Radar diễn biến theo giờ (17:00 – 23:00)
+ * FC TNT - Chi tiết ngày (js/weather/weather-radar.js)
+ * Quản lý giao diện chi tiết ngày thi đấu & diễn biến theo giờ (17:00 – 23:00)
  * Đánh giá chuyên sâu 2 khung giờ 20h45 & 22h15, tình trạng thoát nước mặt cỏ & gợi ý giày đinh TF
  */
 
@@ -24,10 +24,10 @@
           <div class="day-detail-header">
             <div>
               <div class="detail-day-title">
-                <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${day.displayLabel} (${day.date.split('-').reverse().join('/')})</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${this.dayLabel(day)} (${day.date.split('-').reverse().join('/')})</span>
                 <span class="venue-tag"><svg class="icon" aria-hidden="true"><use href="#i-building-stadium"/></svg> Sân AKKA Chu Văn An</span>
               </div>
-              <div class="detail-day-sub">Đánh giá chuyên sâu 2 khung giờ thi đấu chính & diễn biến mặt sân cỏ nhân tạo</div>
+              <div class="detail-day-sub">Dự đoán cho 2 khung giờ thi đấu chính, tính từ dự báo thời tiết</div>
             </div>
 
             <!-- Slot Selector Buttons -->
@@ -44,13 +44,13 @@
           <!-- Slot Comparison Cards -->
           <div class="slot-detail-grid">
             <!-- Active Slot Highlight Card -->
-            <div class="slot-focus-card ${activeSlot.badgeClass}">
+            <div class="slot-focus-card badge-${activeSlot.status}">
               <div class="slot-focus-header">
                 <div class="slot-title-wrap">
                   <span class="slot-badge">${activeSlot.name}</span>
                   <span class="slot-status-text">${activeSlot.statusText}</span>
                 </div>
-                <div class="slot-score-circle ${activeSlot.badgeClass}">
+                <div class="slot-score-circle badge-${activeSlot.status}">
                   <span class="score-num">${activeSlot.score}</span>
                   <span class="score-label">Điểm đá</span>
                 </div>
@@ -76,7 +76,7 @@
                 <div class="slot-stat-item">
                   <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></span>
                   <div>
-                    <div class="stat-val">${activeSlot.weatherIcon} ${activeSlot.weatherLabel}</div>
+                    <div class="stat-val">${this.weatherSvg(activeSlot.weatherIcon)} ${activeSlot.weatherLabel}</div>
                     <div class="stat-label">Trạng thái bầu trời</div>
                   </div>
                 </div>
@@ -84,7 +84,7 @@
 
               <div class="slot-pitch-analysis">
                 <div class="analysis-box">
-                  <div class="analysis-title"><svg class="icon" aria-hidden="true"><use href="#i-seedling"/></svg> Thẩm định mặt sân AKKA:</div>
+                  <div class="analysis-title"><svg class="icon" aria-hidden="true"><use href="#i-seedling"/></svg> Dự đoán mặt sân AKKA:</div>
                   <div class="analysis-content">${activeSlot.pitchCondition}</div>
                 </div>
                 <div class="analysis-box boot">
@@ -95,10 +95,10 @@
             </div>
           </div>
 
-          <!-- Hourly Timeline (17h -> 23h Radar) -->
+          <!-- Hourly Timeline (17h -> 23h) -->
           <div class="hourly-radar-section">
             <div class="radar-title-wrap">
-              <h4 class="radar-title"><svg class="icon" aria-hidden="true"><use href="#i-stopwatch"/></svg> Radar Diễn Biến Theo Giờ (17:00 – 23:00)</h4>
+              <h4 class="radar-title"><svg class="icon" aria-hidden="true"><use href="#i-stopwatch"/></svg> Diễn Biến Theo Giờ (17:00 – 24:00)</h4>
               <span class="radar-sub">Theo dõi thời điểm bắt đầu mưa và thời điểm tạnh ráo để dự đoán sân</span>
             </div>
 
@@ -111,7 +111,7 @@
                 return `
                   <div class="hourly-col">
                     <div class="hour-tag">${h.hour}</div>
-                    <div class="hour-icon">${h.weatherIcon}</div>
+                    <div class="hour-icon">${this.weatherSvg(h.weatherIcon)}</div>
                     <div class="hour-temp">${h.temperature}°</div>
                     
                     <div class="rain-bar-container" title="Lượng mưa: ${h.rainMm}mm - Xác suất: ${h.rainProbability}%">
@@ -133,8 +133,8 @@
         if (focusCard) {
           root.tntEffects.applyWeatherParticles(
             focusCard,
-            activeSlot.weatherCode || (activeSlot.rainMm > 0 ? 61 : 0),
-            activeSlot.rainProbability || 0
+            activeSlot.weatherCode,
+            activeSlot.rainProbability
           );
         }
       }
