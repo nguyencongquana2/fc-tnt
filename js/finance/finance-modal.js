@@ -176,15 +176,15 @@
       } else if (isAdmin) {
         roleBadgeHTML = `<span class="auth-role-badge admin" style="font-size: 0.75rem; padding: 0.25rem 0.6rem;"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> Quyền Quản Trị</span>`;
       } else if (isTreasurer) {
-        roleBadgeHTML = `<span class="auth-role-badge admin" style="font-size: 0.75rem; padding: 0.25rem 0.6rem; background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.5); color: #10b981;"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Quyền Thủ Quỹ</span>`;
+        roleBadgeHTML = `<span class="auth-role-badge admin" style="font-size: 0.75rem; padding: 0.25rem 0.6rem; background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.5); color: var(--accent-emerald);"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Quyền Thủ Quỹ</span>`;
       }
 
       modalBody.innerHTML = `
         <!-- Match Info Header -->
-        <div style="background: rgba(30, 41, 59, 0.7); border: 1px solid var(--border-color); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div style="background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
           <div>
             <div style="font-size: 0.8rem; text-transform: uppercase; color: var(--accent-gold); font-weight: 700; letter-spacing: 0.5px;"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> TRẬN ĐẤU</div>
-            <h3 style="margin: 0.2rem 0; color: #fff; font-size: 1.2rem;">FC TNT vs ${window.escapeHtml(match.opponent)}</h3>
+            <h3 style="margin: 0.2rem 0; color: var(--text-strong); font-size: 1.2rem;">FC TNT vs ${window.escapeHtml(match.opponent)}</h3>
             <div style="color: var(--text-dim); font-size: 0.85rem;"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${window.escapeHtml(match.date)} (${window.escapeHtml(match.time || '19:30')}) - <svg class="icon" aria-hidden="true"><use href="#i-building-stadium"/></svg> ${window.escapeHtml(match.venue || 'Sân bóng')}</div>
           </div>
 
@@ -235,19 +235,19 @@
                 </div>
               ` : `
                 <h4 class="fin-section-title"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Chi Phí Trận</h4>
-                <div style="background: rgba(30, 41, 59, 0.6); border: 1px solid var(--border-color); border-radius: 10px; padding: 0.9rem 1rem;">
+                <div style="background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 10px; padding: 0.9rem 1rem;">
                   <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
                     <span style="color: var(--text-dim); font-size: 0.85rem;">Tiền sân:</span>
-                    <strong style="color: #fff;">${formatMoney(fin.pitchFee)}</strong>
+                    <strong style="color: var(--text-strong);">${formatMoney(fin.pitchFee)}</strong>
                   </div>
                   <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
                     <span style="color: var(--text-dim); font-size: 0.85rem;">Nước & đá:</span>
-                    <strong style="color: #fff;">${formatMoney(fin.waterFee)}</strong>
+                    <strong style="color: var(--text-strong);">${formatMoney(fin.waterFee)}</strong>
                   </div>
                   ${fin.otherFee ? `
                     <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
                       <span style="color: var(--text-dim); font-size: 0.85rem;">Chi phí khác:</span>
-                      <strong style="color: #fff;">${formatMoney(fin.otherFee)}</strong>
+                      <strong style="color: var(--text-strong);">${formatMoney(fin.otherFee)}</strong>
                     </div>
                   ` : ''}
                   ${fin.payerName ? `
@@ -260,10 +260,10 @@
               `}
 
               <!-- Tổng kết chia tiền -->
-              <div style="margin-top: 1.25rem; background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-color); border-radius: 12px; padding: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; text-align: center;">
+              <div style="margin-top: 1.25rem; background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 12px; padding: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; text-align: center;">
                 <div>
                   <div style="font-size: 0.8rem; color: var(--text-dim);">Tổng chi</div>
-                  <strong id="fin-display-total" style="color: #fff; font-size: 1.1rem;">0đ</strong>
+                  <strong id="fin-display-total" style="color: var(--text-strong); font-size: 1.1rem;">0đ</strong>
                 </div>
                 <div>
                   <div style="font-size: 0.8rem; color: var(--text-dim);">Mỗi người</div>
@@ -280,7 +280,7 @@
             <div class="fin-card">
               
               <!-- Tiến độ thu tiền -->
-              <div style="margin-bottom: 1.25rem; background: rgba(15, 23, 42, 0.6); padding: 1rem; border-radius: 10px; border: 1px solid var(--border-color);">
+              <div style="margin-bottom: 1.25rem; background: var(--bg-panel); padding: 1rem; border-radius: 10px; border: 1px solid var(--border-color);">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
                   <span style="font-weight: 700; font-size: 0.9rem; color: var(--text-main);">Đã Trừ Quỹ</span>
                   <span id="fin-paid-count-text" style="font-weight: 800; color: var(--accent-emerald);">0/0 người</span>
@@ -309,7 +309,7 @@
 
               ${canManageFinance ? `
                 <!-- Accordion chọn danh sách cầu thủ tham gia -->
-                <details style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; padding: 0.6rem 0.8rem; margin-bottom: 1rem; font-size: 0.85rem;">
+                <details style="background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.6rem 0.8rem; margin-bottom: 1rem; font-size: 0.85rem;">
                   <summary style="cursor: pointer; font-weight: 600; color: var(--accent-cyan);">
                     <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg> Tùy chỉnh danh sách người chia (Bấm để thêm/bớt cầu thủ)
                   </summary>
@@ -320,7 +320,7 @@
                         : (pl => Boolean(pl && (pl.isGuest || pl.invitedBy)));
                       const isGuest = isGuestCheck(p);
                       return `
-                      <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; background: rgba(0,0,0,0.2); padding: 4px 6px; border-radius: 4px;" title="${isGuest ? 'Cầu thủ Khách / Viện binh' : 'Thành viên chính thức'}">
+                      <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; background: var(--bg-inset); padding: 4px 6px; border-radius: 4px;" title="${isGuest ? 'Cầu thủ Khách / Viện binh' : 'Thành viên chính thức'}">
                         <input type="checkbox" class="fin-participant-checkbox" value="${p.id}" ${activeParticipantIds.has(p.id) ? 'checked' : ''} onchange="window.financeModule.recalculateAndRefresh()">
                         <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${isGuest ? '<svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> ' : ''}${window.escapeHtml(p.name)}</span>
                       </label>

@@ -50,7 +50,7 @@
         <div class="modal-card modal-funds-card modal-funds-card-history">
           <div class="modal-sheet-drag-handle"></div>
           <div class="modal-header funds-modal-header">
-            <h3 style="margin: 0; font-size: 1.15rem; color: #fff; font-weight: 800;"><svg class="icon" aria-hidden="true"><use href="#i-script"/></svg> Đang tải lịch sử giao dịch...</h3>
+            <h3 style="margin: 0; font-size: 1.15rem; color: var(--text-strong); font-weight: 800;"><svg class="icon" aria-hidden="true"><use href="#i-script"/></svg> Đang tải lịch sử giao dịch...</h3>
             <button type="button" class="modal-close-btn" onclick="window.TNT.funds.closeHistoryModal()">&times;</button>
           </div>
           <div class="modal-body funds-modal-body" style="padding: 2.5rem; text-align: center; color: var(--text-dim, #94a3b8);">
@@ -75,7 +75,7 @@
             <div style="display: flex; align-items: center; gap: 0.65rem;">
               <span style="font-size: 1.4rem;"><svg class="icon" aria-hidden="true"><use href="#i-script"/></svg></span>
               <div>
-                <h3 style="margin: 0; font-size: 1.15rem; color: #fff; font-weight: 800;">Lịch Sử Biến Động Số Dư</h3>
+                <h3 style="margin: 0; font-size: 1.15rem; color: var(--text-strong); font-weight: 800;">Lịch Sử Biến Động Số Dư</h3>
                 <span style="font-size: 0.76rem; color: var(--text-dim, #94a3b8);">Nhật ký thu chi & biến động ví toàn đội bóng</span>
               </div>
             </div>
@@ -245,7 +245,7 @@
             <td>
               <div class="history-player-cell">
                 ${pNumBadge}
-                <strong style="color: #fff; font-size: 0.88rem;">${esc(t.playerName || player?.name || 'Thành viên')}</strong>
+                <strong style="color: var(--text-strong); font-size: 0.88rem;">${esc(t.playerName || player?.name || 'Thành viên')}</strong>
               </div>
             </td>
             <td style="text-align: center;">${typeBadge}</td>

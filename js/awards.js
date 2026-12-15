@@ -340,13 +340,13 @@ window.awardsModule = {
       const realName = (st.player.name && st.player.name.trim() && st.player.name.trim().toLowerCase() !== displayName.toLowerCase()) ? st.player.name.trim() : '';
 
       return `
-        <tr style="border-bottom: 1px solid var(--border-subtle); transition: background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.04)'" onmouseout="this.style.background='transparent'">
+        <tr style="border-bottom: 1px solid var(--border-subtle); transition: background 0.2s;" onmouseover="this.style.background='var(--tint)'" onmouseout="this.style.background='transparent'">
           <td style="padding: 1rem; font-weight: 800; font-family: var(--font-display); color: ${index < 3 ? 'var(--accent-gold)' : 'var(--text-dim)'};">${rankBadge}</td>
           <td style="padding: 1rem;">
             <div style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer;" onclick="window.playersModule.viewPlayerProfile('${st.player.id}')">
               <img src="${window.escapeHtml(st.player.avatar)}" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-subtle);">
               <div>
-                <div style="font-weight: 700; color: #fff;">${window.escapeHtml(displayName)}</div>
+                <div style="font-weight: 700; color: var(--text-strong);">${window.escapeHtml(displayName)}</div>
                 <div style="font-size: 0.75rem; color: var(--text-dim);">#${st.player.number} ${realName ? `• ${window.escapeHtml(realName)}` : `• ${st.player.position}`}</div>
               </div>
             </div>

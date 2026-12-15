@@ -20,6 +20,7 @@ import '../utils/privateFields.js';
 import './core.js';
 import './api.js';
 import './pager.js';
+import './theme.js';
 import './state/state-sync.js';
 import './state/state-auth.js';
 import './state/state-players.js';

@@ -43,7 +43,7 @@ Object.assign(window.matchesModule, {
     const cfg = actionConfig[actionType] || { tag: '⚡ SỰ KIỆN', title: 'Chọn cầu thủ liên quan:', color: '#fff' };
     if (tagEl) {
       tagEl.innerText = cfg.tag;
-      tagEl.style.color = cfg.color;
+      tagEl.style.color = `color-mix(in srgb, ${cfg.color} var(--event-color-strength), black)`;
     }
     if (titleEl) titleEl.innerText = cfg.title;
 
@@ -93,7 +93,7 @@ Object.assign(window.matchesModule, {
 
         if (tagEl) {
           tagEl.innerText = `BÀN THẮNG: ${pShort}`;
-          tagEl.style.color = '#ef4444';
+          tagEl.style.color = 'var(--text-red)';
         }
         if (titleEl) titleEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> Ai là người kiến tạo đường chuyền?';
         if (assistBox) assistBox.style.display = 'block';
@@ -253,13 +253,13 @@ Object.assign(window.matchesModule, {
       <div class="live-event-card">
         <span class="live-event-minute">${evt.minute}'</span>
         <div class="live-event-body">
-          <span class="live-event-badge" style="background: ${evt.badgeColor}22; color: ${evt.badgeColor}; border: 1px solid ${evt.badgeColor}44;">
+          <span class="live-event-badge" style="background: ${evt.badgeColor}22; color: color-mix(in srgb, ${evt.badgeColor} var(--event-color-strength), black); border: 1px solid ${evt.badgeColor}44;">
             ${window.escapeHtml(evt.typeLabel)}
           </span>
           ${evt.playerAvatar ? `<img src="${window.escapeHtml(evt.playerAvatar)}" style="width: 22px; height: 22px; border-radius: 50%; object-fit: cover;">` : ''}
-          <span style="font-weight: 700; color: #fff;">${window.escapeHtml(evt.playerName || '')}</span>
+          <span style="font-weight: 700; color: var(--text-strong);">${window.escapeHtml(evt.playerName || '')}</span>
           ${evt.assistPlayerName ? `<span style="font-size: 0.76rem; color: var(--accent-cyan);">(<svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> ${window.escapeHtml(evt.assistPlayerName)})</span>` : ''}
-          ${evt.note && evt.note !== `${evt.playerName} ghi bàn` ? `<span style="font-size: 0.78rem; color: #94a3b8; font-style: italic;">• ${window.escapeHtml(evt.note)}</span>` : ''}
+          ${evt.note && evt.note !== `${evt.playerName} ghi bàn` ? `<span style="font-size: 0.78rem; color: var(--text-muted); font-style: italic;">• ${window.escapeHtml(evt.note)}</span>` : ''}
         </div>
         <button type="button" class="live-event-del-btn" onclick="window.matchesModule.deleteLiveEvent(${idx})" title="Xóa sự kiện">&times;</button>
       </div>

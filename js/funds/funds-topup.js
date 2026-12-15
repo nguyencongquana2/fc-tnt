@@ -54,7 +54,7 @@
             <div style="display: flex; align-items: center; gap: 0.65rem;">
               <span style="font-size: 1.4rem;"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
               <div>
-                <h3 style="margin: 0; font-size: 1.15rem; color: #fff; font-weight: 800;">Nạp Quỹ Đội Bóng</h3>
+                <h3 style="margin: 0; font-size: 1.15rem; color: var(--text-strong); font-weight: 800;">Nạp Quỹ Đội Bóng</h3>
                 <span style="font-size: 0.76rem; color: var(--text-dim, #94a3b8);">Nạp số dư ví cá nhân để tự động trừ tiền sân sau trận</span>
               </div>
             </div>
@@ -128,7 +128,7 @@
           <!-- 3. STICKY FOOTER Ở ĐÁY MODAL (LUÔN DÍNH CHẶT DƯỚI ĐÁY) -->
           <div class="funds-modal-footer topup-modal-footer">
             <div class="topup-footer-summary">
-              <span>Đang chọn: <strong id="topup-summary-count" style="color: #38bdf8;">0 người</strong></span>
+              <span>Đang chọn: <strong id="topup-summary-count" style="color: var(--text-sky);">0 người</strong></span>
               <span class="topup-footer-divider">|</span>
               <span>Tổng tiền: <strong id="topup-summary-total" style="color: var(--accent-gold, #f59e0b);">0đ</strong></span>
             </div>

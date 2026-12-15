@@ -8,52 +8,87 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
+/* Giao diện sáng/tối: js/theme.js đặt data-theme trên <html>, mặc định là tối.
+   Mọi màu viết dạng light-dark(màu sáng, màu tối), trình duyệt chọn theo color-scheme của từng khối. */
 :root {
-  --bg-primary: #0a0f18;
-  --bg-secondary: #111928;
-  --bg-card: rgba(22, 31, 49, 0.75);
-  --bg-card-hover: rgba(30, 42, 66, 0.9);
-  --bg-input: #0e1522;
-
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-glow: rgba(16, 185, 129, 0.3);
-  --border-gold: rgba(245, 158, 11, 0.4);
-
-  --accent-emerald: #10b981;
-  --accent-emerald-glow: rgba(16, 185, 129, 0.4);
-  --accent-cyan: #06b6d4;
-  --accent-gold: #f59e0b;
-  --accent-gold-glow: rgba(245, 158, 11, 0.35);
-  --accent-silver: #cbd5e1;
-  --accent-bronze: #d97706;
-  --accent-ruby: #f43f5e;
-  --accent-purple: #8b5cf6;
-
-  --pos-fw: #ef4444;
-  --pos-mf: #10b981;
-  --pos-df: #3b82f6;
-  --pos-gk: #f59e0b;
+  color-scheme: dark;
+  --event-color-strength: 100%;
 
   --font-main: 'Plus Jakarta Sans', sans-serif;
   --font-display: 'Outfit', sans-serif;
-
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  /* ≥ 4.5:1 trên mọi nền thẻ (#0a0f18 → #1e293b) */
-  --text-dim: #8090a6;
-
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.6);
-
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
   --radius-xl: 28px;
   --radius-full: 9999px;
-
   --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  /* Màu sự kiện Live pha thêm đen để đọc được trên nền sáng */
+  --event-color-strength: 55%;
+}
+
+/* Khối luôn tối dù đang ở giao diện sáng: màn hình chào, sân bóng, xem ảnh, poster.
+   Biến màu được khai báo lại bên dưới để nhận đúng giá trị tối trong các khối này. */
+#tnt-splash-screen,
+.sofascore-pitch-container,
+.tactics-pitch-wrapper,
+.tactics-pitch-container.is-fullscreen,
+.lightbox-overlay,
+.poster-canvas-wrapper {
+  color-scheme: dark;
+  color: var(--text-main);
+}
+
+:root,
+#tnt-splash-screen,
+.sofascore-pitch-container,
+.tactics-pitch-wrapper,
+.tactics-pitch-container.is-fullscreen,
+.lightbox-overlay,
+.poster-canvas-wrapper {
+  --bg-primary: light-dark(#eef2f6, #0a0f18);
+  --bg-secondary: light-dark(#ffffff, #111928);
+  --bg-card: light-dark(rgba(255, 255, 255, 0.88), rgba(22, 31, 49, 0.75));
+  --bg-card-hover: light-dark(#ffffff, rgba(30, 42, 66, 0.9));
+  --bg-input: light-dark(#ffffff, #0e1522);
+  --border-subtle: light-dark(rgba(15, 23, 42, 0.12), rgba(255, 255, 255, 0.08));
+  --border-glow: light-dark(rgba(4, 120, 87, 0.3), rgba(16, 185, 129, 0.3));
+  --border-gold: light-dark(rgba(180, 83, 9, 0.4), rgba(245, 158, 11, 0.4));
+  --accent-emerald: light-dark(#047857, #10b981);
+  --accent-emerald-glow: light-dark(rgba(4, 120, 87, 0.2), rgba(16, 185, 129, 0.4));
+  --accent-cyan: light-dark(#0e7490, #06b6d4);
+  --accent-gold: light-dark(#a14a07, #f59e0b);
+  --accent-gold-glow: light-dark(rgba(180, 83, 9, 0.2), rgba(245, 158, 11, 0.35));
+  --accent-silver: light-dark(#526077, #cbd5e1);
+  --accent-bronze: light-dark(#92400e, #d97706);
+  --accent-ruby: light-dark(#be123c, #f43f5e);
+  --accent-purple: light-dark(#6d28d9, #8b5cf6);
+  --pos-fw: light-dark(#b91c1c, #ef4444);
+  --pos-mf: light-dark(#047857, #10b981);
+  --pos-df: light-dark(#1d4ed8, #3b82f6);
+  --pos-gk: light-dark(#a14a07, #f59e0b);
+  --text-main: light-dark(#0f172a, #f8fafc);
+  --text-muted: light-dark(#475569, #94a3b8);
+  /* ≥ 4.5:1 trên mọi nền thẻ (#0a0f18 → #1e293b) */
+  --text-dim: light-dark(#566176, #8090a6);
+  --shadow-sm: 0 2px 8px light-dark(rgba(15, 23, 42, 0.06), rgba(0, 0, 0, 0.3));
+  --shadow-md: 0 8px 24px light-dark(rgba(15, 23, 42, 0.08), rgba(0, 0, 0, 0.4));
+  --shadow-lg: 0 16px 36px light-dark(rgba(15, 23, 42, 0.16), rgba(0, 0, 0, 0.6));
+
+  /* Màu cho style viết thẳng trong HTML/JS */
+  --text-strong: light-dark(#0f172a, #ffffff);
+  --on-accent: light-dark(#ffffff, #000000);
+  --tint: light-dark(rgba(15, 23, 42, 0.035), rgba(255, 255, 255, 0.03));
+  --tint-strong: light-dark(rgba(15, 23, 42, 0.07), rgba(255, 255, 255, 0.08));
+  --bg-inset: light-dark(rgba(15, 23, 42, 0.045), rgba(0, 0, 0, 0.28));
+  --bg-panel: light-dark(#f4f7fa, rgba(26, 36, 54, 0.65));
+  --text-sky: light-dark(#0369a1, #38bdf8);
+  --text-amber: light-dark(#8a5a03, #fbbf24);
+  --text-red: light-dark(#b91c1c, #f87171);
 }
 
 *,
@@ -110,7 +145,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #25334c;
+  background: light-dark(#eef2f7, #25334c);
   border-radius: 4px;
 }
 
@@ -123,7 +158,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(10, 15, 24, 0.88);
+  background: light-dark(rgba(250, 251, 253, 0.88), rgba(10, 15, 24, 0.88));
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-subtle);
@@ -159,6 +194,25 @@ body {
   font-size: 1.5rem;
 }
 
+/* Logo gốc là chữ trắng: đảo thành chữ đen ở giao diện sáng */
+:root[data-theme="light"] :is(.brand-crest, .team-crest-large) {
+  filter: invert(1);
+}
+
+/* Nút đổi giao diện sáng/tối: hiện biểu tượng của giao diện sẽ chuyển sang */
+.theme-toggle-btn {
+  padding: 0.5rem;
+}
+
+.theme-toggle-btn .theme-icon-moon,
+:root[data-theme="light"] .theme-toggle-btn .theme-icon-sun {
+  display: none;
+}
+
+:root[data-theme="light"] .theme-toggle-btn .theme-icon-moon {
+  display: inline-block;
+}
+
 /* Logo FC TNT trên thanh menu */
 .brand-crest {
   width: 72px;
@@ -179,7 +233,7 @@ body {
 .nav-tabs {
   display: flex;
   align-items: center;
-  background: rgba(18, 26, 42, 0.9);
+  background: light-dark(rgba(246, 248, 251, 0.9), rgba(18, 26, 42, 0.9));
   border: 1px solid var(--border-subtle);
   padding: 0.35rem;
   border-radius: var(--radius-full);
@@ -211,7 +265,7 @@ body {
 
 .tab-btn:hover {
   color: var(--text-main);
-  background: rgba(255, 255, 255, 0.05);
+  background: light-dark(rgba(15, 23, 42, 0.038), rgba(255, 255, 255, 0.05));
 }
 
 .tab-btn.active {
@@ -252,7 +306,7 @@ body {
   }
 }
 
-@media (max-width: 1100px) and (min-width: 769px) {
+@media (min-width: 1201px), (max-width: 1100px) and (min-width: 769px) {
   .nav-actions #export-data-btn span,
   .nav-actions #import-data-btn span,
   .nav-actions #auth-logout-btn span {
@@ -274,6 +328,17 @@ body {
 }
 
 /* Buttons */
+/* Màu nền tảng cho nút chưa khai báo màu riêng, để không phụ thuộc màu mặc định của trình duyệt */
+:where(button) {
+  background-color: #f0f0f0;
+  color: #000;
+}
+
+:where(.btn-emerald) {
+  background-color: light-dark(#0f172a, #f0f0f0);
+  color: light-dark(#fff, #000);
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -307,29 +372,29 @@ body {
   background: linear-gradient(135deg, #f59e0b, #d97706);
   color: #0b0f19;
   font-weight: 700;
-  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+  box-shadow: 0 4px 14px light-dark(rgba(245, 158, 11, 0.21), rgba(245, 158, 11, 0.35));
 }
 
 .btn-gold:hover {
   background: linear-gradient(135deg, #fbbf24, #f59e0b);
-  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.45);
+  box-shadow: 0 6px 18px light-dark(rgba(245, 158, 11, 0.27), rgba(245, 158, 11, 0.45));
   transform: translateY(-1px);
   filter: brightness(1.05);
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.07);
+  background: light-dark(rgba(15, 23, 42, 0.053), rgba(255, 255, 255, 0.07));
   color: var(--text-main);
   border: 1px solid var(--border-subtle);
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: light-dark(rgba(15, 23, 42, 0.09), rgba(255, 255, 255, 0.12));
 }
 
 .btn-danger {
   background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
+  color: light-dark(#a81414, #f87171);
   border: 1px solid rgba(239, 68, 68, 0.3);
 }
 
@@ -417,7 +482,7 @@ body {
 
 /* Hero */
 .hero-banner {
-  background: linear-gradient(135deg, rgba(17, 25, 40, 0.9), rgba(10, 25, 47, 0.85)),
+  background: linear-gradient(135deg, light-dark(rgba(247, 248, 251, 0.9), rgba(17, 25, 40, 0.9)), light-dark(rgba(247, 248, 251, 0.85), rgba(10, 25, 47, 0.85))),
     radial-gradient(circle at top right, rgba(16, 185, 129, 0.2), transparent 50%);
   border: 1px solid rgba(16, 185, 129, 0.2);
   border-radius: var(--radius-xl);
@@ -499,7 +564,7 @@ body {
 
 .stat-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: light-dark(rgba(15, 23, 42, 0.27), rgba(255, 255, 255, 0.2));
 }
 
 .stat-card-header {
@@ -525,7 +590,7 @@ body {
   font-family: var(--font-display);
   font-size: 2rem;
   font-weight: 800;
-  color: #fff;
+  color: light-dark(#0f172a, #fff);
   line-height: 1.1;
 }
 
@@ -550,7 +615,7 @@ body {
   padding: 2px 8px;
   border-radius: var(--radius-full);
   background: rgba(245, 158, 11, 0.15);
-  color: #fbbf24;
+  color: light-dark(#886303, #fbbf24);
   border: 1px solid rgba(245, 158, 11, 0.35);
   vertical-align: middle;
   margin-left: 0.35rem;
@@ -599,46 +664,46 @@ body {
 
 /* 1. Spotlight MVP (Royal Gold) */
 .stat-card.spotlight-mvp {
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(15, 23, 42, 0.85) 60%, var(--bg-card) 100%);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, light-dark(rgba(247, 248, 251, 0.85), rgba(15, 23, 42, 0.85)) 60%, var(--bg-card) 100%);
   border: 1px solid rgba(245, 158, 11, 0.35);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 20px light-dark(rgba(15, 23, 42, 0.112), rgba(0, 0, 0, 0.4));
 }
 .stat-card.spotlight-mvp:hover {
   border-color: rgba(245, 158, 11, 0.7);
-  box-shadow: 0 8px 30px rgba(245, 158, 11, 0.25);
+  box-shadow: 0 8px 30px light-dark(rgba(245, 158, 11, 0.15), rgba(245, 158, 11, 0.25));
 }
 .label-mvp {
-  color: #fbbf24 !important;
+  color: light-dark(#886303, #fbbf24) !important;
   font-weight: 800;
 }
 
 /* 2. Spotlight Scorer (Crimson / Fiery Orange) */
 .stat-card.spotlight-scorer {
-  background: linear-gradient(135deg, rgba(239, 68, 68, 0.14) 0%, rgba(15, 23, 42, 0.85) 60%, var(--bg-card) 100%);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.14) 0%, light-dark(rgba(247, 248, 251, 0.85), rgba(15, 23, 42, 0.85)) 60%, var(--bg-card) 100%);
   border: 1px solid rgba(239, 68, 68, 0.35);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 20px light-dark(rgba(15, 23, 42, 0.112), rgba(0, 0, 0, 0.4));
 }
 .stat-card.spotlight-scorer:hover {
   border-color: rgba(239, 68, 68, 0.7);
-  box-shadow: 0 10px 30px rgba(239, 68, 68, 0.25);
+  box-shadow: 0 10px 30px light-dark(rgba(239, 68, 68, 0.15), rgba(239, 68, 68, 0.25));
 }
 .label-scorer {
-  color: #f87171 !important;
+  color: light-dark(#a81414, #f87171) !important;
   font-weight: 800;
 }
 
 /* 3. Spotlight Assist (Electric Cyan / Neon Emerald) */
 .stat-card.spotlight-assist {
-  background: linear-gradient(135deg, rgba(6, 182, 212, 0.14) 0%, rgba(15, 23, 42, 0.85) 60%, var(--bg-card) 100%);
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.14) 0%, light-dark(rgba(247, 248, 251, 0.85), rgba(15, 23, 42, 0.85)) 60%, var(--bg-card) 100%);
   border: 1px solid rgba(6, 182, 212, 0.35);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 20px light-dark(rgba(15, 23, 42, 0.112), rgba(0, 0, 0, 0.4));
 }
 .stat-card.spotlight-assist:hover {
   border-color: rgba(6, 182, 212, 0.7);
-  box-shadow: 0 10px 30px rgba(6, 182, 212, 0.25);
+  box-shadow: 0 10px 30px light-dark(rgba(6, 182, 212, 0.15), rgba(6, 182, 212, 0.25));
 }
 .label-assist {
-  color: #22d3ee !important;
+  color: light-dark(#0a7281, #22d3ee) !important;
   font-weight: 800;
 }
 
@@ -692,7 +757,7 @@ body {
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 1rem;
-  color: #fff;
+  color: light-dark(#0f172a, #fff);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -735,23 +800,23 @@ body {
 
 .spotlight-stat-pill.badge-mvp {
   background: rgba(245, 158, 11, 0.2);
-  color: #fbbf24;
+  color: light-dark(#886303, #fbbf24);
   border: 1px solid rgba(245, 158, 11, 0.45);
-  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.15);
+  box-shadow: 0 2px 10px light-dark(rgba(245, 158, 11, 0.09), rgba(245, 158, 11, 0.15));
 }
 
 .spotlight-stat-pill.badge-scorer {
   background: rgba(239, 68, 68, 0.2);
-  color: #fca5a5;
+  color: light-dark(#a81414, #fca5a5);
   border: 1px solid rgba(239, 68, 68, 0.45);
-  box-shadow: 0 2px 10px rgba(239, 68, 68, 0.15);
+  box-shadow: 0 2px 10px light-dark(rgba(239, 68, 68, 0.09), rgba(239, 68, 68, 0.15));
 }
 
 .spotlight-stat-pill.badge-assist {
   background: rgba(6, 182, 212, 0.2);
-  color: #67e8f9;
+  color: light-dark(#057180, #67e8f9);
   border: 1px solid rgba(6, 182, 212, 0.45);
-  box-shadow: 0 2px 10px rgba(6, 182, 212, 0.15);
+  box-shadow: 0 2px 10px light-dark(rgba(6, 182, 212, 0.09), rgba(6, 182, 212, 0.15));
 }
 
 .spotlight-empty-hint {
@@ -791,13 +856,13 @@ body {
 
 .auth-role-badge.viewer {
   background: rgba(100, 116, 139, 0.15);
-  color: #94a3b8;
+  color: light-dark(#475569, #94a3b8);
   border: 1px solid rgba(148, 163, 184, 0.25);
 }
 
 .auth-role-badge.player {
   background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
+  color: light-dark(#1a7856, #34d399);
   border: 1px solid rgba(16, 185, 129, 0.4);
   cursor: pointer;
 }
@@ -809,13 +874,13 @@ body {
 
 .auth-role-badge.admin {
   background: rgba(245, 158, 11, 0.15);
-  color: #fbbf24;
+  color: light-dark(#886303, #fbbf24);
   border: 1px solid rgba(245, 158, 11, 0.4);
 }
 
 .auth-role-badge.treasurer {
   background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.25));
-  color: #fbbf24;
+  color: light-dark(#886303, #fbbf24);
   border: 1px solid rgba(245, 158, 11, 0.5);
   cursor: pointer;
 }
@@ -832,14 +897,14 @@ body {
   color: #000;
   font-weight: 700;
   border: none;
-  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.3);
+  box-shadow: 0 2px 10px light-dark(rgba(245, 158, 11, 0.18), rgba(245, 158, 11, 0.3));
   transition: all var(--transition-fast);
 }
 
 .btn-gold:hover {
   background: linear-gradient(135deg, #fbbf24, #f59e0b);
   transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.45);
+  box-shadow: 0 4px 16px light-dark(rgba(245, 158, 11, 0.27), rgba(245, 158, 11, 0.45));
 }
 
 .admin-only {
@@ -872,7 +937,7 @@ body {
     right: 1rem;
     z-index: 100;
     justify-content: space-around;
-    background: rgba(10, 15, 24, 0.95);
+    background: light-dark(rgba(250, 251, 253, 0.95), rgba(10, 15, 24, 0.95));
     backdrop-filter: blur(20px);
   }
 
@@ -902,8 +967,8 @@ body {
 .site-footer {
   margin-top: 3.5rem;
   padding: 2.5rem 1.5rem 2rem;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.4) 0%, rgba(10, 15, 29, 0.95) 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, light-dark(rgba(247, 248, 251, 0.4), rgba(15, 23, 42, 0.4)) 0%, light-dark(rgba(249, 250, 252, 0.95), rgba(10, 15, 29, 0.95)) 100%);
+  border-top: 1px solid light-dark(rgba(15, 23, 42, 0.108), rgba(255, 255, 255, 0.08));
   border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   color: var(--text-muted);
   text-align: center;
@@ -929,7 +994,7 @@ body {
 .site-footer-title {
   font-size: 1.25rem;
   font-weight: 800;
-  color: #fff;
+  color: light-dark(#0f172a, #fff);
   letter-spacing: 0.5px;
 }
 
@@ -954,8 +1019,8 @@ body {
   align-items: center;
   gap: 0.35rem;
   padding: 0.3rem 0.75rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: light-dark(rgba(15, 23, 42, 0.03), rgba(255, 255, 255, 0.04));
+  border: 1px solid light-dark(rgba(15, 23, 42, 0.108), rgba(255, 255, 255, 0.08));
   border-radius: 999px;
   font-size: 0.76rem;
   color: var(--text-muted);
@@ -970,7 +1035,7 @@ body {
 
 .site-footer-bottom {
   padding-top: 1.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid light-dark(rgba(15, 23, 42, 0.068), rgba(255, 255, 255, 0.05));
   font-size: 0.78rem;
   color: var(--text-dim);
   display: flex;
@@ -997,8 +1062,8 @@ body {
 
 .login-tab-bar {
   display: flex;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: light-dark(rgba(15, 23, 42, 0.07), rgba(0, 0, 0, 0.35));
+  border: 1px solid light-dark(rgba(15, 23, 42, 0.108), rgba(255, 255, 255, 0.08));
   border-radius: var(--radius-md, 10px);
   padding: 4px;
   margin: 1rem 1.25rem 0.25rem 1.25rem;
@@ -1016,7 +1081,7 @@ body {
   font-family: var(--font-display, inherit);
   font-size: 0.84rem;
   font-weight: 600;
-  color: var(--text-muted, #94a3b8);
+  color: var(--text-muted, light-dark(#475569, #94a3b8));
   background: transparent;
   border: none;
   cursor: pointer;
@@ -1025,22 +1090,22 @@ body {
 }
 
 .login-tab-btn:hover:not(.active) {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.05);
+  color: light-dark(#0f172a, #fff);
+  background: light-dark(rgba(15, 23, 42, 0.038), rgba(255, 255, 255, 0.05));
 }
 
 .login-tab-btn.active#login-tab-player {
   background: linear-gradient(135deg, var(--accent-emerald, #10b981), #059669);
   color: #ffffff;
   font-weight: 700;
-  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
+  box-shadow: 0 2px 10px light-dark(rgba(16, 185, 129, 0.21), rgba(16, 185, 129, 0.35));
 }
 
 .login-tab-btn.active#login-tab-pin {
   background: linear-gradient(135deg, var(--accent-gold, #f59e0b), #d97706);
   color: #000000;
   font-weight: 800;
-  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
+  box-shadow: 0 2px 10px light-dark(rgba(245, 158, 11, 0.21), rgba(245, 158, 11, 0.35));
 }
 
 .login-tab-panel {
