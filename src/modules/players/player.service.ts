@@ -1,6 +1,6 @@
 import { readWithSnapshot } from '../../db/read-snapshot.ts';
 import { PlayerModel } from '../../db/models.ts';
-import { badRequest, notFound } from '../../shared/errors.ts';
+import { badRequest, conflict, notFound } from '../../shared/errors.ts';
 import { broadcastDataUpdate } from '../../shared/realtime.ts';
 import { isGuestPlayer, isValidAvatar, isValidManagedAvatar } from '../../shared/shared-utils.ts';
 import type { Player } from '../../shared/types.ts';
@@ -114,7 +114,13 @@ export async function updateAvatar(id: string, avatar: unknown): Promise<PublicP
 }
 
 export async function deletePlayer(id: string): Promise<void> {
-  const deleted = await PlayerModel.findOneAndDelete({ id }).select('name').lean();
-  if (!deleted) throw notFound('Không tìm thấy cầu thủ!');
+  // Điều kiện số dư nằm ngay trong lệnh xóa để khoản vừa nạp không bị mất theo.
+  const deleted = await PlayerModel.findOneAndDelete({ id, fundBalance: { $in: [0, null] } }).select('name').lean();
+  if (!deleted) {
+    const player = await PlayerModel.findOne({ id }).select('name fundBalance').lean();
+    if (!player) throw notFound('Không tìm thấy cầu thủ!');
+    throw conflict(`Chưa xóa được: ví của ${player.name} đang có số dư ${(player.fundBalance ?? 0).toLocaleString('vi-VN')}đ. `
+      + 'Nhờ Thủ quỹ điều chỉnh về 0đ trước đã!');
+  }
   broadcastDataUpdate('players', `👥 Cầu thủ ${deleted.name} đã được xóa khỏi đội.`);
 }

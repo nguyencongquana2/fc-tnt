@@ -323,7 +323,7 @@ window.appModule = {
       const file = importInput.files[0];
       importInput.value = '';
       if (!file) return;
-      if (!confirm(`Khôi phục dữ liệu từ "${file.name}"?\n\nHồ sơ cầu thủ, trận đấu, khoảnh khắc và chiến thuật có trong file sẽ trở về như lúc sao lưu. Mật khẩu, số dư quỹ và các khoản đã nộp hiện tại được giữ nguyên.`)) return;
+      if (!confirm(`Khôi phục dữ liệu từ "${file.name}"?\n\nHồ sơ cầu thủ, trận đấu, khoảnh khắc và chiến thuật có trong file sẽ trở về như lúc sao lưu. Mật khẩu, số dư quỹ và các khoản đã nộp hiện tại được giữ nguyên.\n\nNếu file có số dư của cầu thủ không còn trong đội thì cần mở khóa thêm quyền Thủ quỹ.`)) return;
 
       importBtn.disabled = true;
       await window.TNT.ui.attempt(async () => {

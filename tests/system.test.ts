@@ -50,7 +50,14 @@ describe('Sao lưu và khôi phục', () => {
     await MatchModel.deleteMany({});
     await MomentModel.deleteMany({});
     await FundTransactionModel.deleteMany({});
-    const reply = await restore(backup);
+
+    const denied = await restore(backup);
+    assert.equal(denied.status, 403, 'số dư lấy từ file cần thêm quyền Thủ quỹ');
+    assert.equal(await PlayerModel.countDocuments(), 0);
+    assert.equal(await MatchModel.countDocuments(), 0);
+
+    const both = { ...admin, ...await login('treasurer') };
+    const reply = await call('POST', '/api/backup/restore', backup, both);
     assert.equal(reply.status, 200, JSON.stringify(reply.body));
     assert.equal(await balanceOf('p_2'), 50_000);
     assert.equal(await FundTransactionModel.countDocuments(), 1);

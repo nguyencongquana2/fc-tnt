@@ -3,18 +3,20 @@
  *
  * Khôi phục KHÔNG xóa gì: bản ghi còn tồn tại được cập nhật nội dung, bản ghi đã mất được tạo lại.
  * Mật khẩu, vai trò, số dư ví và trạng thái nộp tiền đang có trên máy chủ luôn được giữ nguyên, vì file sao lưu
- * cũ hơn thực tế. Số dư và lịch sử quỹ chỉ lấy từ file cho những cầu thủ không còn trong database.
+ * cũ hơn thực tế. Số dư và lịch sử quỹ chỉ lấy từ file cho những cầu thủ không còn trong database, và vì file
+ * có thể bị sửa nên phải có thêm quyền Thủ quỹ.
  */
 
 import { withTransaction } from '../../db/connection.ts';
 import {
   FundTransactionModel, MatchModel, MomentModel, PlayerModel, TacticModel, TeamModel
 } from '../../db/models.ts';
-import { badRequest, HttpError } from '../../shared/errors.ts';
+import { badRequest, forbidden, HttpError } from '../../shared/errors.ts';
 import { broadcastDataUpdate } from '../../shared/realtime.ts';
 import { isValidHttpUrl } from '../../shared/shared-utils.ts';
 import type { Comment, FundTransaction, Match, Moment, Payment, Player, Reactions, Tactic } from '../../shared/types.ts';
 import { isSafeId, record, text } from '../../shared/validate.ts';
+import type { Viewer } from '../auth/auth.middleware.ts';
 import { mergeFinance } from '../matches/match-finance.ts';
 import { pickMatchFields } from '../matches/match.input.ts';
 import { financeOf } from '../matches/match.presenter.ts';
@@ -162,7 +164,7 @@ function parseTransactions(value: unknown): FundTransaction[] {
     }));
 }
 
-export async function restoreBackup(body: Record<string, unknown>) {
+export async function restoreBackup(body: Record<string, unknown>, viewer: Pick<Viewer, 'isTreasurer'>) {
   const skipped: string[] = [];
   const players = await parseAll(body.players, 'Cầu thủ', parsePlayer, skipped);
   const matches = await parseAll(body.matches, 'Trận', parseMatch, skipped);
@@ -188,6 +190,11 @@ export async function restoreBackup(body: Record<string, unknown>) {
     const existing = new Set((await PlayerModel.find({}, { id: 1 }, options).lean()).map(p => p.id));
     const lost = new Set(players.map(p => p.id).filter(id => !existing.has(id)));
     const lostLedger = transactions.filter(tx => lost.has(tx.playerId));
+    const bringsMoney = lostLedger.length > 0 || players.some(p => lost.has(p.id) && p.create.fundBalance !== 0);
+    if (bringsMoney && !viewer.isTreasurer) {
+      throw forbidden('File có số dư quỹ của cầu thủ không còn trong đội. '
+        + 'Hãy mở khóa thêm quyền Thủ quỹ trên máy này rồi khôi phục lại!');
+    }
 
     // Model có kiểu khác nhau nên phải gọi riêng từng bulkWrite; mảng rỗng bị MongoDB từ chối.
     if (players.length) await PlayerModel.bulkWrite(players.map(toOperation) as never, options);

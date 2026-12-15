@@ -67,7 +67,7 @@ export function createSystemRouter(): Router {
     res.set('Cache-Control', 'no-store').json(await exportBackup());
   }));
   router.post('/backup/restore', requireAdmin, requireDatabase, route(async (req, res) => {
-    res.json(await restoreBackup(record(req.body)));
+    res.json(await restoreBackup(record(req.body), await viewerOf(req)));
   }));
 
   return router;

@@ -254,15 +254,20 @@
       btn.disabled = true;
       btn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-hourglass"/></svg> Đang nạp quỹ...';
 
-      const result = await window.stateManager.write('POST', '/funds/topup', { items, bulkNote });
+      // Giữ nguyên mã khi chưa rõ lần trước đã ghi hay chưa, để bấm lại không bị cộng tiền hai lần.
+      this._topupRequestId = this._topupRequestId || `${Date.now()}_${Math.random().toString(36).slice(2, 12)}`;
+      const result = await window.stateManager.write('POST', '/funds/topup', {
+        items, bulkNote, requestId: this._topupRequestId
+      });
+      if (result.ok || result.status === 409) this._topupRequestId = null;
       if (result.ok) {
-        window.showToast(`🎉 ${result.data.message}`, 'success');
+        const repeated = result.data.alreadyRecorded;
+        window.showToast(`${repeated ? 'ℹ️' : '🎉'} ${result.data.message}`, repeated ? 'info' : 'success');
         this.closeTopupModal();
         await this.afterLedgerChange();
       } else {
-        // Mất mạng giữa chừng thì chưa rõ đã ghi hay chưa: phải xem lịch sử trước khi bấm lại.
         alert(result.status === 0
-          ? `${result.error}\n\nChưa rõ khoản nạp đã được ghi hay chưa. Hãy kiểm tra Lịch sử giao dịch trước khi nạp lại.`
+          ? `${result.error}\n\nChưa rõ khoản nạp đã được ghi hay chưa. Đừng tải lại trang, có mạng thì bấm Xác Nhận lần nữa: nếu đã ghi rồi thì tiền không bị cộng lần hai.`
           : result.error);
       }
       btn.disabled = false;
