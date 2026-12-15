@@ -3,8 +3,8 @@
  * Tọa độ Sân bóng đá AKKA - 68 Đại Lộ Chu Văn An, Thanh Liệt, Hà Nội
  *
  * Phân tách thành các sub-module chuyên biệt theo chuẩn Clean Architecture:
- * - js/weather/weather-core.js: Dữ liệu thời tiết, fallback Open-Meteo, thẻ 7 ngày & widget
- * - js/weather/weather-radar.js: Chi tiết ngày, phân tích 2 slot thi đấu & Radar diễn biến 17h-23h
+ * - js/weather/weather-core.js: Tải dự báo, thẻ 7 ngày & khung ở trang Tổng quan
+ * - js/weather/weather-radar.js: Chi tiết ngày, 2 slot thi đấu & diễn biến 17h-24h
  *
  * Đăng ký qua Service Locator: window.TNT.weather & tương thích ngược window.weatherModule
  */
