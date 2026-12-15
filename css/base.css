@@ -518,6 +518,55 @@ body {
   gap: 1.5rem;
 }
 
+/* Cửa sổ Lượt truy cập của Quản trị viên (js/visits.js) */
+.modal-container.visits-modal {
+  max-width: 420px;
+}
+
+.visits-today {
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.visits-today strong {
+  display: block;
+  font-size: 3rem;
+  line-height: 1.1;
+  color: var(--accent-emerald);
+}
+
+.visits-today span {
+  display: block;
+  font-size: 0.85rem;
+}
+
+.visits-days {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.visits-days li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.visits-days strong {
+  color: var(--text-strong);
+}
+
+.visits-note {
+  margin: 1.25rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
 /* Logo FC TNT ở đầu trang Tổng quan (assets/images/tnt-logo.webp) */
 .team-crest-large {
   width: 154px;

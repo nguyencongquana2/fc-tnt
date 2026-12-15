@@ -421,6 +421,7 @@ Thua cùng uống</p>
           <div class="hero-actions-row admin-only">
             <button class="btn btn-secondary btn-sm" id="edit-team-btn"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> Đổi Tên Đội</button>
             <button class="btn btn-secondary btn-sm" id="set-fund-viewer-pin-btn" title="Đặt mã chung để anh em đăng nhập vào web"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg> Cập Nhật Mã Đội</button>
+            <button class="btn btn-secondary btn-sm" id="open-visits-btn" title="Xem mỗi ngày có bao nhiêu lượt vào web"><svg class="icon" aria-hidden="true"><use href="#i-chart-bar"/></svg> Lượt Truy Cập</button>
           </div>
           <div class="hero-actions-row">
             <button class="btn btn-emerald admin-only" onclick="window.matchesModule.openLiveCompanionModal()"
@@ -1597,6 +1598,20 @@ Thua cùng uống</p>
           <button type="submit" class="btn btn-primary">Lưu Thông Tin</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL: LƯỢT TRUY CẬP (chỉ Quản trị viên) -->
+  <div class="modal-overlay" id="visits-modal">
+    <div class="modal-container visits-modal" role="dialog" aria-modal="true" aria-labelledby="visits-title">
+      <div class="modal-header">
+        <h3 class="modal-title" id="visits-title"><svg class="icon" aria-hidden="true"><use href="#i-chart-bar"/></svg> Lượt Truy Cập</h3>
+        <button type="button" class="modal-close-btn" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="visits-report" aria-live="polite"></div>
+        <p class="visits-note">Mở lại web sau 30 phút tính là lượt mới. Không tính máy đang đăng nhập Quản trị viên.</p>
+      </div>
     </div>
   </div>
 

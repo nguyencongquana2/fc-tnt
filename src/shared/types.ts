@@ -208,6 +208,13 @@ export interface Team {
   fundViewerPinHash?: string;
 }
 
+export interface Visit {
+  day: string;
+  deviceId: string;
+  count: number;
+  lastAt: Date;
+}
+
 export interface LiveMatchDraft {
   id: string;
   status: 'active' | 'idle' | 'finished';

@@ -119,6 +119,7 @@ FC-TNT/
 │   │   └── assistant-view.js  # Robot, khung trò chuyện, danh sách lịch sử
 │   ├── landing.js        # Trang giới thiệu cho người chưa đăng nhập
 │   ├── navigation.js     # Nút Back: đóng cửa sổ đang mở, hoặc về tab trước
+│   ├── visits.js         # Lượt truy cập: báo mỗi lần mở web, cửa sổ xem số của Quản trị viên
 │   ├── effects.js        # Hiệu ứng âm thanh & pháo hoa confetti
 ├── models/               # Mongoose Schemas (MongoDB)
 │   ├── Player.js         # Hồ sơ cầu thủ & số dư quỹ (fundBalance)
@@ -127,6 +128,7 @@ FC-TNT/
 │   ├── LiveMatchDraft.js # Bản nháp trận đấu Live đồng bộ realtime
 │   ├── Moment.js         # Bài đăng khoảnh khắc & bình luận
 │   ├── Tactic.js         # Kịch bản sa bàn chiến thuật & bình luận trao đổi
+│   ├── Visit.js          # Lượt truy cập theo ngày và theo máy (không có tên người)
 │   └── Team.js           # Thông tin đội bóng, mã PIN Admin & Thủ Quỹ (PBKDF2-SHA512 + 16 bytes salt)
 ├── src/                  # Backend TypeScript (ES modules)
 │   ├── server.ts         # Đọc .env, mở cổng, kết nối MongoDB, tắt an toàn khi Render deploy
@@ -140,7 +142,7 @@ FC-TNT/
 │   │   ├── moments/      # Khoảnh khắc có phân trang; ảnh base64 cũ được phục vụ qua đường dẫn riêng
 │   │   ├── tactics/      # Kịch bản sa bàn, thảo luận, phòng họp Socket.IO (tactics-room)
 │   │   ├── live-match/   # Bản nháp trận đang đá đồng bộ nhiều máy
-│   │   ├── system/       # /api/data, thông tin đội, sao lưu và khôi phục
+│   │   ├── system/       # /api/data, thông tin đội, lượt truy cập, sao lưu và khôi phục
 │   │   ├── ai/           # Chấm điểm trận: Gemini và bộ quy tắc nội bộ (còn là .js, có .d.ts)
 │   │   ├── weather/      # Open-Meteo và chấm điểm mặt sân theo giờ (forecast còn là .js, có .d.ts)
 │   │   ├── assistant/    # Trợ lý FC TNT: understand (hiểu câu hỏi) -> *-answers (lấy số liệu thật, trả lời)
@@ -264,6 +266,7 @@ Chứa toàn bộ logic giao diện, nghiệp vụ và tương tác dữ liệu:
 - `assistant.js` & `assistant/`: Trợ lý FC TNT, robot nổi ở góc phải mọi trang. Client chỉ gửi câu hỏi và vẽ câu trả lời; lịch sử trò chuyện nằm ở `localStorage`, bị xóa ngay khi một phiên đăng nhập đã dùng để hỏi không còn nữa vì câu trả lời có thể chứa số dư.
 - `landing.js`: Trang giới thiệu, màn hình duy nhất khi chưa đăng nhập. `appModule.start()` chỉ chạy khi đã có phiên; mất phiên cuối cùng thì xóa dữ liệu trên máy và mở lại trang. Máy chủ chặn bằng `requireTeamAccess` (mọi `/api` trừ `landing`, `auth`, `health`, `status`), Socket.IO kiểm tra token khi bắt tay, ảnh khoảnh khắc dùng đường dẫn có chữ ký.
 - `navigation.js`: Giữ lịch sử trình duyệt khớp với tab và số cửa sổ đang mở. Nút Back đóng cửa sổ trên cùng trước, hết cửa sổ mới về tab trước.
+- `visits.js`: Đếm lượt truy cập. Mỗi máy có một mã ngẫu nhiên trong `localStorage`; mở lại sau 30 phút là lượt mới, máy đang đăng nhập Quản trị viên không tính. Cả đội dùng chung Mã đội nên chỉ có số lượt và số máy, không có tên.
 - `effects.js`: Hiệu ứng âm thanh và pháo hoa ăn mừng (confetti).
 
 ### `css/` (Giao Diện & Hệ Thống Định Kiểu Phân Tầng)
