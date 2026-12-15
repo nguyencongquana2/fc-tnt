@@ -161,19 +161,10 @@ body {
 
 /* Logo FC TNT trên thanh menu */
 .brand-crest {
-  width: 44px;
-  height: 48px;
+  width: 72px;
+  height: 21px;
   flex-shrink: 0;
   display: block;
-}
-
-.brand-title {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.3rem;
-  letter-spacing: 0.2px;
-  white-space: nowrap;
-  color: var(--text-main);
 }
 
 .brand-subtitle {
@@ -233,9 +224,6 @@ body {
   .nav-container {
     gap: 0.5rem;
   }
-  .brand-title {
-    font-size: 1.15rem;
-  }
   .brand-subtitle {
     display: none;
   }
@@ -274,12 +262,6 @@ body {
   .nav-actions #import-data-btn,
   .nav-actions #auth-logout-btn {
     padding: 0.5rem 0.6rem;
-  }
-}
-
-@media (max-width: 900px) and (min-width: 769px) {
-  .brand-title {
-    display: none;
   }
 }
 
@@ -475,8 +457,8 @@ body {
 
 /* Logo FC TNT ở đầu trang Tổng quan (assets/images/tnt-logo.webp) */
 .team-crest-large {
-  width: 83px;
-  height: 90px;
+  width: 154px;
+  height: 45px;
   flex-shrink: 0;
   display: block;
 }

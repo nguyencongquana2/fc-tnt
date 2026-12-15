@@ -63,8 +63,8 @@
   }
 
   .brand-crest {
-    width: 31px;
-    height: 34px;
+    width: 58px;
+    height: 17px;
   }
 
   .brand-icon-box {
@@ -73,12 +73,6 @@
     font-size: 1.15rem !important;
     border-radius: var(--radius-sm) !important;
     flex-shrink: 0 !important;
-  }
-
-  .brand-title {
-    font-size: 1.15rem !important;
-    white-space: nowrap !important;
-    letter-spacing: 0px !important;
   }
 
   .brand-subtitle {
@@ -189,8 +183,8 @@
   }
 
   .team-crest-large {
-    width: 59px;
-    height: 64px;
+    width: 123px;
+    height: 36px;
     margin: 0 auto;
   }
 

@@ -280,8 +280,8 @@ Toàn bộ stylesheet được mô-đun hóa chuyên biệt theo từng miền g
 ### `assets/` (Tài Nguyên Đồ Họa)
 Được phân cấp rõ ràng:
 - `assets/icons/`: Bộ icon favicon đa kích cỡ (`favicon.ico`, `favicon-48.png`, `favicon-192.png`, `favicon.png`, `favicon.svg`, `apple-touch-icon.png`).
-- `assets/images/`: Logo đội `tnt-logo.webp` (thanh menu, trang Tổng quan), robot Trợ lý `assistant-robot.webp` (nút nổi) và `assistant-avatar.webp` (ảnh đại diện nhỏ), cùng `logo.png`, `logo-512.png`.
-- Ảnh gốc nằm ở thư mục `Bong_Da/Logo/` (ngoài dự án). Favicon, `apple-touch-icon.png`, logo PNG và các bản WebP đều cắt viền rồi thu nhỏ từ đó. `logo.svg` và `favicon.svg` chỉ bọc ảnh logo để các đường dẫn cũ vẫn hiện đúng logo.
+- `assets/images/`: Logo đội `tnt-logo.webp` (chữ trắng cho nền tối: thanh menu, trang Tổng quan) và `tnt-logo-black.webp` (chữ đen cho nền sáng: README), robot Trợ lý `assistant-robot.webp` (nút nổi) và `assistant-avatar.webp` (ảnh đại diện nhỏ), cùng `logo.png`, `logo-512.png`.
+- Ảnh gốc nằm ở thư mục `Bong_Da/Logo/` (ngoài dự án). Favicon, `apple-touch-icon.png`, logo PNG và các bản WebP đều cắt viền rồi thu nhỏ từ đó. Logo hiện tại lấy từ `logonew.png`; favicon và logo PNG đặt chữ đen trên nền trắng. `logo.svg` và `favicon.svg` chỉ bọc ảnh logo để các đường dẫn cũ vẫn hiện đúng logo.
 
 ### `utils/` (Mô-đun Dùng Chung - Nguyên Tắc DRY)
 Áp dụng mẫu Universal Module Definition (UMD) để tái sử dụng mã nguồn đồng thời trên cả Node.js Backend (`module.exports`) và Trình duyệt Frontend (`window` global) mà không phụ thuộc vào bundler. Backend nạp chúng qua `src/shared/shared-utils.ts`:
