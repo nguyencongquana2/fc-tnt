@@ -12,6 +12,7 @@ import { OFFICIAL_ALIASES } from '../../shared/shared-utils.ts';
 import { exportBackup, restoreBackup } from './backup.service.ts';
 import { getLandingInfo } from './landing.service.ts';
 import { getTeamInfo, updateTeam } from './team.service.ts';
+import { getVisitReport, recordVisit } from './visit.service.ts';
 
 export function createSystemRouter(): Router {
   const router = Router();
@@ -54,6 +55,13 @@ export function createSystemRouter(): Router {
   router.put('/team', requireAdmin, requireDatabase, route(async (req, res) => {
     res.json(await updateTeam(record(req.body)));
   }));
+
+  // Quản trị viên mở web liên tục để cập nhật nên không tính, số còn lại là của anh em.
+  router.post('/visits', requireDatabase, route(async (req, res) => {
+    if (!(await viewerOf(req)).isAdmin) await recordVisit(record(req.body).deviceId);
+    res.json({ success: true });
+  }));
+  router.get('/visits', requireAdmin, requireDatabase, route(async (_req, res) => res.json(await getVisitReport())));
 
   router.get('/backup/export', requireAdmin, requireDatabase, route(async (_req, res) => {
     res.set('Cache-Control', 'no-store').json(await exportBackup());

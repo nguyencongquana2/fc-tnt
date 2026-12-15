@@ -106,6 +106,7 @@ import './effects.js';
 
 // Khởi động ứng dụng
 import './navigation.js';
+import './visits.js';
 import './app/app-auth.js';
 import './app/app-profile.js';
 import './app.js';

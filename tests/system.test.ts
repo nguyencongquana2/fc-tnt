@@ -3,6 +3,7 @@ import { beforeEach, describe, test } from 'node:test';
 import mongoose from 'mongoose';
 import { seedInitialData } from '../src/db/seed.ts';
 import { FundTransactionModel, MatchModel, MomentModel, PlayerModel, TacticModel } from '../src/db/models.ts';
+import { getVisitReport, recordVisit } from '../src/modules/system/visit.service.ts';
 import { addMatch, addMember, addPlayer, balanceOf, owes, paymentOf, useTestApp } from './helpers.ts';
 
 const { call, login } = useTestApp();
@@ -209,5 +210,47 @@ describe('Vận hành', () => {
     } finally {
       await mongoose.connect(`mongodb://${hosts[0]}/fc_tnt_test?replicaSet=${replicaSet}`);
     }
+  });
+});
+
+describe('Lượt truy cập', () => {
+  const phone = 'a'.repeat(32);
+  const laptop = 'b'.repeat(32);
+  const MINUTE = 60_000;
+  const noon = Date.parse('2026-12-15T12:00:00+07:00');
+
+  test('mở lại trong 30 phút vẫn là một lượt, để lâu hơn là lượt mới', async () => {
+    for (const minutes of [0, 5, 30, 61]) await recordVisit(phone, noon + minutes * MINUTE);
+    await recordVisit(laptop, noon);
+    assert.deepEqual((await getVisitReport(noon)).days, [{ day: '2026-12-15', visits: 3, devices: 2 }]);
+  });
+
+  test('hai tab mở cùng lúc chỉ tính một lượt', async () => {
+    await Promise.all(Array.from({ length: 5 }, () => recordVisit(phone, noon)));
+    assert.deepEqual((await getVisitReport(noon)).days, [{ day: '2026-12-15', visits: 1, devices: 1 }]);
+  });
+
+  test('chia ngày theo giờ Việt Nam và không liệt kê ngày trước khi bắt đầu đếm', async () => {
+    await recordVisit(phone, Date.parse('2026-12-13T23:50:00+07:00'));
+    await recordVisit(phone, Date.parse('2026-12-14T00:10:00+07:00'));
+    assert.deepEqual((await getVisitReport(noon)).days, [
+      { day: '2026-12-15', visits: 0, devices: 0 },
+      { day: '2026-12-14', visits: 1, devices: 1 },
+      { day: '2026-12-13', visits: 1, devices: 1 }
+    ]);
+    assert.equal((await getVisitReport(noon + 30 * 24 * 60 * MINUTE)).days.length, 7);
+  });
+
+  test('đếm anh em vào bằng Mã đội, không đếm Quản trị viên; chỉ Quản trị viên xem được', async () => {
+    const admin = await login('admin');
+    const viewer = await login('viewer');
+    assert.equal((await call('POST', '/api/visits', { deviceId: phone }, viewer)).status, 200);
+    assert.equal((await call('POST', '/api/visits', { deviceId: laptop }, { ...admin, ...viewer })).status, 200);
+    assert.equal((await call('POST', '/api/visits', { deviceId: 'x' }, viewer)).status, 400);
+    assert.equal((await call('POST', '/api/visits', { deviceId: phone })).status, 401);
+
+    const { body } = await call('GET', '/api/visits', undefined, admin);
+    assert.equal(body.days[0].visits, 1);
+    assert.equal((await call('GET', '/api/visits', undefined, viewer)).status, 401);
   });
 });

@@ -39,6 +39,7 @@ window.appModule = {
     if (window.weatherModule) window.weatherModule.init();
     if (window.tacticsModule) window.tacticsModule.init();
     if (window.assistantModule) window.assistantModule.init();
+    window.TNT.visits.start();
 
     window.stateManager.subscribe((_data, types) => this.onStateUpdated(types));
 
