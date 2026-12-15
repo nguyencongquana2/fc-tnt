@@ -111,7 +111,6 @@ Tài liệu này tổng hợp toàn bộ các tính năng cốt lõi của hệ 
 * **Tính năng chi tiết**:
   - **Hỗ trợ cài đặt PWA (Add to Home Screen)**: Cài đặt trực tiếp lên màn hình chính điện thoại, khởi chạy toàn màn hình không có thanh địa chỉ trình duyệt.
   - **Giao diện Bottom Navigation Bar**: Thanh điều hướng ngón tay cái thuận tiện cho thao tác một tay trên điện thoại.
-  - **Splash Screen & Minigame tâng bóng**: Màn hình chào sân rực lửa kèm minigame chạm tâng bóng giải trí trong lúc tải dữ liệu.
   - **Thẻ trận đấu phân loại trực quan (Accent Left Border)**: Viền màu và vệt sáng gradient phân biệt rõ ràng giữa Thắng (Xanh ngọc lục bảo), Hòa (Vàng hổ phách), Thua (Đỏ hồng Crimson).
 
 ---

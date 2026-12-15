@@ -101,7 +101,6 @@ import './assistant/assistant-view.js';
 import './assistant.js';
 
 // Hiệu ứng
-import './splash.js';
 import './landing.js';
 import './effects.js';
 
