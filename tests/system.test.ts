@@ -85,9 +85,9 @@ describe('Sao lưu và khôi phục', () => {
 describe('Vận hành', () => {
   test('/api/data cho biết phiên nào còn hiệu lực và không bị lưu ở cache dùng chung', async () => {
     await addMember('p_1', 'cauthu1');
-    const guest = await call('GET', '/api/data');
+    const guest = await call('GET', '/api/data', undefined, await login('viewer'));
     assert.equal(guest.body.databaseConnected, true);
-    assert.deepEqual(guest.body.viewer, { isAdmin: false, isTreasurer: false, isFundViewer: false, playerId: null });
+    assert.deepEqual(guest.body.viewer, { isAdmin: false, isTreasurer: false, isFundViewer: true, playerId: null });
     assert.equal(guest.headers.get('cache-control'), 'private, no-cache');
 
     const headers = { ...await login('treasurer'), ...await login('player'), 'x-admin-token': 'token-gia' };
@@ -118,12 +118,12 @@ describe('Vận hành', () => {
     const admin = await login('admin');
     assert.equal((await call('POST', '/api/live-match/sync', { homeScore: 1 })).status, 401);
     await call('POST', '/api/live-match/sync', { opponent: 'FC A', homeScore: 200, events: [{ id: 1 }] }, admin);
-    const { body } = await call('GET', '/api/live-match/current');
+    const { body } = await call('GET', '/api/live-match/current', undefined, admin);
     assert.equal(body.active, true);
     assert.equal(body.draft.homeScore, 99);
     assert.equal(body.draft.events.length, 1);
     await call('POST', '/api/live-match/clear', {}, admin);
-    const after = (await call('GET', '/api/live-match/current')).body;
+    const after = (await call('GET', '/api/live-match/current', undefined, admin)).body;
     assert.equal(after.active, false);
     assert.equal(after.cleared, true, 'máy khác biết bản nháp đã xong để không mở lại');
   });
@@ -187,18 +187,21 @@ describe('Vận hành', () => {
     assert.equal((await call('GET', '/')).status, 200);
     assert.equal((await call('GET', '/js/state.js')).status, 200);
     assert.equal((await call('GET', '/favicon.ico')).status, 200);
-    assert.equal((await call('GET', '/api/khong-co')).status, 404);
+    assert.equal((await call('GET', '/api/khong-co', undefined, await login('admin'))).status, 404);
     assert.equal((await call('POST', '/api/auth/login', '{hỏng')).status, 400);
   });
 
   test('mất kết nối database: vẫn đọc được, thao tác ghi báo lỗi rõ ràng', async () => {
     await addPlayer('p_7', { name: 'Còn Trong Bản Chụp' });
     const admin = await login('admin');
-    await call('GET', '/api/data');
+    const viewer = await login('viewer');
+    await call('GET', '/api/data', undefined, admin);
     const { hosts, replicaSet } = mongoose.connection.getClient().options;
     await mongoose.disconnect();
     try {
-      const { body } = await call('GET', '/api/data');
+      assert.equal((await call('GET', '/api/data', undefined, viewer)).status, 503, 'chưa xác minh được Mã đội thì không đăng xuất');
+      assert.equal((await call('GET', '/api/data')).status, 401);
+      const { body } = await call('GET', '/api/data', undefined, admin);
       assert.equal(body.players[0].name, 'Còn Trong Bản Chụp');
       const write = await call('PUT', '/api/players/p_7', { nickname: 'x' }, admin);
       assert.equal(write.status, 503);

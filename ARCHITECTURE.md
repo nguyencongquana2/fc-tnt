@@ -23,6 +23,7 @@ FC-TNT/
 ├── css/                  # [Mô-đun hoá] Hệ thống giao diện phân tầng
 │   ├── base.css          # Design system, CSS variables, typography, navbar, modal base
 │   ├── icons.css         # Icon SVG Tabler (sprite trong index.html), màu tone-*
+│   ├── landing.css       # Trang giới thiệu cho người chưa đăng nhập
 │   ├── pitch-bg.css      # Hình nền sân cỏ đêm (sọc cỏ, đường kẻ sân tự vẽ, vệt đèn)
 │   ├── pager.css         # Thanh phân trang dùng chung
 │   ├── matches.css       # Sơ đồ sân 7 Sofascore, thẻ cầu thủ & AI rating modal
@@ -116,6 +117,7 @@ FC-TNT/
 │   ├── assistant/        # Giao diện trợ lý
 │   │   ├── assistant-store.js # Lịch sử trò chuyện trên thiết bị, tự xóa khi đăng xuất
 │   │   └── assistant-view.js  # Robot, khung trò chuyện, danh sách lịch sử
+│   ├── landing.js        # Trang giới thiệu cho người chưa đăng nhập
 │   ├── splash.js         # Màn hình chào sân & minigame tâng bóng
 │   ├── effects.js        # Hiệu ứng âm thanh & pháo hoa confetti
 ├── models/               # Mongoose Schemas (MongoDB)
@@ -131,7 +133,7 @@ FC-TNT/
 │   ├── app.ts            # createApp(): middleware và danh sách router (test dùng lại đúng hàm này)
 │   ├── realtime-server.ts # Gắn Socket.IO, phòng quản lý, phòng sa bàn
 │   ├── modules/          # Mỗi nghiệp vụ một thư mục: *.routes (HTTP) -> *.service (xử lý) -> *.presenter (dữ liệu trả về)
-│   │   ├── auth/         # PIN Quản trị/Thủ quỹ/Xem quỹ (pin-roles), phiên cầu thủ, token HMAC, middleware phân quyền
+│   │   ├── auth/         # PIN Quản trị/Thủ quỹ/Mã đội (pin-roles), phiên cầu thủ, token HMAC, middleware phân quyền
 │   │   ├── players/      # Cầu thủ, ẩn thông tin riêng tư với khách, tác giả bình luận
 │   │   ├── matches/      # Trận đấu, danh sách nộp tiền sân (match-finance)
 │   │   ├── funds/        # Sổ quỹ: fund.service (nạp, điều chỉnh, hoàn tác), match-deduction (trừ ví), fund-ledger
@@ -154,7 +156,8 @@ FC-TNT/
 │   ├── guestJersey.js    # Nhận diện khách mời (SSOT), sinh avatar Áo Đấu SVG theo màu & người bảo lãnh
 │   ├── officialTactics.js # Kịch bản bài tập chiến thuật sân 7 chuẩn mẫu (SSOT)
 │   ├── tacticsPieces.js  # 15 quân cờ sân 7 mặc định & bóng dùng chung Server/Client (SSOT)
-│   ├── playerAliases.js   # Từ điển alias và phân giải tên cầu thủ cho AI NLP & Voice
+│   ├── officialAliases.js # Bảng biệt danh của anh em, chỉ máy chủ nạp
+│   ├── playerAliases.js   # Phân giải tên cầu thủ cho AI NLP & Voice
 │   ├── matchRating.js     # Bộ chấm điểm theo luật; giữ bàn thắng, kiến tạo đã lưu khi AI chấm
 │   ├── playerStats.js     # Thống kê cầu thủ & bảng xếp hạng (trang Vinh danh và Trợ lý dùng chung)
 │   ├── privateFields.js  # Các trường cầu thủ không gửi cho khách
@@ -259,6 +262,7 @@ Chứa toàn bộ logic giao diện, nghiệp vụ và tương tác dữ liệu:
   - `weather/weather-core.js`: Quản lý kết nối Open-Meteo & API vệ tinh, fallback phía client, lưới thẻ dự báo 7 ngày và widget tổng quan trên Dashboard.
   - `weather/weather-radar.js`: Hiển thị chi tiết ngày thi đấu, thẩm định 2 khung giờ 20h45 & 22h15, độ ẩm/thoát nước mặt cỏ nhân tạo và Radar diễn biến theo giờ (17:00 – 23:00).
 - `assistant.js` & `assistant/`: Trợ lý FC TNT, robot nổi ở góc phải mọi trang. Client chỉ gửi câu hỏi và vẽ câu trả lời; lịch sử trò chuyện nằm ở `localStorage`, bị xóa ngay khi một phiên đăng nhập đã dùng để hỏi không còn nữa vì câu trả lời có thể chứa số dư.
+- `landing.js`: Trang giới thiệu, màn hình duy nhất khi chưa đăng nhập. `appModule.start()` chỉ chạy khi đã có phiên; mất phiên cuối cùng thì xóa dữ liệu trên máy và mở lại trang. Máy chủ chặn bằng `requireTeamAccess` (mọi `/api` trừ `landing`, `auth`, `health`, `status`), Socket.IO kiểm tra token khi bắt tay, ảnh khoảnh khắc dùng đường dẫn có chữ ký.
 - `splash.js` & `effects.js`: Hiệu ứng màn hình chào (splash screen), hiệu ứng âm thanh và pháo hoa ăn mừng (confetti).
 
 ### `css/` (Giao Diện & Hệ Thống Định Kiểu Phân Tầng)
@@ -286,11 +290,12 @@ Toàn bộ stylesheet được mô-đun hóa chuyên biệt theo từng miền g
 
 ### `utils/` (Mô-đun Dùng Chung - Nguyên Tắc DRY)
 Áp dụng mẫu Universal Module Definition (UMD) để tái sử dụng mã nguồn đồng thời trên cả Node.js Backend (`module.exports`) và Trình duyệt Frontend (`window` global) mà không phụ thuộc vào bundler. Backend nạp chúng qua `src/shared/shared-utils.ts`:
-- `officialPlayers.js`: Nguồn sự thật duy nhất (Single Source of Truth - SSOT) cho danh sách 15 cầu thủ chính thức mặc định. Loại bỏ hoàn toàn sự trùng lặp dữ liệu giữa máy chủ và giao diện.
+- `officialPlayers.js`: Nguồn sự thật duy nhất (Single Source of Truth - SSOT) cho danh sách 15 cầu thủ chính thức mặc định. Có thông tin riêng nên chỉ máy chủ dùng, không gửi xuống trình duyệt.
 - `guestJersey.js`: Nguồn sự thật duy nhất (SSOT) cho phân hệ Khách Mời / Viện Binh: bảng màu áo thi đấu (Trắng, Đỏ, Xanh, Vàng, Bra, Arg...), tự động sinh Vector SVG Avatar áo đấu theo màu sắc kèm ký hiệu/số áo, nhận diện `isGuestPlayer` và thuật toán phân giải người bảo lãnh `resolveGuestSponsor` dùng chung Client/Server (hỗ trợ tự động trừ ví người bảo lãnh).
-- `officialTactics.js`: Kịch bản các bài tập chiến thuật sân 7 chuẩn mẫu (phạt góc, ném biên, thoát pressing) đồng bộ giữa client và server.
+- `officialTactics.js`: Kịch bản các bài tập chiến thuật sân 7 chuẩn mẫu (phạt góc, ném biên, thoát pressing), chỉ máy chủ dùng để tạo dữ liệu ban đầu.
 - `tacticsPieces.js`: Nguồn sự thật duy nhất (SSOT) cho 15 quân cờ sân 7 và bóng mặc định, dùng chung giữa `src/modules/tactics/` và `js/tactics/tactics-pieces.js`.
-- `playerAliases.js`: Bảng ánh xạ từ khóa/biệt danh phủi (`FC_TNT_KNOWN_ALIASES`) và thuật toán chuẩn hóa tên cầu thủ (`getPlayerAliases`). Phục vụ phân tích giọng nói (Voice-to-Event) ở frontend và NLP rating trận đấu của Gemini AI ở backend.
+- `officialAliases.js`: Bảng biệt danh phủi. Có tên thật nên chỉ máy chủ nạp; trình duyệt nhận qua `/api/data` sau khi đăng nhập.
+- `playerAliases.js`: Thuật toán chuẩn hóa tên cầu thủ (`getPlayerAliases`). Phục vụ phân tích giọng nói (Voice-to-Event) ở frontend và NLP rating trận đấu của Gemini AI ở backend.
 - `matchRating.js`: Bộ chấm điểm theo luật (`analyzeMatchWithNLP`), đếm bàn thắng và kiến tạo từ sự kiện Live (`countEventStats`), quy tắc số liệu cuối cùng (`reconcileStats`): AI không được làm mất bàn thắng, kiến tạo đã lưu. Máy chủ dùng khi không có Gemini, trình duyệt dùng khi mất kết nối.
 - `playerStats.js`: `computePlayerStats`, `rankPlayerStats`, cùng `filterMatchesByPeriod` / `listMatchPeriods` để tổng kết theo kỳ (`all`, `YYYY`, `YYYY-MM`). Trang Vinh danh, hồ sơ cầu thủ và Trợ lý dùng chung nên luôn ra cùng con số.
 - `privateFields.js`: Danh sách trường cầu thủ chỉ dành cho người đã đăng nhập.
@@ -354,7 +359,7 @@ Khi cần can thiệp vào một tính năng, tra cứu trực tiếp theo bản
 ### Trợ lý FC TNT hoạt động thế nào
 `POST /api/assistant/chat` đi qua ba bước:
 1. **Hiểu câu hỏi** thành một `ToolCall`, ví dụ `{"tool":"fund_history","players":["me"],"kind":"out","period":"2026-11"}` (định nghĩa ở `assistant.types.ts`). Bộ luật `understand.ts` làm trước; chỉ khi nó không hiểu mới nhờ mô hình ngôn ngữ (`llm-planner.ts`), và kết quả của mô hình được kiểm tra lại từng trường bằng `sanitizeCall()`.
-2. **Kiểm tra quyền** trong `assistant.service.ts`: quỹ chỉ dành cho thành viên (trừ khi `PUBLIC_FUND_BALANCES=true`), "của tôi" là người đang đăng nhập.
+2. **Kiểm tra quyền** trong `assistant.service.ts`: chỉ trả lời người đã đăng nhập (cổng `requireTeamAccess`), "của tôi" là người đang đăng nhập.
 3. **Trả lời** bằng số liệu thật từ database hoặc Open-Meteo (`fund-answers.ts`, `stats-answers.ts`, `weather-answers.ts`).
 
 Mô hình ngôn ngữ không bao giờ nhận số dư, lịch sử quỹ hay số liệu trận đấu. Nó chỉ được tự viết câu trả lời cho chuyện ngoài lề (tool `chat`), với yêu cầu không nêu số liệu. Thêm loại câu hỏi mới = thêm tool vào `TOOLS`, luật nhận biết, hàm trả lời và ca kiểm thử trong `tests/assistant*.test.ts`. Đặt `LLM_BASE_URL` và `LLM_MODEL` để dùng mô hình tự fine-tune.

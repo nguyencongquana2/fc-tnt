@@ -9,28 +9,16 @@
   if (typeof module === 'object' && module.exports) module.exports = api; // Node.js
   if (root) { // Trình duyệt
     root.getPlayerAliases = api.getPlayerAliases;
-    root.FC_TNT_KNOWN_ALIASES = api.FC_TNT_KNOWN_ALIASES;
+    root.setKnownAliases = api.setKnownAliases;
   }
 })(typeof window !== 'undefined' ? window : null, function () {
-  // Bảng ánh xạ biệt danh phủi đặc trưng của các thành viên FC TNT
-  const FC_TNT_KNOWN_ALIASES = [
-    { match: ['vinh'], aliases: ['duy vinh', 'vinh lê', 'vinh'] },
-    { match: ['todiu', 'diu', 'diệu', 'tố'], aliases: ['tố địu', 'tố điệu', 'tố', 'địu', 'todiu'] },
-    { match: ['quang', 'voi'], aliases: ['quang', 'voi'] },
-    { match: ['bắc'], aliases: ['đức bắc', 'bắc'] },
-    { match: ['giang'], aliases: ['trường giang', 'giang'] },
-    { match: ['dũng'], aliases: ['công dũng', 'dũng'] },
-    { match: ['hoàn'], aliases: ['trí hoàn', 'hoàn'] },
-    { match: ['quân'], aliases: ['quân kun', 'quân', 'công quân'] },
-    { match: ['tài'], aliases: ['tài thọ', 'tài', 'tấn tài', 'lê tấn tài'] },
-    { match: ['hùng'], aliases: ['hùng sứt', 'hùng', 'lường hùng'] },
-    { match: ['thành nam', 'nam cao'], aliases: ['thành nam', 'nam cao', 'nam'] },
-    { match: ['sỹ nam', 'nam thấp'], aliases: ['sỹ nam', 'nam thấp', 'nam'] },
-    { match: ['chiến'], aliases: ['đình chiến', 'chiến'] },
-    { match: ['đình anh', 'anh'], aliases: ['đình anh', 'anh'] },
-    { match: ['công tiến', 'tiếnn'], aliases: ['công tiến', 'tiếnn', 'tiến'] },
-    { match: ['thắng', 'ct'], aliases: ['công thắng', 'thắng', 'ct'] }
-  ];
+  // Bảng biệt danh có tên thật nên không nằm trong file này (file này được gửi xuống trình duyệt).
+  // Máy chủ nạp từ utils/officialAliases.js, trình duyệt nhận qua /api/data sau khi đăng nhập.
+  let knownAliases = [];
+
+  function setKnownAliases(list) {
+    knownAliases = Array.isArray(list) ? list : [];
+  }
 
   /**
    * Trích xuất danh sách tất cả các biến thể tên, biệt danh, số áo của cầu thủ
@@ -61,17 +49,10 @@
       aliases.add(nickParts[nickParts.length - 1]);
     }
 
-    for (const item of FC_TNT_KNOWN_ALIASES) {
+    for (const item of knownAliases) {
+      if (item.position && item.position !== p.position) continue;
       if (item.match.some(m => rawName.includes(m) || rawNick.includes(m))) {
         item.aliases.forEach(a => aliases.add(a));
-      }
-    }
-
-    // Alias fallback cho Sỹ Nam (thủ môn) nếu có
-    if (rawName.includes('nam') || rawNick.includes('nam')) {
-      if (p.position === 'GK' || rawName.includes('sỹ') || rawNick.includes('thấp')) {
-        aliases.add('sỹ nam');
-        aliases.add('nam thấp');
       }
     }
 
@@ -80,6 +61,6 @@
 
   return {
     getPlayerAliases,
-    FC_TNT_KNOWN_ALIASES
+    setKnownAliases
   };
 });

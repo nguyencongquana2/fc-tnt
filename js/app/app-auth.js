@@ -1,6 +1,6 @@
 /**
  * FC TNT - Application Authentication & Role State Submodule (js/app/app-auth.js)
- * Quản lý sự kiện đăng nhập Admin PIN, Thủ Quỹ, Cầu Thủ, đổi mật khẩu & cập nhật thanh điều hướng
+ * Quản lý sự kiện đăng nhập Mã đội, Admin PIN, Thủ Quỹ, Cầu Thủ, đổi mật khẩu & cập nhật thanh điều hướng
  */
 
 (function (root) {
@@ -8,21 +8,10 @@
 
   const AppAuthMixin = {
     bindAuth() {
-      const loginBtn = document.getElementById('auth-login-btn');
-      const playerLoginBtn = document.getElementById('auth-player-login-btn');
       const logoutBtn = document.getElementById('auth-logout-btn');
       const pinForm = document.getElementById('admin-pin-form');
       const togglePinBtn = document.getElementById('toggle-pin-visibility-btn');
       const pinInput = document.getElementById('admin-pin-input');
-
-      // Nút Đăng Nhập mở Modal Đăng Nhập Hợp Nhất (Cầu thủ ở trên + Mã PIN ở dưới)
-      if (loginBtn) {
-        loginBtn.addEventListener('click', () => this.openPlayerLoginModal());
-      }
-
-      if (playerLoginBtn) {
-        playerLoginBtn.addEventListener('click', () => this.openPlayerLoginModal());
-      }
 
       // Nút Sổ Quỹ Đội chuyển sang Tab Sổ Quỹ Đội
       const fundsBtn = document.getElementById('btn-open-funds');
@@ -35,7 +24,7 @@
 
       this.bindFundViewerPinModal();
 
-      // Xử lý mã PIN Quản trị & Quỹ Đội trong Modal Đăng Nhập Hợp Nhất
+      // Ô nhập mã trong cửa sổ đăng nhập: Mã đội, PIN Quản trị hoặc PIN Thủ Quỹ
       const mgmtPinInput = document.getElementById('management-pin-input');
       const toggleMgmtPinBtn = document.getElementById('toggle-management-pin-btn');
       const submitMgmtPinBtn = document.getElementById('submit-management-pin-btn');
@@ -58,7 +47,7 @@
         const pin = mgmtPinInput.value.trim();
         if (mgmtPinError) mgmtPinError.innerText = '';
         if (!pin) {
-          if (mgmtPinError) mgmtPinError.innerText = 'Vui lòng nhập mã PIN!';
+          if (mgmtPinError) mgmtPinError.innerText = 'Vui lòng nhập mã!';
           mgmtPinInput.focus();
           return;
         }
@@ -72,7 +61,7 @@
 
         if (submitMgmtPinBtn) {
           submitMgmtPinBtn.disabled = false;
-          submitMgmtPinBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-lock-open"/></svg> Mở Khóa';
+          submitMgmtPinBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> Vào Sân';
         }
 
         if (res.success) {
@@ -84,13 +73,12 @@
             window.showToast('💰 Đăng nhập Thủ Quỹ thành công! Đã mở quyền quản lý quỹ đội.');
             this.switchTab('funds');
           } else if (res.role === 'viewer') {
-            window.showToast('👀 Đã mở sổ quỹ ở chế độ chỉ xem.');
-            this.switchTab('funds');
+            window.showToast(res.message);
           }
           if (window.matchesModule) window.matchesModule.renderMatches();
           if (window.playersModule) window.playersModule.renderPlayers();
         } else {
-          if (mgmtPinError) mgmtPinError.innerText = res.error || 'Mã PIN không đúng!';
+          if (mgmtPinError) mgmtPinError.innerText = res.error || 'Mã không đúng!';
           mgmtPinInput.focus();
         }
       };
@@ -107,7 +95,7 @@
         });
       }
 
-      // Logout Button (quản lý cả Admin, Thủ Quỹ, Cầu thủ lẫn Xem quỹ)
+      // Logout Button (quản lý cả Admin, Thủ Quỹ, Cầu thủ lẫn Mã đội)
       if (logoutBtn) {
         logoutBtn.addEventListener('click', () => {
           if (window.stateManager.isAdmin) {
@@ -120,7 +108,6 @@
             this.handlePlayerLogout();
           } else if (window.stateManager.isFundViewer) {
             window.stateManager.logoutFundViewer();
-            window.showToast('🚪 Đã thoát chế độ xem quỹ.', 'info');
           }
           this.updateAuthUI();
           if (window.matchesModule) window.matchesModule.renderMatches();
@@ -294,7 +281,7 @@
     },
 
     // =========================================================================
-    // MODAL CẬP NHẬT MÃ "XEM QUỸ" (QUẢN TRỊ VIÊN)
+    // MODAL CẬP NHẬT MÃ ĐỘI (QUẢN TRỊ VIÊN)
     // =========================================================================
     bindFundViewerPinModal() {
       const modal = document.getElementById('fund-viewer-pin-modal');
@@ -325,7 +312,7 @@
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const pin = input.value.trim();
-        // Ô nhập mã PIN ở cửa sổ đăng nhập chỉ nhận tối đa 12 ký tự
+        // Ô nhập mã ở cửa sổ đăng nhập chỉ nhận tối đa 12 ký tự
         if (pin.length < 4 || pin.length > 12) {
           this._fundViewerPinError('Mã phải có từ 4 đến 12 ký tự.');
           return;
@@ -354,7 +341,7 @@
 
     openFundViewerPinModal() {
       if (!window.stateManager.isAdmin) {
-        window.showToast('Chỉ Quản trị viên mới đổi được mã Xem quỹ!', 'error');
+        window.showToast('Chỉ Quản trị viên mới đổi được Mã đội!', 'error');
         return;
       }
       const modal = document.getElementById('fund-viewer-pin-modal');
@@ -384,8 +371,8 @@
       const teamName = window.stateManager.data.teamInfo?.name || 'FC TNT';
       document.getElementById('fund-viewer-pin-code').textContent = pin;
       document.getElementById('fund-viewer-pin-share').value =
-        `💰 Mã xem quỹ ${teamName}: ${pin}\n` +
-        `Vào ${window.location.origin} → Đăng Nhập → tab "Mã PIN" → nhập mã để xem số dư và lịch sử quỹ.`;
+        `⚽ Mã đội ${teamName}: ${pin}\n` +
+        `Vào ${window.location.origin} → Đăng Nhập → nhập mã là xem được lịch đấu, bảng điểm và sổ quỹ. Chỉ cần nhập một lần trên mỗi máy.`;
       document.getElementById('fund-viewer-pin-form').hidden = true;
       document.getElementById('fund-viewer-pin-done').hidden = false;
     },
@@ -530,12 +517,8 @@
       const currentPlayer = window.stateManager ? window.stateManager.currentPlayer : null;
 
       const badge = document.getElementById('auth-role-badge');
-      const loginBtn = document.getElementById('auth-login-btn');
-      const playerLoginBtn = document.getElementById('auth-player-login-btn');
       const fundsBtn = document.getElementById('btn-open-funds');
       const logoutBtn = document.getElementById('auth-logout-btn');
-
-      const isLoggedIn = isAdmin || isTreasurer || isPlayer || isFundViewer;
 
       if (badge) {
         if (isAdmin) {
@@ -560,28 +543,11 @@
           badge.innerHTML = '<img src="' + window.escapeHtml(currentPlayer.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80') + '" style="width: 20px; height: 20px; border-radius: 50%; object-fit: cover; border: 1px solid #10b981;"> <span>' + name + '</span>';
           badge.onclick = () => this.openMyProfileModal();
           badge.title = 'Bấm để xem & chỉnh sửa hồ sơ của bạn';
-        } else if (isFundViewer) {
-          // Đã có nút "Sổ Quỹ Đội" bên cạnh, không cần thêm nhãn vai trò
+        } else {
+          // Vào bằng Mã đội: không cần nhãn vai trò
           badge.style.display = 'none';
           badge.onclick = null;
-        } else {
-          badge.style.display = 'inline-flex';
-          badge.className = 'auth-role-badge viewer';
-          badge.style.background = '';
-          badge.style.color = '';
-          badge.style.fontWeight = '';
-          badge.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg> <span>Khách</span>';
-          badge.onclick = null;
-          badge.title = 'Chế độ chỉ xem cho khách';
         }
-      }
-
-      if (loginBtn) {
-        loginBtn.style.display = isLoggedIn ? 'none' : 'inline-flex';
-      }
-
-      if (playerLoginBtn) {
-        playerLoginBtn.style.display = 'none';
       }
 
       if (fundsBtn) {
@@ -589,7 +555,7 @@
       }
 
       if (logoutBtn) {
-        logoutBtn.style.display = isLoggedIn ? 'inline-flex' : 'none';
+        logoutBtn.style.display = isAdmin || isTreasurer || isPlayer || isFundViewer ? 'inline-flex' : 'none';
       }
 
       document.querySelectorAll('.admin-only').forEach(el => {

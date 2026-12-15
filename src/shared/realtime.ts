@@ -21,6 +21,11 @@ export function emitToOthers(senderSocketId: string, event: string, payload?: un
   else io?.emit(event, payload);
 }
 
+/** Ngắt mọi kết nối để từng máy phải xác thực lại, dùng khi đổi mã PIN. Máy còn quyền sẽ tự nối lại. */
+export function recheckSessions(): void {
+  io?.disconnectSockets();
+}
+
 export function emitToRoom(room: string, event: string, payload?: unknown): void {
   io?.to(room).emit(event, payload);
 }

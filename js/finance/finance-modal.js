@@ -60,7 +60,7 @@
           ? match.playerStats.map(ps => ps.playerId)
           : allPlayers.map(p => p.id);
 
-        // Tìm người trả mặc định (Quân Kun p_1 hoặc người đầu tiên)
+        // Tìm người trả mặc định (p_1, người giữ quỹ, hoặc người đầu tiên)
         const firstPlayer = allPlayers.find(p => p.id === 'p_1') || allPlayers.find(p => p.id === participantIds[0]) || allPlayers[0];
         
         const defaultPitchFee = 600000;
@@ -75,7 +75,7 @@
           otherFee: 0,
           totalAmount: defaultTotal,
           payerPlayerId: firstPlayer ? firstPlayer.id : 'p_1',
-          payerName: firstPlayer ? firstPlayer.name : 'Quân Kun',
+          payerName: firstPlayer ? firstPlayer.name : 'Cầu thủ',
           splitAmountPerPerson: splitEach,
           note: '',
           payments: participantIds.map(pId => {

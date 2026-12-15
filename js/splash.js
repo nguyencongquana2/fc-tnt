@@ -3,7 +3,8 @@
  */
 
 (function () {
-  const TNT_FACTS = [
+  // {p_1}, {#p_1}: biệt danh và số áo, điền từ dữ liệu đội (stateManager.fillPlayerNames)
+  const FACT_TEMPLATES = [
     {
       category: '💡 Mẹo Bóng Phủi',
       text: 'Đi bóng qua 3 người không bằng chuyền chuẩn 1 quả rồi dắt nhau đi uống bia!',
@@ -11,42 +12,42 @@
     },
     {
       category: '⭐ Hồ Sơ Cầu Thủ',
-      text: 'Quân Kun - Hậu vệ cánh trái: Tỷ lệ xoạc bóng 99% trúng chân bạn, 1% trúng bóng!',
-      author: 'Số 5 • Quân Kun'
+      text: '{p_1} - Hậu vệ cánh trái: Tỷ lệ xoạc bóng 99% trúng chân bạn, 1% trúng bóng!',
+      author: 'Số {#p_1} • {p_1}'
     },
     {
       category: '🎯 Nhạc Trưởng Tuyến Giữa',
-      text: 'Vinh Lê điều tiết nhịp độ trận đấu: Khi cần nhanh thì nhanh, khi mệt thì... đứng thở!',
-      author: 'Số 6 • Vinh Lê'
+      text: '{p_2} điều tiết nhịp độ trận đấu: Khi cần nhanh thì nhanh, khi mệt thì... đứng thở!',
+      author: 'Số {#p_2} • {p_2}'
     },
     {
       category: '🧤 Phản Xạ Bàn Thờ',
-      text: 'ToDiu bắt bóng dính như keo 502, sẵn sàng bay người cản phá mọi cú sút hiểm hóc!',
-      author: 'Số 24 • ToDiu'
+      text: '{p_3} bắt bóng dính như keo 502, sẵn sàng bay người cản phá mọi cú sút hiểm hóc!',
+      author: 'Số {#p_3} • {p_3}'
     },
     {
       category: '🚀 Cơn Lốc Đường Biên',
-      text: 'Tài Thọ bứt tốc xé gió làm náo loạn hàng thủ đối phương lẫn... đồng đội!',
-      author: 'Số 7 • Tài Thọ'
+      text: '{p_4} bứt tốc xé gió làm náo loạn hàng thủ đối phương lẫn... đồng đội!',
+      author: 'Số {#p_4} • {p_4}'
     },
     {
       category: '🏰 Hòn Đá Tảng',
-      text: 'Quang Voi - Trung vệ thòng không chiến dũng mãnh, lá chắn thép trước khung thành!',
-      author: 'Số 69 • Quang Voi'
+      text: '{p_6} - Trung vệ thòng không chiến dũng mãnh, lá chắn thép trước khung thành!',
+      author: 'Số {#p_6} • {p_6}'
     },
     {
       category: '🎩 Nghệ Sĩ Sân Cỏ',
-      text: 'ct với kỹ thuật hoa mỹ: Đảo chân 8 vòng liên tiếp rồi chuyền về an toàn cho thủ môn!',
-      author: 'Số 11 • ct'
+      text: '{p_5} với kỹ thuật hoa mỹ: Đảo chân 8 vòng liên tiếp rồi chuyền về an toàn cho thủ môn!',
+      author: 'Số {#p_5} • {p_5}'
     },
     {
       category: '🔥 Sát Thủ Vòng Cấm',
-      text: 'Hùng Sứt: Cơ hội 10 mươi có thể bắn chim, nhưng góc 0 độ thì sút bóng găm nóc lưới!',
-      author: 'Số 10 • Hùng Sứt'
+      text: '{p_12}: Cơ hội 10 mươi có thể bắn chim, nhưng góc 0 độ thì sút bóng găm nóc lưới!',
+      author: 'Số {#p_12} • {p_12}'
     },
     {
       category: '⚡ Máy Chạy Miệt Mài',
-      text: 'Trường Giang & Tiếnn: Nguồn năng lượng vô tận, chạy từ đầu sân tới cuối quán bia!',
+      text: '{p_7} & {p_9}: Nguồn năng lượng vô tận, chạy từ đầu sân tới cuối quán bia!',
       author: 'Bộ Đôi Tuyến Giữa'
     },
     {
@@ -66,15 +67,21 @@
     },
     {
       category: '⚡ Vũ Khí Bí Mật',
-      text: 'Đức Bắc & Đình Anh: Cặp hậu vệ chuyên trị những tiền đạo thích múa may!',
+      text: '{p_10} & {p_13}: Cặp hậu vệ chuyên trị những tiền đạo thích múa may!',
       author: 'Thép Vùng Biên'
     },
     {
       category: '🎯 Siêu Phẩm Không Chiến',
-      text: 'Thành Nam chọn vị trí đánh đầu chuẩn xác như gắn định vị GPS!',
-      author: 'Số 88 • Thành Nam'
+      text: '{p_14} chọn vị trí đánh đầu chuẩn xác như gắn định vị GPS!',
+      author: 'Số {#p_14} • {p_14}'
     }
   ];
+
+  const TNT_FACTS = FACT_TEMPLATES
+    .map(({ category, text, author }) => ({
+      category, text: window.stateManager.fillPlayerNames(text), author: window.stateManager.fillPlayerNames(author)
+    }))
+    .filter(fact => fact.text && fact.author);
 
   let kickCount = 0;
   let isDismissed = false;
@@ -210,6 +217,12 @@
   }
 
   function initSplash() {
+    // Trang giới thiệu cho người chưa đăng nhập không cần màn hình chào
+    if (document.documentElement.classList.contains('is-locked')) {
+      dismissSplash(true);
+      return;
+    }
+
     // 1. Kiểm tra session: Nếu người dùng đã xem splash trong phiên duyệt web -> đóng ngay lập tức (0.0s)
     try {
       if (sessionStorage.getItem(SPLASH_SESSION_KEY) === '1') {

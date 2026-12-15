@@ -8,13 +8,12 @@
  */
 
 import matchRating from '../../../utils/matchRating.js';
-import playerAliases from '../../../utils/playerAliases.js';
 import { askGemini } from '../../shared/gemini.ts';
+import { getPlayerAliases } from '../../shared/shared-utils.ts';
 
-const { getPlayerAliases } = playerAliases;
 const { bestRatedPlayerId, countEventStats, reconcileStats } = matchRating;
 
-// Sinh động bảng đối soát biệt danh từ SSOT utils/playerAliases.js cho prompt Gemini
+// Sinh động bảng đối soát biệt danh từ SSOT utils/officialAliases.js cho prompt Gemini
 function generateAliasesPromptSection(playerList) {
   if (!Array.isArray(playerList) || playerList.length === 0) return '';
   return playerList.map(p => {

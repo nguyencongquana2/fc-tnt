@@ -16,9 +16,16 @@ export const { getDefaultTacticsPieces } = require('../../utils/tacticsPieces.js
   getDefaultTacticsPieces(): TacticPiece[];
 };
 
-export const { getPlayerAliases } = require('../../utils/playerAliases.js') as {
+export interface KnownAlias { match: string[]; aliases: string[]; position?: string }
+
+export const OFFICIAL_ALIASES = require('../../utils/officialAliases.js') as KnownAlias[];
+
+const aliasEngine = require('../../utils/playerAliases.js') as {
   getPlayerAliases(player: Partial<Player>): string[];
+  setKnownAliases(list: KnownAlias[]): void;
 };
+aliasEngine.setKnownAliases(OFFICIAL_ALIASES);
+export const { getPlayerAliases } = aliasEngine;
 
 export const { analyzeMatchWithNLP } = require('../../utils/matchRating.js') as {
   analyzeMatchWithNLP(input: MatchRatingInput): MatchRatingResult;

@@ -8,7 +8,9 @@ import { listMatches } from '../matches/match.service.ts';
 import { countMoments, listMoments } from '../moments/moment.service.ts';
 import { listPlayers } from '../players/player.service.ts';
 import { listTactics } from '../tactics/tactic.service.ts';
+import { OFFICIAL_ALIASES } from '../../shared/shared-utils.ts';
 import { exportBackup, restoreBackup } from './backup.service.ts';
+import { getLandingInfo } from './landing.service.ts';
 import { getTeamInfo, updateTeam } from './team.service.ts';
 
 export function createSystemRouter(): Router {
@@ -26,6 +28,8 @@ export function createSystemRouter(): Router {
     });
   });
 
+  router.get('/landing', route(async (_req, res) => res.json(await getLandingInfo())));
+
   // Dữ liệu khởi tạo. "scope" cho client biết hồ sơ cầu thủ đang đầy đủ hay đã ẩn thông tin riêng tư,
   // "viewer" cho biết các phiên đăng nhập client gửi kèm còn hiệu lực hay không.
   router.get('/data', route(async (req, res) => {
@@ -41,7 +45,7 @@ export function createSystemRouter(): Router {
         isAdmin: viewer.isAdmin, isTreasurer: viewer.isTreasurer, isFundViewer: viewer.isFundViewer,
         playerId: viewer.player?.playerId ?? null
       },
-      teamInfo, players, matches, moments, tactics,
+      teamInfo, players, matches, moments, tactics, playerAliases: OFFICIAL_ALIASES,
       momentsTotal: isDatabaseConnected() ? await countMoments() : moments.length
     });
   }));

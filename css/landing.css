@@ -1,0 +1,215 @@
+/**
+ * FC TNT - Trang giới thiệu cho người chưa đăng nhập (khối .landing trong index.html, js/landing.js)
+ * html.is-locked: chỉ thấy trang này và cửa sổ đăng nhập. Nền là hình sân của css/pitch-bg.css.
+ */
+
+html:not(.is-locked) .landing,
+html.is-locked :is(.navbar, .main-wrapper, .assistant, #tnt-splash-screen) {
+  display: none !important;
+}
+
+/* Đã có hình sân riêng nên bỏ vạch sân ở nền */
+html.is-locked .pitch-bg-lines {
+  display: none;
+}
+
+.landing {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow-y: auto;
+  display: flex;
+  padding: 2rem 1.5rem;
+}
+
+.landing-inner {
+  width: 100%;
+  max-width: 1280px;
+  /* margin auto thay cho align-items: màn hình thấp vẫn cuộn được tới đầu trang */
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.landing-logo {
+  display: block;
+  width: min(100%, 320px);
+  height: auto;
+}
+
+:root[data-theme="light"] .landing-logo {
+  filter: invert(1);
+}
+
+.landing-slogan {
+  margin-top: 1.75rem;
+  white-space: pre-line; /* js/landing.js ngắt dòng ở dấu gạch và dấu phẩy */
+  font-size: 2.35rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-strong);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.landing-notice {
+  margin-top: 1.25rem;
+  padding-left: 0.85rem;
+  border-left: 3px solid var(--accent-gold);
+  color: var(--text-amber);
+  font-size: 0.95rem;
+}
+
+.landing-action {
+  margin-top: 2rem;
+}
+
+.landing-action p {
+  margin-top: 0.85rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.landing-login {
+  padding: 0.95rem 2.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.landing-stats {
+  margin-top: 2.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  gap: 2.5rem;
+}
+
+.landing-stats[hidden] {
+  display: none;
+}
+
+.landing-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.landing-stats dd {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-strong);
+}
+
+.landing-stats dt {
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Sân bóng */
+.landing-pitch {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.landing-grass {
+  fill: light-dark(#2f8f5b, #0f4a35);
+}
+
+.landing-stripes {
+  fill: light-dark(#37a067, #13573e);
+}
+
+.landing-lines {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.landing-pass {
+  fill: none;
+  stroke: #fbbf24;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: landing-pass 1s ease-out 1s backwards;
+}
+
+.landing-team {
+  fill: #f8fafc;
+}
+
+.landing-team .is-keeper {
+  fill: #fbbf24;
+}
+
+.landing-shadow {
+  fill: rgba(0, 0, 0, 0.32);
+}
+
+@keyframes landing-pass {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* Gỡ mức thu nhỏ 0.82 của body (css/base.css): trang này thoáng, không cần thu */
+@media (min-width: 1024px) {
+  .landing {
+    zoom: calc(1 / 0.82);
+  }
+}
+
+@media (max-width: 860px) {
+  .landing {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .landing-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    max-width: 520px;
+  }
+
+  .landing-logo {
+    width: 210px;
+  }
+
+  .landing-slogan {
+    margin-top: 1.35rem;
+    font-size: 1.75rem;
+  }
+
+  .landing-action {
+    margin-top: 1.5rem;
+  }
+
+  .landing-login {
+    width: 100%;
+  }
+
+  .landing-stats {
+    margin-top: 1.5rem;
+    padding-top: 1.1rem;
+    gap: 1rem;
+    justify-content: space-between;
+  }
+
+  .landing-stats dd {
+    font-size: 1.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-pass {
+    animation: none;
+  }
+}

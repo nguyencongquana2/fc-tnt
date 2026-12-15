@@ -30,6 +30,9 @@
       this.clear(role);
       (remember ? localStorage : sessionStorage).setItem(TOKEN_KEYS[role], token);
     },
+    clearAll() {
+      Object.keys(TOKEN_KEYS).forEach(role => this.clear(role));
+    },
     clear(role) {
       sessionStorage.removeItem(TOKEN_KEYS[role]);
       localStorage.removeItem(TOKEN_KEYS[role]);
@@ -62,7 +65,8 @@
   }
 
   async function request(method, path, body) {
-    const headers = { Accept: 'application/json', ...tokens.headers() };
+    const sentTokens = tokens.headers();
+    const headers = { Accept: 'application/json', ...sentTokens };
     if (body !== undefined) headers['Content-Type'] = 'application/json';
 
     try {
@@ -73,6 +77,8 @@
       });
       const data = parseBody(await response.text(), path);
       const ok = response.ok && data !== null;
+      // Không token nào đã gửi còn hiệu lực (hết hạn, đổi Mã đội, khóa tài khoản): về trang giới thiệu.
+      if (data?.requireTeamLogin && Object.keys(sentTokens).length > 0) root.TNT.bus.emit('access:denied');
       return {
         ok,
         status: response.status,
