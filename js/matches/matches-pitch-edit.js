@@ -49,12 +49,12 @@
       const displayName = (p.nickname && p.nickname.trim()) ? p.nickname.trim() : p.name;
       if (!window.stateManager || !window.stateManager.isAdmin) {
         container.innerHTML = `
-          <div class="quick-edit-card" style="border-color: rgba(255,255,255,0.15);">
+          <div class="quick-edit-card" style="border-color: var(--border-subtle);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
               <div style="display: flex; align-items: center; gap: 0.65rem;">
                 <img src="${escapeHtml(p.avatar)}" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-emerald);">
                 <div>
-                  <div style="font-weight: 800; font-size: 1rem; color: #fff;">${escapeHtml(displayName)} (#${p.number})</div>
+                  <div style="font-weight: 800; font-size: 1rem; color: var(--text-strong);">${escapeHtml(displayName)} (#${p.number})</div>
                   <div style="font-size: 0.75rem; color: var(--accent-emerald); font-weight: 600;">
                     ${ps.isStarter !== false ? 'Đang đá chính (Sân 3-1-2)' : 'Đang ngồi dự bị'}
                   </div>
@@ -63,7 +63,7 @@
               <button class="btn btn-secondary btn-sm" onclick="document.getElementById('quick-edit-container').innerHTML = ''" style="padding: 0.2rem 0.6rem;">&times;</button>
             </div>
 
-            <div style="display: flex; justify-content: space-around; background: rgba(0,0,0,0.3); padding: 0.75rem; border-radius: var(--radius-md); margin-bottom: 0.85rem;">
+            <div style="display: flex; justify-content: space-around; background: var(--bg-inset); padding: 0.75rem; border-radius: var(--radius-md); margin-bottom: 0.85rem;">
               <div style="text-align: center;">
                 <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Điểm Trận</div>
                 <div style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 900; color: var(--accent-emerald);">${Number(ps.rating || 7.0).toFixed(1)} <svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg></div>
@@ -78,9 +78,9 @@
               </div>
             </div>
 
-            ${ps.note ? `<div style="font-size: 0.82rem; color: var(--text-main); font-style: italic; background: rgba(255,255,255,0.03); padding: 0.5rem 0.75rem; border-radius: var(--radius-sm); margin-bottom: 0.85rem;"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> "${escapeHtml(ps.note)}"</div>` : ''}
+            ${ps.note ? `<div style="font-size: 0.82rem; color: var(--text-main); font-style: italic; background: var(--tint); padding: 0.5rem 0.75rem; border-radius: var(--radius-sm); margin-bottom: 0.85rem;"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> "${escapeHtml(ps.note)}"</div>` : ''}
 
-            <div style="text-align: center; font-size: 0.78rem; color: var(--text-dim); padding-top: 0.4rem; border-top: 1px dashed rgba(255,255,255,0.08);">
+            <div style="text-align: center; font-size: 0.78rem; color: var(--text-dim); padding-top: 0.4rem; border-top: 1px dashed var(--border-subtle);">
               <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> <em>Đăng nhập Quản trị viên để chấm điểm & điều chỉnh.</em>
             </div>
           </div>
@@ -95,7 +95,7 @@
             <div style="display: flex; align-items: center; gap: 0.65rem;">
               <img src="${escapeHtml(p.avatar)}" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-emerald);">
               <div>
-                <div style="font-weight: 800; font-size: 1rem; color: #fff;">${escapeHtml(displayName)} (#${p.number})</div>
+                <div style="font-weight: 800; font-size: 1rem; color: var(--text-strong);">${escapeHtml(displayName)} (#${p.number})</div>
                 <div style="font-size: 0.75rem; color: var(--accent-emerald); font-weight: 600;">
                   ${ps.isStarter !== false ? 'Đang đá chính (Sân 3-1-2)' : 'Đang ngồi dự bị'}
                 </div>
@@ -131,7 +131,7 @@
             <div class="stat-stepper">
               <span class="stat-stepper-label"><svg class="icon icon-fill tone-yellow" aria-hidden="true"><use href="#i-rectangle-vertical-f"/></svg> Thẻ:</span>
               <button type="button" class="stat-stepper-btn" onclick="window.matchesModule.stepStat(this, -1)">-</button>
-              <span class="stat-stepper-value" id="quick-yellow" style="color: #fbbf24;">${ps.yellowCards || 0}</span>
+              <span class="stat-stepper-value" id="quick-yellow" style="color: var(--text-amber);">${ps.yellowCards || 0}</span>
               <button type="button" class="stat-stepper-btn" onclick="window.matchesModule.stepStat(this, 1)">+</button>
             </div>
           </div>

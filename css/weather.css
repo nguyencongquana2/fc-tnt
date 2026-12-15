@@ -8,7 +8,7 @@
 
 /* Dashboard Live Weather Banner */
 .dash-weather-banner {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(6, 182, 212, 0.08) 50%, rgba(22, 31, 49, 0.85) 100%);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(6, 182, 212, 0.08) 50%, light-dark(rgba(244, 247, 250, 0.85), rgba(22, 31, 49, 0.85)) 100%);
   border: 1px solid rgba(16, 185, 129, 0.35);
   border-radius: var(--radius-lg);
   padding: 1rem 1.25rem;
@@ -19,7 +19,7 @@
   flex-wrap: wrap;
   cursor: pointer;
   transition: all 0.25s ease;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 20px light-dark(rgba(15, 23, 42, 0.07), rgba(0, 0, 0, 0.25));
   position: relative;
   overflow: hidden;
 }
@@ -27,7 +27,7 @@
 .dash-weather-banner:hover {
   border-color: var(--accent-emerald);
   transform: translateY(-2px);
-  box-shadow: 0 8px 28px rgba(16, 185, 129, 0.2);
+  box-shadow: 0 8px 28px light-dark(rgba(16, 185, 129, 0.12), rgba(16, 185, 129, 0.2));
 }
 
 .weather-banner-left {
@@ -43,7 +43,7 @@
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.5px;
-  color: #34d399;
+  color: light-dark(#1a7856, #34d399);
   text-transform: uppercase;
 }
 
@@ -61,7 +61,7 @@
 .weather-venue-name {
   font-size: 1rem;
   font-weight: 800;
-  color: #fff;
+  color: light-dark(#0f172a, #fff);
   font-family: var(--font-display);
 }
 
@@ -87,26 +87,26 @@
   padding: 0.35rem 0.65rem;
   border-radius: var(--radius-sm);
   font-size: 0.75rem;
-  background: rgba(0, 0, 0, 0.3);
+  background: light-dark(rgba(15, 23, 42, 0.06), rgba(0, 0, 0, 0.3));
   border: 1px solid var(--border-subtle);
 }
 
 .slot-summary-badge.badge-ideal {
   border-color: rgba(16, 185, 129, 0.4);
   background: rgba(16, 185, 129, 0.1);
-  color: #34d399;
+  color: light-dark(#1a7856, #34d399);
 }
 
 .slot-summary-badge.badge-playable {
   border-color: rgba(245, 158, 11, 0.4);
   background: rgba(245, 158, 11, 0.1);
-  color: #fbbf24;
+  color: light-dark(#886303, #fbbf24);
 }
 
 .slot-summary-badge.badge-cancel {
   border-color: rgba(244, 63, 94, 0.4);
   background: rgba(244, 63, 94, 0.1);
-  color: #fb7185;
+  color: light-dark(#a81414, #fb7185);
 }
 
 .slot-summary-badge .slot-label {
@@ -148,13 +148,13 @@
   height: 8px;
   background: #10b981;
   border-radius: 50%;
-  box-shadow: 0 0 10px #10b981;
+  box-shadow: 0 0 10px light-dark(rgba(16, 185, 129, 0.6), #10b981);
   animation: radar-pulse 1.8s infinite ease-in-out;
 }
 
 @keyframes radar-pulse {
   0% { transform: scale(0.9); opacity: 0.8; }
-  50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 14px #34d399; }
+  50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 14px light-dark(rgba(52, 211, 153, 0.6), #34d399); }
   100% { transform: scale(0.9); opacity: 0.8; }
 }
 
@@ -174,7 +174,7 @@
 
 .weather-carousel-title {
   font-weight: 700;
-  color: #fff;
+  color: light-dark(#0f172a, #fff);
   font-size: 0.95rem;
 }
 
@@ -218,13 +218,13 @@
 
 .weather-day-card:hover {
   background: var(--bg-card-hover);
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: light-dark(rgba(15, 23, 42, 0.27), rgba(255, 255, 255, 0.2));
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 8px 20px light-dark(rgba(15, 23, 42, 0.084), rgba(0, 0, 0, 0.3));
 }
 
 .weather-day-card.active {
-  background: linear-gradient(180deg, rgba(16, 185, 129, 0.15) 0%, rgba(22, 31, 49, 0.95) 100%);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.15) 0%, light-dark(rgba(244, 247, 250, 0.95), rgba(22, 31, 49, 0.95)) 100%);
   border: 2px solid var(--accent-emerald);
   transform: translateY(-3px);
 }
@@ -234,7 +234,7 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 0.35rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid light-dark(rgba(15, 23, 42, 0.081), rgba(255, 255, 255, 0.06));
   padding-bottom: 0.4rem;
   margin-bottom: 0.5rem;
 }
@@ -242,7 +242,7 @@
 .weather-day-name {
   font-size: 0.84rem;
   font-weight: 800;
-  color: #fff;
+  color: light-dark(#0f172a, #fff);
   line-height: 1.25;
 }
 
@@ -270,7 +270,7 @@
 }
 
 .temp-max {
-  color: #f87171;
+  color: light-dark(#a81414, #f87171);
 }
 
 .temp-divider {
@@ -279,7 +279,7 @@
 }
 
 .temp-min {
-  color: #60a5fa;
+  color: light-dark(#0765d9, #60a5fa);
 }
 
 .weather-card-desc {
@@ -305,26 +305,26 @@
   padding: 0.25rem;
   border-radius: var(--radius-sm);
   font-size: 0.68rem;
-  background: rgba(0, 0, 0, 0.35);
+  background: light-dark(rgba(15, 23, 42, 0.07), rgba(0, 0, 0, 0.35));
   border: 1px solid var(--border-subtle);
 }
 
 .slot-mini-pill.badge-ideal {
   background: rgba(16, 185, 129, 0.12);
   border-color: rgba(16, 185, 129, 0.35);
-  color: #34d399;
+  color: light-dark(#1a7856, #34d399);
 }
 
 .slot-mini-pill.badge-playable {
   background: rgba(245, 158, 11, 0.12);
   border-color: rgba(245, 158, 11, 0.35);
-  color: #fbbf24;
+  color: light-dark(#886303, #fbbf24);
 }
 
 .slot-mini-pill.badge-cancel {
   background: rgba(244, 63, 94, 0.12);
   border-color: rgba(244, 63, 94, 0.35);
-  color: #fb7185;
+  color: light-dark(#a81414, #fb7185);
 }
 
 .slot-mini-pill .slot-time {
@@ -342,12 +342,12 @@
   justify-content: space-between;
   align-items: center;
   font-size: 0.72rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid light-dark(rgba(15, 23, 42, 0.068), rgba(255, 255, 255, 0.05));
   padding-top: 0.4rem;
 }
 
 .rain-prob {
-  color: #38bdf8;
+  color: light-dark(#075985, #38bdf8);
   font-weight: 700;
 }
 
@@ -358,17 +358,17 @@
 }
 
 .score-ideal {
-  color: #34d399;
+  color: light-dark(#1a7856, #34d399);
   background: rgba(16, 185, 129, 0.12);
 }
 
 .score-playable {
-  color: #fbbf24;
+  color: light-dark(#886303, #fbbf24);
   background: rgba(245, 158, 11, 0.12);
 }
 
 .score-cancel {
-  color: #fb7185;
+  color: light-dark(#a81414, #fb7185);
   background: rgba(244, 63, 94, 0.12);
 }
 
@@ -388,7 +388,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid light-dark(rgba(15, 23, 42, 0.108), rgba(255, 255, 255, 0.08));
   padding-bottom: 1.25rem;
   margin-bottom: 1.5rem;
 }
@@ -399,7 +399,7 @@
   gap: 0.75rem;
   font-size: 1.25rem;
   font-weight: 800;
-  color: #fff;
+  color: light-dark(#0f172a, #fff);
   font-family: var(--font-display);
 }
 
@@ -421,7 +421,7 @@
 
 .slot-toggle-group {
   display: flex;
-  background: rgba(0, 0, 0, 0.4);
+  background: light-dark(rgba(15, 23, 42, 0.08), rgba(0, 0, 0, 0.4));
   padding: 0.25rem;
   border-radius: var(--radius-full);
   border: 1px solid var(--border-subtle);
@@ -441,18 +441,18 @@
 }
 
 .slot-toggle-btn:hover {
-  color: #fff;
+  color: light-dark(#0f172a, #fff);
 }
 
 .slot-toggle-btn.active {
   background: var(--accent-emerald);
-  color: #061e14;
-  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
+  color: light-dark(#ffffff, #061e14);
+  box-shadow: 0 2px 10px light-dark(rgba(16, 185, 129, 0.21), rgba(16, 185, 129, 0.35));
 }
 
 /* Slot Focus Card */
 .slot-focus-card {
-  background: rgba(10, 15, 24, 0.6);
+  background: light-dark(rgba(250, 251, 253, 0.6), rgba(10, 15, 24, 0.6));
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 1.25rem;
@@ -481,7 +481,7 @@
 .slot-badge {
   font-size: 1.1rem;
   font-weight: 800;
-  color: #fff;
+  color: light-dark(#0f172a, #fff);
   font-family: var(--font-display);
 }
 
@@ -495,7 +495,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: rgba(0, 0, 0, 0.45);
+  background: light-dark(rgba(15, 23, 42, 0.09), rgba(0, 0, 0, 0.45));
   border-radius: 50%;
   width: 60px;
   height: 60px;
@@ -517,10 +517,10 @@
 }
 .slot-focus-card.badge-ideal .score-num,
 .slot-score-circle.badge-ideal .score-num {
-  color: #34d399;
+  color: light-dark(#1a7856, #34d399);
 }
 .slot-focus-card.badge-ideal .slot-status-text {
-  color: #34d399;
+  color: light-dark(#1a7856, #34d399);
 }
 
 /* 🟡 Điểm Khá / Cân Nhắc / Sân Ẩm (Vàng Cam) */
@@ -535,11 +535,11 @@
 .slot-focus-card.badge-caution .score-num,
 .slot-score-circle.badge-playable .score-num,
 .slot-score-circle.badge-caution .score-num {
-  color: #fbbf24;
+  color: light-dark(#886303, #fbbf24);
 }
 .slot-focus-card.badge-playable .slot-status-text,
 .slot-focus-card.badge-caution .slot-status-text {
-  color: #fbbf24;
+  color: light-dark(#886303, #fbbf24);
 }
 
 /* 🔴 Điểm Thấp / Cảnh Báo Mưa To / Sân Ướt (Đỏ Nổi Bật) */
@@ -550,10 +550,10 @@
 }
 .slot-focus-card.badge-cancel .score-num,
 .slot-score-circle.badge-cancel .score-num {
-  color: #fb7185;
+  color: light-dark(#a81414, #fb7185);
 }
 .slot-focus-card.badge-cancel .slot-status-text {
-  color: #fb7185;
+  color: light-dark(#a81414, #fb7185);
 }
 
 .score-label {
@@ -567,7 +567,7 @@
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 1rem;
   margin-bottom: 1.25rem;
-  background: rgba(0, 0, 0, 0.25);
+  background: light-dark(rgba(15, 23, 42, 0.05), rgba(0, 0, 0, 0.25));
   padding: 0.85rem;
   border-radius: var(--radius-md);
 }
@@ -585,7 +585,7 @@
 .slot-stat-item .stat-val {
   font-size: 0.95rem;
   font-weight: 800;
-  color: #fff;
+  color: light-dark(#0f172a, #fff);
 }
 
 .slot-stat-item .stat-label {
@@ -638,7 +638,7 @@
 
 /* Hourly Timeline (17h - 23h Radar) */
 .hourly-radar-section {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid light-dark(rgba(15, 23, 42, 0.108), rgba(255, 255, 255, 0.08));
   padding-top: 1.25rem;
 }
 
@@ -649,7 +649,7 @@
 .radar-title {
   font-size: 1rem;
   font-weight: 800;
-  color: #fff;
+  color: light-dark(#0f172a, #fff);
   margin: 0;
 }
 
@@ -673,7 +673,7 @@
 }
 
 .hourly-col {
-  background: rgba(0, 0, 0, 0.3);
+  background: light-dark(rgba(15, 23, 42, 0.06), rgba(0, 0, 0, 0.3));
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 0.75rem 0.4rem;
@@ -687,7 +687,7 @@
 .hour-tag {
   font-size: 0.8rem;
   font-weight: 800;
-  color: #fff;
+  color: light-dark(#0f172a, #fff);
 }
 
 .hour-icon {
@@ -703,7 +703,7 @@
 .rain-bar-container {
   width: 14px;
   height: 50px;
-  background: rgba(255, 255, 255, 0.06);
+  background: light-dark(rgba(15, 23, 42, 0.045), rgba(255, 255, 255, 0.06));
   border-radius: 10px;
   display: flex;
   align-items: flex-end;
@@ -720,14 +720,14 @@
 .hour-rain-mm {
   font-size: 0.68rem;
   font-weight: 700;
-  color: #38bdf8;
+  color: light-dark(#075985, #38bdf8);
 }
 
 .hour-pitch-state {
   font-size: 0.65rem;
   font-weight: 600;
   color: var(--text-dim);
-  background: rgba(255, 255, 255, 0.04);
+  background: light-dark(rgba(15, 23, 42, 0.03), rgba(255, 255, 255, 0.04));
   padding: 0.15rem 0.35rem;
   border-radius: 4px;
   white-space: nowrap;
@@ -852,7 +852,7 @@
 .weather-lightning-flash {
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.25);
+  background: light-dark(rgba(15, 23, 42, 0.188), rgba(255, 255, 255, 0.25));
   opacity: 0;
   pointer-events: none;
   animation: lightningStrobe 6s infinite;

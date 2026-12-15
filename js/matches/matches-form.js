@@ -280,8 +280,8 @@ Object.assign(window.matchesModule, {
         infoEl.style.display = 'block';
         infoEl.innerHTML = `
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
-            <span style="font-weight: 800; font-size: 0.95rem; color: #fff;"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> vs ${window.escapeHtml(match.opponent)}</span>
-            <span style="font-size: 0.85rem; font-weight: 800; color: var(--accent-emerald); background: rgba(0,0,0,0.3); padding: 0.15rem 0.5rem; border-radius: 4px;">
+            <span style="font-weight: 800; font-size: 0.95rem; color: var(--text-strong);"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> vs ${window.escapeHtml(match.opponent)}</span>
+            <span style="font-size: 0.85rem; font-weight: 800; color: var(--accent-emerald); background: var(--bg-inset); padding: 0.15rem 0.5rem; border-radius: 4px;">
               ${match.homeScore} - ${match.awayScore}
             </span>
           </div>
@@ -294,7 +294,7 @@ Object.assign(window.matchesModule, {
           infoEl.style.background = 'rgba(239, 68, 68, 0.1)';
         } else {
           infoEl.style.borderColor = 'var(--border-subtle)';
-          infoEl.style.background = 'rgba(255, 255, 255, 0.05)';
+          infoEl.style.background = 'var(--tint)';
         }
       } else {
         infoEl.style.display = 'none';

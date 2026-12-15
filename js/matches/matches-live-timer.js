@@ -28,7 +28,7 @@ Object.assign(window.matchesModule, {
     if (previewEl) {
       if (regIds.length === 0) {
         previewEl.innerText = 'Chưa chọn cầu thủ có mặt. Hãy bấm để điểm danh!';
-        previewEl.style.color = '#f87171';
+        previewEl.style.color = 'var(--text-red)';
       } else {
         const names = regIds.map(id => {
           const p = window.stateManager.getPlayerById(id);
@@ -37,7 +37,7 @@ Object.assign(window.matchesModule, {
         }).filter(Boolean);
 
         previewEl.innerText = names.join(', ');
-        previewEl.style.color = '#e2e8f0';
+        previewEl.style.color = 'var(--text-main)';
       }
     }
   },
@@ -256,7 +256,7 @@ Object.assign(window.matchesModule, {
     const periodBadge = document.getElementById('live-timer-period');
     if (periodBadge) {
       periodBadge.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg> ĐÃ KẾT THÚC';
-      periodBadge.style.color = '#f87171';
+      periodBadge.style.color = 'var(--text-red)';
       periodBadge.style.background = 'rgba(239, 68, 68, 0.15)';
     }
     const mins = Math.floor(this.livePitchState.timerSeconds / 60);

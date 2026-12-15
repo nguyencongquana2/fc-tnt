@@ -202,7 +202,7 @@
       if (fundBalEl) {
         const formatted = formatMoney(curFundBal);
         fundBalEl.innerText = (curFundBal >= 0 ? '+' : '') + formatted;
-        fundBalEl.style.color = curFundBal >= 0 ? 'var(--accent-emerald)' : '#ef4444';
+        fundBalEl.style.color = curFundBal >= 0 ? 'var(--accent-emerald)' : 'var(--text-red)';
       }
 
       if (fundStatusEl) {

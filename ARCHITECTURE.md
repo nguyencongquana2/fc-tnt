@@ -41,6 +41,7 @@ FC-TNT/
 │   ├── main.js           # Điểm vào: danh sách DUY NHẤT các module và thứ tự nạp (Vite đọc file này)
 │   ├── core.js           # [Decoupling] Service Locator & Event Bus trung tâm (window.TNT)
 │   ├── api.js            # Cổng gọi API duy nhất (TNT.api): gắn token, chuẩn hóa kết quả, không ném lỗi
+│   ├── theme.js          # Nút đổi giao diện sáng/tối, lưu lựa chọn trên máy (tnt_theme)
 │   ├── pager.js          # Phân trang dùng chung (TNT.pager), giữ trang khi realtime vẽ lại
 │   ├── app.js            # [Facade] Bộ điều phối khởi tạo ứng dụng & Dashboard (~280 dòng)
 │   ├── app/              # [Mô-đun hoá] Phân tách nghiệp vụ xác thực & hồ sơ cá nhân

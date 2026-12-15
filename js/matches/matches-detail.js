@@ -232,7 +232,7 @@ Object.assign(window.matchesModule, {
               </span>
               <div style="display: flex; align-items: center; gap: 0.4rem;">
                 ${window.stateManager && window.stateManager.isAdmin ? `
-                <button type="button" class="btn btn-secondary btn-sm" onclick="window.matchesModule.requestEditMatch('${m.id}')" title="Thêm hoặc bớt cầu thủ trong trận đấu này (Yêu cầu mã PIN)" style="font-size: 0.72rem; padding: 0.2rem 0.5rem; background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2);">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="window.matchesModule.requestEditMatch('${m.id}')" title="Thêm hoặc bớt cầu thủ trong trận đấu này (Yêu cầu mã PIN)" style="font-size: 0.72rem; padding: 0.2rem 0.5rem; background: var(--tint-strong); border-color: var(--border-subtle);">
                   <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> Thêm / Bớt Cầu Thủ
                 </button>
                 ` : ''}
@@ -293,7 +293,7 @@ Object.assign(window.matchesModule, {
           <div style="display: flex; align-items: center; gap: 0.6rem;">
             <span style="font-size: 1.35rem;"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg></span>
             <div>
-              <div style="font-weight: 800; font-size: 1.05rem; color: #fff;">
+              <div style="font-weight: 800; font-size: 1.05rem; color: var(--text-strong);">
                 Bảng Nhận Xét & Đánh Giá Phong Độ Cầu Thủ (${playerStats.length} cầu thủ)
               </div>
               <div style="font-size: 0.75rem; color: var(--text-dim);">
@@ -365,8 +365,8 @@ Object.assign(window.matchesModule, {
                   <div class="review-stats-row">
                     ${goals > 0 ? `<span class="ai-stat-badge stat-badge-goal"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> ${goals} Bàn thắng</span>` : ''}
                     ${assists > 0 ? `<span class="ai-stat-badge stat-badge-assist"><svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> ${assists} Kiến tạo</span>` : ''}
-                    ${yellow > 0 ? `<span class="ai-stat-badge" style="background: rgba(245,158,11,0.2); color: #fbbf24;"><svg class="icon icon-fill tone-yellow" aria-hidden="true"><use href="#i-rectangle-vertical-f"/></svg> ${yellow} Thẻ vàng</span>` : ''}
-                    ${red > 0 ? `<span class="ai-stat-badge" style="background: rgba(239,68,68,0.2); color: #ef4444;"><svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-rectangle-vertical-f"/></svg> ${red} Thẻ đỏ</span>` : ''}
+                    ${yellow > 0 ? `<span class="ai-stat-badge" style="background: rgba(245,158,11,0.2); color: var(--text-amber);"><svg class="icon icon-fill tone-yellow" aria-hidden="true"><use href="#i-rectangle-vertical-f"/></svg> ${yellow} Thẻ vàng</span>` : ''}
+                    ${red > 0 ? `<span class="ai-stat-badge" style="background: rgba(239,68,68,0.2); color: var(--text-red);"><svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-rectangle-vertical-f"/></svg> ${red} Thẻ đỏ</span>` : ''}
                   </div>
                 ` : ''}
 

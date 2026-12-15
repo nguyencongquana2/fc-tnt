@@ -110,6 +110,14 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="FC TNT">
   <meta name="theme-color" content="#0f172a">
+  <!-- Áp giao diện đã lưu trước khi vẽ trang để không bị chớp màu (xem js/theme.js) -->
+  <script>
+    try {
+      if (localStorage.getItem('tnt_theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch (err) {
+      console.warn('[Theme] Không đọc được giao diện đã lưu:', err.message);
+    }
+  </script>
   <link rel="manifest" href="manifest.json">
   <!-- Modular UI Stylesheets -->
   <link rel="stylesheet" href="css/base.css">
@@ -374,6 +382,10 @@
 
       <!-- Utility Actions & Authentication -->
       <div class="nav-actions">
+        <button type="button" class="btn btn-secondary btn-sm theme-toggle-btn" id="theme-toggle-btn" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng/tối">
+          <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
         <span class="auth-role-badge viewer" id="auth-role-badge" title="Chế độ chỉ xem cho khách">
           <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg> <span>Khách</span>
         </span>
@@ -610,7 +622,7 @@
         <table style="width: 100%; border-collapse: collapse; min-width: 650px;">
           <thead>
             <tr
-              style="border-bottom: 1px solid var(--border-subtle); background: rgba(0,0,0,0.3); font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">
+              style="border-bottom: 1px solid var(--border-subtle); background: var(--bg-inset); font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">
               <th style="padding: 1rem; text-align: left;">Hạng</th>
               <th style="padding: 1rem; text-align: left;">Cầu Thủ</th>
               <th style="padding: 1rem; text-align: center;">Vị Trí</th>
@@ -843,7 +855,7 @@
 
           <!-- Tactics Discussion Box -->
           <div class="tactics-discussion-box">
-            <h4 style="font-size: 0.95rem; color: #fff; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.4rem;">
+            <h4 style="font-size: 0.95rem; color: var(--text-strong); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.4rem;">
               <span><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> Thảo Luận & Góp Ý</span>
               <span id="tactic-comments-count" style="font-size: 0.8rem; color: var(--text-muted);">(0)</span>
             </h4>
@@ -1072,7 +1084,7 @@
             <div
               style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; flex-wrap: wrap; gap: 0.5rem;">
               <label
-                style="font-weight: 700; color: #fff; font-size: 0.9rem; display: flex; align-items: center; gap: 0.4rem;">
+                style="font-weight: 700; color: var(--text-strong); font-size: 0.9rem; display: flex; align-items: center; gap: 0.4rem;">
                 <svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> Nhập Diễn Biến & Phong Độ Thi Đấu:
               </label>
               <div class="ai-quick-samples">
@@ -1126,7 +1138,7 @@
           <div class="ai-pulsing-orb">
             <span style="font-size: 2.5rem;"><svg class="icon" aria-hidden="true"><use href="#i-robot"/></svg></span>
           </div>
-          <h4 style="color: #fff; margin-top: 1rem; font-size: 1.15rem;">Đang phân tích dữ liệu trận đấu...</h4>
+          <h4 style="color: var(--text-strong); margin-top: 1rem; font-size: 1.15rem;">Đang phân tích dữ liệu trận đấu...</h4>
           <p style="color: var(--text-muted); font-size: 0.85rem; max-width: 400px; margin: 0.3rem auto 0;">
             AI đang đối chiếu diễn biến, tính toán bàn thắng, kiến tạo, vị trí thi đấu và chuẩn hóa điểm Sofascore cho
             15 cầu thủ...
@@ -1137,7 +1149,7 @@
         <div id="ai-rating-result-step" style="display: none;">
           <div class="ai-result-headline-card">
             <div class="ai-result-badge"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg> TỔNG THUẬT & NHẬN ĐỊNH TRẬN ĐẤU</div>
-            <h4 id="ai-result-headline" style="color: #fff; font-size: 1.1rem; margin: 0.3rem 0;"></h4>
+            <h4 id="ai-result-headline" style="color: var(--text-strong); font-size: 1.1rem; margin: 0.3rem 0;"></h4>
             <p id="ai-result-summary"
               style="color: var(--text-main); font-size: 0.88rem; line-height: 1.45; margin: 0;"></p>
             <div id="ai-result-motm-box" class="ai-motm-spotlight" style="margin-top: 0.75rem;"></div>
@@ -1145,7 +1157,7 @@
 
           <div style="margin-top: 1rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-              <span style="font-weight: 700; color: #fff; font-size: 0.85rem;"><svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg> KẾT QUẢ CHẤM ĐIỂM DỰ KIẾN:</span>
+              <span style="font-weight: 700; color: var(--text-strong); font-size: 0.85rem;"><svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg> KẾT QUẢ CHẤM ĐIỂM DỰ KIẾN:</span>
               <span id="ai-source-label"
                 style="font-size: 0.72rem; color: var(--accent-emerald); font-weight: 600;"></span>
             </div>
@@ -1238,7 +1250,7 @@
             <div class="match-form-right-col">
               <div class="lineup-select-header">
                 <div>
-                  <label class="form-label" style="margin-bottom: 0; color: #fff;"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> DANH SÁCH CẦU THỦ ĐI ĐÁ:</label>
+                  <label class="form-label" style="margin-bottom: 0; color: var(--text-strong);"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> DANH SÁCH CẦU THỦ ĐI ĐÁ:</label>
                   <span style="font-size: 0.75rem; color: var(--text-dim);">Chọn các anh em có mặt trận này</span>
                 </div>
                 <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
@@ -1262,7 +1274,7 @@
           <div class="match-form-danger-zone" id="match-form-danger-zone" style="display: none; margin-top: 1.25rem; padding: 0.85rem 1.1rem; background: rgba(239, 68, 68, 0.08); border: 1px dashed rgba(239, 68, 68, 0.4); border-radius: var(--radius-md);">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
               <div>
-                <div style="font-weight: 700; color: #ef4444; font-size: 0.85rem; display: flex; align-items: center; gap: 0.35rem;">
+                <div style="font-weight: 700; color: var(--text-red); font-size: 0.85rem; display: flex; align-items: center; gap: 0.35rem;">
                   <span><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg> Khu Vực Nguy Hiểm</span>
                 </div>
                 <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.15rem;">
@@ -1355,10 +1367,10 @@
           </div>
 
           <!-- Khung xem trước Avatar áo đấu trực quan -->
-          <div style="background: rgba(15, 23, 42, 0.7); border: 1px dashed rgba(255,255,255,0.15); border-radius: 10px; padding: 0.75rem 1rem; display: flex; align-items: center; gap: 1rem;">
+          <div style="background: var(--bg-panel); border: 1px dashed var(--border-subtle); border-radius: 10px; padding: 0.75rem 1rem; display: flex; align-items: center; gap: 1rem;">
             <img id="guest-quick-avatar-preview" src="" alt="Jersey Preview" style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
             <div style="min-width: 0;">
-              <div style="font-weight: 800; font-size: 0.92rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="guest-preview-name-label">
+              <div style="font-weight: 800; font-size: 0.92rem; color: var(--text-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="guest-preview-name-label">
                 Viện Binh
               </div>
               <div style="font-size: 0.75rem; color: var(--accent-emerald); margin-top: 2px;" id="guest-preview-sub-label">
@@ -1394,7 +1406,7 @@
           <div class="form-group">
             <label class="form-label" style="display: flex; justify-content: space-between; align-items: center;">
               <span><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg> Mã PIN Quản Trị:</span>
-              <span id="pin-verify-error" style="color: #ef4444; font-size: 0.78rem; display: none;"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg> Mã PIN không đúng!</span>
+              <span id="pin-verify-error" style="color: var(--text-red); font-size: 0.78rem; display: none;"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg> Mã PIN không đúng!</span>
             </label>
             <input type="password" id="pin-verify-input" class="form-control" placeholder="Nhập mã PIN..." maxlength="10" required autocomplete="current-password" style="font-size: 1.25rem; letter-spacing: 4px; text-align: center; font-weight: bold;">
           </div>
@@ -1508,7 +1520,7 @@
 
           <!-- Bank Account Info for Split Bill -->
           <div
-            style="background: rgba(30, 41, 59, 0.5); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.8rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">
+            style="background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.8rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">
             <div
               style="font-size: 0.8rem; font-weight: 700; color: var(--accent-gold); margin-bottom: 0.5rem; text-transform: uppercase;">
               <svg class="icon" aria-hidden="true"><use href="#i-credit-card"/></svg> Tài Khoản Ngân Hàng
@@ -1665,7 +1677,7 @@
       <form id="admin-pin-form">
         <div class="modal-body" style="padding: 1.5rem 1.5rem 0.5rem 1.5rem;">
           <div style="font-size: 3rem; margin-bottom: 0.5rem;"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div>
-          <h4 style="font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 0.3rem;">Quản Trị Viên FC TNT
+          <h4 style="font-size: 1.15rem; font-weight: 700; color: var(--text-strong); margin-bottom: 0.3rem;">Quản Trị Viên FC TNT
           </h4>
           <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.25rem; line-height: 1.4;">
             Nhập mã PIN để mở khóa quyền thêm/sửa trận đấu, chấm điểm MVP và quản lý danh sách cầu thủ.
@@ -1693,7 +1705,7 @@
             <button type="submit" class="btn btn-primary" style="padding: 0.7rem 1.5rem;"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg> Xác Nhận Mở Khóa</button>
           </div>
           <div style="font-size: 0.82rem; color: var(--text-muted);">
-            Bạn là Cầu thủ? <button type="button" style="background: none; border: none; color: #10b981; text-decoration: underline; cursor: pointer; font-weight: 700; font-size: inherit; padding: 0;" onclick="window.appModule.closeAdminModal(); window.appModule.openPlayerLoginModal();"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> Đăng nhập tài khoản Cầu thủ</button>
+            Bạn là Cầu thủ? <button type="button" style="background: none; border: none; color: var(--accent-emerald); text-decoration: underline; cursor: pointer; font-weight: 700; font-size: inherit; padding: 0;" onclick="window.appModule.closeAdminModal(); window.appModule.openPlayerLoginModal();"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> Đăng nhập tài khoản Cầu thủ</button>
           </div>
         </div>
       </form>
@@ -1794,17 +1806,17 @@
       </div>
       <div class="modal-body" style="padding: 1.5rem; max-height: 75vh; overflow-y: auto;">
         <!-- Top Profile Card Preview -->
-        <div style="display: flex; align-items: center; gap: 1.25rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 1.25rem; background: var(--tint); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
           <div style="position: relative; cursor: pointer;" onclick="document.getElementById('my-profile-avatar-file').click()" title="Bấm để tải ảnh avatar từ máy">
             <img id="my-profile-avatar-preview" src="" alt="Avatar" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent-emerald);">
-            <div style="position: absolute; bottom: -2px; right: -2px; background: var(--accent-emerald); color: #000; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; border: 2px solid #111;">
+            <div style="position: absolute; bottom: -2px; right: -2px; background: var(--accent-emerald); color: var(--on-accent); border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; border: 2px solid #111;">
               <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
             </div>
             <input type="file" id="my-profile-avatar-file" accept="image/*" style="display: none;">
           </div>
           <div style="flex: 1; min-width: 200px;">
             <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-              <h3 id="my-profile-display-name" style="font-size: 1.3rem; font-family: var(--font-display); color: #fff; margin: 0;">--</h3>
+              <h3 id="my-profile-display-name" style="font-size: 1.3rem; font-family: var(--font-display); color: var(--text-strong); margin: 0;">--</h3>
               <span id="my-profile-role-badge" class="pos-tag pos-fw">FW</span>
               <span id="my-profile-username-tag" style="font-size: 0.8rem; color: var(--accent-gold); background: rgba(245, 158, 11, 0.1); padding: 2px 8px; border-radius: 4px;">@username</span>
             </div>
@@ -1822,19 +1834,19 @@
 
         <!-- Quick Stats Grid -->
         <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-bottom: 1.5rem;">
-          <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); padding: 0.6rem; border-radius: var(--radius-md); text-align: center;">
+          <div style="background: var(--tint); border: 1px solid var(--border-subtle); padding: 0.6rem; border-radius: var(--radius-md); text-align: center;">
             <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Điểm TB</div>
             <div id="my-profile-stat-rating" style="font-size: 1.3rem; font-weight: 800; color: var(--accent-emerald);">--</div>
           </div>
-          <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); padding: 0.6rem; border-radius: var(--radius-md); text-align: center;">
+          <div style="background: var(--tint); border: 1px solid var(--border-subtle); padding: 0.6rem; border-radius: var(--radius-md); text-align: center;">
             <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Số Trận</div>
-            <div id="my-profile-stat-matches" style="font-size: 1.3rem; font-weight: 800; color: #fff;">0</div>
+            <div id="my-profile-stat-matches" style="font-size: 1.3rem; font-weight: 800; color: var(--text-strong);">0</div>
           </div>
-          <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); padding: 0.6rem; border-radius: var(--radius-md); text-align: center;">
+          <div style="background: var(--tint); border: 1px solid var(--border-subtle); padding: 0.6rem; border-radius: var(--radius-md); text-align: center;">
             <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Bàn Thắng</div>
             <div id="my-profile-stat-goals" style="font-size: 1.3rem; font-weight: 800; color: var(--accent-ruby);">0</div>
           </div>
-          <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); padding: 0.6rem; border-radius: var(--radius-md); text-align: center;">
+          <div style="background: var(--tint); border: 1px solid var(--border-subtle); padding: 0.6rem; border-radius: var(--radius-md); text-align: center;">
             <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Kiến Tạo</div>
             <div id="my-profile-stat-assists" style="font-size: 1.3rem; font-weight: 800; color: var(--accent-cyan);">0</div>
           </div>
@@ -1845,7 +1857,7 @@
           <div>
             <div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Ví Quỹ Thành Viên</div>
             <div style="display: flex; align-items: baseline; gap: 0.6rem; margin-top: 0.25rem;">
-              <span id="my-profile-fund-balance" style="font-size: 1.45rem; font-weight: 800; color: #10b981;">0đ</span>
+              <span id="my-profile-fund-balance" style="font-size: 1.45rem; font-weight: 800; color: var(--accent-emerald);">0đ</span>
               <span id="my-profile-fund-status" class="fund-status-badge badge-green"><svg class="icon icon-fill tone-green" aria-hidden="true"><use href="#i-point-f"/></svg> Dồi dào</span>
             </div>
             <div style="font-size: 0.76rem; color: var(--text-dim); margin-top: 0.25rem;">Tiền sân & chi phí trận đấu sẽ tự động trừ vào số dư này.</div>
@@ -2000,16 +2012,16 @@
       <form id="admin-provision-form">
         <input type="hidden" id="provision-player-id">
         <div class="modal-body" style="padding: 1.5rem;">
-          <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 0.75rem 1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
+          <div style="background: var(--tint); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 0.75rem 1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
             <img id="provision-player-avatar" src="" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-emerald);">
             <div>
-              <div id="provision-player-name" style="font-weight: 700; font-size: 1.1rem; color: #fff;">--</div>
+              <div id="provision-player-name" style="font-weight: 700; font-size: 1.1rem; color: var(--text-strong);">--</div>
               <div id="provision-player-status" style="font-size: 0.8rem; color: var(--text-muted);">Trạng thái: Chưa cấp tài khoản</div>
             </div>
           </div>
 
           <!-- Banner cảnh báo khi tài khoản đã đổi mật khẩu cá nhân -->
-          <div id="provision-warning-banner" style="display: none; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: var(--radius-md); padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.82rem; color: #fde68a; line-height: 1.45;"></div>
+          <div id="provision-warning-banner" style="display: none; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: var(--radius-md); padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.82rem; color: var(--text-amber); line-height: 1.45;"></div>
 
           <div class="form-group" style="margin-bottom: 1rem;">
             <label class="form-label" for="provision-username">Tên đăng nhập (Username viết liền, không dấu)</label>
@@ -2031,7 +2043,7 @@
             <div id="provision-result-title" style="font-weight: 700; color: var(--accent-emerald); margin-bottom: 0.4rem; font-size: 0.9rem;">
               <svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg> Cấp tài khoản thành công!
             </div>
-            <textarea id="provision-share-text" readonly style="width: 100%; height: 90px; background: rgba(0,0,0,0.4); border: 1px solid var(--border-subtle); color: #fff; font-family: monospace; font-size: 0.82rem; padding: 0.5rem; border-radius: 4px; resize: none; margin-bottom: 0.6rem;"></textarea>
+            <textarea id="provision-share-text" readonly style="width: 100%; height: 90px; background: var(--bg-inset); border: 1px solid var(--border-subtle); color: var(--text-strong); font-family: monospace; font-size: 0.82rem; padding: 0.5rem; border-radius: 4px; resize: none; margin-bottom: 0.6rem;"></textarea>
             <button type="button" class="btn btn-emerald btn-sm" id="provision-copy-btn" onclick="window.playersModule.copyProvisionText()" style="width: 100%;">
               <svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg> Sao Chép Gửi Zalo / Messenger
             </button>
@@ -2585,7 +2597,7 @@
         <!-- Live Match Timeline Feed -->
         <div class="live-timeline-section">
           <div class="live-timeline-header">
-            <span style="font-size: 0.85rem; font-weight: 800; color: #fff;"><svg class="icon" aria-hidden="true"><use href="#i-script"/></svg> NHẬT KÝ TRẬN ĐẤU THỜI GIAN THỰC (<span
+            <span style="font-size: 0.85rem; font-weight: 800; color: var(--text-strong);"><svg class="icon" aria-hidden="true"><use href="#i-script"/></svg> NHẬT KÝ TRẬN ĐẤU THỜI GIAN THỰC (<span
                 id="live-event-count">0</span>):</span>
             <button type="button" class="btn btn-secondary btn-sm" onclick="window.matchesModule.addCustomNotePrompt()"
               style="font-size: 0.72rem; padding: 0.2rem 0.6rem; color: var(--accent-gold);">
@@ -2626,7 +2638,7 @@
 
           <!-- Step 2 for Assist Picker -->
           <div id="live-assist-prompt-box"
-            style="display: none; padding: 0.75rem; background: rgba(0,0,0,0.4); border-radius: var(--radius-md); margin-top: 0.75rem; text-align: center;">
+            style="display: none; padding: 0.75rem; background: var(--bg-inset); border-radius: var(--radius-md); margin-top: 0.75rem; text-align: center;">
             <div style="font-size: 0.85rem; color: var(--accent-cyan); font-weight: 700; margin-bottom: 0.5rem;"><svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> Ai
               là người kiến tạo? (Hoặc bấm bỏ qua)</div>
             <button type="button" class="btn btn-secondary btn-sm" onclick="window.matchesModule.skipAssistSelection()"
@@ -2642,7 +2654,7 @@
         <div class="live-roster-sheet">
           <div class="live-roster-sheet-header">
             <div>
-              <span class="live-picker-tag" style="color: #60a5fa;"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> ĐIỂM DANH SÂN CỎ</span>
+              <span class="live-picker-tag" style="color: var(--text-sky);"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> ĐIỂM DANH SÂN CỎ</span>
               <h4 class="live-picker-title" style="margin-top: 0.2rem;">Cầu Thủ Đi Đá Hôm Nay (<span
                   id="live-roster-selected-count">0</span>)</h4>
               <div style="font-size: 0.74rem; color: var(--text-dim); margin-top: 0.25rem;">

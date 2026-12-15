@@ -239,12 +239,12 @@
         if (bal < 0) {
           badgeClass = 'badge-red';
           statusText = '<svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-point-f"/></svg> Đang nợ quỹ';
-          balColor = '#f87171';
+          balColor = 'var(--text-red)';
           balPrefix = '';
         } else if (bal <= 50000) {
           badgeClass = 'badge-yellow';
           statusText = bal === 0 ? '<svg class="icon icon-fill tone-silver" aria-hidden="true"><use href="#i-point-f"/></svg> Hết quỹ' : '<svg class="icon icon-fill tone-yellow" aria-hidden="true"><use href="#i-point-f"/></svg> Sắp hết';
-          balColor = bal === 0 ? '#94a3b8' : 'var(--accent-gold, #f59e0b)';
+          balColor = bal === 0 ? 'var(--text-muted)' : 'var(--accent-gold, #f59e0b)';
           balPrefix = bal === 0 ? '' : '+';
         }
 

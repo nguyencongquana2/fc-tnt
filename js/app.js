@@ -289,9 +289,9 @@ window.appModule = {
         recentMatchesContainer.innerHTML = '<p style="color: var(--text-dim);">Chưa có trận đấu nào gần đây.</p>';
       } else {
         recentMatchesContainer.innerHTML = recentMatches.map(m => `
-          <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.85rem; background: rgba(0,0,0,0.25); border-radius: var(--radius-md); border: 1px solid var(--border-subtle); cursor: pointer;" onclick="window.matchesModule.openMatchDetailModal('${window.escapeHtml(m.id)}')">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.85rem; background: var(--bg-inset); border-radius: var(--radius-md); border: 1px solid var(--border-subtle); cursor: pointer;" onclick="window.matchesModule.openMatchDetailModal('${window.escapeHtml(m.id)}')">
             <div>
-              <div style="font-weight: 700; color: #fff;">vs ${window.escapeHtml(m.opponent)}</div>
+              <div style="font-weight: 700; color: var(--text-strong);">vs ${window.escapeHtml(m.opponent)}</div>
               <div style="font-size: 0.75rem; color: var(--text-dim);">${window.escapeHtml(m.date)} • ${window.escapeHtml(m.venue)}</div>
             </div>
             <div style="display: flex; align-items: center; gap: 0.75rem;">

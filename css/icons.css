@@ -32,13 +32,13 @@
 
 /* Màu có nghĩa: chấm trạng thái, thẻ phạt, huy chương, sao điểm */
 .tone-green { color: var(--accent-emerald); }
-.tone-red { color: #ef4444; }
-.tone-yellow { color: #facc15; }
+.tone-red { color: light-dark(#dc2626, #ef4444); }
+.tone-yellow { color: light-dark(#ca8a04, #facc15); }
 .tone-gold { color: var(--accent-gold); }
-.tone-orange { color: #f97316; }
+.tone-orange { color: light-dark(#af4a04, #f97316); }
 .tone-purple { color: var(--accent-purple); }
-.tone-blue { color: #3b82f6; }
-.tone-white { color: #f8fafc; }
+.tone-blue { color: light-dark(#0b5fe9, #3b82f6); }
+.tone-white { color: light-dark(#0f172a, #f8fafc); }
 .tone-black { color: #0f172a; }
 .tone-silver { color: var(--accent-silver); }
 .tone-bronze { color: var(--accent-bronze); }

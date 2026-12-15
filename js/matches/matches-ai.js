@@ -47,14 +47,14 @@
         contextPill.innerHTML = `
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
             <div>
-              <span style="font-weight: 800; color: #fff; font-size: 1.05rem;">
-                ${window.escapeHtml(teamInfo?.name || 'FC TNT')} <span style="color: var(--accent-emerald);">${m.homeScore}</span> - <span style="color: #f87171;">${m.awayScore}</span> ${window.escapeHtml(m.opponent)}
+              <span style="font-weight: 800; color: var(--text-strong); font-size: 1.05rem;">
+                ${window.escapeHtml(teamInfo?.name || 'FC TNT')} <span style="color: var(--accent-emerald);">${m.homeScore}</span> - <span style="color: var(--text-red);">${m.awayScore}</span> ${window.escapeHtml(m.opponent)}
               </span>
               <span style="font-size: 0.8rem; color: var(--text-dim); margin-left: 0.5rem;">
                 <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${window.escapeHtml(m.date)} • Sơ đồ 3-1-2 • ${startersCount} đá chính • ${subsCount} dự bị
               </span>
             </div>
-            <div style="font-size: 0.78rem; background: rgba(255,255,255,0.08); padding: 0.2rem 0.6rem; border-radius: 999px; color: var(--accent-gold);">
+            <div style="font-size: 0.78rem; background: var(--tint-strong); padding: 0.2rem 0.6rem; border-radius: 999px; color: var(--accent-gold);">
               ${m.result === 'WIN' ? '<svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg> Thắng' : m.result === 'LOSS' ? '<svg class="icon" aria-hidden="true"><use href="#i-heart-broken"/></svg> Thua' : '<svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> Hòa'}
             </div>
           </div>
@@ -270,7 +270,7 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
                 <div style="display: flex; align-items: center; gap: 0.75rem; margin-top: 0.35rem;">
                   <img src="${escapeHtml(motmPlayer.avatar)}" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--accent-gold); object-fit: cover;">
                   <div>
-                    <div style="font-weight: 800; font-size: 1.05rem; color: #fff;">${escapeHtml(motmPlayer.name)} #${motmPlayer.number}</div>
+                    <div style="font-weight: 800; font-size: 1.05rem; color: var(--text-strong);">${escapeHtml(motmPlayer.name)} #${motmPlayer.number}</div>
                     <div style="font-size: 0.78rem; color: var(--accent-gold);">${motmPlayer.position} • "${escapeHtml(motmRating.note)}"</div>
                   </div>
                   <div style="margin-left: auto; font-family: var(--font-display); font-size: 1.6rem; font-weight: 900; color: var(--accent-gold);">
@@ -302,7 +302,7 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
               <div style="display: flex; align-items: center; gap: 0.5rem; flex: 1.2; min-width: 150px;">
                 <img src="${escapeHtml(p.avatar)}" style="width: 34px; height: 34px; border-radius: 50%; object-fit: cover;">
                 <div>
-                  <div style="font-weight: 700; font-size: 0.85rem; color: #fff;">${escapeHtml(p.name)} #${p.number}</div>
+                  <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-strong);">${escapeHtml(p.name)} #${p.number}</div>
                   <div style="display: flex; align-items: center; gap: 0.35rem; margin-top: 0.1rem;">
                     <span style="font-size: 0.7rem; color: var(--text-dim);">${p.position}</span>
                     ${r.tag ? `<span class="ai-role-tag-pill">${escapeHtml(r.tag)}</span>` : ''}
@@ -313,8 +313,8 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
               <div style="display: flex; align-items: center; gap: 0.5rem;">
                 ${r.goals > 0 ? `<span class="ai-stat-badge stat-badge-goal"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> ${r.goals}</span>` : ''}
                 ${r.assists > 0 ? `<span class="ai-stat-badge stat-badge-assist"><svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> ${r.assists}</span>` : ''}
-                ${r.yellowCards > 0 ? `<span class="ai-stat-badge stat-badge-card" style="background: rgba(245,158,11,0.2); color: #fbbf24;"><svg class="icon icon-fill tone-yellow" aria-hidden="true"><use href="#i-rectangle-vertical-f"/></svg> ${r.yellowCards}</span>` : ''}
-                ${r.redCards > 0 ? `<span class="ai-stat-badge stat-badge-card" style="background: rgba(239,68,68,0.2); color: #ef4444;"><svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-rectangle-vertical-f"/></svg> ${r.redCards}</span>` : ''}
+                ${r.yellowCards > 0 ? `<span class="ai-stat-badge stat-badge-card" style="background: rgba(245,158,11,0.2); color: var(--text-amber);"><svg class="icon icon-fill tone-yellow" aria-hidden="true"><use href="#i-rectangle-vertical-f"/></svg> ${r.yellowCards}</span>` : ''}
+                ${r.redCards > 0 ? `<span class="ai-stat-badge stat-badge-card" style="background: rgba(239,68,68,0.2); color: var(--text-red);"><svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-rectangle-vertical-f"/></svg> ${r.redCards}</span>` : ''}
                 
                 <span class="sofa-rating-box ${ratingClass}" style="min-width: 38px; text-align: center; font-size: 0.88rem; font-weight: 900; padding: 0.2rem 0.45rem;">
                   ${Number(r.rating).toFixed(1)}

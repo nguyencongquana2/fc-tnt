@@ -173,11 +173,11 @@
     },
 
     getRatingColor(rating) {
-      if (!rating || rating === 0) return '#94a3b8';
-      if (rating >= 8.5) return '#10b981'; // Green
-      if (rating >= 7.5) return '#06b6d4'; // Cyan
-      if (rating >= 6.5) return '#f59e0b'; // Gold
-      return '#f43f5e'; // Red
+      if (!rating || rating === 0) return 'var(--text-muted)';
+      if (rating >= 8.5) return 'var(--accent-emerald)'; // Green
+      if (rating >= 7.5) return 'var(--accent-cyan)'; // Cyan
+      if (rating >= 6.5) return 'var(--accent-gold)'; // Gold
+      return 'var(--accent-ruby)'; // Red
     },
 
     viewPlayerProfile(id) {
@@ -213,7 +213,7 @@
           ${canEditProfileAvatar ? `
             <div style="position: relative; cursor: pointer;" onclick="window.playersModule.quickUploadAvatar('${player.id}')" title="Bấm để tải ảnh đại diện từ điện thoại/máy tính">
               <img src="${escapeHtml(player.avatar)}" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; ${isGuest ? 'border: 2.5px dashed rgba(245, 158, 11, 0.6);' : 'border: 3.5px solid var(--accent-emerald); box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);'}">
-              <div style="position: absolute; bottom: 0; right: 0; background: var(--accent-emerald); color: #000; font-size: 0.75rem; font-weight: 800; border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.6);">
+              <div style="position: absolute; bottom: 0; right: 0; background: var(--accent-emerald); color: var(--on-accent); font-size: 0.75rem; font-weight: 800; border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.6);">
                 <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
               </div>
             </div>
@@ -224,7 +224,7 @@
           `}
           <div>
             <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-              <h2 style="font-family: var(--font-display); font-size: 1.6rem; color: #fff;">${primaryDisplayName}</h2>
+              <h2 style="font-family: var(--font-display); font-size: 1.6rem; color: var(--text-strong);">${primaryDisplayName}</h2>
               <span class="pos-tag pos-${(player.position || 'FW').toLowerCase()}">${player.position}</span>
               ${canEditProfileAvatar ? `
                 <button class="btn btn-secondary btn-sm" onclick="window.playersModule.quickUploadAvatar('${player.id}')" style="font-size: 0.75rem; padding: 0.25rem 0.6rem; margin-left: 0.5rem;">
@@ -253,7 +253,7 @@
               #${player.number} ${secondaryRealName ? `• Họ tên: "${secondaryRealName}"` : ''}
               ${isGuest 
                 ? `<span style="font-size: 0.72rem; background: rgba(245, 158, 11, 0.2); color: var(--accent-gold); padding: 2px 7px; border-radius: 4px; margin-left: 6px; font-weight: 700;"><svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> KHÁCH MỜI</span>` 
-                : `<span style="font-size: 0.72rem; background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.45); padding: 2px 7px; border-radius: 4px; margin-left: 6px; font-weight: 700;"><svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg> THÀNH VIÊN CHÍNH THỨC</span>`
+                : `<span style="font-size: 0.72rem; background: rgba(16, 185, 129, 0.2); color: var(--accent-emerald); border: 1px solid rgba(16, 185, 129, 0.45); padding: 2px 7px; border-radius: 4px; margin-left: 6px; font-weight: 700;"><svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg> THÀNH VIÊN CHÍNH THỨC</span>`
               }
             </p>
             ${isGuest ? `
@@ -263,7 +263,7 @@
                     <span><svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg></span> <span>Người bảo lãnh: <strong>${escapeHtml(player.invitedBy)}</strong></span>
                   </div>
                 ` : ''}
-                <div style="display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 6px; padding: 4px 10px; font-size: 0.84rem; color: #38bdf8; width: fit-content;">
+                <div style="display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 6px; padding: 4px 10px; font-size: 0.84rem; color: var(--text-sky); width: fit-content;">
                   <span><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></span> <span><strong>Đặc điểm nhận diện:</strong> ${escapeHtml(player.note || 'Chưa có ghi chú đặc điểm (VD: Đeo kính, người cao...)')}</span>
                 </div>
               </div>
@@ -285,29 +285,29 @@
         </div>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem;">
-          <div style="background: rgba(255,255,255,0.03); padding: 1rem; border-radius: var(--radius-md); text-align: center; border: 1px solid var(--border-subtle);">
+          <div style="background: var(--tint); padding: 1rem; border-radius: var(--radius-md); text-align: center; border: 1px solid var(--border-subtle);">
             <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Điểm TB</div>
             <div style="font-size: 1.6rem; font-weight: 800; color: ${this.getRatingColor(stats.avgRating)}; font-family: var(--font-display);">${stats.avgRating || '--'}</div>
           </div>
-          <div style="background: rgba(255,255,255,0.03); padding: 1rem; border-radius: var(--radius-md); text-align: center; border: 1px solid var(--border-subtle);">
+          <div style="background: var(--tint); padding: 1rem; border-radius: var(--radius-md); text-align: center; border: 1px solid var(--border-subtle);">
             <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Số Trận</div>
-            <div style="font-size: 1.6rem; font-weight: 800; color: #fff; font-family: var(--font-display);">${stats.matchesPlayed}</div>
+            <div style="font-size: 1.6rem; font-weight: 800; color: var(--text-strong); font-family: var(--font-display);">${stats.matchesPlayed}</div>
           </div>
-          <div style="background: rgba(255,255,255,0.03); padding: 1rem; border-radius: var(--radius-md); text-align: center; border: 1px solid var(--border-subtle);">
+          <div style="background: var(--tint); padding: 1rem; border-radius: var(--radius-md); text-align: center; border: 1px solid var(--border-subtle);">
             <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Bàn Thắng</div>
             <div style="font-size: 1.6rem; font-weight: 800; color: var(--accent-ruby); font-family: var(--font-display);">${stats.totalGoals}</div>
           </div>
-          <div style="background: rgba(255,255,255,0.03); padding: 1rem; border-radius: var(--radius-md); text-align: center; border: 1px solid var(--border-subtle);">
+          <div style="background: var(--tint); padding: 1rem; border-radius: var(--radius-md); text-align: center; border: 1px solid var(--border-subtle);">
             <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Kiến Tạo</div>
             <div style="font-size: 1.6rem; font-weight: 800; color: var(--accent-cyan); font-family: var(--font-display);">${stats.totalAssists}</div>
           </div>
-          <div style="background: rgba(255,255,255,0.03); padding: 1rem; border-radius: var(--radius-md); text-align: center; border: 1px solid var(--border-subtle);">
+          <div style="background: var(--tint); padding: 1rem; border-radius: var(--radius-md); text-align: center; border: 1px solid var(--border-subtle);">
             <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Cầu thủ hay nhất</div>
             <div style="font-size: 1.6rem; font-weight: 800; color: var(--accent-gold); font-family: var(--font-display);">${stats.motmCount} <svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg></div>
           </div>
         </div>
 
-        <h4 style="font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.85rem; color: #fff;">Lịch Sử Chấm Điểm Từng Trận</h4>
+        <h4 style="font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.85rem; color: var(--text-strong);">Lịch Sử Chấm Điểm Từng Trận</h4>
         <div id="profile-match-history" style="display: flex; flex-direction: column; gap: 0.6rem;"></div>
       `;
 
@@ -325,9 +325,9 @@
         return;
       }
       list.innerHTML = view.items.map(mh => `
-        <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; background: rgba(0,0,0,0.25); border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; background: var(--bg-inset); border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
           <div>
-            <div style="font-weight: 700; color: #fff;">vs ${escapeHtml(mh.opponent)} <span style="font-size: 0.8rem; color: var(--text-dim);">(${mh.score})</span></div>
+            <div style="font-weight: 700; color: var(--text-strong);">vs ${escapeHtml(mh.opponent)} <span style="font-size: 0.8rem; color: var(--text-dim);">(${mh.score})</span></div>
             <div style="font-size: 0.75rem; color: var(--text-dim);">${escapeHtml(mh.date)} • ${escapeHtml(mh.note || 'Thi đấu tròn vai')}</div>
           </div>
           <div style="display: flex; align-items: center; gap: 1rem;">

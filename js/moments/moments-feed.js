@@ -9,17 +9,17 @@ Object.assign(window.momentsModule, {
   getCategoryMeta(cat) {
     switch (cat) {
       case 'party':
-        return { label: 'Ăn Nhậu / Liên Hoan', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-beer"/></svg>', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.15)' };
+        return { label: 'Ăn Nhậu / Liên Hoan', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-beer"/></svg>', color: 'var(--accent-gold)', bg: 'rgba(245, 158, 11, 0.15)' };
       case 'match':
-        return { label: 'Sau Trận Đấu', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg>', color: '#10b981', bg: 'rgba(16, 185, 129, 0.15)' };
+        return { label: 'Sau Trận Đấu', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg>', color: 'var(--accent-emerald)', bg: 'rgba(16, 185, 129, 0.15)' };
       case 'trip':
-        return { label: 'Du Đấu / Du Lịch', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-car"/></svg>', color: '#06b6d4', bg: 'rgba(6, 182, 212, 0.15)' };
+        return { label: 'Du Đấu / Du Lịch', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-car"/></svg>', color: 'var(--accent-cyan)', bg: 'rgba(6, 182, 212, 0.15)' };
       case 'jersey':
-        return { label: 'Áo Đấu Mới', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-shirt-sport"/></svg>', color: '#8b5cf6', bg: 'rgba(139, 92, 246, 0.15)' };
+        return { label: 'Áo Đấu Mới', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-shirt-sport"/></svg>', color: 'var(--accent-purple)', bg: 'rgba(139, 92, 246, 0.15)' };
       case 'birthday':
-        return { label: 'Sinh Nhật Thành Viên', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-cake"/></svg>', color: '#f43f5e', bg: 'rgba(244, 63, 94, 0.15)' };
+        return { label: 'Sinh Nhật Thành Viên', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-cake"/></svg>', color: 'var(--accent-ruby)', bg: 'rgba(244, 63, 94, 0.15)' };
       default:
-        return { label: 'Kỷ Niệm Đội Bóng', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>', color: '#cbd5e1', bg: 'rgba(255, 255, 255, 0.1)' };
+        return { label: 'Kỷ Niệm Đội Bóng', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>', color: 'var(--accent-silver)', bg: 'rgba(255, 255, 255, 0.1)' };
     }
   },
 
@@ -52,7 +52,7 @@ Object.assign(window.momentsModule, {
       container.innerHTML = `
         <div class="empty-feed-card">
           <div style="font-size: 3.5rem; margin-bottom: 0.75rem;"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></div>
-          <h3 style="font-size: 1.25rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem;">Chưa có khoảnh khắc nào trong mục này</h3>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-strong); margin-bottom: 0.5rem;">Chưa có khoảnh khắc nào trong mục này</h3>
           <p style="color: var(--text-muted); font-size: 0.9rem; max-width: 420px; margin: 0 auto 1.25rem;">
             Hãy lưu lại những hình ảnh ăn uống, liên hoan, du đấu và kỷ niệm tuyệt vời của FC TNT ngay bây giờ!
           </p>
@@ -119,7 +119,7 @@ Object.assign(window.momentsModule, {
           <!-- Card Header -->
           <div class="moment-card-header">
             <div class="moment-header-left">
-              <span class="moment-cat-badge" style="color: ${catMeta.color}; background: ${catMeta.bg}; border-color: ${catMeta.color}33;">
+              <span class="moment-cat-badge" style="color: ${catMeta.color}; background: ${catMeta.bg}; border-color: ${catMeta.bg};">
                 ${catMeta.emoji} ${catMeta.label}
               </span>
               <h2 class="moment-title">${this.escapeHtml(m.title)}</h2>
