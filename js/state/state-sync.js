@@ -7,6 +7,7 @@
   'use strict';
 
   const REFRESH_DELAY_MS = 150;
+  const RECONNECT_DELAY_MS = 10_000;
   const MOMENTS_PAGE = 20;
   const MOMENTS_MAX_PAGE = 100;
 
@@ -108,8 +109,9 @@
       // Máy chủ mất kết nối database và chưa kịp có bản sao: dữ liệu trong trình duyệt mới hơn.
       if (!server.databaseConnected && server.matches.length === 0 && this.data.matches.length > 0) return [];
 
-      const { teamInfo, players, matches, moments, tactics, momentsTotal } = server;
-      this.data = { teamInfo, players, matches, moments: applyMoments ? this.data.moments : moments, tactics };
+      const { teamInfo, players, matches, moments, tactics, playerAliases, momentsTotal } = server;
+      this.data = { teamInfo, players, matches, moments: applyMoments ? this.data.moments : moments, tactics, playerAliases };
+      root.setKnownAliases(playerAliases);
       this.momentsTotal = momentsTotal;
       if (applyMoments) applyMoments();
       this.isServerSynced = true;
@@ -154,6 +156,7 @@
     initRealtimeSocket() {
       if (typeof root.io !== 'function') return;
       this.socket = root.io({
+        auth: send => send(root.TNT.api.tokens.headers()), // Đọc lại token ở mỗi lần kết nối
         transports: ['websocket', 'polling'],
         reconnectionDelay: 1000,
         reconnectionDelayMax: 5000
@@ -167,12 +170,28 @@
         if (wasConnected || this._lastLoadFailed) this.refresh('all');
         wasConnected = true;
       });
-      this.socket.on('disconnect', () => this.updateRealtimeIndicator(false));
+      this.socket.on('disconnect', reason => {
+        this.updateRealtimeIndicator(false);
+        // Máy chủ ngắt để kiểm tra lại phiên (vừa đổi mã PIN); thư viện không tự nối lại trường hợp này.
+        if (reason === 'io server disconnect') this._reconnectLater(500);
+      });
+      this.socket.on('connect_error', () => {
+        this.updateRealtimeIndicator(false);
+        if (this.socket.active) return; // Mất mạng: thư viện tự thử lại
+        // Máy chủ từ chối phiên: /data cho biết đã hết hạn thật (về trang giới thiệu) hay chỉ là database đang lỗi.
+        this.refresh('all');
+        this._reconnectLater(RECONNECT_DELAY_MS);
+      });
 
       this.socket.on('data_updated', payload => this.onDataUpdated(payload || {}));
 
       this.socket.on('live_match_synced', draft => root.matchesModule?.handleRemoteLiveMatchSync?.(draft));
       this.socket.on('live_match_cleared', () => root.matchesModule?.handleRemoteLiveMatchClear?.());
+    },
+
+    _reconnectLater(delay) {
+      clearTimeout(this._reconnectTimer);
+      this._reconnectTimer = setTimeout(() => this.socket.connect(), delay);
     },
 
     onDataUpdated(payload) {

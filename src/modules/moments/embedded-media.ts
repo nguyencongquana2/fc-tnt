@@ -2,13 +2,14 @@
  * Ảnh/video base64 nằm ngay trong document của khoảnh khắc (khi chưa cấu hình Cloudinary).
  *
  * Trả nguyên khối base64 trong danh sách khiến mỗi lần đồng bộ tải hàng chục MB. Vì vậy danh sách chỉ chứa
- * đường dẫn "/api/moments/<id>/media/<kind>/<index>?v=<dấu vết>", trình duyệt tự tải và lưu cache từng tệp.
+ * đường dẫn "/api/moments/<id>/media/<kind>/<index>?v=<dấu vết>&s=<chữ ký>", trình duyệt tự tải và lưu cache từng tệp.
  * Dữ liệu trong database giữ nguyên; khi sửa bài, đường dẫn được đổi ngược lại thành base64 gốc.
  */
 
 import { MomentModel } from '../../db/models.ts';
 import { badRequest } from '../../shared/errors.ts';
 import type { Moment } from '../../shared/types.ts';
+import { signMedia } from './media-signature.ts';
 
 export const MEDIA_KINDS = ['media', 'thumb', 'image', 'video'] as const;
 export type MediaKind = (typeof MEDIA_KINDS)[number];
@@ -61,8 +62,9 @@ export const LIGHT_PROJECTION = {
 
 function toRef(momentId: string, kind: MediaKind, index: number, value: string): string {
   if (!value.startsWith(MARKER)) return value;
-  const version = encodeURIComponent(value.slice(MARKER.length));
-  return `/api/moments/${encodeURIComponent(momentId)}/media/${kind}/${index}?v=${version}`;
+  const version = value.slice(MARKER.length);
+  const id = encodeURIComponent(momentId);
+  return `/api/moments/${id}/media/${kind}/${index}?v=${encodeURIComponent(version)}&s=${signMedia(id, kind, index, version)}`;
 }
 
 /** Đổi dấu hiệu "embedded:" thành đường dẫn tải tệp và bổ sung giá trị mặc định. */

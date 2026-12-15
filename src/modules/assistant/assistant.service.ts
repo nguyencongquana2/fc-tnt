@@ -3,10 +3,8 @@
 import { isDatabaseConnected } from '../../db/connection.ts';
 import { HttpError } from '../../shared/errors.ts';
 import { isLlmConfigured } from '../../shared/llm.ts';
-import { canReadFunds } from '../auth/auth.middleware.ts';
 import type { Viewer } from '../auth/auth.middleware.ts';
 import { listMatches } from '../matches/match.service.ts';
-import { areFundBalancesPublic } from '../players/player.presenter.ts';
 import { listPlayers } from '../players/player.service.ts';
 import { ME } from './assistant.types.ts';
 import type { Answer, ToolCall } from './assistant.types.ts';
@@ -99,9 +97,6 @@ export async function ask({ question, previous, viewer, takeLlmTurn }: Asking): 
       return reply(answerPlayerStats(call, playerIds, players, matches));
     case 'fund_balance':
     case 'fund_history': {
-      if (!areFundBalancesPublic() && !canReadFunds(viewer)) {
-        return needsLogin('Số dư và lịch sử quỹ chỉ dành cho thành viên đội. Bạn đăng nhập rồi hỏi lại mình nhé!');
-      }
       if (asksMe && !me) return needsLogin('Bạn đăng nhập tài khoản cầu thủ để mình xem đúng ví của bạn nhé!');
       if (!isDatabaseConnected()) throw new HttpError(503, 'Chưa kết nối được sổ quỹ. Vui lòng thử lại sau!');
       // Hỏi trống không thì cầu thủ hiểu là ví của mình, quản trị viên và thủ quỹ hiểu là cả đội.

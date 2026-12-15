@@ -98,12 +98,11 @@ Mẫu đầy đủ kèm giải thích nằm trong [`.env.example`](./.env.exampl
 | `ADMIN_PIN` | **Có** | Mã PIN Quản trị viên, nên từ 6 ký tự |
 | `JWT_SECRET` | Nên có | Khóa ký phiên đăng nhập. Để trống thì mọi người phải đăng nhập lại sau mỗi lần deploy |
 | `TREASURER_PIN` | Tùy chọn | Mã PIN Thủ quỹ |
-| `FUND_VIEWER_PIN` | Tùy chọn | Mã chung chỉ để xem quỹ. Để trống thì Quản trị viên đặt trong ứng dụng |
+| `FUND_VIEWER_PIN` | Tùy chọn | Mã đội: mã chung để anh em vào web và xem quỹ. Để trống thì Quản trị viên đặt trong ứng dụng |
 | `GEMINI_API_KEY` | Tùy chọn | Khóa Gemini để chấm điểm trận và giúp Trợ lý hiểu câu hỏi khó |
 | `GEMINI_MODELS` | Tùy chọn | Danh sách model Gemini, thử lần lượt |
 | `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` | Tùy chọn | Mô hình tự cài cho Trợ lý theo chuẩn API OpenAI, được hỏi trước Gemini |
 | `CLOUDINARY_*` | Tùy chọn | Lưu ảnh lên Cloudinary |
-| `PUBLIC_FUND_BALANCES` | Tùy chọn | `true` để khách chưa đăng nhập cũng xem được quỹ |
 | `ALLOWED_ORIGINS` | Tùy chọn | Các tên miền được gọi API, cách nhau bằng dấu phẩy |
 | `PORT` | Tùy chọn | Cổng máy chủ, mặc định `3000` |
 | `TRUST_PROXY_HOPS` | Tùy chọn | Số lớp proxy phía trước máy chủ, mặc định `1` |
@@ -113,14 +112,14 @@ Mẫu đầy đủ kèm giải thích nằm trong [`.env.example`](./.env.exampl
 
 ## Đăng nhập và bảo mật
 
-Bấm **Đăng Nhập** trên thanh menu. Quyền được chia như sau:
+Người chưa đăng nhập chỉ thấy trang giới thiệu; máy chủ cũng từ chối mọi API khác. Mỗi máy chỉ cần đăng nhập một lần. Quyền được chia như sau:
 
 | Vai trò | Đăng nhập bằng | Quyền chính |
 | :--- | :--- | :--- |
 | Quản trị viên | Mã PIN | Quản lý cầu thủ, trận đấu, quỹ và dữ liệu |
 | Thủ quỹ | Mã PIN | Quản lý thu chi quỹ đội |
 | Cầu thủ | Tài khoản riêng | Hồ sơ cá nhân, quỹ, đăng bài |
-| Xem quỹ | Mã PIN chung | Chỉ xem số dư và lịch sử quỹ |
+| Anh em trong đội | Mã đội dùng chung | Xem toàn bộ web và sổ quỹ, không thấy số điện thoại và tài khoản ngân hàng |
 
 Mật khẩu và mã PIN lưu trong database được băm bằng PBKDF2 kèm salt. Việc đăng nhập bị giới hạn số lần thử sai, và đổi mã PIN sẽ thu hồi các phiên cũ của vai trò đó.
 

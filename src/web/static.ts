@@ -40,6 +40,8 @@ export function serveWeb(app: Express): void {
     // Tên file chứa mã băm nội dung nên có thể lưu cache vĩnh viễn.
     app.use('/build', express.static(path.join(DIST, 'build'), cacheAs('public, max-age=31536000, immutable')));
   } else {
+    // Dữ liệu ban đầu có tên thật của anh em: chỉ máy chủ dùng.
+    app.get(/^\/utils\/(?:official|initial)/i, (_req, res) => void res.status(404).type('text').send('Not Found'));
     for (const folder of ['css', 'js', 'utils']) {
       app.use(`/${folder}`, express.static(path.join(ROOT, folder), cacheAs(REVALIDATE)));
     }

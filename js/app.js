@@ -9,11 +9,22 @@
 window.appModule = {
   currentTab: 'dashboard',
 
+  /** Chưa đăng nhập thì chỉ có trang giới thiệu; các tính năng khởi động ngay khi có phiên đầu tiên. */
   init() {
+    this.bindAuth();
+    if (window.stateManager.hasAccess()) {
+      this.start();
+      return;
+    }
+    window.TNT.landing.show();
+    window.TNT.bus.on('access:granted', () => this.start());
+  },
+
+  start() {
+    window.TNT.landing.hide();
     this.bindNavigation();
     this.bindBackupRestore();
     this.bindTeamSettings();
-    if (typeof this.bindAuth === 'function') this.bindAuth();
     if (typeof this.bindProfileEvents === 'function') this.bindProfileEvents();
     if (typeof this.updateAuthUI === 'function') this.updateAuthUI();
     this.renderDashboard();

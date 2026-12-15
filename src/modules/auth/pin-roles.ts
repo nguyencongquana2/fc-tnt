@@ -1,6 +1,6 @@
 /**
- * Ba vai trò đăng nhập bằng mã PIN: Quản trị viên, Thủ quỹ và Xem quỹ.
- * "Xem quỹ" là mã chung cho cả đội: chỉ đọc được số dư và lịch sử quỹ, không có quyền nào khác.
+ * Ba loại mã đăng nhập: PIN Quản trị viên, PIN Thủ quỹ và Mã đội (vai trò "viewer").
+ * Mã đội dùng chung cho anh em để vào web và xem sổ quỹ, không có quyền quản lý nào.
  *
  * Nguồn mã PIN: biến môi trường (nếu có) luôn được ưu tiên, sau đó mới tới mã băm trong collection Team.
  * Khóa ký token phụ thuộc mã PIN đang hiệu lực nên đổi PIN sẽ thu hồi mọi phiên cũ của vai trò đó.
@@ -9,6 +9,7 @@
 import { isDatabaseConnected } from '../../db/connection.ts';
 import { TeamModel } from '../../db/models.ts';
 import { HttpError } from '../../shared/errors.ts';
+import { recheckSessions } from '../../shared/realtime.ts';
 import { hashSecret, safeEqual, verifySecret } from './secrets.ts';
 import { deriveKey, issueToken, readToken } from './tokens.ts';
 
@@ -97,7 +98,7 @@ export async function verifyPinToken(role: PinRole, token: unknown): Promise<boo
 /**
  * Đổi mã PIN lưu trong database và trả về token mới.
  * Mã PIN không được trùng với vai trò khác: đăng nhập thử lần lượt từng vai trò, nên trùng mã thì
- * người được phát mã "Xem quỹ" có thể vào bằng quyền cao hơn (hoặc ngược lại, không vào được nữa).
+ * người được phát Mã đội có thể vào bằng quyền cao hơn (hoặc ngược lại, không vào được nữa).
  */
 export async function changePin(role: PinRole, newPin: string): Promise<string> {
   const { envPin: envName, hashField, plainField, tokenPrefix } = ROLES[role];
@@ -110,5 +111,6 @@ export async function changePin(role: PinRole, newPin: string): Promise<string> 
   if (await isPinTaken(newPin, role)) throw new HttpError(409, 'Mã này đang được dùng cho vai trò khác. Vui lòng chọn mã khác!');
   const hash = await hashSecret(newPin);
   await TeamModel.updateOne({}, { $set: { [hashField]: hash }, $unset: { [plainField]: 1 } }, { upsert: true });
+  recheckSessions();
   return issueToken(tokenPrefix, { role }, signingKey(role, hash));
 }

@@ -6,7 +6,7 @@ import { after, before, beforeEach } from 'node:test';
 import { MongoMemoryReplSet } from 'mongodb-memory-server-core';
 import mongoose from 'mongoose';
 import { createApp } from '../src/app.ts';
-import { FundTransactionModel, MatchModel, PlayerModel } from '../src/db/models.ts';
+import { FundTransactionModel, MatchModel, PlayerModel, TeamModel } from '../src/db/models.ts';
 import { resetRateLimiters } from '../src/middlewares/rate-limiter.ts';
 import { hashSecret } from '../src/modules/auth/secrets.ts';
 import type { Match, Payment, Player } from '../src/shared/types.ts';
@@ -17,11 +17,12 @@ Object.assign(process.env, {
   TREASURER_PIN: 'treasurer-test-pin',
   JWT_SECRET: 'test-secret'
 });
-for (const name of ['GEMINI_API_KEY', 'GOOGLE_API_KEY', 'PUBLIC_FUND_BALANCES', 'RENDER', 'ALLOWED_ORIGINS']) {
+for (const name of ['GEMINI_API_KEY', 'GOOGLE_API_KEY', 'RENDER', 'ALLOWED_ORIGINS']) {
   delete process.env[name];
 }
 
 export const PASSWORD = 'matkhau123';
+export const TEAM_CODE = 'ma-doi-test';
 
 export interface Reply {
   status: number;
@@ -30,8 +31,11 @@ export interface Reply {
   body: any;
 }
 
-type Role = 'admin' | 'treasurer' | 'player';
-const HEADER: Record<Role, string> = { admin: 'x-admin-token', treasurer: 'x-treasurer-token', player: 'x-player-token' };
+/** "viewer" là người vào bằng Mã đội dùng chung. */
+type Role = 'admin' | 'treasurer' | 'player' | 'viewer';
+const HEADER: Record<Role, string> = {
+  admin: 'x-admin-token', treasurer: 'x-treasurer-token', player: 'x-player-token', viewer: 'x-fund-viewer-token'
+};
 
 /** Đăng ký vòng đời cho một file test và trả về công cụ gọi API. */
 export function useTestApp() {
@@ -51,11 +55,16 @@ export function useTestApp() {
   }
 
   async function login(role: Role, username = 'cauthu1'): Promise<Record<string, string>> {
-    const path = { admin: '/api/auth/login', treasurer: '/api/auth/treasurer/login', player: '/api/auth/player/login' }[role];
+    if (role === 'viewer') await TeamModel.updateOne({}, { fundViewerPin: TEAM_CODE }, { upsert: true });
+    const path = {
+      admin: '/api/auth/login', treasurer: '/api/auth/treasurer/login',
+      player: '/api/auth/player/login', viewer: '/api/auth/fund-viewer/login'
+    }[role];
     const credentials = {
       admin: { pin: process.env.ADMIN_PIN },
       treasurer: { pin: process.env.TREASURER_PIN },
-      player: { username, password: PASSWORD }
+      player: { username, password: PASSWORD },
+      viewer: { pin: TEAM_CODE }
     }[role];
     const { status, body } = await call('POST', path, credentials);
     if (status !== 200) throw new Error(`Đăng nhập ${role} thất bại: ${JSON.stringify(body)}`);

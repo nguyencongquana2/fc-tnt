@@ -21,7 +21,7 @@
       this.topupSearchQuery = '';
       this.historyFilterType = 'all';
       this.rawTransactions = [];
-      this.accessError = ''; // Lý do chưa xem được sổ quỹ (chưa đăng nhập, mất mạng...)
+      this.accessError = ''; // Lý do chưa tải được sổ quỹ (mất mạng, database lỗi...)
 
       // Nạp các submodule mixin (topup, history) nếu có
       if (root.TNTFundsMixins) {
@@ -305,29 +305,18 @@
       this._renderFundsPageContent(container);
     }
 
-    _renderLockedPage(container) {
+    _renderLoadError(container) {
       container.innerHTML = `
-        <div class="funds-table-container funds-locked">
-          <p class="funds-locked-reason"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> ${window.escapeHtml(this.accessError)}</p>
-          <form class="funds-viewer-form" onsubmit="event.preventDefault(); window.TNT.funds.submitViewerPin(this)">
-            <label for="funds-viewer-pin" class="funds-viewer-label">Nhập mã Xem quỹ của đội (hỏi thủ quỹ hoặc xem trong nhóm)</label>
-            <div class="funds-viewer-row">
-              <input type="password" id="funds-viewer-pin" class="form-control" name="pin" autocomplete="off" placeholder="Mã xem quỹ..." maxlength="100" required>
-              <button type="submit" class="btn btn-gold"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg> Xem Quỹ</button>
-            </div>
-            <p class="funds-viewer-error" role="alert"></p>
-          </form>
-          <div class="funds-locked-alt">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="window.appModule.openPlayerLoginModal()"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg> Đăng nhập tài khoản</button>
-            <button type="button" class="btn btn-fund-treasurer btn-sm" onclick="window.TNT.funds.promptTreasurerLogin()"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg> Mở Khóa Thủ Quỹ</button>
-          </div>
+        <div class="funds-table-container funds-load-error">
+          <p><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg> ${window.escapeHtml(this.accessError)}</p>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="window.TNT.funds.renderFundsPage()"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg> Thử lại</button>
         </div>
       `;
     }
 
     _renderFundsPageContent(container) {
       if (this.accessError && this.playersBalances.length === 0) {
-        this._renderLockedPage(container);
+        this._renderLoadError(container);
         return;
       }
 

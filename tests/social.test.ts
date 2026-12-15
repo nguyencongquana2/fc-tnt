@@ -8,6 +8,7 @@ const PNG = `data:image/png;base64,${Buffer.alloc(3000, 7).toString('base64')}`;
 
 describe('Khoảnh khắc', () => {
   let player: Record<string, string>;
+  let viewer: Record<string, string>;
   const post = async (fields: object = {}) => {
     const reply = await call('POST', '/api/moments', { title: 'Đá giao hữu', date: '2026-09-10', ...fields }, player);
     assert.equal(reply.status, 201);
@@ -18,11 +19,12 @@ describe('Khoảnh khắc', () => {
     await addMember('p_1', 'cauthu1');
     await addMember('p_2', 'cauthu2');
     player = await login('player');
+    viewer = await login('viewer');
   });
 
   test('danh sách không chứa base64, ảnh tải riêng và sửa bài không mất ảnh', async () => {
     const created = await post({ media: [{ type: 'image', url: PNG }, { type: 'image', url: 'https://a.vn/b.jpg' }] });
-    const list = await call('GET', '/api/moments');
+    const list = await call('GET', '/api/moments', undefined, viewer);
     assert.equal(list.headers.get('x-total-count'), '1');
     assert.ok(!JSON.stringify(list.body).includes('base64'));
 
@@ -31,6 +33,7 @@ describe('Khoảnh khắc', () => {
     assert.equal(file.status, 200);
     assert.equal(file.headers.get('content-type'), 'image/png');
     assert.equal(file.headers.get('content-length'), '3000');
+    assert.equal((await call('GET', url.replace('/media/0', '/media/1'))).status, 401, 'chữ ký chỉ dùng cho đúng một tệp');
     const part = await call('GET', url, undefined, { range: 'bytes=0-99' });
     assert.equal(part.status, 206);
     assert.equal(part.headers.get('content-range'), 'bytes 0-99/3000');
@@ -45,10 +48,10 @@ describe('Khoảnh khắc', () => {
 
   test('phân trang đủ bài, không trùng', async () => {
     await MomentModel.insertMany(Array.from({ length: 25 }, (_, i) => ({ id: `mo_${i}`, title: `Bài ${i}`, date: '2026-09-10' })));
-    const { body } = await call('GET', '/api/data');
+    const { body } = await call('GET', '/api/data', undefined, viewer);
     assert.equal(body.moments.length, 20);
     assert.equal(body.momentsTotal, 25);
-    const second = await call('GET', '/api/moments?page=2');
+    const second = await call('GET', '/api/moments?page=2', undefined, viewer);
     assert.equal(new Set([...body.moments, ...second.body].map(m => m.id)).size, 25);
   });
 
@@ -62,7 +65,7 @@ describe('Khoảnh khắc', () => {
 
   test('thả cảm xúc cùng lúc được đếm đủ, khách không giả được cầu thủ', async () => {
     const { id } = await post();
-    const react = (userKey: string) => call('POST', `/api/moments/${id}/react`, { reactionType: 'heart', userKey });
+    const react = (userKey: string) => call('POST', `/api/moments/${id}/react`, { reactionType: 'heart', userKey }, viewer);
     await Promise.all(['viewer_a', 'viewer_b', 'viewer_c'].map(react));
     const { body } = await react('p_2');
     assert.equal(body.reactions.heart, 4);
@@ -73,7 +76,7 @@ describe('Khoảnh khắc', () => {
   test('bình luận lấy tên từ phiên đăng nhập và chỉ chủ nhân được xóa', async () => {
     const { id } = await post();
     const fake = { content: 'Chào', authorName: 'Ban Quản Trị', authorId: 'admin' };
-    const asGuest = await call('POST', `/api/moments/${id}/comments`, fake);
+    const asGuest = await call('POST', `/api/moments/${id}/comments`, fake, viewer);
     assert.equal(asGuest.body.comment.authorName, 'Khách / CĐV FC TNT');
     const { body: { comment } } = await call('POST', `/api/moments/${id}/comments`, fake, player);
     assert.equal(comment.authorId, 'p_1');
@@ -100,7 +103,7 @@ describe('Chiến thuật', () => {
     const { body: tactic } = await call('POST', '/api/tactics', { title: 'Phạt góc' }, player);
     const liked = await call('POST', `/api/tactics/${tactic.id}/like`, {}, player);
     assert.deepEqual(liked.body.likes, ['p_1']);
-    const guest = await call('POST', `/api/tactics/${tactic.id}/like`, {});
+    const guest = await call('POST', `/api/tactics/${tactic.id}/like`, {}, await login('viewer'));
     assert.equal(guest.body.likesCount, 2);
     const stored = await TacticModel.findOne({ id: tactic.id }).lean();
     assert.ok(stored?.likes?.every(key => /^(p_1|anon_[0-9a-f]{16})$/.test(key)));

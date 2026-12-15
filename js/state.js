@@ -2,7 +2,7 @@
  * FC TNT - State Management & Data Layer (js/state.js - Facade Pattern)
  * Giữ bản sao dữ liệu của máy chủ trong trình duyệt và báo cho giao diện khi có thay đổi.
  * - js/state/state-sync.js: tải lại đúng nhóm dữ liệu vừa đổi, cập nhật thời gian thực qua Socket.IO
- * - js/state/state-auth.js: phiên Quản trị viên, Thủ quỹ, Cầu thủ
+ * - js/state/state-auth.js: phiên Quản trị viên, Thủ quỹ, Cầu thủ, Mã đội. Chưa có phiên nào thì không tải gì cả
  * - js/state/state-players.js: cầu thủ, thống kê phong độ & bảng vinh danh
  * - js/state/state-matches.js: trận đấu, tiền sân và tổng quan đội
  * - js/state/state-social.js: khoảnh khắc (Moments) & sa bàn chiến thuật (Tactics)
@@ -21,10 +21,11 @@ const DEFAULT_DATA = {
     badge: '⚽',
     formation: '3-1-2'
   },
-  players: window.OFFICIAL_PLAYERS || [],
+  players: [],
   matches: [],
   moments: [],
-  tactics: window.OFFICIAL_TACTICS || []
+  tactics: [],
+  playerAliases: [] // Bảng biệt danh, để nhận ra tên khi đọc giọng nói và lời kể trận đấu
 };
 
 class StateManager {
@@ -36,12 +37,20 @@ class StateManager {
 
     this.restoreSessions();
     this.data = this.loadData();
-    this.initRealtimeSocket();
-    this.refresh('all');
+    window.setKnownAliases(this.data.playerAliases);
+    this.watchSessions();
+    if (this.hasAccess()) {
+      this.initRealtimeSocket();
+      this.refresh('all');
+    }
   }
 
   loadData() {
     const data = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    if (!this.hasAccess()) {
+      this.clearCache();
+      return data;
+    }
     try {
       const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
       if (cached) {
@@ -55,6 +64,11 @@ class StateManager {
     // Bộ nhớ đệm của bản cũ có thể chứa số điện thoại và tài khoản ngân hàng.
     if (!this.hasSession()) data.players = data.players.map(window.TNTPrivateFields.withoutPrivateFields);
     return data;
+  }
+
+  /** Không để lại dữ liệu của đội trên máy đã đăng xuất. */
+  clearCache() {
+    localStorage.removeItem(STORAGE_KEY);
   }
 
   /** Lưu bộ nhớ đệm để lần mở sau hiển thị ngay, rồi báo cho giao diện nhóm dữ liệu vừa đổi. */

@@ -39,29 +39,12 @@
     },
 
     // =========================================================================
-    // MÃ "XEM QUỸ" CHUNG CỦA ĐỘI (CHỈ XEM SỐ DƯ & LỊCH SỬ)
+    // VÀO BẰNG MÃ ĐỘI (CHỈ XEM SỐ DƯ & LỊCH SỬ)
     // =========================================================================
     /** Đang xem bằng mã chung, không phải thành viên hay thủ quỹ (thoát bằng nút Đăng Xuất trên thanh menu). */
     isFundViewerOnly() {
       const state = window.stateManager;
       return Boolean(state.isFundViewer) && !state.isTreasurer && !state.isAdmin && !state.isPlayerLoggedIn();
-    },
-
-    async submitViewerPin(form) {
-      const input = form.elements.pin;
-      const errorEl = form.querySelector('.funds-viewer-error');
-      const button = form.querySelector('button[type="submit"]');
-      errorEl.textContent = '';
-      button.disabled = true;
-      const result = await window.stateManager.loginFundViewer(input.value);
-      button.disabled = false;
-      if (!result.success) {
-        errorEl.textContent = result.error || 'Mã Xem quỹ không đúng!';
-        input.focus();
-        return;
-      }
-      window.appModule?.updateAuthUI();
-      window.showToast('👀 Đã mở sổ quỹ ở chế độ chỉ xem.', 'success');
     },
 
     // =========================================================================
@@ -107,11 +90,19 @@
     // =========================================================================
     // SAO CHÉP BÁO CÁO ZALO 1 CHẠM
     // =========================================================================
+    /** STK nhận tiền quỹ, lấy từ hồ sơ người giữ quỹ (cầu thủ p_1, cũng là người ứng tiền sân mặc định). */
+    _fundAccount() {
+      const keeper = window.stateManager.getPlayerById('p_1');
+      if (!keeper?.bankAccountNumber) return '';
+      return [keeper.bankCode, keeper.bankAccountNumber, '-', keeper.bankAccountName || keeper.name].filter(Boolean).join(' ');
+    },
+
     copyZaloReport() {
       if (this.playersBalances.length === 0) {
         window.showToast(this.accessError || 'Chưa có dữ liệu quỹ để báo cáo!', 'error');
         return;
       }
+      const account = this._fundAccount();
       const now = new Date();
       const monthStr = `${now.getMonth() + 1}/${now.getFullYear()}`;
       
@@ -144,11 +135,12 @@
       }
 
       report += `------------------------------------\n`;
-      report += `💳 STK Quỹ: VCB 9392139587 - NGUYEN CONG QUAN\n`;
+      if (account) report += `💳 STK Quỹ: ${account}\n`;
       report += `📝 Cú pháp: TNT [Tên bạn] nop quy`;
 
       root.TNT.utils.copyToClipboard(report, '📋 Đã sao chép báo cáo Zalo vào Clipboard!')
         .catch(() => window.prompt('Sao chép báo cáo quỹ:', report));
+      if (!account) window.showToast('Báo cáo chưa có STK nhận tiền: hồ sơ người giữ quỹ chưa điền tài khoản ngân hàng.', 'warning');
     }
   };
 

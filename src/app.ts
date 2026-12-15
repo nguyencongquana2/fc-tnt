@@ -9,7 +9,7 @@ import { globalRateLimiter, mediaRateLimiter } from './middlewares/rate-limiter.
 import { securityHeaders } from './middlewares/security-headers.ts';
 import { createAiRouter } from './modules/ai/ai.routes.ts';
 import { createAssistantRouter } from './modules/assistant/assistant.routes.ts';
-import { requireAdmin } from './modules/auth/auth.middleware.ts';
+import { requireAdmin, requireTeamAccess } from './modules/auth/auth.middleware.ts';
 import { createAuthRouter } from './modules/auth/auth.routes.ts';
 import { createFundsRouter } from './modules/funds/fund.routes.ts';
 import { createLiveMatchRouter } from './modules/live-match/live-match.routes.ts';
@@ -41,6 +41,8 @@ export function createApp(): Express {
   const isMediaFile = /^\/moments\/[^/]+\/media\//;
   app.use('/api', (req, res, next) =>
     (req.method === 'GET' && isMediaFile.test(req.path) ? mediaRateLimiter : globalRateLimiter)(req, res, next));
+
+  app.use('/api', requireTeamAccess);
 
   // File sao lưu chứa cả ảnh nên lớn hơn giới hạn chung; chỉ đọc body sau khi đã xác thực.
   app.use('/api/backup/restore', requireAdmin, express.json({ limit: '50mb' }));

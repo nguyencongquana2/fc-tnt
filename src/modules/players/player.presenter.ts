@@ -20,15 +20,8 @@ export function toMemberView(player: Stored): PublicPlayer {
   };
 }
 
-export function areFundBalancesPublic(): boolean {
-  return process.env.PUBLIC_FUND_BALANCES === 'true';
-}
-
 export function toPublicView(player: Stored): PublicPlayer {
   const view = toMemberView(player);
-  for (const field of PRIVATE_FIELDS) {
-    if (field === 'fundBalance' && areFundBalancesPublic()) continue;
-    delete view[field];
-  }
+  for (const field of PRIVATE_FIELDS) delete view[field];
   return view;
 }

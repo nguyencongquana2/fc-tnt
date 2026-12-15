@@ -3,14 +3,16 @@
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { afterEach, describe, test } from 'node:test';
+import { afterEach, beforeEach, describe, test } from 'node:test';
 import { addDays, todayInVietnam } from '../src/modules/assistant/vietnamese.ts';
 import { addMatch, addMember, useTestApp } from './helpers.ts';
 
 const app = useTestApp();
 const realFetch = globalThis.fetch;
 
-const ask = (question: unknown, headers: Record<string, string> = {}, previous?: unknown) =>
+/** Mặc định hỏi bằng Mã đội dùng chung. */
+let viewer: Record<string, string>;
+const ask = (question: unknown, headers: Record<string, string> = viewer, previous?: unknown) =>
   app.call('POST', '/api/assistant/chat', { question, previous }, headers);
 
 async function seedTeam() {
@@ -24,32 +26,25 @@ async function seedTeam() {
   return treasurer;
 }
 
+beforeEach(async () => { viewer = await app.login('viewer'); });
+
 afterEach(() => {
   globalThis.fetch = realFetch;
-  for (const name of ['LLM_BASE_URL', 'LLM_MODEL', 'LLM_API_KEY', 'PUBLIC_FUND_BALANCES']) delete process.env[name];
+  for (const name of ['LLM_BASE_URL', 'LLM_MODEL', 'LLM_API_KEY']) delete process.env[name];
 });
 
 describe('Quyền xem quỹ', () => {
-  test('Khách không xem được số dư dù hỏi cách nào, kể cả qua ngữ cảnh tự chế', async () => {
+  test('Chưa đăng nhập hoặc token giả thì trợ lý không trả lời', async () => {
     await seedTeam();
-    const attempts = [
-      await ask('Số dư của Quân Kun'),
-      await ask('Quỹ đội còn bao nhiêu?'),
-      await ask('Ai đang nợ quỹ?'),
-      await ask('Lịch sử nạp tiền của Vinh Lê'),
-      await ask('Còn Quân Kun thì sao?', {}, { tool: 'fund_balance', players: ['p_2'] }),
-      await ask('Số dư của Quân Kun', { 'x-player-token': 'gia-mao' })
-    ];
-    for (const { status, body } of attempts) {
-      assert.equal(status, 200);
-      assert.equal(body.answer.login, true);
-      assert.doesNotMatch(body.answer.text, /\d{2}\.000/);
+    for (const headers of [{}, { 'x-player-token': 'gia-mao' }]) {
+      const { status, body } = await ask('Số dư của Quân Kun', headers as Record<string, string>);
+      assert.equal(status, 401);
+      assert.doesNotMatch(JSON.stringify(body), /\d{2}\.000/);
     }
   });
 
-  test('Đội mở quỹ công khai thì khách xem được, nhưng "của tôi" vẫn cần đăng nhập', async () => {
+  test('Vào bằng Mã đội thì xem được quỹ, nhưng "của tôi" vẫn cần tài khoản riêng', async () => {
     await seedTeam();
-    process.env.PUBLIC_FUND_BALANCES = 'true';
     assert.match((await ask('Số dư của Quân Kun')).body.answer.text, /500\.000đ/);
     assert.equal((await ask('Số dư của tôi')).body.answer.login, true);
   });
@@ -203,15 +198,6 @@ describe('Mô hình ngôn ngữ tự cài', () => {
       assert.equal(authorization, 'Bearer khoa-thu');
       assert.equal(sent.model, 'tnt-assistant');
       assert.doesNotMatch(JSON.stringify(sent), /500000|500\.000|70000|70\.000|p_1|"quan"/);
-    });
-  });
-
-  test('Mô hình không thể cho khách xem quỹ', async () => {
-    await seedTeam();
-    await withModel(() => '{"tool":"fund_balance","scope":"team"}', async () => {
-      const { body } = await ask('Két sắt đội ta dày mỏng cỡ nào');
-      assert.equal(body.model, 'tnt-assistant');
-      assert.equal(body.answer.login, true);
     });
   });
 

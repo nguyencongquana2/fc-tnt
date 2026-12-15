@@ -20,7 +20,7 @@ function sendFile(req: Request, res: Response, { body, contentType }: MediaFile)
   res.set({
     'Content-Type': contentType,
     'Accept-Ranges': 'bytes',
-    'Cache-Control': req.query.v ? 'public, max-age=31536000, immutable' : 'public, max-age=300'
+    'Cache-Control': req.query.v ? 'private, max-age=31536000, immutable' : 'private, max-age=300'
   });
   const ranges = req.range(body.length);
   if (ranges === -1) {

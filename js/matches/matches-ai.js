@@ -119,31 +119,34 @@
       const m = window.stateManager ? window.stateManager.getMatchById(this.currentMatchId) : null;
       const opponent = m ? m.opponent : 'đối thủ';
 
+      let sample = '';
       if (type === 'win') {
-        textarea.value = `Hôm nay FC TNT có chiến thắng tưng bừng trước ${opponent}. 
-ToDiu bắt rất chắc tay, cản phá 3 pha đối mặt xuất sắc giữ vững thế trận.
-Quân Kun leo biên dẻo, tạt bóng như đặt có 1 kiến tạo và phòng ngự bọc lót chắc chắn.
-Quang Voi đá thòng cực hay, không chiến và tranh chấp dũng mãnh.
-Vinh Lê cầm nhịp tuyến giữa xuất sắc, chia bài đỉnh cao và có 2 kiến tạo.
-Tài Thọ bứt tốc cánh phải lập cú đúp siêu phẩm, quấy phá hàng thủ đối phương.
-Hùng Sứt vào sân thay người đá năng nổ ghi 1 bàn ấn định chiến thắng.
+        sample = `Hôm nay FC TNT có chiến thắng tưng bừng trước ${opponent}. 
+{p_3} bắt rất chắc tay, cản phá 3 pha đối mặt xuất sắc giữ vững thế trận.
+{p_1} leo biên dẻo, tạt bóng như đặt có 1 kiến tạo và phòng ngự bọc lót chắc chắn.
+{p_6} đá thòng cực hay, không chiến và tranh chấp dũng mãnh.
+{p_2} cầm nhịp tuyến giữa xuất sắc, chia bài đỉnh cao và có 2 kiến tạo.
+{p_4} bứt tốc cánh phải lập cú đúp siêu phẩm, quấy phá hàng thủ đối phương.
+{p_12} vào sân thay người đá năng nổ ghi 1 bàn ấn định chiến thắng.
 Toàn đội đá pressing rực lửa, phối hợp ăn ý và tinh thần đoàn kết tuyệt vời!`;
       } else if (type === 'comeback') {
-        textarea.value = `Trận cầu kịch tính nghẹt thở trước ${opponent}.
+        sample = `Trận cầu kịch tính nghẹt thở trước ${opponent}.
 Hiệp 1 đội bị dẫn trước do hàng thủ thoáng mất tập trung.
 Sang hiệp 2 toàn đội vùng lên rực lửa:
-Vinh Lê làm chủ hoàn toàn tuyến giữa, chọc khe cho Tài Thọ bứt tốc ghi bàn rút ngắn tỉ số.
-Tiếp đó Quân Kun tạt bóng chuẩn xác để Thành Nam đánh đầu gỡ hòa.
-Phút cuối, Hùng Sứt tung cú sút sấm sét ấn định màn lội ngược dòng cảm xúc.
-ToDiu có 2 pha cứu thua mười mươi trong hiệp 2 giúp toàn đội giữ vững chiến thắng!`;
+{p_2} làm chủ hoàn toàn tuyến giữa, chọc khe cho {p_4} bứt tốc ghi bàn rút ngắn tỉ số.
+Tiếp đó {p_1} tạt bóng chuẩn xác để {p_14} đánh đầu gỡ hòa.
+Phút cuối, {p_12} tung cú sút sấm sét ấn định màn lội ngược dòng cảm xúc.
+{p_3} có 2 pha cứu thua mười mươi trong hiệp 2 giúp toàn đội giữ vững chiến thắng!`;
       } else if (type === 'draw') {
-        textarea.value = `Trận đấu giằng co kịch tính từng phút trước ${opponent}.
-Tài Thọ mở tỉ số từ pha bứt tốc dứt điểm góc hẹp hiểm hóc.
-Vinh Lê điều tiết nhịp độ và hỗ trợ phòng ngự tốt.
-Quân Kun và Đức Bắc tranh chấp quyết liệt ở 2 hành lang cánh.
-ToDiu có nhiều pha bay người cản phá ấn tượng.
+        sample = `Trận đấu giằng co kịch tính từng phút trước ${opponent}.
+{p_4} mở tỉ số từ pha bứt tốc dứt điểm góc hẹp hiểm hóc.
+{p_2} điều tiết nhịp độ và hỗ trợ phòng ngự tốt.
+{p_1} và {p_10} tranh chấp quyết liệt ở 2 hành lang cánh.
+{p_3} có nhiều pha bay người cản phá ấn tượng.
 Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia điểm sau màn rượt đuổi tỉ số hấp dẫn.`;
       }
+      // Dòng nhắc tới người không còn trong đội thì bỏ
+      textarea.value = sample.split('\n').map(line => window.stateManager.fillPlayerNames(line)).filter(Boolean).join('\n');
     },
 
     editAiInput() {

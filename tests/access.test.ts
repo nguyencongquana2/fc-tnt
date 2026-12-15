@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { beforeEach, describe, test } from 'node:test';
 import { PlayerModel, TeamModel } from '../src/db/models.ts';
 import { hashSecret } from '../src/modules/auth/secrets.ts';
-import { addMember, addPlayer, PASSWORD, useTestApp } from './helpers.ts';
+import { OFFICIAL_PLAYERS } from '../src/shared/shared-utils.ts';
+import { addMatch, addMember, addPlayer, PASSWORD, useTestApp } from './helpers.ts';
 
 const { call, login } = useTestApp();
 
@@ -11,15 +12,13 @@ describe('Quyền riêng tư', () => {
     phone: '0900000001', bankAccountNumber: '123456', fundBalance: 77_000
   }));
 
-  test('khách không thấy điện thoại, ngân hàng, tài khoản và số dư', async () => {
-    const { body } = await call('GET', '/api/data');
+  test('người vào bằng Mã đội không thấy điện thoại, ngân hàng, tài khoản', async () => {
+    const { body } = await call('GET', '/api/data', undefined, await login('viewer'));
     assert.equal(body.scope, 'public');
     assert.equal(body.players[0].name, 'Cầu Thủ 1');
     for (const field of ['phone', 'bankAccountNumber', 'username', 'fundBalance', 'passwordHash', 'lastLogin']) {
       assert.ok(!(field in body.players[0]), field);
     }
-    assert.equal((await call('GET', '/api/funds/balances')).status, 401);
-    assert.equal((await call('GET', '/api/funds/transactions')).status, 401);
   });
 
   test('thành viên thấy đầy đủ nhưng không ai thấy mã băm mật khẩu', async () => {
@@ -137,7 +136,50 @@ describe('Hồ sơ cầu thủ', () => {
   });
 });
 
-describe('Mã Xem quỹ', () => {
+describe('Cổng đăng nhập', () => {
+  test('chưa đăng nhập thì không đọc được gì của đội', async () => {
+    await addMember('p_1', 'cauthu1');
+    const paths = [
+      '/data', '/players', '/matches', '/moments', '/tactics', '/team', '/funds/balances', '/funds/transactions',
+      '/live-match/current', '/weather/forecast', '/upload/config', '/khong-co', '/Data', '//data', '/auth/../data',
+      '/moments/mo_1/media/image/0', '/moments/mo_1/media/image/0?v=1&s=gia-mao'
+    ];
+    for (const headers of [{}, { 'x-fund-viewer-token': 'fc_tnt_fund_viewer_v1.e30.abc' }, { 'x-player-token': 'rac' }]) {
+      for (const path of paths) {
+        const reply = await call('GET', `/api${path}`, undefined, headers as Record<string, string>);
+        assert.equal(reply.status, 401, path);
+      }
+    }
+    const refused = await call('GET', '/api/data');
+    assert.equal(refused.body.requireTeamLogin, true);
+    assert.equal((await call('POST', '/api/assistant/chat', { question: 'Quỹ đội còn bao nhiêu?' })).status, 401);
+    assert.equal((await call('POST', '/api/moments/mo_1/react', { reactionType: 'heart' })).status, 401);
+  });
+
+  test('trang giới thiệu chỉ có số tổng, không có tên người hay tên đối thủ', async () => {
+    await addMember('p_1', 'cauthu1', { name: 'Nguyễn Văn Kín', phone: '0900000001' });
+    await addPlayer('g_1', { name: 'Khách Một', number: 91, isGuest: true });
+    await addMatch('m_1', [], { opponent: 'FC Đối Thủ', homeScore: 3, awayScore: 1 });
+    await addMatch('m_2', [], { opponent: 'FC Đối Thủ', homeScore: 0, awayScore: 1 });
+    const { status, body } = await call('GET', '/api/landing');
+    assert.equal(status, 200);
+    assert.deepEqual({ matches: body.matches, winRate: body.winRate, members: body.members }, { matches: 2, winRate: 50, members: 1 });
+    assert.deepEqual(Object.keys(body).sort(), ['matches', 'members', 'name', 'slogan', 'winRate']);
+    assert.equal((await call('GET', '/api/health')).status, 200);
+  });
+
+  test('tên thật và thông tin liên hệ của cầu thủ không nằm trong tệp gửi xuống trình duyệt', async () => {
+    const { body } = await call('GET', '/js/main.js');
+    assert.doesNotMatch(body, /utils\/official/);
+    for (const file of ['officialPlayers', 'officialAliases', 'officialTactics', 'initialMoments']) {
+      assert.equal((await call('GET', `/utils/${file}.js`)).status, 404, file);
+    }
+    assert.ok(OFFICIAL_PLAYERS.every(p => !p.phone && !p.bankAccountNumber), 'SĐT và STK chỉ được nằm trong database');
+    assert.ok((await call('GET', '/api/data', undefined, await login('viewer'))).body.playerAliases.length > 0);
+  });
+});
+
+describe('Mã đội', () => {
   const PIN = 'xemquy2026';
   let admin: Record<string, string>;
 
@@ -172,7 +214,7 @@ describe('Mã Xem quỹ', () => {
     assert.equal((await call('POST', '/api/auth/fund-viewer/login', { pin: process.env.ADMIN_PIN })).status, 401);
   });
 
-  test('chỉ mở sổ quỹ, không mở thông tin riêng hay quyền thành viên', async () => {
+  test('vào xem được web nhưng không có thông tin riêng hay quyền thành viên', async () => {
     const viewer = await loginViewer();
     const { body } = await call('GET', '/api/data', undefined, viewer);
     assert.equal(body.scope, 'public');

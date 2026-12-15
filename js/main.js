@@ -6,9 +6,7 @@
  */
 
 // Dữ liệu và quy tắc dùng chung với máy chủ
-import '../utils/officialPlayers.js';
 import '../utils/guestJersey.js';
-import '../utils/officialTactics.js';
 import '../utils/playerAliases.js';
 import '../utils/matchRating.js';
 import '../utils/playerStats.js';
@@ -104,6 +102,7 @@ import './assistant.js';
 
 // Hiệu ứng
 import './splash.js';
+import './landing.js';
 import './effects.js';
 
 // Khởi động ứng dụng

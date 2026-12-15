@@ -1,6 +1,7 @@
 import type { Server as HttpServer } from 'node:http';
 import { Server } from 'socket.io';
 import { createQuota } from './middlewares/rate-limiter.ts';
+import { hasTeamAccess, identify } from './modules/auth/auth.middleware.ts';
 import { verifyPinToken } from './modules/auth/pin-roles.ts';
 import { registerTacticsRoom } from './modules/tactics/tactics-room.ts';
 import { corsOptions } from './shared/cors.ts';
@@ -28,6 +29,13 @@ function registerManagersRoom(io: Server): void {
 export function attachRealtime(httpServer: HttpServer): Server {
   const io = new Server(httpServer, { cors: corsOptions() });
   setRealtimeServer(io);
+  // Tín hiệu đồng bộ có tên đối thủ, tên người và trận đang đá nên chỉ phát cho người đã đăng nhập.
+  io.use((socket, next) => {
+    identify(record(socket.handshake.auth)).then(
+      viewer => next(hasTeamAccess(viewer) ? undefined : new Error('UNAUTHORIZED')),
+      next
+    );
+  });
   registerTacticsRoom(io);
   registerManagersRoom(io);
   return io;

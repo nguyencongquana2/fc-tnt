@@ -1,32 +1,18 @@
 import { Router } from 'express';
-import type { NextFunction, Request, Response } from 'express';
 import { requireDatabase } from '../../middlewares/require-database.ts';
-import { route, unauthorized } from '../../shared/errors.ts';
+import { route } from '../../shared/errors.ts';
 import { record, requireId } from '../../shared/validate.ts';
-import { canReadFunds, requireTreasurer, viewerOf } from '../auth/auth.middleware.ts';
-import { areFundBalancesPublic } from '../players/player.presenter.ts';
+import { requireTreasurer } from '../auth/auth.middleware.ts';
 import { adjustBalance, listBalances, listTransactions, reverseTransaction, topUp } from './fund.service.ts';
 import { deductMatch } from './match-deduction.service.ts';
 
-/**
- * Sổ quỹ dành cho thành viên và người có mã "Xem quỹ", trừ khi đội chủ động mở công khai bằng PUBLIC_FUND_BALANCES=true.
- * Mọi thao tác ghi sổ bên dưới đều chỉ dành cho Thủ quỹ.
- */
-function requireFundReader(req: Request, _res: Response, next: NextFunction): void {
-  viewerOf(req).then(viewer => {
-    next(areFundBalancesPublic() || canReadFunds(viewer)
-      ? undefined
-      : unauthorized('Vui lòng đăng nhập tài khoản thành viên hoặc nhập mã Xem quỹ để xem sổ quỹ đội!',
-        { requirePlayerLogin: true }));
-  }, next);
-}
-
+/** Đọc sổ quỹ: ai đã vào được web, kể cả bằng Mã đội (cổng requireTeamAccess ở app.ts). Ghi sổ: chỉ Thủ quỹ. */
 export function createFundsRouter(): Router {
   const router = Router();
   router.use(requireDatabase);
 
-  router.get('/balances', requireFundReader, route(async (_req, res) => res.json(await listBalances())));
-  router.get('/transactions', requireFundReader, route(async (req, res) => res.json(await listTransactions(req.query))));
+  router.get('/balances', route(async (_req, res) => res.json(await listBalances())));
+  router.get('/transactions', route(async (req, res) => res.json(await listTransactions(req.query))));
 
   router.post('/topup', requireTreasurer, route(async (req, res) => res.json(await topUp(record(req.body)))));
   router.post('/adjust', requireTreasurer, route(async (req, res) => res.json(await adjustBalance(record(req.body)))));

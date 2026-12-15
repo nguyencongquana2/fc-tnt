@@ -17,7 +17,8 @@
     return [
       ...(state.isPlayerLoggedIn() ? [`player:${state.currentPlayer.id}`] : []),
       ...(state.isAdmin ? ['admin'] : []),
-      ...(state.isTreasurer ? ['treasurer'] : [])
+      ...(state.isTreasurer ? ['treasurer'] : []),
+      ...(state.isFundViewer ? ['viewer'] : [])
     ];
   }
 

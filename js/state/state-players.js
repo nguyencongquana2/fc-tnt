@@ -13,6 +13,20 @@
       return this.data.players || [];
     },
 
+    /**
+     * Thay {p_1} bằng biệt danh và {#p_1} bằng số áo, để mã nguồn gửi xuống trình duyệt không chứa tên thật.
+     * Trả về null nếu có cầu thủ không còn trong đội.
+     */
+    fillPlayerNames(template) {
+      let isMissing = false;
+      const text = template.replace(/\{(#?)(p_\d+)\}/g, (_match, hash, id) => {
+        const player = this.getPlayerById(id);
+        if (!player) isMissing = true;
+        return hash ? player?.number : player?.nickname || player?.name;
+      });
+      return isMissing ? null : text;
+    },
+
     getPlayerById(id) {
       return (this.data.players || []).find(p => p.id === id);
     },
