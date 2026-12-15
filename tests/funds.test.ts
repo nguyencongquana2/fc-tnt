@@ -125,6 +125,68 @@ describe('Quỹ đội', () => {
     assert.equal(await balanceOf('p_1'), 210_000);
   });
 
+  test('gửi lại cùng một lần nạp chỉ cộng tiền một lần', async () => {
+    const send = (requestId: string, amount = 100_000) => call('POST', '/api/funds/topup', {
+      requestId, items: [{ playerId: 'p_1', amount }, { playerId: 'p_2', amount }]
+    }, treasurer);
+    const replies = await Promise.all([send('lan_1'), send('lan_1'), send('lan_1')]);
+    assert.deepEqual(replies.map(r => r.status), [200, 200, 200]);
+    assert.equal(replies.filter(r => !r.body.alreadyRecorded).length, 1);
+    assert.equal(await balanceOf('p_1'), 300_000);
+    assert.equal(await balanceOf('p_2'), 150_000);
+
+    assert.equal((await send('lan_1', 50_000)).status, 409, 'cùng mã nhưng số tiền khác');
+    assert.equal((await send('mã xấu')).status, 400);
+    assert.equal(await balanceOf('p_1'), 300_000);
+
+    assert.equal((await send('lan_2')).status, 200);
+    assert.equal(await balanceOf('p_1'), 400_000, 'lần nạp mới vẫn được cộng');
+    const [first] = await ledgerOf('p_1');
+    assert.equal((await undo(first!.id)).status, 200, 'vẫn hoàn tác được');
+  });
+
+  test('điều chỉnh không ghi đè khoản vừa nạp trong lúc đang nhập', async () => {
+    const adjust = (expectedBalance: number) =>
+      call('POST', '/api/funds/adjust', { playerId: 'p_1', newBalance: 0, expectedBalance }, treasurer);
+    await call('POST', '/api/funds/topup', { items: [{ playerId: 'p_1', amount: 100_000 }] }, treasurer);
+    assert.equal((await adjust(200_000)).status, 409);
+    assert.equal(await balanceOf('p_1'), 300_000);
+    assert.equal((await adjust(300_000)).status, 200);
+    assert.equal(await balanceOf('p_1'), 0);
+  });
+
+  test('không xóa được trận đã trừ ví cho tới khi Thủ quỹ hoàn tác', async () => {
+    const admin = await login('admin');
+    await addMatch('m_1', [owes('p_1')]);
+    await addMatch('m_2');
+    const { body } = await deduct({ participantIds: ['p_1'] });
+    const remove = (path: string) => call('DELETE', path, undefined, admin);
+
+    assert.equal((await remove('/api/matches/m_1')).status, 409);
+    assert.equal((await remove('/api/matches')).status, 409);
+    assert.ok(await paymentOf('m_1', 'p_1'), 'trận vẫn còn');
+    assert.equal((await remove('/api/matches/m_2')).status, 200, 'trận chưa trừ ví xóa bình thường');
+    assert.equal((await remove('/api/matches/m_2')).status, 404);
+
+    await undo(body.transactions[0].id);
+    assert.equal((await remove('/api/matches')).status, 200);
+    assert.equal(await paymentOf('m_1', 'p_1'), undefined);
+    assert.equal(await balanceOf('p_1'), 200_000);
+  });
+
+  test('không xóa được cầu thủ khi ví còn tiền hoặc còn nợ', async () => {
+    const admin = await login('admin');
+    const remove = (id: string) => call('DELETE', `/api/players/${id}`, undefined, admin);
+    const setBalance = (newBalance: number) => call('POST', '/api/funds/adjust', { playerId: 'p_1', newBalance }, treasurer);
+
+    assert.equal((await remove('p_1')).status, 409);
+    await setBalance(-10_000);
+    assert.equal((await remove('p_1')).status, 409);
+    await setBalance(0);
+    assert.equal((await remove('p_1')).status, 200);
+    assert.equal((await remove('p_1')).status, 404);
+  });
+
   test('số dư luôn bằng tổng sổ cái', async () => {
     await addMatch('m_1', [owes('p_1'), owes('p_2')]);
     await Promise.all([

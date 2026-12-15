@@ -81,10 +81,12 @@
       const result = await window.stateManager.write('POST', '/funds/adjust', {
         playerId,
         newBalance: cleanNum,
+        expectedBalance: currentBal,
         reason: reason.trim() || 'Điều chỉnh thủ công'
       });
       window.showToast(result.ok ? `✅ ${result.data.message}` : result.error, result.ok ? 'success' : 'error');
-      if (result.ok) await this.afterLedgerChange();
+      // 409: số dư vừa đổi, tải lại để lần nhập sau thấy đúng số.
+      if (result.ok || result.status === 409) await this.afterLedgerChange();
     },
 
     // =========================================================================

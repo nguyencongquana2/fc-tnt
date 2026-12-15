@@ -7,7 +7,7 @@ import { broadcastDataUpdate } from '../../shared/realtime.ts';
 import type { Match, MatchFinance } from '../../shared/types.ts';
 import { isSafeId } from '../../shared/validate.ts';
 import type { Viewer } from '../auth/auth.middleware.ts';
-import { walletPaidPlayerIds } from '../funds/fund-ledger.ts';
+import { assertNoWalletDeductions, walletPaidPlayerIds } from '../funds/fund-ledger.ts';
 import { markPaid, markUnpaid, mergeFinance } from './match-finance.ts';
 import { pickMatchFields } from './match.input.ts';
 import { financeOf, toMatchView } from './match.presenter.ts';
@@ -120,12 +120,20 @@ export async function setAllPaymentStatuses(id: string, isPaid: boolean): Promis
 }
 
 export async function deleteMatch(id: string): Promise<void> {
-  const { deletedCount } = await MatchModel.deleteOne({ id });
-  if (deletedCount === 0) throw notFound(MATCH_NOT_FOUND);
+  await withTransaction(async session => {
+    const options = session ? { session } : {};
+    if (!await MatchModel.exists({ id }).session(session ?? null)) throw notFound(MATCH_NOT_FOUND);
+    await assertNoWalletDeductions([id], session);
+    await MatchModel.deleteOne({ id }, options);
+  });
   broadcastDataUpdate('matches', '🗑️ Một trận đấu vừa được xóa khỏi lịch sử.');
 }
 
 export async function deleteAllMatches(): Promise<void> {
-  await MatchModel.deleteMany({});
+  await withTransaction(async session => {
+    const ids = (await MatchModel.find({}, { id: 1 }, { session: session ?? null }).lean()).map(m => m.id);
+    await assertNoWalletDeductions(ids, session);
+    await MatchModel.deleteMany({ id: { $in: ids } }, session ? { session } : {});
+  });
   broadcastDataUpdate('matches', '🗑️ Danh sách trận đấu đã được làm mới.');
 }
