@@ -60,7 +60,7 @@ export const { computePlayerStats, rankPlayerStats } = require('../../utils/play
 
 export type PrivateField =
   | 'phone' | 'bankCode' | 'bankAccountNumber' | 'bankAccountName'
-  | 'username' | 'role' | 'mustChangePassword' | 'accountStatus' | 'lastLogin' | 'fundBalance';
+  | 'username' | 'role' | 'mustChangePassword' | 'accountStatus' | 'lastLogin';
 
 export const { PRIVATE_FIELDS } = require('../../utils/privateFields.js') as { PRIVATE_FIELDS: PrivateField[] };
 

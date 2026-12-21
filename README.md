@@ -116,9 +116,9 @@ Người chưa đăng nhập chỉ thấy trang giới thiệu; máy chủ cũng
 
 | Vai trò | Đăng nhập bằng | Quyền chính |
 | :--- | :--- | :--- |
-| Quản trị viên | Mã PIN | Quản lý cầu thủ, trận đấu, quỹ và dữ liệu |
-| Thủ quỹ | Mã PIN | Quản lý thu chi quỹ đội |
-| Cầu thủ | Tài khoản riêng | Hồ sơ cá nhân, quỹ, đăng bài |
+| Quản trị viên | Mã PIN | Quản lý cầu thủ, trận đấu, tiền sân từng trận và dữ liệu; xem sổ quỹ nhưng không ghi sổ |
+| Thủ quỹ | Mã PIN | Người duy nhất ghi sổ quỹ: nạp quỹ, trừ tiền sân, điều chỉnh, hoàn tác |
+| Cầu thủ | Tài khoản riêng | Hồ sơ cá nhân, xem sổ quỹ, đăng bài |
 | Anh em trong đội | Mã đội dùng chung | Xem toàn bộ web và sổ quỹ, không thấy số điện thoại và tài khoản ngân hàng |
 
 Mật khẩu và mã PIN lưu trong database được băm bằng PBKDF2 kèm salt. Việc đăng nhập bị giới hạn số lần thử sai, và đổi mã PIN sẽ thu hồi các phiên cũ của vai trò đó.

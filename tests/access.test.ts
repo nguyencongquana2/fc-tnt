@@ -16,9 +16,11 @@ describe('Quyền riêng tư', () => {
     const { body } = await call('GET', '/api/data', undefined, await login('viewer'));
     assert.equal(body.scope, 'public');
     assert.equal(body.players[0].name, 'Cầu Thủ 1');
-    for (const field of ['phone', 'bankAccountNumber', 'username', 'fundBalance', 'passwordHash', 'lastLogin']) {
+    for (const field of ['phone', 'bankAccountNumber', 'username', 'passwordHash', 'lastLogin']) {
       assert.ok(!(field in body.players[0]), field);
     }
+    // Số dư ví vẫn có, khớp với sổ quỹ mà Mã đội được xem
+    assert.equal(body.players[0].fundBalance, 77_000);
   });
 
   test('thành viên thấy đầy đủ nhưng không ai thấy mã băm mật khẩu', async () => {
