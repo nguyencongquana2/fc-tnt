@@ -9,7 +9,9 @@ const CONTENT_SECURITY_POLICY = [
   "img-src 'self' data: blob: https:",
   "media-src 'self' data: blob: https:",
   "connect-src 'self' ws: wss: https:",
-  "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.facebook.com",
+  // Khoảnh khắc nhúng được video YouTube, Facebook, Google Drive và Vimeo (js/moments/moments-feed.js).
+  "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.facebook.com " +
+    'https://drive.google.com https://player.vimeo.com',
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'"

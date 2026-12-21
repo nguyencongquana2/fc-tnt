@@ -26,6 +26,7 @@ Object.assign(window.momentsModule, {
   renderMoments() {
     const container = document.getElementById('moments-feed-container');
     if (!container) return;
+    this.renderSidebars();
 
     const state = window.stateManager;
     const { currentPlayer, isAdmin } = state;
@@ -124,8 +125,9 @@ Object.assign(window.momentsModule, {
               </span>
               <h2 class="moment-title">${this.escapeHtml(m.title)}</h2>
               <div class="moment-meta">
-                <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${this.escapeHtml(m.date)}</span>
-                ${m.location ? `<span>• <svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> ${this.escapeHtml(m.location)}</span>` : ''}
+                ${this.renderAuthorHtml(m)}
+                <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${this.escapeHtml(this.formatMomentDate(m.date))}</span>
+                ${m.location ? `<span><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> ${this.escapeHtml(m.location)}</span>` : ''}
               </div>
             </div>
 
@@ -199,6 +201,23 @@ Object.assign(window.momentsModule, {
       `;
     }).join('') + this.renderLoadMoreHtml();
     restoreCommentDrafts();
+  },
+
+  /** Người đăng: lấy tên và ảnh mới nhất theo id cầu thủ, tên lưu trong bài chỉ dùng khi không tìm thấy. */
+  renderAuthorHtml(m) {
+    const author = m.authorId ? window.stateManager.getPlayerById(m.authorId) : null;
+    const name = author ? (author.nickname || author.name) : m.authorName;
+    if (!name) return '';
+    const avatar = author && author.avatar
+      ? `<img src="${this.escapeHtml(author.avatar)}" alt="" class="moment-author-avatar">`
+      : `<span class="moment-author-avatar is-icon"><svg class="icon" aria-hidden="true"><use href="#i-${m.authorId === 'admin' ? 'shield' : 'user'}"/></svg></span>`;
+    return `<span class="moment-author" title="Người đăng">${avatar} ${this.escapeHtml(name)}</span>`;
+  },
+
+  /** "2026-12-21" → "21/12/2026"; giữ nguyên nếu không đúng dạng. */
+  formatMomentDate(date) {
+    const match = String(date || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return match ? `${match[3]}/${match[2]}/${match[1]}` : String(date || '');
   },
 
   updateMomentInPlace(m, userKey) {
@@ -288,42 +307,98 @@ Object.assign(window.momentsModule, {
       }
     }
 
-    return this.renderMediaGrid(momentId, media);
+    return media.length === 1 ? this.renderSingleMedia(momentId, media[0]) : this.renderMediaGrid(momentId, media);
+  },
+
+  /** Tỉ lệ rộng/cao của một ảnh hoặc video; null nếu bài cũ chưa lưu kích thước. */
+  mediaRatio(item) {
+    const width = Number(item && item.width);
+    const height = Number(item && item.height);
+    return width > 0 && height > 0 ? width / height : null;
+  },
+
+  // Khung bài một ảnh: dọc nhất 4:5, ngang nhất 1.91:1 (như Instagram). Ảnh vượt khung không bị cắt
+  // mà thu vừa khung, phần trống hai bên là nền mờ của chính ảnh đó.
+  SINGLE_MIN_RATIO: 4 / 5,
+  SINGLE_MAX_RATIO: 1.91,
+
+  singleRatio(ratio) {
+    return Math.min(this.SINGLE_MAX_RATIO, Math.max(this.SINGLE_MIN_RATIO, ratio || 4 / 3)).toFixed(4);
+  },
+
+  /** Bài cũ chưa lưu kích thước: đo khi ảnh/video tải xong rồi chỉnh khung cho khớp. */
+  fitSingleMedia(element) {
+    const width = element.naturalWidth || element.videoWidth;
+    const height = element.naturalHeight || element.videoHeight;
+    const frame = element.closest('.moment-single');
+    if (frame && width && height) frame.style.aspectRatio = this.singleRatio(width / height);
+  },
+
+  /** Nội dung một ô ảnh/video; size là bề ngang ô (px) để chọn ảnh vừa đủ nét. */
+  renderMediaTile(item, size, sizes, extraAttrs = '') {
+    const esc = (value) => this.escapeHtml(value);
+    if (item.type === 'video') {
+      return `
+        ${item.thumbnail ? `
+          <img src="${esc(this.mediaSrc(item.thumbnail, size))}" alt="Ảnh bìa video" loading="lazy" decoding="async" ${extraAttrs}>
+        ` : `
+          <video src="${esc(item.url)}#t=0.5" muted playsinline preload="metadata" ${extraAttrs.replace('onload=', 'onloadedmetadata=')}></video>
+        `}
+        <div class="media-video-overlay">
+          <div class="media-play-circle">
+            <span class="media-play-triangle">▶</span>
+          </div>
+          ${item.duration ? `<span class="media-video-duration">${esc(item.duration)}</span>` : ''}
+        </div>
+      `;
+    }
+    const srcset = this.mediaSrcset(item.url);
+    return `<img src="${esc(this.mediaSrc(item.url, size))}" ${srcset ? `srcset="${esc(srcset)}" sizes="${sizes}"` : ''}
+      alt="Ảnh kỷ niệm FC TNT" loading="lazy" decoding="async" ${extraAttrs}>`;
+  },
+
+  renderSingleMedia(momentId, item) {
+    const ratio = this.mediaRatio(item);
+    const backdrop = item.type === 'video' ? item.thumbnail : item.url;
+    const fitOnLoad = ratio ? '' : 'onload="window.momentsModule.fitSingleMedia(this)"';
+    return `
+      <div class="moment-photo-gallery photo-grid-1">
+        <div class="moment-photo-item moment-single ${item.type === 'video' ? 'is-video-item' : ''}"
+          style="aspect-ratio: ${this.singleRatio(ratio)};"
+          onclick="window.momentsModule.openMomentLightbox('${momentId}', 0)">
+          ${backdrop ? `<img class="moment-single-backdrop" src="${this.escapeHtml(this.mediaSrc(backdrop, 120))}" alt="" aria-hidden="true" loading="lazy">` : ''}
+          ${this.renderMediaTile(item, 1200, '(max-width: 640px) 100vw, 720px', `class="moment-single-media" ${fitOnLoad}`)}
+        </div>
+      </div>
+    `;
+  },
+
+  /**
+   * Chọn bố cục lưới theo tỉ lệ ảnh (nếu đã biết): 2 ảnh ngang thì xếp chồng, ảnh đầu ngang thì nằm hàng trên,
+   * ảnh đầu dọc thì làm cột lớn bên trái.
+   */
+  gridLayoutOf(media) {
+    const isWide = (item) => (this.mediaRatio(item) || 0) >= 1.2;
+    const count = Math.min(media.length, 5);
+    if (count === 2) return media.every(isWide) ? 'photo-grid-2 is-stacked' : 'photo-grid-2';
+    if (count === 3) return isWide(media[0]) ? 'photo-grid-3 is-wide-first' : 'photo-grid-3';
+    if (count === 4) return isWide(media[0]) ? 'photo-grid-4 is-wide-first' : 'photo-grid-4';
+    return 'photo-grid-5';
   },
 
   renderMediaGrid(momentId, media) {
     const count = media.length;
-    let gridClass = 'photo-grid-1';
-    if (count === 2) gridClass = 'photo-grid-2';
-    else if (count === 3) gridClass = 'photo-grid-3';
-    else if (count === 4) gridClass = 'photo-grid-4';
-    else if (count >= 5) gridClass = 'photo-grid-5';
-
+    const layout = this.gridLayoutOf(media);
     return `
-      <div class="moment-photo-gallery ${gridClass}">
+      <div class="moment-photo-gallery ${layout}">
         ${media.slice(0, 5).map((item, index) => {
-          const isFifthOverlay = count > 5 && index === 4;
-          const isVideo = item.type === 'video';
-
+          const isLastShown = count > 5 && index === 4;
+          // Ô lớn (ảnh đầu ở bố cục có ô nổi bật) cần ảnh to hơn
+          const isFeature = index === 0 && (count === 3 || /is-wide-first|is-stacked/.test(layout));
           return `
-            <div class="moment-photo-item ${isVideo ? 'is-video-item' : ''}" onclick="window.momentsModule.openMomentLightbox('${momentId}', ${index})">
-              ${isVideo ? `
-                ${item.thumbnail ? `
-                  <img src="${this.escapeHtml(item.thumbnail)}" alt="Video thumbnail" loading="lazy">
-                ` : `
-                  <video src="${this.escapeHtml(item.url)}#t=0.5" muted playsinline preload="metadata"></video>
-                `}
-                <div class="media-video-overlay">
-                  <div class="media-play-circle">
-                    <span class="media-play-triangle">▶</span>
-                  </div>
-                  ${item.duration ? `<span class="media-video-duration">${this.escapeHtml(item.duration)}</span>` : ''}
-                </div>
-              ` : `
-                <img src="${this.escapeHtml(item.url)}" alt="Ảnh kỷ niệm FC TNT" loading="lazy">
-              `}
-
-              ${isFifthOverlay ? `
+            <div class="moment-photo-item ${item.type === 'video' ? 'is-video-item' : ''}" onclick="window.momentsModule.openMomentLightbox('${momentId}', ${index})">
+              ${this.renderMediaTile(item, isFeature ? 1200 : 800, isFeature ? '(max-width: 640px) 100vw, 720px' : '(max-width: 640px) 50vw, 360px')}
+              ${isLastShown ? `
                 <div class="photo-overlay-more">
                   <span>+${count - 4}</span>
                 </div>
@@ -333,6 +408,11 @@ Object.assign(window.momentsModule, {
         }).join('')}
       </div>
     `;
+  },
+
+  /** Shorts, Reels và TikTok là video dọc: dùng khung 9:16 thay vì 16:9. */
+  isVerticalVideoUrl(url) {
+    return /youtube\.com\/shorts\/|facebook\.com\/(?:.*\/)?reel|fb\.watch\/|tiktok\.com\//i.test(String(url || ''));
   },
 
   getEmbedUrl(url) {
@@ -359,11 +439,12 @@ Object.assign(window.momentsModule, {
   renderVideoEmbed(url) {
     if (!url) return '';
     const trimmed = url.trim();
+    const frameClass = `moment-video-container${this.isVerticalVideoUrl(trimmed) ? ' is-vertical' : ''}`;
 
     const ytMatch = trimmed.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|shorts\/|live\/|watch\?.+&v=))([\w-]{11})/);
     if (ytMatch && ytMatch[1]) {
       return `
-        <div class="moment-video-container">
+        <div class="${frameClass}">
           <iframe src="https://www.youtube.com/embed/${ytMatch[1]}?autoplay=0&rel=0&modestbranding=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
         </div>
       `;
@@ -372,7 +453,7 @@ Object.assign(window.momentsModule, {
     if (trimmed.includes('facebook.com') && (trimmed.includes('/videos/') || trimmed.includes('/watch/') || trimmed.includes('/reel/'))) {
       const encodedFbUrl = encodeURIComponent(trimmed);
       return `
-        <div class="moment-video-container">
+        <div class="${frameClass}">
           <iframe src="https://www.facebook.com/plugins/video.php?href=${encodedFbUrl}&show_text=0" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
         </div>
       `;
@@ -381,7 +462,7 @@ Object.assign(window.momentsModule, {
     const gdriveMatch = trimmed.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
     if (gdriveMatch && gdriveMatch[1]) {
       return `
-        <div class="moment-video-container">
+        <div class="${frameClass}">
           <iframe src="https://drive.google.com/file/d/${gdriveMatch[1]}/preview" allow="autoplay" allowfullscreen></iframe>
         </div>
       `;
@@ -390,7 +471,7 @@ Object.assign(window.momentsModule, {
     const vimeoMatch = trimmed.match(/vimeo\.com\/(\d+)/);
     if (vimeoMatch && vimeoMatch[1]) {
       return `
-        <div class="moment-video-container">
+        <div class="${frameClass}">
           <iframe src="https://player.vimeo.com/video/${vimeoMatch[1]}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
         </div>
       `;

@@ -933,8 +933,31 @@ Thua cùng uống</p>
         </button>
       </div>
 
-      <!-- Moments Feed Container -->
-      <div id="moments-feed-container" class="moments-feed-container"></div>
+      <!-- Bố cục 3 cột trên màn hình rộng (từ 1100px): tìm & lọc | bảng tin | khám phá. Màn nhỏ chỉ còn bảng tin. -->
+      <div class="moments-layout">
+        <aside class="moments-sidebar moments-sidebar-left" aria-label="Tìm và lọc khoảnh khắc">
+          <section class="side-card">
+            <label class="side-search">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+              <input type="search" id="moments-search-input" placeholder="Tìm bài, địa điểm, người..." autocomplete="off" aria-label="Tìm khoảnh khắc">
+            </label>
+            <div id="moments-search-results"></div>
+          </section>
+          <section class="side-card">
+            <h3 class="side-card-title"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> Danh mục</h3>
+            <div id="moments-side-categories"><p class="side-empty">Đang tải...</p></div>
+          </section>
+          <section class="side-card">
+            <h3 class="side-card-title"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Dòng thời gian</h3>
+            <div id="moments-side-timeline"><p class="side-empty">Đang tải...</p></div>
+          </section>
+        </aside>
+
+        <!-- Moments Feed Container -->
+        <div id="moments-feed-container" class="moments-feed-container"></div>
+
+        <aside class="moments-sidebar moments-sidebar-right" id="moments-sidebar-right" aria-label="Kỷ niệm nổi bật"></aside>
+      </div>
     </section>
 
     <!-- TAB 6: THỜI TIẾT SÂN AKKA -->
@@ -1511,6 +1534,14 @@ Thua cùng uống</p>
             </div>
           </div>
 
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="player-birthday">Sinh Nhật (ngày/tháng)</label>
+              <input type="text" class="form-control" id="player-birthday" placeholder="Vd: 25/12" inputmode="numeric" maxlength="5" autocomplete="off">
+            </div>
+            <div class="form-group"></div>
+          </div>
+
           <!-- Bank Account Info for Split Bill -->
           <div
             style="background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.8rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">
@@ -1925,6 +1956,11 @@ Thua cùng uống</p>
               <label class="form-label" for="my-profile-phone">Số điện thoại</label>
               <input type="tel" class="form-control" id="my-profile-phone" placeholder="0988...">
             </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0.75rem;">
+            <label class="form-label" for="my-profile-birthday">Sinh nhật (ngày/tháng, không cần năm)</label>
+            <input type="text" class="form-control" id="my-profile-birthday" placeholder="Vd: 25/12" inputmode="numeric" maxlength="5" autocomplete="off">
           </div>
 
           <div class="form-group" style="margin-bottom: 0.75rem;">

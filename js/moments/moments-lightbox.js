@@ -88,6 +88,7 @@ Object.assign(window.momentsModule, {
     if (mediaObj.type === 'video') {
       const embedUrl = this.getEmbedUrl(mediaObj.url);
       if (embedUrl && iframeWrap && iframePlayer) {
+        iframeWrap.classList.toggle('is-vertical', this.isVerticalVideoUrl(mediaObj.url));
         iframePlayer.src = embedUrl;
         iframeWrap.style.display = 'flex';
       } else if (videoWrap && videoPlayer) {
@@ -97,7 +98,9 @@ Object.assign(window.momentsModule, {
       }
     } else {
       if (img) {
-        img.src = mediaObj.url;
+        // Ảnh Cloudinary: lấy bản vừa với màn hình (tính cả mật độ điểm ảnh), tối đa 2560px
+        const screenWidth = Math.round(Math.max(window.innerWidth, window.innerHeight) * (window.devicePixelRatio || 1));
+        img.src = this.mediaSrc(mediaObj.url, Math.min(2560, Math.ceil(screenWidth / 400) * 400));
         img.style.display = 'block';
       }
     }

@@ -64,7 +64,14 @@
           const errorEl = document.getElementById('my-profile-error');
           if (errorEl) errorEl.innerText = '';
 
+          const birthday = window.TNTBirthday.normalizeBirthday(document.getElementById('my-profile-birthday')?.value);
+          if (birthday === null) {
+            if (errorEl) errorEl.innerText = 'Ngày sinh không hợp lệ! Nhập theo dạng ngày/tháng, ví dụ 25/12.';
+            return;
+          }
+
           const updates = {
+            birthday,
             nickname: document.getElementById('my-profile-nickname')?.value || '',
             number: parseInt(document.getElementById('my-profile-number')?.value) || 0,
             position: document.getElementById('my-profile-position')?.value || 'FW',
@@ -177,6 +184,8 @@
       if (pInp) pInp.value = player.phone || '';
       const bioInp = document.getElementById('my-profile-bio');
       if (bioInp) bioInp.value = player.bio || '';
+      const birthdayInp = document.getElementById('my-profile-birthday');
+      if (birthdayInp) birthdayInp.value = window.TNTBirthday.formatBirthday(player.birthday);
 
       // Bank
       const bCode = document.getElementById('my-profile-bank-code');

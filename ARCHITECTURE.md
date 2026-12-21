@@ -108,7 +108,8 @@ FC-TNT/
 │   │   ├── moments-comments.js    # Quản lý gửi/xóa bình luận an toàn & realtime Socket.IO
 │   │   ├── moments-lightbox.js    # Xem ảnh/video toàn màn hình (Modal Lightbox)
 │   │   ├── moments-upload.js      # Trích xuất metadata video, nén ảnh canvas & upload Cloudinary CDN
-│   │   └── moments-modal.js       # Form đăng bài (#moment-form-modal), quản lý hàng đợi media & submit
+│   │   ├── moments-modal.js       # Form đăng bài (#moment-form-modal), quản lý hàng đợi media & submit
+│   │   └── moments-sidebar.js     # Hai cột bên bảng tin (từ 1100px): tìm kiếm, danh mục, dòng thời gian, ngày này năm xưa, sinh nhật, tường ảnh
 │   ├── weather.js        # [Facade] Bộ điều phối trung tâm module thời tiết (~45 dòng)
 │   ├── weather/          # [Mô-đun hoá] Phân tách nghiệp vụ thời tiết
 │   │   ├── weather-core.js   # Tải dự báo, thẻ 7 ngày & khung ở trang Tổng quan
@@ -164,6 +165,7 @@ FC-TNT/
 │   ├── matchRating.js     # Bộ chấm điểm theo luật; giữ bàn thắng, kiến tạo đã lưu khi AI chấm
 │   ├── playerStats.js     # Thống kê cầu thủ & bảng xếp hạng (trang Vinh danh và Trợ lý dùng chung)
 │   ├── privateFields.js  # Các trường cầu thủ không gửi cho khách
+│   ├── birthday.js       # Ngày sinh cầu thủ "MM-DD" (không lưu năm): đọc, hiển thị, đếm ngày tới sinh nhật
 │   └── validators.js      # Bộ kiểm chuẩn dữ liệu đầu vào (URL Scheme an toàn, Avatar, Comment, Reactions) dùng chung UMD
 ├── .env                  # Biến môi trường (MONGODB_URI, GEMINI_API_KEY, ADMIN_PIN)
 ├── .gitignore
@@ -190,11 +192,11 @@ Mỗi nghiệp vụ tách ba lớp: `*.routes.ts` chỉ nhận request và kiể
 
 ### `models/` (Dữ liệu & Mongoose Schemas)
 Chứa các định nghĩa Schema cấu trúc dữ liệu lưu trong MongoDB:
-- `Player.js`: Hồ sơ cầu thủ (họ tên, biệt danh, số áo, vị trí, ảnh đại diện, thông tin ngân hàng, trạng thái khách mời `isGuest`) và hệ thống tài khoản thành viên (`username`, `passwordHash` PBKDF2, `mustChangePassword`, `role`, `fundBalance`, `accountStatus`, `preferredFoot`, `height`, `weight`, `bio`, `lastLogin`).
+- `Player.js`: Hồ sơ cầu thủ (họ tên, biệt danh, số áo, vị trí, ảnh đại diện, thông tin ngân hàng, trạng thái khách mời `isGuest`) và hệ thống tài khoản thành viên (`username`, `passwordHash` PBKDF2, `mustChangePassword`, `role`, `fundBalance`, `accountStatus`, `preferredFoot`, `height`, `weight`, `bio`, `birthday` (chỉ ngày/tháng "MM-DD"), `lastLogin`).
 - `Match.js`: Chi tiết trận đấu (ngày giờ, đối thủ, sân đấu, sơ đồ sân 7, bàn thắng, kiến tạo, điểm rating, MOTM, chi phí trận).
 - `FundTransaction.js`: Nhật ký giao dịch biến động số dư quỹ (nạp quỹ `TOPUP`, trừ tiền sân sau trận `MATCH_DEDUCT`, điều chỉnh `ADJUSTMENT`, hoàn quỹ `REFUND`).
 - `LiveMatchDraft.js`: Lưu trữ trạng thái tạm thời của trận đấu đang live/chưa kết thúc để đồng bộ thời gian thực.
-- `Moment.js`: Dữ liệu bài đăng kỷ niệm đội bóng (tiêu đề, hình ảnh, video, danh sách gắn thẻ, biểu cảm reactions, bình luận).
+- `Moment.js`: Dữ liệu bài đăng kỷ niệm đội bóng (tiêu đề, hình ảnh, video, danh sách gắn thẻ, biểu cảm reactions, bình luận). `media` là nguồn duy nhất cho ảnh/video, mỗi mục kèm `width`/`height` để chọn bố cục lưới và giữ chỗ trước khi ảnh tải; `images`/`videoUrl` chỉ còn ở bài cũ, sửa bài sẽ xóa trống hai trường này.
 - `Tactic.js`: Lưu trữ bài tập sa bàn chiến thuật (tọa độ x/y 14 quân cờ sân 7 + bóng, các nét vẽ mũi tên/vùng highlight, sơ đồ đội hình, tác giả và danh sách bình luận góp ý).
 - `Team.js`: Thông tin chung của đội và cấu hình mã PIN quản trị (Admin PIN).
 
@@ -256,11 +258,12 @@ Chứa toàn bộ logic giao diện, nghiệp vụ và tương tác dữ liệu:
   - `poster/poster-elements.js`: Engine vẽ các khối nội dung: bảng điểm scoreboard hoàng gia, thẻ MVP MOTM, danh sách ghi bàn/kiến tạo và đội hình ra sân.
   - `poster/poster-export.js`: Chức năng xuất ảnh PNG HD, 1-chạm sao chép ảnh vào Clipboard để dán trực tiếp vào Zalo/Facebook và gọi Web Share API trên di động.
 - `moments.js` & `moments/`: [Mô-đun hoá] Bảng tin khoảnh khắc & kỷ niệm đội bóng, điều phối qua Facade trung tâm (~90 dòng) và phân tách thành 5 submodule chuyên biệt:
-  - `moments/moments-feed.js`: Hiển thị bảng tin, thư viện ảnh/video Facebook grid đa ảnh & thả cảm xúc reactions (❤️, 🍺, ⚽, 🔥).
+  - `moments/moments-feed.js`: Hiển thị bảng tin & thả cảm xúc reactions (❤️, 🍺, ⚽, 🔥). Bài một ảnh: khung theo tỉ lệ ảnh (4:5 đến 1.91:1), ảnh vượt khung thu vừa và nền mờ lấp chỗ trống, không cắt. Bài nhiều ảnh: chọn bố cục lưới theo tỉ lệ ảnh đầu. Video Shorts/Reels/TikTok dùng khung 9:16.
   - `moments/moments-comments.js`: Quản lý gửi/xóa bình luận an toàn chống XSS & đồng bộ realtime qua Socket.IO.
   - `moments/moments-lightbox.js`: Xem ảnh/video toàn màn hình (Modal Lightbox), chuyển ảnh trước/sau và hỗ trợ phím mũi tên.
-  - `moments/moments-upload.js`: Lõi xử lý đa phương tiện: trích xuất metadata thời lượng video, tạo thumbnail, nén ảnh client-side qua HTML5 Canvas & tải lên Cloudinary CDN có chữ ký số.
-  - `moments/moments-modal.js`: Điều khiển Modal tạo/sửa bài (#moment-form-modal), gắn thẻ cầu thủ tham gia, quản lý hàng đợi sắp xếp media và gửi bài viết.
+  - `moments/moments-upload.js`: Lõi xử lý đa phương tiện: đọc kích thước, thời lượng và ảnh bìa video (giữ tỉ lệ), nén ảnh client-side qua HTML5 Canvas & tải lên Cloudinary CDN có chữ ký số (ảnh trên 10MB gửi bản nén, ảnh HEIC đổi sang JPG). `mediaSrc(url, width)` / `mediaSrcset(url)` thêm `f_auto,q_auto,w_…` để ảnh Cloudinary vừa đủ nét mà nhẹ.
+  - `moments/moments-modal.js`: Điều khiển Modal tạo/sửa bài (#moment-form-modal), gắn thẻ cầu thủ tham gia, quản lý hàng đợi sắp xếp media và gửi bài viết. `openCreateMomentModal(null, preset)` mở bài mới điền sẵn (đăng ảnh trận, chúc sinh nhật).
+  - `moments/moments-sidebar.js`: Hai cột bên bảng tin trên màn hình từ 1100px. Bảng tin chỉ tải từng trang nên các cột dùng `GET /api/moments/overview` (tóm tắt mọi bài: ảnh bìa, vài ảnh đầu, số cảm xúc/bình luận, người được gắn thẻ). `focusMoment(id)` tải thêm trang cũ cho tới khi có bài rồi cuộn tới.
 - `weather.js` & `weather/`: [Mô-đun hoá] Thời tiết sân AKKA. Cách đọc giờ mưa, điểm nên đá và gợi ý giày chỉ nằm ở `utils/forecast.js`, máy chủ và trình duyệt dùng chung. Phân tách thành 2 submodule:
   - `weather/weather-core.js`: Tải dự báo từ máy chủ (máy chủ không có thì tự hỏi Open-Meteo), lưới thẻ 7 ngày và khung thời tiết ở trang Tổng quan.
   - `weather/weather-radar.js`: Hiển thị chi tiết ngày thi đấu, 2 khung giờ 20h45 & 22h15, dự đoán mặt sân và diễn biến theo giờ (17:00 – 24:00).

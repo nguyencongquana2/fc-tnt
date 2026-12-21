@@ -68,6 +68,11 @@ export const { isGuestPlayer } = require('../../utils/guestJersey.js') as {
   isGuestPlayer(player: Partial<Player> | null | undefined): boolean;
 };
 
+export const { normalizeBirthday } = require('../../utils/birthday.js') as {
+  /** "MM-DD", chuỗi rỗng nếu bỏ trống, null nếu không phải ngày có thật. */
+  normalizeBirthday(value: unknown): string | null;
+};
+
 export const {
   isValidAvatar, isValidHttpUrl, isValidManagedAvatar, isValidMediaUrl, isValidReaction, validateCommentInput
 } = require('../../utils/validators.js') as {

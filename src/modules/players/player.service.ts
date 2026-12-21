@@ -2,7 +2,7 @@ import { readWithSnapshot } from '../../db/read-snapshot.ts';
 import { PlayerModel } from '../../db/models.ts';
 import { badRequest, conflict, notFound } from '../../shared/errors.ts';
 import { broadcastDataUpdate } from '../../shared/realtime.ts';
-import { isGuestPlayer, isValidAvatar, isValidManagedAvatar } from '../../shared/shared-utils.ts';
+import { isGuestPlayer, isValidAvatar, isValidManagedAvatar, normalizeBirthday } from '../../shared/shared-utils.ts';
 import type { Player } from '../../shared/types.ts';
 import { isSafeId, text } from '../../shared/validate.ts';
 import { toMemberView, toPublicView } from './player.presenter.ts';
@@ -23,6 +23,13 @@ export async function listPlayers(canSeePrivate: boolean): Promise<PublicPlayer[
   return players.map(canSeePrivate ? toMemberView : toPublicView);
 }
 
+/** Ngày sinh hợp lệ dạng "MM-DD" (hoặc rỗng để xóa); sai định dạng thì báo lỗi thay vì lặng lẽ bỏ qua. */
+export function birthdayOf(value: unknown): string {
+  const birthday = normalizeBirthday(value);
+  if (birthday === null) throw badRequest('Ngày sinh không hợp lệ! Nhập theo dạng ngày/tháng, ví dụ 25/12.');
+  return birthday;
+}
+
 /** Chỉ nhận các trường hồ sơ. Số dư, vai trò và tài khoản có luồng riêng, không sửa được ở đây. */
 export function pickProfileFields(body: Record<string, unknown>): Partial<Player> {
   const fields: Partial<Player> = {};
@@ -37,6 +44,7 @@ export function pickProfileFields(body: Record<string, unknown>): Partial<Player
   }
   if (body.position !== undefined) fields.position = body.position as Player['position'];
   if (body.preferredFoot !== undefined) fields.preferredFoot = body.preferredFoot as Player['preferredFoot'];
+  if (body.birthday !== undefined) fields.birthday = birthdayOf(body.birthday);
   if (body.isGuest !== undefined) fields.isGuest = body.isGuest === true || body.isGuest === 'true';
   if (body.avatar !== undefined) {
     if (!isValidManagedAvatar(body.avatar)) throw badRequest('Ảnh đại diện không hợp lệ!');

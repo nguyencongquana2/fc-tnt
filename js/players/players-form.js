@@ -88,6 +88,8 @@
           if (avCustom) avCustom.value = player.avatar || '';
           if (phoneInput) phoneInput.value = player.phone || '';
           if (noteInput) noteInput.value = player.note || '';
+          const birthdayInput = document.getElementById('player-birthday');
+          if (birthdayInput) birthdayInput.value = root.TNTBirthday.formatBirthday(player.birthday);
           if (bankCodeInput) bankCodeInput.value = player.bankCode || '';
           if (bankAccNumInput) bankAccNumInput.value = player.bankAccountNumber || '';
           if (bankAccNameInput) bankAccNameInput.value = player.bankAccountName || '';
@@ -137,8 +139,15 @@
         return;
       }
 
+      const birthday = root.TNTBirthday.normalizeBirthday(document.getElementById('player-birthday')?.value);
+      if (birthday === null) {
+        showToast('Ngày sinh không hợp lệ! Nhập theo dạng ngày/tháng, ví dụ 25/12.', 'error');
+        return;
+      }
+
       const playerData = {
         name,
+        birthday,
         nickname: document.getElementById('player-nickname')?.value.trim() || '',
         number: parseInt(document.getElementById('player-number')?.value) || 0,
         position: document.getElementById('player-position')?.value || 'FW',
