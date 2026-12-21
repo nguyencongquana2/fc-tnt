@@ -9,7 +9,7 @@ import { requireAdminOrPlayer, viewerOf } from '../auth/auth.middleware.ts';
 import { loadMediaFile, MEDIA_KINDS } from './embedded-media.ts';
 import type { MediaFile } from './embedded-media.ts';
 import {
-  addComment, countMoments, createMoment, deleteComment, deleteMoment, listMoments,
+  addComment, countMoments, createMoment, deleteComment, deleteMoment, getMomentsOverview, listMoments,
   PAGE_SIZE, reactionKeyOf, toggleReaction, updateMoment
 } from './moment.service.ts';
 
@@ -48,6 +48,9 @@ export function createMomentsRouter(): Router {
     res.set('X-Total-Count', String(isDatabaseConnected() ? await countMoments() : moments.length));
     res.json(moments);
   }));
+
+  // Tóm tắt mọi bài cho dòng thời gian, tìm kiếm và các cột bên cạnh bảng tin.
+  router.get('/overview', requireDatabase, route(async (_req, res) => res.json(await getMomentsOverview())));
 
   router.get('/:id/media/:kind/:index', requireDatabase, route(async (req, res) => {
     const kind = MEDIA_KINDS.find(k => k === req.params.kind);

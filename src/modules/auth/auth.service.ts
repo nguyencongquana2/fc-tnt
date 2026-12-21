@@ -5,6 +5,7 @@ import { isValidAvatar } from '../../shared/shared-utils.ts';
 import type { Player } from '../../shared/types.ts';
 import { integer, text } from '../../shared/validate.ts';
 import { toMemberView } from '../players/player.presenter.ts';
+import { birthdayOf } from '../players/player.service.ts';
 import { issuePlayerToken } from './player-session.ts';
 import { hashSecret, verifySecret } from './secrets.ts';
 
@@ -144,6 +145,7 @@ export async function updateOwnProfile(playerId: string, body: Record<string, un
   if (body.height !== undefined) player.height = integer(body.height, { min: 0, max: 250, fallback: 0 });
   if (body.weight !== undefined) player.weight = integer(body.weight, { min: 0, max: 250, fallback: 0 });
   if (body.bio !== undefined) player.bio = text(body.bio, 500);
+  if (body.birthday !== undefined) player.birthday = birthdayOf(body.birthday);
   if (body.phone !== undefined) player.phone = text(body.phone, 30);
   if (body.bankCode !== undefined) player.bankCode = text(body.bankCode, 20);
   if (body.bankAccountNumber !== undefined) player.bankAccountNumber = text(body.bankAccountNumber, 40);

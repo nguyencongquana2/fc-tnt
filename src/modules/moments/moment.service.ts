@@ -4,7 +4,7 @@ import { readWithSnapshot } from '../../db/read-snapshot.ts';
 import { badRequest, forbidden, notFound } from '../../shared/errors.ts';
 import { broadcastDataUpdate } from '../../shared/realtime.ts';
 import { isValidReaction, validateCommentInput } from '../../shared/shared-utils.ts';
-import type { Comment, Moment, ReactionType, Reactions } from '../../shared/types.ts';
+import type { Comment, MediaItem, Moment, ReactionType, Reactions } from '../../shared/types.ts';
 import type { Viewer } from '../auth/auth.middleware.ts';
 import { commentAuthorOf } from '../players/comment-author.ts';
 import { LIGHT_PROJECTION, toMomentView } from './embedded-media.ts';
@@ -32,6 +32,81 @@ export async function listMoments(page = 1, limit = PAGE_SIZE): Promise<Moment[]
 }
 
 export const countMoments = () => MomentModel.estimatedDocumentCount();
+
+export interface MomentPhoto {
+  /** Vị trí trong danh sách media của bài, để mở đúng ảnh trong trình xem ảnh. */
+  index: number;
+  url: string;
+  width: number | null;
+  height: number | null;
+}
+
+/** Bản tóm tắt một bài: đủ cho dòng thời gian, tìm kiếm, "ngày này năm xưa", tường ảnh và bảng xếp hạng. */
+export interface MomentSummary {
+  id: string;
+  title: string;
+  date: string;
+  location: string;
+  category: string;
+  authorName: string;
+  taggedPlayerIds: string[];
+  reactionCount: number;
+  commentCount: number;
+  mediaCount: number;
+  /** Ảnh đại diện của bài (ảnh đầu tiên hoặc ảnh bìa video); null nếu bài không có ảnh. */
+  cover: MomentPhoto | null;
+  /** Tối đa vài ảnh đầu của bài cho tường ảnh. */
+  photos: MomentPhoto[];
+}
+
+const PHOTOS_PER_SUMMARY = 4;
+const REACTION_TYPES = ['heart', 'football', 'beer', 'fire'] as const;
+
+// Không đọc nội dung bình luận và danh sách người thả cảm xúc: chỉ cần con số.
+const { comments: _comments, reactions: _reactions, description: _description, ...SUMMARY_FIELDS } = LIGHT_PROJECTION;
+const SUMMARY_PROJECTION = {
+  ...SUMMARY_FIELDS,
+  ...Object.fromEntries(REACTION_TYPES.map(type => [`reactions.${type}`, 1])),
+  commentCount: { $size: { $ifNull: ['$comments', []] } }
+};
+
+function summarize(row: Moment & { commentCount?: number }): MomentSummary {
+  const moment = toMomentView(row);
+  // Bài cũ chưa có "media": ghép từ images và videoUrl theo đúng thứ tự trình duyệt hiển thị.
+  const media: MediaItem[] = moment.media?.length
+    ? moment.media
+    : [...(moment.images ?? []).map(url => ({ type: 'image' as const, url })),
+      ...(moment.videoUrl ? [{ type: 'video' as const, url: moment.videoUrl }] : [])];
+  const photoOf = (index: number): MomentPhoto | null => {
+    const item = media[index]!;
+    const url = item.type === 'video' ? item.thumbnail ?? '' : item.url;
+    return url ? { index, url, width: item.width ?? null, height: item.height ?? null } : null;
+  };
+  const allPhotos = media.map((_item, index) => photoOf(index)).filter((photo): photo is MomentPhoto => photo !== null);
+  return {
+    id: moment.id,
+    title: moment.title,
+    date: moment.date,
+    location: moment.location ?? '',
+    category: moment.category ?? 'party',
+    authorName: moment.authorName ?? '',
+    taggedPlayerIds: moment.taggedPlayerIds ?? [],
+    reactionCount: REACTION_TYPES.reduce((total, type) => total + (Number(moment.reactions?.[type]) || 0), 0),
+    commentCount: row.commentCount ?? 0,
+    mediaCount: media.length,
+    cover: allPhotos[0] ?? null,
+    photos: allPhotos.filter(photo => media[photo.index]!.type !== 'video').slice(0, PHOTOS_PER_SUMMARY)
+  };
+}
+
+/** Tóm tắt mọi bài, mới nhất trước. Bảng tin chỉ tải từng trang nên các cột bên cạnh cần danh sách đầy đủ này. */
+export async function getMomentsOverview(): Promise<MomentSummary[]> {
+  const rows = await MomentModel.aggregate<Moment & { commentCount?: number }>([
+    { $project: SUMMARY_PROJECTION },
+    { $sort: { date: -1, createdAt: -1, id: 1 } }
+  ]);
+  return rows.map(summarize);
+}
 
 async function getMoment(id: string): Promise<Moment> {
   const [moment] = await MomentModel.aggregate<Moment>([{ $match: { id } }, { $project: LIGHT_PROJECTION }]);

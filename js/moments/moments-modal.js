@@ -6,7 +6,11 @@
 window.momentsModule = window.momentsModule || {};
 
 Object.assign(window.momentsModule, {
-  openCreateMomentModal(editId = null) {
+  /**
+   * Mở form đăng bài. editId: sửa bài đã có. preset: bài mới điền sẵn { title, date, location, category,
+   * taggedPlayerIds }, dùng cho nút "Đăng ảnh trận này" và lời chúc sinh nhật ở cột bên.
+   */
+  openCreateMomentModal(editId = null, preset = null) {
     const isAdmin = window.stateManager ? window.stateManager.isAdmin : false;
     const isPlayer = window.stateManager && typeof window.stateManager.isPlayerLoggedIn === 'function'
       ? window.stateManager.isPlayerLoggedIn()
@@ -66,6 +70,21 @@ Object.assign(window.momentsModule, {
       const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
       const dateInput = document.getElementById('moment-input-date');
       if (dateInput) dateInput.value = todayStr;
+
+      if (preset) {
+        const fill = (id, value) => {
+          const input = document.getElementById(id);
+          if (input && value) input.value = value;
+        };
+        fill('moment-input-title', preset.title);
+        fill('moment-input-date', preset.date);
+        fill('moment-input-location', preset.location);
+        fill('moment-input-category', preset.category);
+        const tagged = new Set(preset.taggedPlayerIds || []);
+        tagsContainer?.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.checked = tagged.has(cb.value);
+        });
+      }
     }
 
     this.renderMediaQueuePreview();
@@ -91,21 +110,24 @@ Object.assign(window.momentsModule, {
 
   async handleMediaFiles(fileList) {
     if (!fileList || fileList.length === 0) return;
+    const skipped = [];
 
     for (let i = 0; i < fileList.length; i++) {
       const file = fileList[i];
-      if (file.type.startsWith('image/')) {
+      // iPhone có thể gửi ảnh HEIC với type rỗng
+      const isImage = file.type.startsWith('image/') || /\.(heic|heif)$/i.test(file.name);
+      if (isImage) {
         try {
-          const compressedDataUrl = await this.compressImage(file, 1600, 1600, 0.85);
-          this.uploadedMedia.push({
-            type: 'image',
-            url: compressedDataUrl,
-            file,
-            thumbnail: '',
-            name: file.name
-          });
+          const { dataUrl, width, height } = await this.compressImage(file, 1600, 1600, 0.85);
+          this.uploadedMedia.push({ type: 'image', url: dataUrl, file, thumbnail: '', width, height, name: file.name });
         } catch (e) {
-          console.warn('[MomentsModal] Lỗi nén ảnh:', e.message);
+          // Trình duyệt không đọc được (thường là HEIC trên Chrome/Windows). Cloudinary vẫn tự đổi được sang JPG.
+          if (this.isCloudinaryReady()) {
+            this.uploadedMedia.push({ type: 'image', url: '', file, thumbnail: '', width: null, height: null, name: file.name });
+          } else {
+            console.warn('[MomentsModal] Lỗi nén ảnh:', e.message);
+            skipped.push(file.name);
+          }
         }
       } else if (file.type.startsWith('video/')) {
         const blobUrl = URL.createObjectURL(file);
@@ -116,14 +138,21 @@ Object.assign(window.momentsModule, {
           file,
           thumbnail: meta.thumbnail,
           duration: meta.duration,
+          width: meta.width,
+          height: meta.height,
           name: file.name
         });
+      } else {
+        skipped.push(file.name);
       }
     }
 
     const fileInput = document.getElementById('moment-media-file-input');
     if (fileInput) fileInput.value = '';
 
+    if (skipped.length > 0) {
+      window.showToast(`Không đọc được ${skipped.length} tệp: ${skipped.join(', ')}. Hãy đổi sang ảnh JPG/PNG hoặc video MP4 rồi chọn lại!`, 'warning');
+    }
     this.renderMediaQueuePreview();
   },
 
@@ -194,9 +223,15 @@ Object.assign(window.momentsModule, {
               <video src="${this.escapeHtml(item.url)}#t=0.5" muted preload="metadata"></video>
             `}
             <span class="media-type-badge video"><svg class="icon" aria-hidden="true"><use href="#i-movie"/></svg> Video ${item.duration ? `(${this.escapeHtml(item.duration)})` : ''}</span>
-          ` : `
-            <img src="${this.escapeHtml(item.url)}" alt="Ảnh xem trước">
+          ` : item.url ? `
+            <img src="${this.escapeHtml(this.mediaSrc(item.url, 320))}" alt="Ảnh xem trước">
             <span class="media-type-badge"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> Ảnh</span>
+          ` : `
+            <div class="media-preview-missing" title="${this.escapeHtml(item.name || '')}">
+              <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
+              <span>${this.escapeHtml(item.name || 'Ảnh')}</span>
+              <small>Xem được sau khi đăng</small>
+            </div>
           `}
           <div class="media-preview-actions">
             ${idx > 0 ? `<button type="button" class="media-action-btn" onclick="window.momentsModule.moveMediaItem(${idx}, -1)" title="Chuyển sang trái">◀</button>` : ''}
@@ -242,23 +277,23 @@ Object.assign(window.momentsModule, {
     }
 
     try {
+      // Phần trăm chỉ tăng sau khi một tệp đã tải xong
+      const showProgress = (done, label) => {
+        if (!progressLabel || !progressPct || !progressBar) return;
+        const pct = Math.round((done / totalMedia) * 100);
+        progressLabel.textContent = label;
+        progressPct.textContent = `${pct}%`;
+        progressBar.style.width = `${pct}%`;
+      };
+
       for (let i = 0; i < totalMedia; i++) {
-        const item = this.uploadedMedia[i];
-        if (progressLabel && progressPct && progressBar) {
-          const pct = Math.round(((i + 1) / totalMedia) * 100);
-          progressLabel.textContent = `Đang tải tệp ${i + 1}/${totalMedia} lên đám mây...`;
-          progressPct.textContent = `${pct}%`;
-          progressBar.style.width = `${pct}%`;
-        }
-
-        const uploadedItem = await this.uploadMediaItemToCloudinary(item);
-        finalMediaList.push(uploadedItem);
+        showProgress(i, `Đang tải tệp ${i + 1}/${totalMedia} lên...`);
+        finalMediaList.push(await this.uploadMediaItemToCloudinary(this.uploadedMedia[i]));
       }
+      if (totalMedia > 0) showProgress(totalMedia, 'Đang lưu bài viết...');
 
-      if (progressWrap) {
-        progressWrap.style.display = 'none';
-      }
-
+      // "media" là nguồn duy nhất. images và videoUrl của bản cũ được xóa trống để bài sửa xong
+      // không hiện lại ảnh đã gỡ, và ảnh không bị gửi hai lần (dễ vượt giới hạn 10MB của một lần gửi).
       const payload = {
         title,
         date,
@@ -266,8 +301,8 @@ Object.assign(window.momentsModule, {
         category,
         description,
         media: finalMediaList,
-        images: finalMediaList.filter(m => m.type === 'image').map(m => m.url),
-        videoUrl: (finalMediaList.find(m => m.type === 'video') || {}).url || '',
+        images: [],
+        videoUrl: '',
         taggedPlayerIds
       };
 

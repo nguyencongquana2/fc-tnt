@@ -30,6 +30,8 @@ export interface Player {
   height?: number;
   weight?: number;
   bio?: string;
+  /** Ngày và tháng sinh "MM-DD", không có năm. */
+  birthday?: string;
   lastLogin?: Date;
   createdAt?: Date;
   updatedAt?: Date;

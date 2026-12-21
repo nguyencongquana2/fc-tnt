@@ -111,6 +111,12 @@ const playerSchema = new mongoose.Schema({
     default: '',
     trim: true
   },
+  // Chỉ ngày và tháng ("MM-DD"), không lưu năm sinh
+  birthday: {
+    type: String,
+    default: '',
+    match: /^(?:\d{2}-\d{2})?$/
+  },
   lastLogin: {
     type: Date
   }

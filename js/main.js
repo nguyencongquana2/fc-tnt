@@ -14,6 +14,7 @@ import '../utils/playerStats.js';
 import '../utils/validators.js';
 import '../utils/tacticsPieces.js';
 import '../utils/privateFields.js';
+import '../utils/birthday.js';
 
 // Lõi và lớp dữ liệu
 import './core.js';
@@ -81,6 +82,7 @@ import './moments/moments-comments.js';
 import './moments/moments-lightbox.js';
 import './moments/moments-upload.js';
 import './moments/moments-modal.js';
+import './moments/moments-sidebar.js';
 import './moments.js';
 
 // Sa bàn

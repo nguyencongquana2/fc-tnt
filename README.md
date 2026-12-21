@@ -44,7 +44,7 @@ FC TNT gom những việc quen thuộc của một đội bóng phong trào vào
 | 💰 | **Quỹ đội** | Nạp quỹ, chia đều tiền sân và nước, trừ quỹ từng người bằng một nút; trừ nhầm thì hoàn tác được. Khách có người bảo lãnh thì trừ vào người bảo lãnh |
 | 🌦️ | **Thời tiết sân AKKA** | Dự báo 7 ngày cho hai khung giờ 20h45 và 22h15, chỉ số nên đá hay không (0–100%), mưa theo giờ và gợi ý giày |
 | 💬 | **Trợ lý FC TNT** | Hỏi bằng tiếng Việt về thời tiết, thống kê, kết quả trận; thành viên đã đăng nhập hỏi được cả quỹ. Dùng được ngay mà không cần khóa API |
-| 📸 | **Khoảnh khắc** | Đăng album ảnh, thả cảm xúc 🍻 ❤️ ⚽ 🔥 và bình luận |
+| 📸 | **Khoảnh khắc** | Đăng album ảnh giữ đúng tỉ lệ, thả cảm xúc 🍻 ❤️ ⚽ 🔥 và bình luận; tìm kiếm, dòng thời gian, "ngày này năm xưa", sinh nhật sắp tới và tường ảnh |
 | 🎨 | **Poster kết quả** | Xuất ảnh vuông 1:1 hoặc dọc 9:16 với 4 phong cách để chia sẻ lên Facebook, Zalo |
 
 ## Công nghệ

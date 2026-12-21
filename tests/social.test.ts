@@ -93,6 +93,60 @@ describe('Khoảnh khắc', () => {
       assert.equal(reply.status, 400, url);
     }
   });
+
+  test('tóm tắt mọi bài cho cột bên: ảnh bìa, kích thước, số cảm xúc và bình luận', async () => {
+    const older = await post({
+      title: 'Liên hoan cuối năm', date: '2025-12-20', category: 'party', taggedPlayerIds: ['p_2'],
+      media: [{ type: 'image', url: PNG, width: 1200, height: 1600 }, { type: 'image', url: 'https://a.vn/b.jpg' }]
+    });
+    await post({ title: 'Video trận', date: '2026-09-10', media: [{ type: 'video', url: 'https://a.vn/v.mp4', thumbnail: 'https://a.vn/v.jpg' }] });
+    await call('POST', `/api/moments/${older.id}/react`, { reactionType: 'heart' }, player);
+    await call('POST', `/api/moments/${older.id}/comments`, { content: 'Vui quá' }, player);
+
+    const { status, body } = await call('GET', '/api/moments/overview', undefined, viewer);
+    assert.equal(status, 200);
+    assert.deepEqual(body.map((m: { title: string }) => m.title), ['Video trận', 'Liên hoan cuối năm'], 'mới nhất trước');
+    assert.ok(!JSON.stringify(body).includes('base64'), 'không gửi kèm ảnh base64');
+    assert.ok(!JSON.stringify(body).includes('Vui quá'), 'không gửi nội dung bình luận');
+
+    const [video, party] = body;
+    assert.deepEqual(video.cover, { index: 0, url: 'https://a.vn/v.jpg', width: null, height: null });
+    assert.deepEqual(video.photos, [], 'ảnh bìa video không lên tường ảnh');
+    assert.equal(party.reactionCount, 1);
+    assert.equal(party.commentCount, 1);
+    assert.equal(party.mediaCount, 2);
+    assert.deepEqual(party.taggedPlayerIds, ['p_2']);
+    assert.equal(party.photos.length, 2);
+    assert.equal(party.photos[0].width, 1200);
+    assert.equal((await call('GET', party.photos[0].url)).status, 200, 'ảnh nhúng tải được qua đường dẫn có chữ ký');
+  });
+
+  test('sửa bài chỉ còn "media": ảnh cũ trong images không hiện lại', async () => {
+    const created = await post({ images: ['https://a.vn/cu.jpg'] });
+    const reply = await call('PUT', `/api/moments/${created.id}`, { media: [], images: [], videoUrl: '' }, player);
+    assert.equal(reply.status, 200);
+    assert.deepEqual(reply.body.images, []);
+    assert.deepEqual(reply.body.media, []);
+  });
+});
+
+describe('Ngày sinh cầu thủ', () => {
+  test('chỉ lưu ngày/tháng, nhận "25/12" và từ chối ngày không có thật', async () => {
+    await addMember('p_1', 'cauthu1');
+    const player = await login('player');
+    const save = (birthday: string) => call('PUT', '/api/auth/player/profile', { birthday }, player);
+
+    assert.equal((await save('25/12')).body.player.birthday, '12-25');
+    assert.equal((await save('29/2')).body.player.birthday, '02-29');
+    for (const wrong of ['31/04', '12/13', '1990-12-25', 'abc']) {
+      assert.equal((await save(wrong)).status, 400, wrong);
+    }
+    assert.equal((await save('')).body.player.birthday, '', 'để trống là xóa');
+
+    const admin = await login('admin');
+    assert.equal((await call('PUT', '/api/players/p_1', { birthday: '1/5' }, admin)).body.birthday, '05-01');
+    assert.equal((await call('PUT', '/api/players/p_1', { birthday: '30/02' }, admin)).status, 400);
+  });
 });
 
 describe('Chiến thuật', () => {

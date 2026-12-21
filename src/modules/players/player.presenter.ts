@@ -14,7 +14,7 @@ export function toMemberView(player: Stored): PublicPlayer {
     nickname: '', position: 'FW', avatar: '', phone: '',
     bankCode: '', bankAccountNumber: '', bankAccountName: '', note: '',
     invitedBy: '', jerseyColor: '', username: '', mustChangePassword: false, role: 'player',
-    fundBalance: 0, accountStatus: 'unprovisioned', preferredFoot: 'R', height: 0, weight: 0, bio: '',
+    fundBalance: 0, accountStatus: 'unprovisioned', preferredFoot: 'R', height: 0, weight: 0, bio: '', birthday: '',
     ...rest,
     isGuest: rest.isGuest ?? isGuestPlayer(rest)
   };
