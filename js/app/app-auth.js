@@ -550,12 +550,14 @@
         }
       }
 
+      // Ai vào được web cũng xem được sổ quỹ (máy chủ cũng cho đọc), chỉ Thủ quỹ được ghi sổ
+      const hasAccess = isAdmin || isTreasurer || isPlayer || isFundViewer;
       if (fundsBtn) {
-        fundsBtn.style.display = isTreasurer || isFundViewer ? 'inline-flex' : 'none';
+        fundsBtn.style.display = hasAccess ? 'inline-flex' : 'none';
       }
 
       if (logoutBtn) {
-        logoutBtn.style.display = isAdmin || isTreasurer || isPlayer || isFundViewer ? 'inline-flex' : 'none';
+        logoutBtn.style.display = hasAccess ? 'inline-flex' : 'none';
       }
 
       document.querySelectorAll('.admin-only').forEach(el => {
