@@ -1406,33 +1406,34 @@
   background: #ef4444;
 }
 
-/* Lightbox Mixed Media styles */
+/* Lightbox Mixed Media styles
+   Video lớn bằng ảnh: vừa trong 90vw x 82vh và giữ đúng tỉ lệ khung (--lightbox-ratio do JS đặt) */
 .lightbox-video-wrap,
 .lightbox-iframe-wrap {
-  width: 100%;
-  max-width: 900px;
-  max-height: 82vh;
+  --lightbox-ratio: 16 / 9;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.lightbox-video-wrap video {
-  width: 100%;
+.lightbox-iframe-wrap.is-vertical {
+  --lightbox-ratio: 9 / 16;
+}
+
+.lightbox-video-wrap video,
+.lightbox-iframe-wrap iframe {
+  width: min(90vw, calc(82vh * (var(--lightbox-ratio))));
+  height: auto;
+  aspect-ratio: var(--lightbox-ratio);
   max-height: 82vh;
   border-radius: var(--radius-md);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.85);
-  background: #000;
-  outline: none;
 }
 
-.lightbox-iframe-wrap iframe {
-  width: 90vw;
-  max-width: 860px;
-  height: 500px;
-  max-height: 75vh;
-  border-radius: var(--radius-md);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.85);
+.lightbox-video-wrap video {
+  object-fit: contain;
+  background: #000;
+  outline: none;
 }
 
 /* Responsive adjustments for Mobile Viewports */
@@ -1518,12 +1519,6 @@
   width: min(100%, 380px);
   max-height: 80vh;
   margin-inline: auto;
-}
-
-.lightbox-iframe-wrap.is-vertical iframe {
-  width: min(90vw, calc(80vh * 9 / 16));
-  height: 80vh;
-  max-height: 80vh;
 }
 
 /* Ảnh HEIC chưa xem trước được (Cloudinary đổi sang JPG khi đăng) */
