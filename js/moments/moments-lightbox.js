@@ -92,6 +92,13 @@ Object.assign(window.momentsModule, {
         iframePlayer.src = embedUrl;
         iframeWrap.style.display = 'flex';
       } else if (videoWrap && videoPlayer) {
+        // Khung theo tỉ lệ video: dùng kích thước đã lưu, rồi chỉnh lại khi trình duyệt đọc được kích thước thật
+        const setRatio = (width, height) => {
+          if (width > 0 && height > 0) videoWrap.style.setProperty('--lightbox-ratio', `${width} / ${height}`);
+          else videoWrap.style.removeProperty('--lightbox-ratio');
+        };
+        setRatio(mediaObj.width, mediaObj.height);
+        videoPlayer.onloadedmetadata = () => setRatio(videoPlayer.videoWidth, videoPlayer.videoHeight);
         videoPlayer.src = mediaObj.url;
         videoWrap.style.display = 'flex';
         videoPlayer.play().catch(e => console.warn('[MomentsLightbox] Autoplay prevented:', e.message));
