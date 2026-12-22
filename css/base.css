@@ -123,13 +123,16 @@ body {
 }
 
 /* Tự động tối ưu tỉ lệ thu nhỏ ~80-85% trên máy tính/laptop để giao diện cực kỳ gọn gàng, sắc nét */
+/* --page-zoom: chiều cao theo vh bên trong body cũng bị thu theo zoom, chia cho biến này để lấy đúng chiều cao màn hình */
 @media (min-width: 1024px) {
   body {
     zoom: 0.82;
+    --page-zoom: 0.82;
   }
 
   body.no-scroll {
     zoom: 1 !important;
+    --page-zoom: 1;
   }
 }
 

@@ -832,8 +832,8 @@
 
 .lightbox-wrapper {
   position: relative;
-  width: 95vw;
-  height: 90vh;
+  width: calc(95vw / var(--page-zoom, 1));
+  height: calc(90vh / var(--page-zoom, 1));
   display: flex;
   justify-content: center;
   align-items: center;
@@ -849,8 +849,8 @@
 }
 
 #lightbox-current-img {
-  max-width: 90vw;
-  max-height: 82vh;
+  max-width: calc(90vw / var(--page-zoom, 1));
+  max-height: calc(82vh / var(--page-zoom, 1));
   object-fit: contain;
   border-radius: var(--radius-md);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
@@ -1407,7 +1407,8 @@
 }
 
 /* Lightbox Mixed Media styles
-   Video lớn bằng ảnh: vừa trong 90vw x 82vh và giữ đúng tỉ lệ khung (--lightbox-ratio do JS đặt) */
+   Video lớn bằng ảnh: vừa trong 90vw x 82vh và giữ đúng tỉ lệ khung (--lightbox-ratio do JS đặt).
+   Đơn vị vw/vh chia cho --page-zoom vì trang bị thu nhỏ (css/base.css). */
 .lightbox-video-wrap,
 .lightbox-iframe-wrap {
   --lightbox-ratio: 16 / 9;
@@ -1422,10 +1423,10 @@
 
 .lightbox-video-wrap video,
 .lightbox-iframe-wrap iframe {
-  width: min(90vw, calc(82vh * (var(--lightbox-ratio))));
+  width: min(calc(90vw / var(--page-zoom, 1)), calc(82vh / var(--page-zoom, 1) * (var(--lightbox-ratio))));
   height: auto;
   aspect-ratio: var(--lightbox-ratio);
-  max-height: 82vh;
+  max-height: calc(82vh / var(--page-zoom, 1));
   border-radius: var(--radius-md);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.85);
 }
@@ -1592,7 +1593,8 @@
     gap: 1rem;
     position: sticky;
     top: 92px;
-    max-height: calc(100vh - 110px);
+    /* Cao vừa khoảng màn hình dưới thanh menu (bù zoom của trang), không cuộn sớm khi bên dưới còn chỗ */
+    max-height: calc(100vh / var(--page-zoom, 1) - 108px);
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
