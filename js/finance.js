@@ -14,6 +14,7 @@
       this.currentMatchId = null;
       this.currentFinanceData = null;
       this.hasUnsavedConfig = false;
+      this.isFinanceEdited = false; // Người dùng đã đổi gì đó mà chưa lưu: đóng modal thì hỏi lại
       this._saveQueue = Promise.resolve();
 
       root.stateManager.subscribe((_data, types) => {
