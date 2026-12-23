@@ -95,6 +95,8 @@
 
       this.currentFinanceData = JSON.parse(JSON.stringify(finance));
       this.hasUnsavedConfig = finance !== match.finance;
+      // Chỉ tính là sửa dở khi người dùng tự đổi gì đó (cấu hình mặc định chưa lưu thì đóng không cần hỏi)
+      this.isFinanceEdited = false;
       this.renderFinanceModal(match);
       
       const modal = document.getElementById('match-finance-modal');
@@ -104,7 +106,16 @@
       }
     },
 
-    closeFinanceModal() {
+    /**
+     * Đóng modal tiền sân. Còn thay đổi chưa lưu thì hỏi lại trước khi bỏ (nút Đóng, nút × và nút Back đều đi qua đây).
+     * @param {{ force?: boolean }} options - force: đóng ngay, không hỏi (đã lưu xong hoặc trận vừa bị xóa)
+     * @returns {boolean} true nếu đã đóng
+     */
+    closeFinanceModal({ force = false } = {}) {
+      if (!force && this.isFinanceEdited
+        && !confirm('Bạn có thay đổi tiền sân chưa lưu. Thoát mà không lưu?')) {
+        return false;
+      }
       const modal = document.getElementById('match-finance-modal');
       if (modal) {
         modal.classList.remove('active');
@@ -112,6 +123,8 @@
       }
       this.currentMatchId = null;
       this.currentFinanceData = null;
+      this.isFinanceEdited = false;
+      return true;
     },
 
     // Tính lại chi phí khi thay đổi tiền sân, tiền nước, hoặc người tham gia
@@ -142,6 +155,7 @@
       }));
 
       this.hasUnsavedConfig = true;
+      this.isFinanceEdited = true;
       this.currentFinanceData = {
         pitchFee,
         waterFee,

@@ -23,7 +23,7 @@
       if (!this.currentMatchId || !this.currentFinanceData) return;
       const match = window.stateManager.getMatchById(this.currentMatchId);
       if (!match) {
-        this.closeFinanceModal();
+        this.closeFinanceModal({ force: true });
         return;
       }
       const configOf = fin => JSON.stringify({ ...fin, payments: fin.payments.map(p => [p.playerId, p.amount]) });
@@ -61,7 +61,10 @@
           const config = this.currentFinanceData;
           await window.stateManager.saveMatchFinance(matchId, config);
           // Người dùng gõ tiếp trong lúc đang lưu thì vẫn còn phần chưa lưu.
-          if (this.currentFinanceData === config) this.hasUnsavedConfig = false;
+          if (this.currentFinanceData === config) {
+            this.hasUnsavedConfig = false;
+            this.isFinanceEdited = false;
+          }
         }
         await action?.(matchId);
       }, successMessage);
@@ -69,10 +72,17 @@
       return done;
     },
 
-    // Lưu thông tin tài chính trận đấu
+    /**
+     * Lưu cấu hình tiền sân. Lưu xong thì đóng modal; lỗi thì giữ modal và dữ liệu đang nhập để sửa lại.
+     * Người dùng gõ thêm trong lúc đang lưu thì cũng giữ modal để không mất phần vừa gõ.
+     */
     async saveCurrentFinance() {
+      const matchId = this.currentMatchId;
       this.hasUnsavedConfig = true;
-      await this.changeFinance(null, '✅ Đã lưu cấu hình tiền sân và danh sách đóng tiền thành công!');
+      const saved = await this.changeFinance(null, '✅ Đã lưu cấu hình tiền sân và danh sách đóng tiền thành công!');
+      if (saved && this.currentMatchId === matchId && !this.hasUnsavedConfig) {
+        this.closeFinanceModal({ force: true });
+      }
     }
   };
 
