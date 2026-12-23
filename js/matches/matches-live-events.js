@@ -266,21 +266,24 @@ Object.assign(window.matchesModule, {
     `).join('');
   },
 
-  deleteLiveEvent(index) {
+  async deleteLiveEvent(index) {
     const evt = this.livePitchState.events[index];
     if (!evt) return;
 
     if (evt.type === 'GOAL' || evt.type === 'WONDERGOAL') {
-      if (confirm(`Sự kiện này là bàn thắng của ${evt.playerName || 'cầu thủ'}. Bạn có muốn giảm 1 bàn của đội nhà trên bảng tỉ số không?`)) {
+      if (await window.TNT.ui.confirm(`Sự kiện này là bàn thắng của ${evt.playerName || 'cầu thủ'}. Bạn có muốn giảm 1 bàn của đội nhà trên bảng tỉ số không?`)) {
         this.adjustLiveScore('home', -1);
       }
     } else if (evt.type === 'OWN_GOAL') {
-      if (confirm(`Sự kiện này là bàn phản lưới của ${evt.playerName || 'cầu thủ'}. Bạn có muốn giảm 1 bàn của đối thủ trên bảng tỉ số không?`)) {
+      if (await window.TNT.ui.confirm(`Sự kiện này là bàn phản lưới của ${evt.playerName || 'cầu thủ'}. Bạn có muốn giảm 1 bàn của đối thủ trên bảng tỉ số không?`)) {
         this.adjustLiveScore('away', -1);
       }
     }
 
-    this.livePitchState.events.splice(index, 1);
+    // Trong lúc hộp thoại mở có thể đã thêm sự kiện mới: tìm lại vị trí theo chính sự kiện đó
+    const currentIndex = this.livePitchState.events.indexOf(evt);
+    if (currentIndex < 0) return;
+    this.livePitchState.events.splice(currentIndex, 1);
     this.renderLiveTimeline();
     this.saveLiveDraft();
   },

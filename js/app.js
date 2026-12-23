@@ -191,7 +191,10 @@ window.appModule = {
     const totalPlayersEl = document.getElementById('dash-total-players');
 
     if (totalMatchesEl) totalMatchesEl.innerText = overview.totalMatches;
-    if (winRateEl) winRateEl.innerText = `${overview.winRate}% (${overview.wins}T-${overview.draws}H-${overview.losses}B)`;
+    if (winRateEl) {
+      winRateEl.innerHTML = `${overview.winRate}% <span class="stat-record">(${overview.wins}T-${overview.draws}H-${overview.losses}B)</span>`;
+      winRateEl.title = `${overview.wins} thắng, ${overview.draws} hòa, ${overview.losses} thua`;
+    }
     if (totalGoalsEl) totalGoalsEl.innerText = `${overview.goalsFor}`;
     if (totalPlayersEl) totalPlayersEl.innerText = overview.totalPlayers;
 
@@ -280,20 +283,23 @@ window.appModule = {
       if (recentMatches.length === 0) {
         recentMatchesContainer.innerHTML = '<p style="color: var(--text-dim);">Chưa có trận đấu nào gần đây.</p>';
       } else {
-        recentMatchesContainer.innerHTML = recentMatches.map(m => `
-          <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.85rem; background: var(--bg-inset); border-radius: var(--radius-md); border: 1px solid var(--border-subtle); cursor: pointer;" onclick="window.matchesModule.openMatchDetailModal('${window.escapeHtml(m.id)}')">
-            <div>
+        // Kết quả ghi cả bằng chữ, không chỉ bằng màu
+        const outcomeOf = m => m.homeScore > m.awayScore ? ['is-win', 'Thắng'] : m.homeScore === m.awayScore ? ['is-draw', 'Hòa'] : ['is-loss', 'Thua'];
+        recentMatchesContainer.innerHTML = recentMatches.map(m => {
+          const [outcomeClass, outcomeText] = outcomeOf(m);
+          return `
+          <div class="recent-match-row ${outcomeClass}" onclick="window.matchesModule.openMatchDetailModal('${window.escapeHtml(m.id)}')">
+            <div class="recent-match-info">
               <div style="font-weight: 700; color: var(--text-strong);">vs ${window.escapeHtml(m.opponent)}</div>
-              <div style="font-size: 0.75rem; color: var(--text-dim);">${window.escapeHtml(m.date)} • ${window.escapeHtml(m.venue)}</div>
+              <div style="font-size: 0.75rem; color: var(--text-dim);">${window.escapeHtml(window.formatDay(m.date))} • ${window.escapeHtml(m.venue)}</div>
             </div>
-            <div style="display: flex; align-items: center; gap: 0.75rem;">
-              <span style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 900; color: ${m.homeScore > m.awayScore ? 'var(--accent-emerald)' : m.homeScore === m.awayScore ? 'var(--accent-gold)' : 'var(--accent-ruby)'};">
-                ${m.homeScore} - ${m.awayScore}
-              </span>
+            <div class="recent-match-score">
+              <span class="recent-match-result"><strong>${m.homeScore} - ${m.awayScore}</strong><small>${outcomeText}</small></span>
               <span class="btn btn-secondary btn-sm">Chấm điểm →</span>
             </div>
           </div>
-        `).join('');
+        `;
+        }).join('');
       }
     }
   },
@@ -323,7 +329,7 @@ window.appModule = {
       const file = importInput.files[0];
       importInput.value = '';
       if (!file) return;
-      if (!confirm(`Khôi phục dữ liệu từ "${file.name}"?\n\nHồ sơ cầu thủ, trận đấu, khoảnh khắc và chiến thuật có trong file sẽ trở về như lúc sao lưu. Mật khẩu, số dư quỹ và các khoản đã nộp hiện tại được giữ nguyên.\n\nNếu file có số dư của cầu thủ không còn trong đội thì cần mở khóa thêm quyền Thủ quỹ.`)) return;
+      if (!await window.TNT.ui.confirm(`Khôi phục dữ liệu từ "${file.name}"?\n\nHồ sơ cầu thủ, trận đấu, khoảnh khắc và chiến thuật có trong file sẽ trở về như lúc sao lưu. Mật khẩu, số dư quỹ và các khoản đã nộp hiện tại được giữ nguyên.\n\nNếu file có số dư của cầu thủ không còn trong đội thì cần mở khóa thêm quyền Thủ quỹ.`, { title: 'Khôi phục dữ liệu', okText: 'Khôi phục' })) return;
 
       importBtn.disabled = true;
       await window.TNT.ui.attempt(async () => {

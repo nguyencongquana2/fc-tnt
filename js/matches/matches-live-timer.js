@@ -113,9 +113,9 @@ Object.assign(window.matchesModule, {
     this.renderRosterGrid();
   },
 
-  saveLiveRosterSelection() {
+  async saveLiveRosterSelection() {
     if (this.livePitchState.tempRosterSelection.length === 0) {
-      if (!confirm('Bạn chưa chọn cầu thủ nào đi đá hôm nay. Bạn có chắc muốn tiếp tục không?')) {
+      if (!await window.TNT.ui.confirm('Bạn chưa chọn cầu thủ nào đi đá hôm nay. Bạn có chắc muốn tiếp tục không?')) {
         return;
       }
     }
@@ -249,7 +249,7 @@ Object.assign(window.matchesModule, {
     }
   },
 
-  finishLiveMatchTime() {
+  async finishLiveMatchTime() {
     if (this.livePitchState.isTimerRunning) {
       this.toggleLiveTimer();
     }
@@ -263,15 +263,15 @@ Object.assign(window.matchesModule, {
     this.recordLiveEvent('NOTE', null, null, `🏁 Trọng tài / Hai đội kết thúc trận đấu (Tổng thời gian: ${mins} phút)`);
     this.saveLiveDraft();
 
-    if (confirm(`🏁 Hết giờ thi đấu (${mins} phút)!\n\nBạn có muốn chuyển sang AI Chấm Điểm và lưu trận ngay bây giờ không?`)) {
+    if (await window.TNT.ui.confirm(`🏁 Hết giờ thi đấu (${mins} phút)!\n\nBạn có muốn chuyển sang AI Chấm Điểm và lưu trận ngay bây giờ không?`)) {
       this.finishAndGenerateAiRatings();
     } else {
       window.showToast(`🏁 Đã ghi nhận kết thúc (${mins} phút)! Bạn có thể bấm "🤖 AI Chấm Điểm" hoặc "💾 Hoàn Tất & Lưu".`);
     }
   },
 
-  resetLiveTimer() {
-    if (confirm('Bạn có chắc muốn đặt lại đồng hồ bấm giờ về 00:00?')) {
+  async resetLiveTimer() {
+    if (await window.TNT.ui.confirm('Bạn có chắc muốn đặt lại đồng hồ bấm giờ về 00:00?', { title: 'Đặt lại đồng hồ', okText: 'Đặt lại', danger: true })) {
       this.pauseLiveTimer();
       this.livePitchState.timerSeconds = 0;
       this.renderLiveTimerControls();

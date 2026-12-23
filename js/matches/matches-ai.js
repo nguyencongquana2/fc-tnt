@@ -51,7 +51,7 @@
                 ${window.escapeHtml(teamInfo?.name || 'FC TNT')} <span style="color: var(--accent-emerald);">${m.homeScore}</span> - <span style="color: var(--text-red);">${m.awayScore}</span> ${window.escapeHtml(m.opponent)}
               </span>
               <span style="font-size: 0.8rem; color: var(--text-dim); margin-left: 0.5rem;">
-                <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${window.escapeHtml(m.date)} • Sơ đồ 3-1-2 • ${startersCount} đá chính • ${subsCount} dự bị
+                <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${window.escapeHtml(window.formatDay(m.date))} • Sơ đồ 3-1-2 • ${startersCount} đá chính • ${subsCount} dự bị
               </span>
             </div>
             <div style="font-size: 0.78rem; background: var(--tint-strong); padding: 0.2rem 0.6rem; border-radius: 999px; color: var(--accent-gold);">

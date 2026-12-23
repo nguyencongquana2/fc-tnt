@@ -36,6 +36,7 @@ FC-TNT/
 │   ├── tactics.css       # Bảng sa bàn sân 7, quân cờ kéo thả, thanh công cụ vẽ & playbook
 │   ├── effects.css       # Hiệu ứng 3D tilt & crown shine
 │   ├── responsive.css    # Tối ưu hóa hiển thị responsive mobile & tablet
+│   ├── ux.css            # Thanh tab dưới đáy, hộp thoại & menu "⋯" dùng chung, chữ không bị cắt
 │   ├── accessibility.css # Lớp truy cập nạp cuối: focus bàn phím, giảm chuyển động, chữ số thẳng cột
 │   └── style.css         # Master stylesheet hub hợp nhất toàn bộ bằng @import
 ├── js/                   # Module logic phía Client (SPA)
@@ -44,6 +45,7 @@ FC-TNT/
 │   ├── api.js            # Cổng gọi API duy nhất (TNT.api): gắn token, chuẩn hóa kết quả, không ném lỗi
 │   ├── theme.js          # Nút đổi giao diện sáng/tối, lưu lựa chọn trên máy (tnt_theme)
 │   ├── pager.js          # Phân trang dùng chung (TNT.pager), giữ trang khi realtime vẽ lại
+│   ├── menu.js           # Menu "⋯" gom thao tác phụ: chỉ cần đánh dấu HTML .tnt-menu
 │   ├── app.js            # [Facade] Bộ điều phối khởi tạo ứng dụng & Dashboard (~280 dòng)
 │   ├── app/              # [Mô-đun hoá] Phân tách nghiệp vụ xác thực & hồ sơ cá nhân
 │   │   ├── app-auth.js       # Quản lý PIN Admin, Thủ Quỹ, Đăng nhập Cầu thủ, Đổi mật khẩu & Header UI
@@ -109,7 +111,7 @@ FC-TNT/
 │   │   ├── moments-lightbox.js    # Xem ảnh/video toàn màn hình (Modal Lightbox)
 │   │   ├── moments-upload.js      # Trích xuất metadata video, nén ảnh canvas & upload Cloudinary CDN
 │   │   ├── moments-modal.js       # Form đăng bài (#moment-form-modal), quản lý hàng đợi media & submit
-│   │   └── moments-sidebar.js     # Hai cột bên bảng tin (từ 1100px): tìm kiếm, danh mục, dòng thời gian, ngày này năm xưa, sinh nhật, tường ảnh
+│   │   └── moments-sidebar.js     # Hai cột bên bảng tin (từ 1200px): tìm kiếm, danh mục, dòng thời gian, ngày này năm xưa, sinh nhật, tường ảnh
 │   ├── weather.js        # [Facade] Bộ điều phối trung tâm module thời tiết (~45 dòng)
 │   ├── weather/          # [Mô-đun hoá] Phân tách nghiệp vụ thời tiết
 │   │   ├── weather-core.js   # Tải dự báo, thẻ 7 ngày & khung ở trang Tổng quan
@@ -119,7 +121,8 @@ FC-TNT/
 │   │   ├── assistant-store.js # Lịch sử trò chuyện trên thiết bị, tự xóa khi đăng xuất
 │   │   └── assistant-view.js  # Robot, khung trò chuyện, danh sách lịch sử
 │   ├── landing.js        # Trang giới thiệu cho người chưa đăng nhập
-│   ├── navigation.js     # Nút Back: đóng cửa sổ đang mở, hoặc về tab trước
+│   ├── navigation.js     # Nút Back và phím Esc: đóng cửa sổ đang mở, hoặc về tab trước
+│   ├── mobile-nav.js     # Điện thoại: nút "Thêm" của thanh tab dưới đáy, ẩn nút trợ lý khi cuộn xuống
 │   ├── visits.js         # Lượt truy cập: báo mỗi lần mở web, cửa sổ xem số của Quản trị viên
 │   ├── effects.js        # Hiệu ứng âm thanh & pháo hoa confetti
 ├── models/               # Mongoose Schemas (MongoDB)
@@ -202,9 +205,10 @@ Chứa các định nghĩa Schema cấu trúc dữ liệu lưu trong MongoDB:
 
 ### `js/` (Logic Xử Lý Phía Client)
 Chứa toàn bộ logic giao diện, nghiệp vụ và tương tác dữ liệu:
-- `core.js`: [Decoupling & Clean Architecture] Cung cấp không gian tên tập trung `window.TNT` cùng Event Bus nội bộ (`TNT.bus` / `TNT.events`), áp dụng mẫu Service Locator & Mediator Pattern. Chuẩn hóa toàn bộ tiện ích dùng chung (`TNT.utils.escapeHtml`, `TNT.utils.formatMoney`, `TNT.utils.formatDate`, `TNT.utils.copyToClipboard`) và Hệ thống UI Toast tập trung (`TNT.ui.showToast`, tự động lắng nghe sự kiện `toast:show`, `toast:error`, `toast:success`, `toast:info`). Giải quyết triệt để phản mẫu Tight Coupling và ô nhiễm biến toàn cục, đồng thời tương thích ngược 100% (`window.escapeHtml`, `window.formatMoney`, `window.showToast`).
+- `core.js`: [Decoupling & Clean Architecture] Cung cấp không gian tên tập trung `window.TNT` cùng Event Bus nội bộ (`TNT.bus` / `TNT.events`), áp dụng mẫu Service Locator & Mediator Pattern. Chuẩn hóa toàn bộ tiện ích dùng chung (`TNT.utils.escapeHtml`, `TNT.utils.formatMoney`, `TNT.utils.formatDate`, `TNT.utils.formatDay` cho ngày "DD/MM/YYYY", `TNT.utils.fundStatus` chia ví quỹ thành Dồi dào / Sắp hết / Hết quỹ / Đang nợ, `TNT.utils.copyToClipboard`), hộp thoại của web thay `alert`/`confirm` của trình duyệt (`await TNT.ui.confirm(nội dung, { title, okText, danger })` trả về true/false, `TNT.ui.alert`) và Hệ thống UI Toast tập trung (`TNT.ui.showToast`, tự động lắng nghe sự kiện `toast:show`, `toast:error`, `toast:success`, `toast:info`). Giải quyết triệt để phản mẫu Tight Coupling và ô nhiễm biến toàn cục, đồng thời tương thích ngược 100% (`window.escapeHtml`, `window.formatMoney`, `window.formatDay`, `window.fundStatus`, `window.showToast`). Không dùng `alert()`/`confirm()` của trình duyệt trong mã mới.
 - `main.js`: Điểm vào. Thêm file JS mới thì thêm một dòng `import` ở đây, đúng thứ tự (mixin trước, file ghép sau). Mọi file chạy ở chế độ ES module nên biến dùng chung phải đi qua `window` / `window.TNT`.
 - `api.js`: `TNT.api.get/post/put/patch/delete(path)` trả về `{ ok, status, data, error }`, tự gắn token của các phiên đang đăng nhập. Không gọi `fetch('/api/...')` trực tiếp ở nơi khác.
+- `menu.js`: Menu "⋯" gom các thao tác phụ hoặc nguy hiểm (ví dụ Xóa tất cả trận, thao tác trên thẻ cầu thủ, cài đặt Quản trị ở Tổng quan). Chỉ cần đánh dấu `.tnt-menu` > `.tnt-menu-trigger` + `.tnt-menu-list` > `.tnt-menu-item`. Lúc mở, danh sách được chuyển ra `body` và đặt vị trí cố định cạnh nút (tính cả zoom của trang) nên không bị khung `overflow: hidden` cắt; Esc, bấm ra ngoài, cuộn trang thì đóng; phím mũi tên chọn mục.
 - `pager.js`: `TNT.pager.slice(tên, danh sách, { size, filter })` lấy phần của trang đang xem, `TNT.pager.show(phần tử, view, { noun, onChange })` vẽ thanh phân trang ngay sau phần tử đó. Đổi `filter` thì về trang 1; danh sách ngắn lại thì lùi về trang cuối còn dữ liệu. Danh sách máy chủ phân trang (lịch sử quỹ) dùng `TNT.pager.current` và `TNT.pager.view`.
 - `state.js` & `state/`: [Mô-đun hoá] `window.stateManager` giữ dữ liệu dùng chung. Thao tác ghi ném lỗi nếu máy chủ chưa xác nhận, nên giao diện bọc bằng `TNT.ui.attempt(action, 'thông báo thành công')`. Phân tách thành 5 submodule:
   - `state/state-sync.js`: `write()` gửi thao tác ghi, `refresh(nhóm)` chỉ tải lại nhóm vừa đổi, bỏ kết quả tải cũ hơn thao tác ghi, tải lại toàn bộ khi có mạng trở lại.
@@ -263,19 +267,20 @@ Chứa toàn bộ logic giao diện, nghiệp vụ và tương tác dữ liệu:
   - `moments/moments-lightbox.js`: Xem ảnh/video toàn màn hình (Modal Lightbox), chuyển ảnh trước/sau và hỗ trợ phím mũi tên.
   - `moments/moments-upload.js`: Lõi xử lý đa phương tiện: đọc kích thước, thời lượng và ảnh bìa video (giữ tỉ lệ), nén ảnh client-side qua HTML5 Canvas & tải lên Cloudinary CDN có chữ ký số (ảnh trên 10MB gửi bản nén, ảnh HEIC đổi sang JPG). `mediaSrc(url, width)` / `mediaSrcset(url)` thêm `f_auto,q_auto,w_…` để ảnh Cloudinary vừa đủ nét mà nhẹ.
   - `moments/moments-modal.js`: Điều khiển Modal tạo/sửa bài (#moment-form-modal), gắn thẻ cầu thủ tham gia, quản lý hàng đợi sắp xếp media và gửi bài viết. `openCreateMomentModal(null, preset)` mở bài mới điền sẵn (đăng ảnh trận, chúc sinh nhật).
-  - `moments/moments-sidebar.js`: Hai cột bên bảng tin trên màn hình từ 1100px. Bảng tin chỉ tải từng trang nên các cột dùng `GET /api/moments/overview` (tóm tắt mọi bài: ảnh bìa, vài ảnh đầu, số cảm xúc/bình luận, người được gắn thẻ). `focusMoment(id)` tải thêm trang cũ cho tới khi có bài rồi cuộn tới.
+  - `moments/moments-sidebar.js`: Hai cột bên bảng tin trên màn hình từ 1200px. Bảng tin chỉ tải từng trang nên các cột dùng `GET /api/moments/overview` (tóm tắt mọi bài: ảnh bìa, vài ảnh đầu, số cảm xúc/bình luận, người được gắn thẻ). `focusMoment(id)` tải thêm trang cũ cho tới khi có bài rồi cuộn tới.
 - `weather.js` & `weather/`: [Mô-đun hoá] Thời tiết sân AKKA. Cách đọc giờ mưa, điểm nên đá và gợi ý giày chỉ nằm ở `utils/forecast.js`, máy chủ và trình duyệt dùng chung. Phân tách thành 2 submodule:
   - `weather/weather-core.js`: Tải dự báo từ máy chủ (máy chủ không có thì tự hỏi Open-Meteo), lưới thẻ 7 ngày và khung thời tiết ở trang Tổng quan.
   - `weather/weather-radar.js`: Hiển thị chi tiết ngày thi đấu, 2 khung giờ 20h45 & 22h15, dự đoán mặt sân và diễn biến theo giờ (17:00 – 24:00).
 - `assistant.js` & `assistant/`: Trợ lý FC TNT, robot nổi ở góc phải mọi trang. Client chỉ gửi câu hỏi và vẽ câu trả lời; lịch sử trò chuyện nằm ở `localStorage`, bị xóa ngay khi một phiên đăng nhập đã dùng để hỏi không còn nữa vì câu trả lời có thể chứa số dư.
 - `landing.js`: Trang giới thiệu, màn hình duy nhất khi chưa đăng nhập. `appModule.start()` chỉ chạy khi đã có phiên; mất phiên cuối cùng thì xóa dữ liệu trên máy và mở lại trang. Máy chủ chặn bằng `requireTeamAccess` (mọi `/api` trừ `landing`, `auth`, `health`, `status`), Socket.IO kiểm tra token khi bắt tay, ảnh khoảnh khắc dùng đường dẫn có chữ ký.
-- `navigation.js`: Giữ lịch sử trình duyệt khớp với tab và số cửa sổ đang mở. Nút Back đóng cửa sổ trên cùng trước, hết cửa sổ mới về tab trước.
+- `navigation.js`: Giữ lịch sử trình duyệt khớp với tab và số cửa sổ đang mở. Nút Back đóng cửa sổ trên cùng trước, hết cửa sổ mới về tab trước. Phím Esc cũng đóng cửa sổ trên cùng theo cùng cách (bấm nút đóng của cửa sổ đó), nên module không tự bắt Esc nữa; hộp thoại xác nhận và menu "⋯" xử lý Esc trước để không đóng lan xuống cửa sổ bên dưới.
+- `mobile-nav.js`: Trên điện thoại (≤ 768px) thanh tab nằm dưới đáy với 4 tab chính và nút "Thêm" mở các tab phụ (đánh dấu `.tab-btn-more`: Giải Thưởng, Sa Bàn, Thời Tiết); đang ở tab phụ thì nút "Thêm" sáng lên. Cuộn xuống thì ẩn nút trợ lý cho khỏi che nội dung.
 - `visits.js`: Đếm lượt truy cập. Mỗi máy có một mã ngẫu nhiên trong `localStorage`; mở lại sau 30 phút là lượt mới, máy đang đăng nhập Quản trị viên không tính. Cả đội dùng chung Mã đội nên chỉ có số lượt và số máy, không có tên.
 - `effects.js`: Hiệu ứng âm thanh và pháo hoa ăn mừng (confetti).
 
 ### `css/` (Giao Diện & Hệ Thống Định Kiểu Phân Tầng)
 Toàn bộ stylesheet được mô-đun hóa chuyên biệt theo từng miền giao diện:
-- `base.css`: Design system, biến màu sắc (`:root`), typography, nút bấm, navbar, modal base, xác thực PIN và footer.
+- `base.css`: Design system, biến màu sắc (`:root`), typography, nút bấm, navbar, modal base, xác thực PIN và footer. Trên máy tính trang thu nhỏ bằng `zoom` của body: 90% ở 1024–1599px, 100% từ 1600px; mức này nằm trong biến `--page-zoom`, các độ dài `vh`/`vw` bên trong trang (cột bên Khoảnh khắc, lightbox, trợ lý, trang giới thiệu) chia cho biến này để ra đúng kích thước màn hình.
 - `icons.css`: Kiểu cho icon SVG. Bộ Tabler Icons (MIT) nhúng dạng sprite `<symbol id="i-...">` ngay sau `<body>` trong `index.html`; dùng `<svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg>`, icon đặc thêm `icon-fill` và id hậu tố `-f`, màu có nghĩa dùng lớp `tone-*`.
 - `pitch-bg.css`: Hình nền "Sân cỏ đêm" cho khối `.pitch-bg` ngay đầu `<body>`. Đường kẻ sân tự vẽ một lần khi mở trang; vệt đèn quét chậm chỉ dùng `transform`; tắt hiệu ứng khi người dùng bật giảm chuyển động.
 - `pager.css`: Thanh phân trang dùng chung của `js/pager.js`.
@@ -287,6 +292,7 @@ Toàn bộ stylesheet được mô-đun hóa chuyên biệt theo từng miền g
 - `assistant.css`: Robot và khung trò chuyện của Trợ lý; z-index nằm dưới mọi `.modal-overlay`.
 - `effects.css`: Hiệu ứng 3D tilt, vương miện MOTM và poster canvas.
 - `responsive.css`: Tối ưu hóa toàn diện giao diện trên thiết bị di động và tablet (media queries, bottom nav bar, mobile touch).
+- `ux.css`: Nạp sau `responsive.css`: thanh tab dưới đáy trên điện thoại (bỏ `backdrop-filter` của thanh menu vì nó làm phần tử `fixed` bên trong không xuống được đáy), nút trợ lý nhỏ lại, hộp thoại `TNT.ui.confirm`, menu `.tnt-menu`, chữ trên thẻ trận được xuống 2 dòng thay vì bị cắt, kết quả trận ghi bằng chữ, nút thao tác Sổ quỹ có chữ trên máy tính.
 - `accessibility.css`: Lớp truy cập nạp sau cùng: viền `:focus-visible`, tôn trọng `prefers-reduced-motion`, màu vùng chọn chữ, `caret-color` và `tabular-nums` cho tỉ số, điểm, số tiền.
 - `style.css`: File hub trung tâm nhập khẩu toàn bộ bằng `@import` phục vụ tương thích ngược.
 

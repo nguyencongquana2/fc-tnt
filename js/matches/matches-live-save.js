@@ -23,7 +23,7 @@ Object.assign(window.matchesModule, {
     const eventStats = window.TNTMatchRating.countEventStats(events);
     const scored = Object.values(eventStats).reduce((sum, stats) => sum + stats.goals, 0);
     const ownGoals = events.filter(event => event.type === 'OWN_GOAL').length;
-    if ((scored > homeScore || ownGoals > awayScore) && !confirm(
+    if ((scored > homeScore || ownGoals > awayScore) && !await window.TNT.ui.confirm(
       `Tỉ số ${homeScore} - ${awayScore} thấp hơn số bàn đã ghi trong diễn biến `
       + `(${scored} bàn của đội nhà, ${ownGoals} bàn phản lưới).\n\nBạn vẫn muốn lưu với tỉ số này?`)) {
       return null;

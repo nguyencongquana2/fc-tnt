@@ -147,12 +147,7 @@ Object.assign(window.tacticsModule, {
       setTimeout(() => this.initCanvas(), 250);
     });
 
-    // Bắt phím Esc để tự động thoát fullscreen trên desktop/tablet
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && this.isFullscreen) {
-        this.toggleFullscreen(false);
-      }
-    });
+    // Phím Esc thoát toàn màn hình do js/navigation.js xử lý chung (sa bàn toàn màn hình là một lớp phủ)
 
     // Lắng nghe sự kiện thoát Fullscreen của trình duyệt
     document.addEventListener('fullscreenchange', () => {
@@ -188,8 +183,8 @@ Object.assign(window.tacticsModule, {
     }
   },
 
-  resetBoard() {
-    if (confirm('Bạn có muốn đặt lại vị trí toàn bộ cầu thủ và xóa nét vẽ về mặc định không?')) {
+  async resetBoard() {
+    if (await window.TNT.ui.confirm('Bạn có muốn đặt lại vị trí toàn bộ cầu thủ và xóa nét vẽ về mặc định không?', { title: 'Đặt lại sa bàn', okText: 'Đặt lại', danger: true })) {
       this.resetBoardState();
       this.renderPieces();
       this.redrawCanvas();

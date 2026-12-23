@@ -116,7 +116,7 @@
       ctx.letterSpacing = '1px';
       ctx.fillStyle = '#94a3b8';
       const venueText = match.venue ? ` • 📍 ${match.venue}` : '';
-      ctx.fillText(`📅 ${match.date} ${match.time ? `(${match.time})` : ''}${venueText}`, width / 2, y + 36);
+      ctx.fillText(`📅 ${window.formatDay(match.date)} ${match.time ? `(${match.time})` : ''}${venueText}`, width / 2, y + 36);
 
       ctx.restore();
     },

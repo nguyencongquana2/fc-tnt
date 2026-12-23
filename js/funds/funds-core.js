@@ -15,7 +15,7 @@
         negativeFund: 0,
         playerCount: 0
       };
-      this.filterStatus = 'all'; // all, good, low, debt
+      this.filterStatus = 'all'; // all hoặc key của TNT.utils.fundStatus: good, low, empty, debt
       this.sortBy = 'default'; // default, balance_desc, balance_asc, jersey_asc
       this.searchQuery = '';
       this.topupSearchQuery = '';
@@ -39,13 +39,7 @@
     }
 
     bindGlobalEvents() {
-      // Đóng modal khi nhấn ESC
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          this.closeTopupModal();
-          this.closeHistoryModal();
-        }
-      });
+      // Phím Esc đóng cửa sổ trên cùng do js/navigation.js xử lý chung cho mọi cửa sổ
     }
 
     listenRealtime() {
@@ -173,16 +167,9 @@
 
       filtered = filtered.filter(p => !isGuestFn(p));
 
-      // 1. Lọc theo trạng thái quỹ
-      if (this.filterStatus === 'debt') {
-        filtered = filtered.filter(p => (Number(p.fundBalance) || 0) < 0);
-      } else if (this.filterStatus === 'low') {
-        filtered = filtered.filter(p => {
-          const b = Number(p.fundBalance) || 0;
-          return b >= 0 && b <= 50000;
-        });
-      } else if (this.filterStatus === 'good') {
-        filtered = filtered.filter(p => (Number(p.fundBalance) || 0) > 50000);
+      // 1. Lọc theo trạng thái quỹ (cùng cách chia với nhãn trên từng dòng)
+      if (this.filterStatus !== 'all') {
+        filtered = filtered.filter(p => root.fundStatus(p.fundBalance).key === this.filterStatus);
       }
 
       // 2. Tìm kiếm theo tên / số áo
@@ -231,22 +218,14 @@
 
       tbody.innerHTML = view.items.map(p => {
         const bal = Number(p.fundBalance) || 0;
-        let badgeClass = 'badge-green';
-        let statusText = '<svg class="icon icon-fill tone-green" aria-hidden="true"><use href="#i-point-f"/></svg> Dồi dào';
-        let balColor = 'var(--accent-emerald, #10b981)';
-        let balPrefix = '+';
-
-        if (bal < 0) {
-          badgeClass = 'badge-red';
-          statusText = '<svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-point-f"/></svg> Đang nợ quỹ';
-          balColor = 'var(--text-red)';
-          balPrefix = '';
-        } else if (bal <= 50000) {
-          badgeClass = 'badge-yellow';
-          statusText = bal === 0 ? '<svg class="icon icon-fill tone-silver" aria-hidden="true"><use href="#i-point-f"/></svg> Hết quỹ' : '<svg class="icon icon-fill tone-yellow" aria-hidden="true"><use href="#i-point-f"/></svg> Sắp hết';
-          balColor = bal === 0 ? 'var(--text-muted)' : 'var(--accent-gold, #f59e0b)';
-          balPrefix = bal === 0 ? '' : '+';
-        }
+        const status = root.fundStatus(bal);
+        const badgeClass = status.badgeClass;
+        const statusText = `<svg class="icon icon-fill ${status.tone}" aria-hidden="true"><use href="#i-point-f"/></svg> ${status.label}`;
+        const balColor = { good: 'var(--accent-emerald, #10b981)', low: 'var(--accent-gold, #f59e0b)', empty: 'var(--text-muted)', debt: 'var(--text-red)' }[status.key];
+        const balPrefix = bal > 0 ? '+' : '';
+        // Biệt danh trùng tên thì không ghi lại trong ngoặc
+        const sameName = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
+        const nickname = p.nickname && !sameName(p.nickname, p.name) ? p.nickname : '';
 
         return `
           <tr class="fund-player-item-row">
@@ -259,7 +238,7 @@
                 <div class="fund-player-name-wrap">
                   <div class="fund-player-name-row">
                     <strong class="fund-player-name">${esc(p.name)}</strong>
-                    ${p.nickname ? `<span class="fund-player-nickname">(${esc(p.nickname)})</span>` : ''}
+                    ${nickname ? `<span class="fund-player-nickname">(${esc(nickname)})</span>` : ''}
                   </div>
                   <span class="fund-status-badge fund-status-badge-inline ${badgeClass}">${statusText}</span>
                 </div>
@@ -337,12 +316,11 @@
       });
 
       const totalPlayers = activeBalances.length;
-      const debtPlayers = activeBalances.filter(p => (Number(p.fundBalance) || 0) < 0).length;
-      const lowPlayers = activeBalances.filter(p => {
-        const b = Number(p.fundBalance) || 0;
-        return b >= 0 && b <= 50000;
-      }).length;
-      const goodPlayers = activeBalances.filter(p => (Number(p.fundBalance) || 0) > 50000).length;
+      const countOf = key => activeBalances.filter(p => root.fundStatus(p.fundBalance).key === key).length;
+      const debtPlayers = countOf('debt');
+      const lowPlayers = countOf('low');
+      const emptyPlayers = countOf('empty');
+      const goodPlayers = countOf('good');
       const positivePlayers = activeBalances.filter(p => (Number(p.fundBalance) || 0) > 0).length;
       const coveragePercent = totalPlayers > 0 ? Math.round((positivePlayers / totalPlayers) * 100) : 0;
 
@@ -388,7 +366,8 @@
           </div>
           <div class="funds-stats-pills">
             <span class="funds-stat-pill pill-good"><svg class="icon icon-fill tone-green" aria-hidden="true"><use href="#i-point-f"/></svg> Dồi dào: <strong>${goodPlayers}</strong></span>
-            <span class="funds-stat-pill pill-low"><svg class="icon icon-fill tone-yellow" aria-hidden="true"><use href="#i-point-f"/></svg> Sắp hết (< 50k): <strong>${lowPlayers}</strong></span>
+            <span class="funds-stat-pill pill-low"><svg class="icon icon-fill tone-yellow" aria-hidden="true"><use href="#i-point-f"/></svg> Sắp hết (≤ 50k): <strong>${lowPlayers}</strong></span>
+            <span class="funds-stat-pill pill-empty"><svg class="icon icon-fill tone-silver" aria-hidden="true"><use href="#i-point-f"/></svg> Hết quỹ: <strong>${emptyPlayers}</strong></span>
             <span class="funds-stat-pill pill-debt"><svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-point-f"/></svg> Đang nợ: <strong>${debtPlayers}</strong></span>
           </div>
         </div>
@@ -419,6 +398,9 @@
               </button>
               <button type="button" class="funds-filter-pill pill-low ${this.filterStatus === 'low' ? 'active' : ''}" data-filter="low" onclick="window.TNT.funds.setFilterStatus('low')">
                 <span class="pill-dot"><svg class="icon icon-fill tone-yellow" aria-hidden="true"><use href="#i-point-f"/></svg></span> <span class="pill-title">Sắp hết</span> <strong class="pill-count">(${lowPlayers})</strong>
+              </button>
+              <button type="button" class="funds-filter-pill pill-empty ${this.filterStatus === 'empty' ? 'active' : ''}" data-filter="empty" onclick="window.TNT.funds.setFilterStatus('empty')">
+                <span class="pill-dot"><svg class="icon icon-fill tone-silver" aria-hidden="true"><use href="#i-point-f"/></svg></span> <span class="pill-title">Hết quỹ</span> <strong class="pill-count">(${emptyPlayers})</strong>
               </button>
               <button type="button" class="funds-filter-pill pill-debt ${this.filterStatus === 'debt' ? 'active' : ''}" data-filter="debt" onclick="window.TNT.funds.setFilterStatus('debt')">
                 <span class="pill-dot"><svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-point-f"/></svg></span> <span class="pill-title">Đang nợ</span> <strong class="pill-count">(${debtPlayers})</strong>

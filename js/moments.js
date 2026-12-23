@@ -66,18 +66,11 @@ Object.assign(window.momentsModule, {
       });
     }
 
-    // Keyboard navigation (Lightbox & Delete Confirm)
+    // Phím mũi tên chuyển ảnh trong lightbox (Esc đóng cửa sổ do js/navigation.js xử lý chung)
     window.addEventListener('keydown', (e) => {
-      const confirmModal = document.getElementById('comment-delete-confirm-modal');
-      if (confirmModal && confirmModal.classList.contains('active') && e.key === 'Escape') {
-        if (this.closeDeleteCommentModal) this.closeDeleteCommentModal();
-        return;
-      }
-
       const modal = document.getElementById('moment-lightbox-modal');
       if (modal && modal.classList.contains('active')) {
-        if (e.key === 'Escape' && this.closeLightbox) this.closeLightbox();
-        else if (e.key === 'ArrowLeft' && this.prevLightbox) this.prevLightbox();
+        if (e.key === 'ArrowLeft' && this.prevLightbox) this.prevLightbox();
         else if (e.key === 'ArrowRight' && this.nextLightbox) this.nextLightbox();
       }
     });

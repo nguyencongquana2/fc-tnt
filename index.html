@@ -146,6 +146,7 @@
   <link rel="stylesheet" href="css/assistant.css">
   <link rel="stylesheet" href="css/effects.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/ux.css">
   <link rel="stylesheet" href="css/accessibility.css">
 
   <!-- Standard Favicons for Browsers & Google Search Engine Crawler -->
@@ -275,6 +276,7 @@
     <symbol id="i-wind" viewBox="0 0 24 24"><path d="M5 8h8.5a2.5 2.5 0 1 0 -2.34 -3.24"/><path d="M3 12h15.5a2.5 2.5 0 1 1 -2.34 3.24"/><path d="M4 16h5.5a2.5 2.5 0 1 1 -2.34 3.24"/></symbol>
     <symbol id="i-world" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><path d="M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></symbol>
   </svg>
 
   <!-- Hình nền sân cỏ đêm: sọc cỏ, đường kẻ sân tự vẽ, vệt đèn sân (css/pitch-bg.css) -->
@@ -356,24 +358,28 @@ Thua cùng uống</p>
         <button class="tab-btn active" data-tab="dashboard" id="tab-btn-dashboard" title="Tổng quan">
           <svg class="icon" aria-hidden="true"><use href="#i-chart-bar"/></svg> <span>Tổng Quan</span>
         </button>
-        <button class="tab-btn" data-tab="awards" id="tab-btn-awards" title="Bảng trao thưởng">
-          <svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg> <span>Bảng Trao Thưởng</span>
+        <button class="tab-btn tab-btn-more" data-tab="awards" id="tab-btn-awards" style="--more-index: 2;" title="Bảng trao thưởng & vinh danh">
+          <svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg> <span>Giải Thưởng</span>
         </button>
-        <button class="tab-btn" data-tab="matches" id="tab-btn-matches" title="Lịch sử trận đấu">
-          <svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> <span>Trận Đấu & Chấm Điểm</span>
+        <button class="tab-btn" data-tab="matches" id="tab-btn-matches" title="Lịch sử trận đấu & chấm điểm">
+          <svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> <span>Trận Đấu</span>
         </button>
-        <button class="tab-btn" data-tab="tactics" id="tab-btn-tactics" title="Sa bàn chiến thuật & Playbook">
+        <button class="tab-btn tab-btn-more" data-tab="tactics" id="tab-btn-tactics" style="--more-index: 1;" title="Sa bàn chiến thuật & Playbook">
           <svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg> <span>Sa Bàn</span>
         </button>
-        <button class="tab-btn" data-tab="weather" id="tab-btn-weather"
+        <button class="tab-btn tab-btn-more" data-tab="weather" id="tab-btn-weather" style="--more-index: 0;"
           title="Dự báo thời tiết 7 ngày & mặt sân AKKA">
-          <svg class="icon" aria-hidden="true"><use href="#i-cloud-rain"/></svg> <span>Thời Tiết Sân</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-cloud-rain"/></svg> <span>Thời Tiết</span>
         </button>
         <button class="tab-btn" data-tab="moments" id="tab-btn-moments" title="Khoảnh khắc & Kỷ niệm đội bóng">
           <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> <span>Khoảnh Khắc</span>
         </button>
         <button class="tab-btn" data-tab="players" id="tab-btn-players" title="Danh sách cầu thủ">
           <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> <span>Đội Hình</span>
+        </button>
+        <!-- Chỉ hiện trên điện thoại (thanh tab dưới đáy): mở các tab phụ đánh dấu .tab-btn-more. Xem js/mobile-nav.js -->
+        <button type="button" class="tab-btn tab-more-toggle" id="tab-more-toggle" aria-expanded="false" aria-controls="tab-btn-awards tab-btn-tactics tab-btn-weather" title="Các mục khác">
+          <svg class="icon" aria-hidden="true"><use href="#i-dots"/></svg> <span>Thêm</span>
         </button>
       </nav>
 
@@ -417,12 +423,7 @@ Thua cùng uống</p>
           </div>
         </div>
         <div class="hero-actions">
-          <!-- Hàng trên: cài đặt của Quản trị viên. Hàng dưới: thao tác chính -->
-          <div class="hero-actions-row admin-only">
-            <button class="btn btn-secondary btn-sm" id="edit-team-btn"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> Đổi Tên Đội</button>
-            <button class="btn btn-secondary btn-sm" id="set-fund-viewer-pin-btn" title="Đặt mã chung để anh em đăng nhập vào web"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg> Cập Nhật Mã Đội</button>
-            <button class="btn btn-secondary btn-sm" id="open-visits-btn" title="Xem mỗi ngày có bao nhiêu lượt vào web"><svg class="icon" aria-hidden="true"><use href="#i-chart-bar"/></svg> Lượt Truy Cập</button>
-          </div>
+          <!-- Thao tác chính; cài đặt của Quản trị viên gom vào menu "Quản trị" (js/menu.js) -->
           <div class="hero-actions-row">
             <button class="btn btn-emerald admin-only" onclick="window.matchesModule.openLiveCompanionModal()"
               title="Trợ lý trực tiếp ngoài sân bóng - 1 chạm & giọng nói">
@@ -430,6 +431,16 @@ Thua cùng uống</p>
             </button>
             <button class="btn btn-primary admin-only" onclick="window.matchesModule.openCreateMatchModal()"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> + Thêm Trận Đấu Mới</button>
             <button class="btn btn-gold" onclick="window.appModule.switchTab('awards')"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg> Xem Bảng Trao Thưởng</button>
+            <div class="tnt-menu admin-only">
+              <button type="button" class="btn btn-secondary tnt-menu-trigger" aria-haspopup="menu" aria-expanded="false" title="Cài đặt của Quản trị viên">
+                <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg> Quản trị
+              </button>
+              <div class="tnt-menu-list" role="menu">
+                <button type="button" class="tnt-menu-item" role="menuitem" id="edit-team-btn"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> Đổi tên đội</button>
+                <button type="button" class="tnt-menu-item" role="menuitem" id="set-fund-viewer-pin-btn" title="Đặt mã chung để anh em đăng nhập vào web"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg> Cập nhật Mã đội</button>
+                <button type="button" class="tnt-menu-item" role="menuitem" id="open-visits-btn" title="Xem mỗi ngày có bao nhiêu lượt vào web"><svg class="icon" aria-hidden="true"><use href="#i-chart-bar"/></svg> Lượt truy cập</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -643,14 +654,22 @@ Thua cùng uống</p>
             title="Ghi nhận sự kiện ngay trên sân bóng">
             <svg class="icon" aria-hidden="true"><use href="#i-building-stadium"/></svg> Trợ Lý Sân Cỏ Live
           </button>
-          <button class="btn btn-secondary btn-sm admin-only" onclick="window.matchesModule.requestClearAllMatches()"
-            title="Làm mới toàn bộ danh sách trận (Yêu cầu mã PIN)">
-            <svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg> Xóa Tất Cả Trận
-          </button>
           <button class="btn btn-primary admin-only" id="add-match-btn"
             onclick="window.matchesModule.openCreateMatchModal()">
             <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Thêm Trận Đấu Mới
           </button>
+          <!-- Thao tác ít dùng và nguy hiểm để riêng trong menu, tránh bấm nhầm cạnh nút Thêm trận -->
+          <div class="tnt-menu admin-only">
+            <button type="button" class="btn btn-secondary tnt-menu-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Thao tác khác" title="Thao tác khác">
+              <svg class="icon" aria-hidden="true"><use href="#i-dots"/></svg>
+            </button>
+            <div class="tnt-menu-list" role="menu">
+              <button type="button" class="tnt-menu-item is-danger" role="menuitem" onclick="window.matchesModule.requestClearAllMatches()"
+                title="Làm mới toàn bộ danh sách trận (Yêu cầu mã PIN)">
+                <svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg> Xóa tất cả trận…
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 

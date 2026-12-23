@@ -216,8 +216,7 @@ Object.assign(window.momentsModule, {
 
   /** "2026-12-21" → "21/12/2026"; giữ nguyên nếu không đúng dạng. */
   formatMomentDate(date) {
-    const match = String(date || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
-    return match ? `${match[3]}/${match[2]}/${match[1]}` : String(date || '');
+    return window.formatDay(date);
   },
 
   updateMomentInPlace(m, userKey) {
@@ -523,7 +522,7 @@ Object.assign(window.momentsModule, {
   },
 
   async deleteMoment(id) {
-    if (!confirm('Bạn có chắc chắn muốn xóa khoảnh khắc kỷ niệm này?')) return;
+    if (!await window.TNT.ui.confirm('Bạn có chắc chắn muốn xóa khoảnh khắc kỷ niệm này?', { title: 'Xóa khoảnh khắc', okText: 'Xóa', danger: true })) return;
     await window.TNT.ui.attempt(() => window.stateManager.deleteMoment(id), '🗑️ Đã xóa khoảnh khắc!', 'info');
   },
 

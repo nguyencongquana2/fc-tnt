@@ -192,7 +192,7 @@
       const player = window.stateManager.getPlayerById(id);
       if (!player) return;
 
-      if (confirm(`Bạn có chắc chắn muốn xóa cầu thủ "${player.name}" khỏi đội bóng không?`)) {
+      if (await window.TNT.ui.confirm(`Bạn có chắc chắn muốn xóa cầu thủ "${player.name}" khỏi đội bóng không?`, { title: 'Xóa cầu thủ', okText: 'Xóa', danger: true })) {
         await root.TNT.ui.attempt(() => window.stateManager.deletePlayer(id), `Đã xóa cầu thủ ${player.name}`, 'info');
       }
     }

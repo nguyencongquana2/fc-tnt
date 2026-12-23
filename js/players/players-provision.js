@@ -47,7 +47,7 @@
           if (hasCustomPassword) {
             const playerName = player.name || 'Cầu thủ';
             const confirmMsg = `⚠️ CẦU THỦ "${playerName}" ĐÃ ĐỔI MẬT KHẨU CÁ NHÂN!\n\nNếu bạn tiếp tục, mật khẩu riêng hiện tại của cầu thủ sẽ bị ĐẶT LẠI thành mật khẩu tạm thời mới.\n\nCầu thủ sẽ phải đăng nhập bằng mật khẩu tạm này và đổi lại mật khẩu mới khi vào hệ thống.\n\nBạn có chắc chắn muốn đặt lại mật khẩu không?`;
-            if (!confirm(confirmMsg)) {
+            if (!await window.TNT.ui.confirm(confirmMsg)) {
               return;
             }
           }

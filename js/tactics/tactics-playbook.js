@@ -155,7 +155,7 @@ Object.assign(window.tacticsModule, {
   },
 
   async deleteComment(tacticId, commentId) {
-    if (!confirm('Bạn có chắc muốn xóa ý kiến này?')) return;
+    if (!await window.TNT.ui.confirm('Bạn có chắc muốn xóa ý kiến này?', { title: 'Xóa ý kiến', okText: 'Xóa', danger: true })) return;
     const res = await window.stateManager.deleteTacticComment(tacticId, commentId);
     if (res.success) {
       const tactic = window.stateManager.getTacticById(tacticId);
@@ -173,7 +173,7 @@ Object.assign(window.tacticsModule, {
   },
 
   async deleteTactic(tacticId) {
-    if (!confirm('Bạn có chắc chắn muốn xóa bài chiến thuật này khỏi kho?')) return;
+    if (!await window.TNT.ui.confirm('Bạn có chắc chắn muốn xóa bài chiến thuật này khỏi kho?', { title: 'Xóa chiến thuật', okText: 'Xóa', danger: true })) return;
     const res = await window.stateManager.deleteTactic(tacticId);
     if (res.success) {
       if (this.activeTacticId === tacticId) {

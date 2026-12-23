@@ -107,9 +107,11 @@
         
         const hasFund = !isGuest && (p.fundBalance !== undefined && p.fundBalance !== null);
         const bal = Number(p.fundBalance) || 0;
-        const fundBadgeClass = bal < 0 ? 'fund-neg' : (bal <= 50000 ? 'fund-warn' : 'fund-pos');
+        const fundState = window.fundStatus(bal);
+        const fundBadgeClass = { debt: 'fund-neg', low: 'fund-warn', empty: 'fund-empty', good: 'fund-pos' }[fundState.key];
         const fundIcon = bal < 0 ? '<svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg>' : '<svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg>';
-        const fundValText = (bal > 0 ? '+' : '') + (bal / 1000).toFixed(0) + 'k';
+        // Ghi rõ là số dư quỹ: "Quỹ +120k", "Quỹ 0đ", "Quỹ -30k"
+        const fundValText = bal === 0 ? 'Quỹ 0đ' : `Quỹ ${bal > 0 ? '+' : ''}${Math.round(bal / 1000)}k`;
 
         // Avatar fallback: Nếu là khách và có jerseyColor, dùng avatar áo đấu SVG
         let avatarSrc = p.avatar;
@@ -123,10 +125,11 @@
             <div class="player-card-bg-number">${p.number || ''}</div>
             
             <div class="player-card-top">
-              <div class="player-rating-badge">
+              <div class="player-rating-badge" title="Điểm trung bình qua ${stats.matchesPlayed} trận">
                 <span class="player-overall-num" style="color: ${this.getRatingColor(stats.avgRating)}">
                   ${stats.matchesPlayed > 0 ? stats.avgRating : '--'}
                 </span>
+                <span class="player-rating-caption">Điểm TB</span>
                 <span class="pos-tag ${posClass}">${p.position || 'FW'}</span>
               </div>
               
@@ -136,7 +139,7 @@
                     <svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> KHÁCH
                   </span>
                 ` : (hasFund ? `
-                  <span class="player-fund-pill ${fundBadgeClass}" title="Số dư ví quỹ: ${formatMoney(p.fundBalance)}">
+                  <span class="player-fund-pill ${fundBadgeClass}" title="Số dư ví quỹ: ${formatMoney(p.fundBalance)} (${fundState.label})">
                     <span class="fund-pill-icon">${fundIcon}</span>
                     <span class="fund-pill-val">${fundValText}</span>
                   </span>
@@ -185,25 +188,34 @@
             </div>
 
             ${isAdmin ? `
-              <div class="player-card-footer" onclick="event.stopPropagation()">
-                ${isGuest ? `
-                  <button class="btn btn-secondary btn-sm player-footer-btn-promote" onclick="window.playersModule.promotePlayer('${p.id}', event)" title="Thăng hạng lên thành viên chính thức của FC TNT">
-                    <svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg> <span class="btn-label">Thăng Hạng</span>
-                  </button>
-                ` : `
-                  <button class="btn btn-secondary btn-sm player-footer-btn-photo" onclick="window.playersModule.quickUploadAvatar('${p.id}', event)" title="Tải ảnh đại diện mới từ máy">
-                    <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> <span class="btn-label">Đổi Ảnh</span>
-                  </button>
-                  <button class="btn btn-secondary btn-sm player-footer-btn-key" onclick="window.playersModule.openProvisionModal('${p.id}')" title="${p.username ? 'Đổi mật khẩu / tài khoản' : 'Cấp tài khoản thành viên'}">
-                    <svg class="icon" aria-hidden="true"><use href="#i-key"/></svg> <span class="btn-label">${p.username ? 'Đổi MK' : 'Cấp TK'}</span>
-                  </button>
-                `}
+              <!-- Quản trị viên: nút Sửa luôn hiện, các thao tác khác gom vào menu "⋯" (js/menu.js) -->
+              <div class="player-card-footer player-card-footer-admin" onclick="event.stopPropagation()">
                 <button class="btn btn-secondary btn-sm player-footer-btn-edit" onclick="${isGuest ? `(window.matchesModule ? window.matchesModule.openEditGuestModal('${p.id}') : window.playersModule.openPlayerModal('${p.id}'))` : `window.playersModule.openPlayerModal('${p.id}')`}" title="${isGuest ? 'Chỉnh sửa thông tin khách mời' : 'Chỉnh sửa thông tin'}">
                   <svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> <span class="btn-label">Sửa</span>
                 </button>
-                <button class="btn btn-danger btn-sm player-footer-btn-del" onclick="window.playersModule.deletePlayer('${p.id}')" title="Xóa">
-                  <svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>
-                </button>
+                <div class="tnt-menu">
+                  <button type="button" class="btn btn-secondary btn-sm tnt-menu-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Thao tác khác với ${primaryDisplayName}" title="Thao tác khác">
+                    <svg class="icon" aria-hidden="true"><use href="#i-dots"/></svg>
+                  </button>
+                  <div class="tnt-menu-list" role="menu">
+                    ${isGuest ? `
+                      <button type="button" class="tnt-menu-item" role="menuitem" onclick="window.playersModule.promotePlayer('${p.id}', event)">
+                        <svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg> Thăng hạng thành viên chính thức
+                      </button>
+                    ` : `
+                      <button type="button" class="tnt-menu-item" role="menuitem" onclick="window.playersModule.quickUploadAvatar('${p.id}', event)">
+                        <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> Đổi ảnh đại diện
+                      </button>
+                      <button type="button" class="tnt-menu-item" role="menuitem" onclick="window.playersModule.openProvisionModal('${p.id}')">
+                        <svg class="icon" aria-hidden="true"><use href="#i-key"/></svg> ${p.username ? 'Đổi mật khẩu / tài khoản' : 'Cấp tài khoản đăng nhập'}
+                      </button>
+                    `}
+                    <div class="tnt-menu-divider"></div>
+                    <button type="button" class="tnt-menu-item is-danger" role="menuitem" onclick="window.playersModule.deletePlayer('${p.id}')">
+                      <svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg> Xóa cầu thủ…
+                    </button>
+                  </div>
+                </div>
               </div>
             ` : (canEditAvatar ? `
               <div class="player-card-footer" onclick="event.stopPropagation()">
@@ -236,7 +248,7 @@
       if (!player) return;
 
       const confirmMsg = `Xác nhận chuyển "${player.nickname || player.name}" thành Thành Viên Chính Thức của FC TNT?\n(Toàn bộ số trận, bàn thắng, kiến tạo trước đó sẽ được giữ nguyên!)`;
-      if (!confirm(confirmMsg)) return;
+      if (!await window.TNT.ui.confirm(confirmMsg)) return;
 
       await root.TNT.ui.attempt(
         () => window.stateManager.promotePlayer(id, {}),

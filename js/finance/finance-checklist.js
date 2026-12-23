@@ -138,13 +138,13 @@
       if (unpaidOfficial.length === 0 && sponsoredGuests.length === 0) {
         if (unsponsoredGuests.length > 0) {
           const guestNames = unsponsoredGuests.map(g => g.payment.playerName).join(', ');
-          alert(
+          window.TNT.ui.alert(
             `ℹ️ Tất cả THÀNH VIÊN và KHÁCH CÓ BẢO LÃNH đều đã nộp (hoặc ứng tiền)!\n\n` +
             `⚠️ Còn ${unsponsoredGuests.length} KHÁCH MỜI CHƯA CÓ BẢO LÃNH:\n👉 ${guestNames}\n\n` +
             `💡 Thu tiền mặt rồi bấm "Thu tiền mặt" ở dòng của khách.`
           );
         } else {
-          alert('✅ Tất cả thành viên trong trận đấu này đều ĐÃ NỘP TIỀN SÂN (hoặc là người ứng tiền)!\nKhông còn ai chưa nộp để trừ ví.');
+          window.TNT.ui.alert('✅ Tất cả thành viên trong trận đấu này đều ĐÃ NỘP TIỀN SÂN (hoặc là người ứng tiền)!\nKhông còn ai chưa nộp để trừ ví.');
         }
         return;
       }
@@ -219,7 +219,7 @@
 
       confirmMsg += `Bạn có chắc chắn muốn thực hiện trừ ví ngay bây giờ?`;
 
-      if (!confirm(confirmMsg)) return;
+      if (!await window.TNT.ui.confirm(confirmMsg)) return;
 
       const participantIds = unpaidOfficial.map(item => item.payment.playerId);
       const guestPayload = sponsoredGuests.map(sg => ({

@@ -161,10 +161,10 @@ html.is-locked .pitch-bg-lines {
   }
 }
 
-/* Gỡ mức thu nhỏ 0.82 của body (css/base.css): trang này thoáng, không cần thu */
+/* Gỡ mức thu nhỏ của body (--page-zoom, css/base.css): trang này thoáng, không cần thu */
 @media (min-width: 1024px) {
   .landing {
-    zoom: calc(1 / 0.82);
+    zoom: calc(1 / var(--page-zoom, 1));
   }
 }
 

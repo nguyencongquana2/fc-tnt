@@ -356,6 +356,10 @@
   color: light-dark(#a81414, #f87171);
 }
 
+.funds-stat-pill.pill-empty strong {
+  color: var(--text-muted);
+}
+
 /* Backward compatibility for coverage bar */
 .funds-coverage-bar {
   display: flex;
@@ -1104,6 +1108,13 @@
   background: rgba(239, 68, 68, 0.15);
   color: light-dark(#a81414, #f87171);
   border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+/* Hết quỹ (0đ): xám, khác với "Sắp hết" màu vàng */
+.fund-status-badge.badge-silver {
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--text-muted);
+  border: 1px solid rgba(148, 163, 184, 0.35);
 }
 
 /* Action Buttons trên từng dòng */

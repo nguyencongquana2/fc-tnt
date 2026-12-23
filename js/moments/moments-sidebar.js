@@ -1,6 +1,6 @@
 /**
  * FC TNT Moments - Sidebars Submodule (js/moments/moments-sidebar.js)
- * Hai cột hai bên bảng tin trên màn hình rộng (từ 1100px):
+ * Hai cột hai bên bảng tin trên màn hình rộng (từ 1200px):
  * - Trái: tìm kiếm, danh mục kèm số bài, dòng thời gian theo năm/tháng
  * - Phải: ngày này năm xưa, sinh nhật sắp tới, trận gần nhất, tường ảnh, nổi bật
  * Bảng tin chỉ tải từng trang 20 bài, nên các cột này dùng bản tóm tắt mọi bài từ GET /api/moments/overview.
@@ -11,7 +11,7 @@ window.momentsModule = window.momentsModule || {};
 (function (moments) {
   'use strict';
 
-  const WIDE_QUERY = '(min-width: 1100px)'; // Khớp với css/moments.css
+  const WIDE_QUERY = '(min-width: 1200px)'; // Khớp với css/moments.css
   const DAY_MS = 24 * 60 * 60 * 1000;
   const CATEGORIES = ['party', 'match', 'trip', 'jersey', 'birthday'];
   const MONTH_NAMES = ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6',
@@ -241,7 +241,7 @@ window.momentsModule = window.momentsModule || {};
         window.showToast('Không tìm thấy bài viết này, có thể bài đã bị xóa.', 'warning');
         return;
       }
-      // Tự tính vị trí: scrollIntoView dừng lệch vì trang đang thu nhỏ (zoom 0.82) và thanh menu dính trên cùng
+      // Tự tính vị trí: scrollIntoView dừng lệch vì trang đang thu nhỏ (zoom của body) và thanh menu dính trên cùng
       const navbar = document.querySelector('.navbar');
       const gap = () => card.getBoundingClientRect().top - (navbar ? navbar.getBoundingClientRect().bottom : 0) - 16;
       window.scrollTo({ top: window.scrollY + gap(), behavior: 'smooth' });

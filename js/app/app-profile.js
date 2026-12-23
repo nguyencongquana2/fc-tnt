@@ -215,16 +215,9 @@
       }
 
       if (fundStatusEl) {
-        if (curFundBal < 0) {
-          fundStatusEl.className = 'fund-status-badge badge-red';
-          fundStatusEl.innerHTML = '<svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-point-f"/></svg> Đang nợ quỹ';
-        } else if (curFundBal <= 50000) {
-          fundStatusEl.className = 'fund-status-badge badge-yellow';
-          fundStatusEl.innerHTML = '<svg class="icon icon-fill tone-yellow" aria-hidden="true"><use href="#i-point-f"/></svg> Sắp hết (&lt; 50k)';
-        } else {
-          fundStatusEl.className = 'fund-status-badge badge-green';
-          fundStatusEl.innerHTML = '<svg class="icon icon-fill tone-green" aria-hidden="true"><use href="#i-point-f"/></svg> Dồi dào';
-        }
+        const status = window.fundStatus(curFundBal);
+        fundStatusEl.className = `fund-status-badge ${status.badgeClass}`;
+        fundStatusEl.innerHTML = `<svg class="icon icon-fill ${status.tone}" aria-hidden="true"><use href="#i-point-f"/></svg> ${status.label}`;
       }
 
       if (fundHistBtn) {

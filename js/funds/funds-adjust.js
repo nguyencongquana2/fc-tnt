@@ -58,7 +58,7 @@
 
       const player = (this.playersBalances || []).find(p => p.id === playerId);
       if (!player) {
-        alert('Không tìm thấy thông tin cầu thủ!');
+        window.TNT.ui.alert('Không tìm thấy thông tin cầu thủ!');
         return;
       }
 
@@ -71,7 +71,7 @@
       if (input === null) return;
       const cleanNum = parseInt(String(input).replace(/[^0-9-]/g, ''), 10);
       if (isNaN(cleanNum) || cleanNum < -20000000 || cleanNum > 50000000) {
-        alert('Số tiền không hợp lệ! Vui lòng nhập số nguyên từ -20.000.000đ đến 50.000.000đ.');
+        window.TNT.ui.alert('Số tiền không hợp lệ! Vui lòng nhập số nguyên từ -20.000.000đ đến 50.000.000đ.');
         return;
       }
 
@@ -115,9 +115,10 @@
       this.playersBalances.forEach(p => {
         const bal = Number(p.fundBalance) || 0;
         const line = `- #${p.number} ${p.name}: ${bal >= 0 ? '+' : ''}${this.formatMoney(bal)}`;
-        if (bal < 0) debtList.push(line);
-        else if (bal <= 50000) lowList.push(line);
-        else goodList.push(line);
+        const { key } = window.fundStatus(bal);
+        if (key === 'debt') debtList.push(line);
+        else if (key === 'good') goodList.push(line);
+        else lowList.push(line); // Hết quỹ hoặc sắp hết
       });
 
       let report = `⚽ FC TNT - BÁO CÁO QUỸ ĐỘI BÓNG (Tháng ${monthStr})\n`;
@@ -129,7 +130,7 @@
       }
 
       if (lowList.length > 0) {
-        report += `🟡 SẮP HẾT QUỸ (< 50k):\n${lowList.join('\n')}\n\n`;
+        report += `🟡 HẾT HOẶC SẮP HẾT QUỸ (≤ 50k):\n${lowList.join('\n')}\n\n`;
       }
 
       if (goodList.length > 0) {

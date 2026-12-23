@@ -328,7 +328,7 @@
         <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; background: var(--bg-inset); border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
           <div>
             <div style="font-weight: 700; color: var(--text-strong);">vs ${escapeHtml(mh.opponent)} <span style="font-size: 0.8rem; color: var(--text-dim);">(${mh.score})</span></div>
-            <div style="font-size: 0.75rem; color: var(--text-dim);">${escapeHtml(mh.date)} • ${escapeHtml(mh.note || 'Thi đấu tròn vai')}</div>
+            <div style="font-size: 0.75rem; color: var(--text-dim);">${escapeHtml(window.formatDay(mh.date))} • ${escapeHtml(mh.note || 'Thi đấu tròn vai')}</div>
           </div>
           <div style="display: flex; align-items: center; gap: 1rem;">
             <div style="font-size: 0.85rem;">
