@@ -299,9 +299,6 @@
       modal.addEventListener('click', (e) => {
         if (e.target === modal) this.closeFundViewerPinModal();
       });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('active')) this.closeFundViewerPinModal();
-      });
 
       input.addEventListener('input', () => {
         count.textContent = `${input.value.trim().length}/12`;

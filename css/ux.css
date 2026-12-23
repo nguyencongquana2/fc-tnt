@@ -1,0 +1,465 @@
+/**
+ * FC TNT - Các chỉnh sửa trải nghiệm dùng chung (css/ux.css)
+ * Nạp sau responsive.css nên được ghi đè các quy tắc ở đó (responsive.css dùng nhiều !important).
+ * - Thanh tab dưới đáy trên điện thoại + menu "Thêm" (js/mobile-nav.js)
+ * - Nút trợ lý gọn hơn trên điện thoại, tự ẩn khi cuộn xuống
+ * - Hộp thoại xác nhận / thông báo của web (TNT.ui.confirm, TNT.ui.alert trong js/core.js)
+ * - Menu "⋯" gom các thao tác phụ, danh sách nổi trên cùng trang (js/menu.js)
+ * - Chữ không bị cắt cụt trên thẻ trận đấu, kết quả trận ghi bằng chữ
+ */
+
+/* ==========================================================================
+   THANH TAB DƯỚI ĐÁY (ĐIỆN THOẠI)
+   ========================================================================== */
+.tab-more-toggle {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --tabbar-h: 60px;
+  }
+
+  body {
+    padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)) !important;
+  }
+
+  /* backdrop-filter biến thanh menu thành khung chứa của phần tử fixed bên trong, làm thanh tab không xuống được đáy
+     màn hình. Nền thanh menu đã gần như đặc nên bỏ hiệu ứng mờ trên điện thoại. */
+  .navbar {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: light-dark(rgb(250, 251, 253), rgb(10, 15, 24)) !important;
+  }
+
+  .nav-tabs {
+    position: fixed !important;
+    top: auto !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    z-index: 300 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 0.15rem !important;
+    overflow: visible !important;
+    padding: 0.3rem 0.3rem calc(0.3rem + env(safe-area-inset-bottom)) !important;
+    border: 0 !important;
+    border-top: 1px solid var(--border-subtle) !important;
+    border-radius: 0 !important;
+    background: light-dark(rgba(250, 251, 253, 0.97), rgba(10, 15, 24, 0.97)) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.22) !important;
+  }
+
+  .nav-tabs .tab-btn {
+    flex-direction: column !important;
+    gap: 3px !important;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0.35rem 0.1rem !important;
+    border-radius: var(--radius-md) !important;
+    color: var(--text-muted) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .nav-tabs .tab-btn .icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .nav-tabs .tab-btn span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.68rem !important;
+  }
+
+  .nav-tabs .tab-btn.active {
+    color: var(--accent-emerald) !important;
+    background: light-dark(rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.14)) !important;
+  }
+
+  .nav-tabs .tab-more-toggle {
+    display: inline-flex !important;
+  }
+
+  /* Tab phụ: ẩn khỏi thanh, hiện thành danh sách nổi phía trên nút "Thêm" khi mở */
+  .nav-tabs .tab-btn-more {
+    display: none !important;
+  }
+
+  .nav-tabs.is-more-open .tab-btn-more {
+    position: fixed;
+    right: 0.6rem;
+    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 0.5rem + var(--more-index, 0) * 54px);
+    width: min(220px, calc(100vw - 1.2rem));
+    min-height: 48px;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    gap: 0.65rem !important;
+    padding: 0.65rem 0.9rem !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-md) !important;
+    color: var(--text-main) !important;
+    background: var(--bg-card) !important;
+    box-shadow: var(--shadow-lg) !important;
+    animation: tabMoreIn 0.16s ease-out both;
+  }
+
+  .nav-tabs.is-more-open .tab-btn-more span {
+    font-size: 0.9rem !important;
+  }
+
+  .nav-tabs.is-more-open .tab-btn-more.active {
+    color: var(--accent-emerald) !important;
+    border-color: rgba(16, 185, 129, 0.45) !important;
+  }
+
+  /* Toast nổi phía trên thanh tab */
+  .toast-container {
+    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 0.75rem) !important;
+  }
+}
+
+@keyframes tabMoreIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ==========================================================================
+   NÚT TRỢ LÝ (ROBOT) TRÊN ĐIỆN THOẠI: NHỎ HƠN, NẰM TRÊN THANH TAB, TỰ ẨN KHI CUỘN XUỐNG
+   ========================================================================== */
+@media (max-width: 768px) {
+  .assistant-robot {
+    right: 0.5rem !important;
+    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 0.5rem) !important;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  .assistant-robot img {
+    width: 58px !important;
+  }
+
+  body.is-scrolling-down .assistant-robot {
+    opacity: 0;
+    transform: translateY(24px);
+    pointer-events: none;
+  }
+}
+
+/* ==========================================================================
+   HỘP THOẠI CỦA WEB (THAY alert / confirm CỦA TRÌNH DUYỆT)
+   ========================================================================== */
+.tnt-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(5, 8, 14, 0.72);
+  backdrop-filter: blur(6px);
+  animation: tnt-dialog-fade 0.14s ease-out;
+}
+
+.tnt-dialog {
+  width: min(440px, 100%);
+  max-height: calc(100dvh - 2rem);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-lg);
+  animation: tnt-dialog-pop 0.16s ease-out;
+}
+
+.tnt-dialog-title {
+  margin: 0;
+  padding: 1.1rem 1.25rem 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-strong);
+}
+
+.tnt-dialog-message {
+  margin: 0;
+  padding: 0.75rem 1.25rem 0;
+  overflow-y: auto;
+  white-space: pre-line;
+  line-height: 1.55;
+  font-size: 0.92rem;
+  color: var(--text-main);
+}
+
+.tnt-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: 1.1rem 1.25rem 1.15rem;
+}
+
+.tnt-dialog-actions .btn {
+  min-width: 96px;
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .tnt-dialog-overlay {
+    align-items: flex-end;
+    padding: 0.5rem;
+  }
+
+  .tnt-dialog-actions .btn {
+    flex: 1;
+  }
+}
+
+@keyframes tnt-dialog-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes tnt-dialog-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+/* ==========================================================================
+   MENU "⋯" GOM THAO TÁC PHỤ (js/menu.js)
+   ========================================================================== */
+.tnt-menu {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Danh sách ẩn tại chỗ; khi mở được chuyển ra body và đặt vị trí cố định (js/menu.js) nên không bị khung cha cắt */
+.tnt-menu-list {
+  display: none;
+}
+
+.tnt-menu-list.is-floating {
+  position: fixed;
+  z-index: 2500;
+  min-width: 220px;
+  max-width: calc(100vw - 16px);
+  display: flex;
+  flex-direction: column;
+  padding: 0.35rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  /* Nền đặc: nền thẻ của web hơi trong suốt, đè lên nội dung khác sẽ bị nhìn xuyên */
+  background: light-dark(#ffffff, #121a2a);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  animation: tnt-dialog-fade 0.12s ease-out;
+}
+
+.tnt-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tnt-menu-item:hover,
+.tnt-menu-item:focus-visible {
+  background: var(--tint, rgba(255, 255, 255, 0.06));
+  outline: none;
+}
+
+.tnt-menu-item.is-danger {
+  color: var(--accent-ruby, #ef4444);
+}
+
+.tnt-menu-divider {
+  height: 1px;
+  margin: 0.3rem 0.2rem;
+  background: var(--border-subtle);
+}
+
+.tnt-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* ==========================================================================
+   THẺ TRẬN ĐẤU: CHỮ XUỐNG DÒNG THAY VÌ BỊ CẮT CỤT TRÊN ĐIỆN THOẠI
+   ========================================================================== */
+@media (max-width: 768px) {
+  .match-venue,
+  .match-note-text {
+    display: -webkit-box !important;
+    max-width: none !important;
+    overflow: hidden !important;
+    white-space: normal !important;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-height: 1.35;
+  }
+
+  .match-meta-right {
+    max-width: none !important;
+    overflow: visible !important;
+  }
+}
+
+/* Tỉ số và kết quả ở "Trận đấu gần nhất" (Tổng quan) */
+.recent-match-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-inset);
+  cursor: pointer;
+}
+
+.recent-match-info {
+  min-width: 0;
+}
+
+.recent-match-info > div:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-match-score {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.recent-match-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.recent-match-result strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.recent-match-result small {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.recent-match-row.is-win .recent-match-result {
+  color: var(--accent-emerald);
+}
+
+.recent-match-row.is-draw .recent-match-result {
+  color: var(--accent-gold);
+}
+
+.recent-match-row.is-loss .recent-match-result {
+  color: var(--accent-ruby);
+}
+
+@media (max-width: 480px) {
+  .recent-match-score .btn {
+    padding-inline: 0.55rem;
+  }
+}
+
+/* Tỉ lệ thắng: phần thắng-hòa-thua nhỏ hơn và không bị tách đôi */
+.stat-record {
+  display: inline-block;
+  font-size: 0.6em;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   SỔ QUỸ: NÚT THAO TÁC CÓ CHỮ TRÊN MÁY TÍNH (TRƯỚC CHỈ CÓ BIỂU TƯỢNG)
+   ========================================================================== */
+@media (min-width: 769px) {
+  .funds-table th.col-actions,
+  .funds-table td.col-actions {
+    width: auto !important;
+    white-space: nowrap;
+  }
+
+  .funds-action-cell .btn-fund-action {
+    width: auto;
+    gap: 0.35rem;
+    padding: 0 0.65rem;
+  }
+
+  .funds-action-cell .mobile-action-text {
+    display: inline !important;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+}
+
+/* ==========================================================================
+   THẺ CẦU THỦ: NHÃN ĐIỂM, SỐ DƯ QUỸ VÀ MENU "⋯" CỦA QUẢN TRỊ VIÊN
+   ========================================================================== */
+.player-rating-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.player-rating-caption {
+  margin: 1px 0 3px;
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.player-fund-pill.fund-empty {
+  color: var(--text-muted);
+  background: rgba(148, 163, 184, 0.12);
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.player-card-footer-admin {
+  justify-content: stretch;
+}
+
+.player-card-footer-admin .player-footer-btn-edit {
+  flex: 1;
+  justify-content: center;
+}
+

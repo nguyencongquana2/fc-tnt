@@ -1566,14 +1566,14 @@
 }
 
 /* ==========================================================================
-   BỐ CỤC 3 CỘT: TÌM & LỌC | BẢNG TIN | KHÁM PHÁ (từ 1100px)
-   Từ 1024px cả trang thu nhỏ 82% (base.css), nên 1100px đã đủ chỗ cho 3 cột.
+   BỐ CỤC 3 CỘT: TÌM & LỌC | BẢNG TIN | KHÁM PHÁ (từ 1200px)
+   Từ 1024px cả trang thu nhỏ 90% (base.css); hẹp hơn 1200px thì bảng tin ở giữa bị chật nên giữ 1 cột.
    ========================================================================== */
 .moments-sidebar {
   display: none;
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1200px) {
   .moments-layout {
     display: grid;
     grid-template-columns: minmax(220px, 260px) minmax(0, 720px) minmax(260px, 300px);

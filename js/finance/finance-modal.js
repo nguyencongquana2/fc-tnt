@@ -46,7 +46,7 @@
       this.currentMatchId = matchId;
       const match = window.stateManager ? window.stateManager.getMatchById(matchId) : null;
       if (!match) {
-        alert('Không tìm thấy thông tin trận đấu!');
+        window.TNT.ui.alert('Không tìm thấy thông tin trận đấu!');
         return;
       }
 
@@ -109,11 +109,11 @@
     /**
      * Đóng modal tiền sân. Còn thay đổi chưa lưu thì hỏi lại trước khi bỏ (nút Đóng, nút × và nút Back đều đi qua đây).
      * @param {{ force?: boolean }} options - force: đóng ngay, không hỏi (đã lưu xong hoặc trận vừa bị xóa)
-     * @returns {boolean} true nếu đã đóng
+     * @returns {Promise<boolean>} true nếu đã đóng
      */
-    closeFinanceModal({ force = false } = {}) {
+    async closeFinanceModal({ force = false } = {}) {
       if (!force && this.isFinanceEdited
-        && !confirm('Bạn có thay đổi tiền sân chưa lưu. Thoát mà không lưu?')) {
+        && !await window.TNT.ui.confirm('Bạn có thay đổi tiền sân chưa lưu. Thoát mà không lưu?', { title: 'Thay đổi chưa lưu', okText: 'Thoát không lưu', cancelText: 'Ở lại', danger: true })) {
         return false;
       }
       const modal = document.getElementById('match-finance-modal');
@@ -199,7 +199,7 @@
           <div>
             <div style="font-size: 0.8rem; text-transform: uppercase; color: var(--accent-gold); font-weight: 700; letter-spacing: 0.5px;"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> TRẬN ĐẤU</div>
             <h3 style="margin: 0.2rem 0; color: var(--text-strong); font-size: 1.2rem;">FC TNT vs ${window.escapeHtml(match.opponent)}</h3>
-            <div style="color: var(--text-dim); font-size: 0.85rem;"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${window.escapeHtml(match.date)} (${window.escapeHtml(match.time || '19:30')}) - <svg class="icon" aria-hidden="true"><use href="#i-building-stadium"/></svg> ${window.escapeHtml(match.venue || 'Sân bóng')}</div>
+            <div style="color: var(--text-dim); font-size: 0.85rem;"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${window.escapeHtml(window.formatDay(match.date))} (${window.escapeHtml(match.time || '19:30')}) - <svg class="icon" aria-hidden="true"><use href="#i-building-stadium"/></svg> ${window.escapeHtml(match.venue || 'Sân bóng')}</div>
           </div>
 
           <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">

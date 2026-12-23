@@ -55,7 +55,6 @@
       document.getElementById('open-visits-btn').addEventListener('click', open);
       modal.querySelector('.modal-close-btn').addEventListener('click', close);
       modal.addEventListener('click', event => { if (event.target === modal) close(); });
-      document.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
       document.addEventListener('visibilitychange', report);
       report();
     }

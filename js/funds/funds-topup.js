@@ -232,7 +232,7 @@
     async submitTopup() {
       const checkedBoxes = Array.from(document.querySelectorAll('.topup-chk:checked'));
       if (checkedBoxes.length === 0) {
-        alert('Vui lòng tích chọn ít nhất 1 thành viên để nạp quỹ!');
+        window.TNT.ui.alert('Vui lòng tích chọn ít nhất 1 thành viên để nạp quỹ!');
         return;
       }
 
@@ -244,7 +244,7 @@
         const amountInput = document.querySelector(`.topup-amount-input[data-player-id="${pId}"]`);
         const amount = Number(amountInput?.value) || 0;
         if (!Number.isInteger(amount) || amount < 1000 || amount > 50000000) {
-          alert(`Số tiền nạp của cầu thủ không hợp lệ (từ 1.000đ đến 50.000.000đ)!`);
+          window.TNT.ui.alert(`Số tiền nạp của cầu thủ không hợp lệ (từ 1.000đ đến 50.000.000đ)!`);
           return;
         }
         items.push({ playerId: pId, amount, note: bulkNote });
@@ -266,7 +266,7 @@
         this.closeTopupModal();
         await this.afterLedgerChange();
       } else {
-        alert(result.status === 0
+        window.TNT.ui.alert(result.status === 0
           ? `${result.error}\n\nChưa rõ khoản nạp đã được ghi hay chưa. Đừng tải lại trang, có mạng thì bấm Xác Nhận lần nữa: nếu đã ghi rồi thì tiền không bị cộng lần hai.`
           : result.error);
       }

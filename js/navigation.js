@@ -3,6 +3,8 @@
  * - Đang mở cửa sổ (chi tiết trận, đăng nhập, xem ảnh...): Back đóng cửa sổ trên cùng.
  * - Không mở cửa sổ nào: Back về tab trước đó.
  *
+ * - Phím Esc: đóng cửa sổ trên cùng, giống nút Back (mọi cửa sổ cùng một cách, không cần module tự bắt phím).
+ *
  * Mỗi tab là một mục trong lịch sử trình duyệt, mỗi cửa sổ đang mở thêm một mục nữa (history.state.layers).
  * Nơi mở/đóng cửa sổ không phải gọi gì: file này tự theo dõi và giữ số mục khớp với số cửa sổ đang mở.
  */
@@ -91,12 +93,23 @@
     history[write]({ layers: 0 }, '', `#${tab}`);
   }
 
+  /** Esc đóng cửa sổ trên cùng. Hộp thoại xác nhận và menu "⋯" tự xử lý Esc trước (chặn lan truyền). */
+  function onEscape(event) {
+    if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing) return;
+    readOpenLayers();
+    const top = openLayers[openLayers.length - 1];
+    if (!top) return;
+    event.preventDefault();
+    top.close();
+  }
+
   root.TNT.register('navigation', {
     tabInUrl,
     goToTab,
 
     start() {
       root.addEventListener('popstate', onPopState);
+      document.addEventListener('keydown', onEscape);
       new MutationObserver(changes => {
         if (changes.some(({ target }) => target.matches(ANY_LAYER))) syncHistory();
       }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] });

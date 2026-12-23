@@ -34,7 +34,7 @@ Object.assign(window.matchesModule, {
               ${window.escapeHtml(teamInfo?.name || 'Đội nhà')} <span class="score-win-highlight">${m.homeScore}</span> : <span class="score-loss-highlight">${m.awayScore}</span> ${escapedOpponent}
             </div>
             <div class="match-detail-header-sub">
-              <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${window.escapeHtml(m.date)}</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${window.escapeHtml(window.formatDay(m.date))}</span>
               <span><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> ${escapedVenue}</span>
               <span class="formation-tag">Sân 7 • 3-1-2</span>
               ${escapedNote ? `<span class="note-tag" title="${escapedNote}"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> ${escapedNote}</span>` : ''}

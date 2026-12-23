@@ -111,7 +111,7 @@ Object.assign(window.matchesModule, {
 
   async finishAndGenerateAiRatings() {
     if (this.livePitchState.events.length === 0
-      && !confirm('Chưa có sự kiện nào được ghi nhận trực tiếp trên sân. Bạn vẫn muốn AI chấm điểm dựa trên kết quả tỉ số chứ?')) {
+      && !await window.TNT.ui.confirm('Chưa có sự kiện nào được ghi nhận trực tiếp trên sân. Bạn vẫn muốn AI chấm điểm dựa trên kết quả tỉ số chứ?')) {
       return;
     }
 

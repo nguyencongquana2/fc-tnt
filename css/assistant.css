@@ -400,10 +400,10 @@
   color: var(--text-muted);
 }
 
-/* Bù lại mức thu nhỏ 0.82 của trang trên máy tính (base.css) để chữ dễ đọc và khung vừa đúng màn hình */
+/* Bù lại mức thu nhỏ của trang trên máy tính (--page-zoom, base.css) để chữ dễ đọc và khung vừa đúng màn hình */
 @media (min-width: 1024px) {
   body:not(.no-scroll) .assistant {
-    zoom: calc(1 / 0.82);
+    zoom: calc(1 / var(--page-zoom, 1));
   }
 }
 

@@ -116,7 +116,7 @@ Object.assign(window.matchesModule, {
         const totalGoals = (m.playerStats || []).reduce((sum, ps) => sum + (ps.goals || 0), 0);
         const totalAssists = (m.playerStats || []).reduce((sum, ps) => sum + (ps.assists || 0), 0);
 
-        const escapedDate = window.escapeHtml(m.date || '');
+        const escapedDate = window.escapeHtml(window.formatDay(m.date));
         const escapedTime = m.time ? window.escapeHtml(m.time) : '';
         const escapedId = window.escapeHtml(m.id || '');
         const escapedOpponent = window.escapeHtml(m.opponent || 'Đối thủ');
@@ -131,7 +131,7 @@ Object.assign(window.matchesModule, {
             <div class="match-card-top-bar">
               <div class="match-meta-left">
                 <span class="match-date-badge"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${escapedDate} ${escapedTime ? `• ${escapedTime}` : ''}</span>
-                <span class="match-venue"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> ${escapedVenue} (Sân 7 • 3-1-2)</span>
+                <span class="match-venue"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> ${escapedVenue}</span>
               </div>
               
               <div class="match-meta-right" onclick="event.stopPropagation()">
@@ -162,7 +162,7 @@ Object.assign(window.matchesModule, {
 
             <div class="match-card-bottom">
               <div class="match-note-text">
-                ${escapedNote ? `<svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> "${escapedNote}"` : `<svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> ${totalGoals} bàn • <svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> ${totalAssists} kiến tạo • Sơ đồ sân 7 (3-1-2)`}
+                ${escapedNote ? `<svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> "${escapedNote}"` : `<svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> ${totalGoals} bàn • <svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> ${totalAssists} kiến tạo`}
               </div>
 
               <div class="match-bottom-details">
@@ -171,12 +171,12 @@ Object.assign(window.matchesModule, {
                     ${motmPlayer.avatar ? `<img class="motm-avatar-small" src="${window.escapeHtml(motmPlayer.avatar)}" alt="${window.escapeHtml(motmName)}">` : ''}
                     <span><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> MOTM: <strong>${window.escapeHtml(motmName)}</strong> (${highestRating.toFixed(1)}<svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg>)</span>
                   </div>
-                ` : `
+                ` : escapedNote ? `
                   <div style="font-size: 0.78rem; color: var(--text-dim); display: flex; gap: 0.6rem;">
                     <span><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> ${totalGoals} bàn</span>
                     <span><svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> ${totalAssists} kiến tạo</span>
                   </div>
-                `}
+                ` : '<span></span>'}
                 
                 <div class="match-view-detail-btn">
                   <svg class="icon" aria-hidden="true"><use href="#i-building-stadium"/></svg> Xem Sơ Đồ 3-1-2 & Chấm Điểm →

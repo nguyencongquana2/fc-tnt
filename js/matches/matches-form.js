@@ -286,7 +286,7 @@ Object.assign(window.matchesModule, {
             </span>
           </div>
           <div style="font-size: 0.78rem; color: var(--text-dim);">
-            <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Ngày: ${match.date} • <svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> ${window.escapeHtml(match.venue || 'Sân bóng')} • Sân 7 (3-1-2)
+            <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Ngày: ${window.escapeHtml(window.formatDay(match.date))} • <svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> ${window.escapeHtml(match.venue || 'Sân bóng')} • Sân 7 (3-1-2)
           </div>
         `;
         if (isDanger) {

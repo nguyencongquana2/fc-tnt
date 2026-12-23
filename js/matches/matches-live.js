@@ -236,7 +236,7 @@ Object.assign(window.matchesModule, {
   async discardLiveMatch() {
     const draft = this.readLocalDraft() || this.livePitchState;
     const opponent = draft.opponent || 'FC Đối Thủ';
-    if (!confirm(
+    if (!await window.TNT.ui.confirm(
       `Hủy trận đang ghi nháp với ${opponent}?
 
 `

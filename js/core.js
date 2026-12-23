@@ -101,6 +101,32 @@
       },
 
       /**
+       * Trạng thái ví quỹ của một thành viên, dùng chung cho Sổ quỹ, bộ lọc, hồ sơ và báo cáo
+       * @param {number} balance - Số dư (đồng)
+       * @returns {{ key: 'good'|'low'|'empty'|'debt', label: string, badgeClass: string, tone: string }}
+       */
+      fundStatus(balance) {
+        const bal = Number(balance) || 0;
+        if (bal < 0) return { key: 'debt', label: 'Đang nợ quỹ', badgeClass: 'badge-red', tone: 'tone-red' };
+        if (bal === 0) return { key: 'empty', label: 'Hết quỹ', badgeClass: 'badge-silver', tone: 'tone-silver' };
+        if (bal <= TNT.utils.FUND_LOW_LIMIT) return { key: 'low', label: 'Sắp hết', badgeClass: 'badge-yellow', tone: 'tone-yellow' };
+        return { key: 'good', label: 'Dồi dào', badgeClass: 'badge-green', tone: 'tone-green' };
+      },
+
+      /** Số dư từ 1đ tới mức này là "Sắp hết" */
+      FUND_LOW_LIMIT: 50000,
+
+      /**
+       * Ngày dạng "YYYY-MM-DD" (cách lưu trận đấu, khoảnh khắc) → "DD/MM/YYYY"; sai dạng thì giữ nguyên
+       * @param {string} date
+       * @returns {string} vd: "23/12/2026"
+       */
+      formatDay(date) {
+        const match = String(date || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+        return match ? `${match[3]}/${match[2]}/${match[1]}` : String(date || '');
+      },
+
+      /**
        * Format ngày giờ chuẩn Việt Nam
        * @param {Date|string|number} date 
        * @param {object} options 
@@ -183,6 +209,80 @@
       },
 
       /**
+       * Hộp thoại hỏi lại của web (thay window.confirm): cùng giao diện với trang, đọc được trên điện thoại.
+       * Esc hoặc bấm ra ngoài = Hủy; Enter = Đồng ý. Đóng xong trả focus về chỗ cũ.
+       * @param {string} message - Nội dung, xuống dòng bằng \n
+       * @param {{ title?: string, okText?: string, cancelText?: string, danger?: boolean }} options
+       * @returns {Promise<boolean>} true nếu người dùng đồng ý
+       */
+      confirm(message, options = {}) {
+        return TNT.ui._dialog(message, { title: 'Xác nhận', okText: 'Đồng ý', cancelText: 'Hủy', ...options });
+      },
+
+      /**
+       * Thông báo cần người dùng đọc rồi bấm Đã hiểu (thay window.alert)
+       * @param {string} message
+       * @param {{ title?: string, okText?: string }} options
+       * @returns {Promise<void>}
+       */
+      async alert(message, options = {}) {
+        await TNT.ui._dialog(message, { title: 'Thông báo', okText: 'Đã hiểu', ...options, cancelText: '' });
+      },
+
+      _dialog(message, { title, okText, cancelText, danger = false }) {
+        return new Promise(resolve => {
+          const previousFocus = document.activeElement;
+          const overlay = document.createElement('div');
+          overlay.className = 'tnt-dialog-overlay';
+          const titleId = `tnt-dialog-title-${Date.now()}`;
+          overlay.innerHTML = `
+            <div class="tnt-dialog" role="${cancelText ? 'alertdialog' : 'dialog'}" aria-modal="true" aria-labelledby="${titleId}">
+              <h3 class="tnt-dialog-title" id="${titleId}"></h3>
+              <p class="tnt-dialog-message"></p>
+              <div class="tnt-dialog-actions">
+                ${cancelText ? '<button type="button" class="btn btn-secondary" data-answer="no"></button>' : ''}
+                <button type="button" class="btn ${danger ? 'btn-danger' : 'btn-primary'}" data-answer="yes"></button>
+              </div>
+            </div>`;
+          // Gán bằng textContent: nội dung có thể chứa tên cầu thủ, ghi chú do người dùng nhập
+          overlay.querySelector('.tnt-dialog-title').textContent = title;
+          overlay.querySelector('.tnt-dialog-message').textContent = String(message ?? '');
+          overlay.querySelector('[data-answer="yes"]').textContent = okText;
+          if (cancelText) overlay.querySelector('[data-answer="no"]').textContent = cancelText;
+
+          const close = answer => {
+            document.removeEventListener('keydown', onKey, true);
+            overlay.remove();
+            if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus({ preventScroll: true });
+            resolve(answer);
+          };
+          const onKey = event => {
+            if (event.key === 'Escape') {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+              close(false);
+            } else if (event.key === 'Tab') {
+              // Giữ focus trong hộp thoại
+              const buttons = [...overlay.querySelectorAll('button')];
+              const index = buttons.indexOf(document.activeElement);
+              const next = event.shiftKey ? index - 1 : index + 1;
+              event.preventDefault();
+              buttons[(next + buttons.length) % buttons.length].focus();
+            }
+          };
+          overlay.addEventListener('click', event => {
+            const button = event.target.closest('[data-answer]');
+            if (button) close(button.dataset.answer === 'yes');
+            else if (event.target === overlay) close(false);
+          });
+          document.addEventListener('keydown', onKey, true);
+          document.body.appendChild(overlay);
+          // Hỏi lại thao tác nguy hiểm thì để focus ở nút Hủy, tránh lỡ Enter là xóa
+          overlay.querySelector(danger && cancelText ? '[data-answer="no"]' : '[data-answer="yes"]').focus();
+        });
+      },
+
+      /**
        * Chạy một thao tác ghi: chỉ báo thành công khi máy chủ đã xác nhận, hiện lý do nếu thất bại
        * @param {Function} action - Hàm async, ném lỗi khi thất bại
        * @param {string} successMessage
@@ -219,6 +319,8 @@
   root.TNT = TNT;
   root.escapeHtml = TNT.utils.escapeHtml;
   root.formatMoney = TNT.utils.formatMoney;
+  root.formatDay = TNT.utils.formatDay;
+  root.fundStatus = TNT.utils.fundStatus;
   root.showToast = TNT.ui.showToast;
 
 })(typeof self !== 'undefined' ? self : this);
