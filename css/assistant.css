@@ -24,8 +24,15 @@
   background: none;
   cursor: pointer;
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
-  transition: transform 0.25s ease, opacity 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, translate 0.25s ease, scale 0.25s ease;
+  transform-origin: left center;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Bên dưới có nút (js/assistant.js): nép vào mép phải, chừa 24px vừa bằng lề trang. Rê chuột hoặc Tab tới thì trượt ra. */
+.assistant-robot.is-tucked:not(:hover, :focus-visible) {
+  translate: calc(100% + 0.5rem - 24px) 0;
+  scale: 0.75;
 }
 
 .assistant-robot img {

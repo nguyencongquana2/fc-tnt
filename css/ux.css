@@ -163,7 +163,6 @@
   .assistant-robot {
     right: 0.5rem !important;
     bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 0.5rem) !important;
-    transition: transform 0.25s ease, opacity 0.25s ease;
   }
 
   .assistant-robot img {
