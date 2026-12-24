@@ -990,6 +990,10 @@
   .funds-table th.col-balance,
   .funds-table td.col-balance {
     text-align: right !important;
+  }
+
+  /* Chỉ con số tiền mới to và đậm, tiêu đề cột giữ cỡ chữ như các cột khác */
+  .funds-table td.col-balance {
     font-weight: 800;
     font-size: 0.98rem;
     font-family: var(--font-display, inherit);
