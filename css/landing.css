@@ -164,6 +164,7 @@ html.is-locked .pitch-bg-lines {
 /* Gỡ mức thu nhỏ của body (--page-zoom, css/base.css): trang này thoáng, không cần thu */
 @media (min-width: 1024px) {
   .landing {
+    --text-min: 12px;
     zoom: calc(1 / var(--page-zoom, 1));
   }
 }

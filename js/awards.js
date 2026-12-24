@@ -347,7 +347,7 @@ window.awardsModule = {
               <img src="${window.escapeHtml(st.player.avatar)}" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-subtle);">
               <div>
                 <div style="font-weight: 700; color: var(--text-strong);">${window.escapeHtml(displayName)}</div>
-                <div style="font-size: 0.75rem; color: var(--text-dim);">#${st.player.number} ${realName ? `• ${window.escapeHtml(realName)}` : `• ${st.player.position}`}</div>
+                <div style="font-size: max(0.75rem, var(--text-min)); color: var(--text-dim);">#${st.player.number} ${realName ? `• ${window.escapeHtml(realName)}` : `• ${st.player.position}`}</div>
               </div>
             </div>
           </td>

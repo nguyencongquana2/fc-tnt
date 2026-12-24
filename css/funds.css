@@ -212,7 +212,7 @@
 }
 
 .funds-summary-box .box-label {
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--text-min));
   color: var(--text-dim, light-dark(#475569, #94a3b8));
   font-weight: 700;
   text-transform: uppercase;
@@ -288,12 +288,12 @@
 }
 
 .funds-health-sub {
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--text-min));
   color: var(--text-dim, light-dark(#475569, #94a3b8));
 }
 
 .funds-health-badge {
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--text-min));
   font-weight: 800;
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
@@ -328,7 +328,7 @@
 }
 
 .funds-stat-pill {
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--text-min));
   font-weight: 600;
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
@@ -376,7 +376,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--text-min));
   color: var(--text-dim, light-dark(#475569, #94a3b8));
 }
 
@@ -422,7 +422,7 @@
   left: 0.85rem;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--text-min));
   color: var(--text-dim, light-dark(#475569, #94a3b8));
   pointer-events: none;
 }
@@ -435,7 +435,7 @@
   border: 1px solid light-dark(rgba(15, 23, 42, 0.162), rgba(255, 255, 255, 0.12));
   border-radius: 999px;
   color: light-dark(#0f172a, #fff);
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--text-min));
   outline: none;
   transition: all 0.2s ease;
 }
@@ -490,7 +490,7 @@
 .funds-filter-pill {
   padding: 0.38rem 0.75rem;
   border-radius: 999px;
-  font-size: 0.76rem;
+  font-size: max(0.76rem, var(--text-min));
   font-weight: 700;
   cursor: pointer;
   border: 1px solid light-dark(rgba(15, 23, 42, 0.135), rgba(255, 255, 255, 0.1));
@@ -542,7 +542,7 @@
   border: 1px solid light-dark(rgba(15, 23, 42, 0.162), rgba(255, 255, 255, 0.12));
   border-radius: 999px;
   color: light-dark(#0f172a, #e2e8f0);
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--text-min));
   font-weight: 700;
   padding: 0.42rem 1.85rem 0.42rem 1.85rem;
   outline: none;
@@ -592,7 +592,7 @@
   box-shadow: 0 2px 8px light-dark(rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.25));
   padding: 0.42rem 0.85rem;
   border-radius: 10px;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--text-min));
   transition: all 0.2s ease;
   cursor: pointer;
 }
@@ -610,7 +610,7 @@
   border: 1px solid rgba(245, 158, 11, 0.35);
   padding: 0.42rem 0.8rem;
   border-radius: 10px;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--text-min));
   font-weight: 700;
   transition: all 0.2s ease;
   cursor: pointer;
@@ -628,7 +628,7 @@
   border: 1px solid rgba(239, 68, 68, 0.35);
   padding: 0.42rem 0.8rem;
   border-radius: 10px;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--text-min));
   font-weight: 700;
   transition: all 0.2s ease;
   cursor: pointer;
@@ -646,7 +646,7 @@
   border: 1px solid light-dark(rgba(15, 23, 42, 0.203), rgba(255, 255, 255, 0.15));
   padding: 0.42rem 0.8rem;
   border-radius: 10px;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--text-min));
   font-weight: 700;
   transition: all 0.2s ease;
   cursor: pointer;
@@ -664,7 +664,7 @@
   border: 1px solid rgba(6, 182, 212, 0.35);
   padding: 0.42rem 0.8rem;
   border-radius: 10px;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--text-min));
   font-weight: 700;
   transition: all 0.2s ease;
   cursor: pointer;
@@ -680,7 +680,7 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--text-min));
   font-weight: 700;
   padding: 5px 12px;
   border-radius: 999px;
@@ -773,7 +773,7 @@
   gap: 0.75rem;
   min-height: 1.25rem;
   margin-top: 0.4rem;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--text-min));
 }
 
 .fvp-error {
@@ -790,7 +790,7 @@
 .fvp-note {
   margin: 0.75rem 0 0;
   color: var(--text-dim, light-dark(#475569, #94a3b8));
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--text-min));
 }
 
 .fvp-success {
@@ -848,7 +848,7 @@
   }
 
   .funds-stat-pill {
-    font-size: 0.72rem;
+    font-size: max(0.72rem, var(--text-min));
     padding: 0.18rem 0.45rem;
   }
 
@@ -894,7 +894,7 @@
   top: 0;
   background: light-dark(#f7f9fb, #0d1527);
   z-index: 3;
-  font-size: 0.74rem;
+  font-size: max(0.74rem, var(--text-min));
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.6px;
@@ -933,7 +933,7 @@
 }
 
 .sort-indicator {
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--text-min));
   opacity: 0.5;
   transition: all 0.2s ease;
   line-height: 1;
@@ -1044,7 +1044,7 @@
 
 .fund-player-nickname {
   color: var(--text-dim, light-dark(#475569, #94a3b8));
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--text-min));
   white-space: nowrap;
 }
 
@@ -1076,7 +1076,7 @@
   background: rgba(245, 158, 11, 0.15);
   color: light-dark(#886303, #fbbf24);
   font-weight: 800;
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--text-min));
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1090,7 +1090,7 @@
   display: inline-block;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--text-min));
   font-weight: 700;
   letter-spacing: 0.3px;
   white-space: nowrap;
@@ -1199,7 +1199,7 @@
 }
 
 .topup-config-label {
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--text-min));
   color: var(--text-dim, light-dark(#475569, #94a3b8));
   font-weight: 600;
   min-width: 120px;
@@ -1213,7 +1213,7 @@
 
 .topup-chip-btn {
   padding: 0.28rem 0.65rem;
-  font-size: 0.76rem;
+  font-size: max(0.76rem, var(--text-min));
   font-weight: 700;
   border-radius: 6px;
   background: light-dark(rgba(15, 23, 42, 0.045), rgba(255, 255, 255, 0.06));
@@ -1252,7 +1252,7 @@
   background: light-dark(rgba(247, 248, 251, 0.7), rgba(15, 23, 42, 0.7));
   border: 1px solid light-dark(rgba(15, 23, 42, 0.135), rgba(255, 255, 255, 0.1));
   color: light-dark(#0f172a, #fff);
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--text-min));
   outline: none;
 }
 
@@ -1265,7 +1265,7 @@
   left: 0.65rem;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--text-min));
   color: var(--text-dim, light-dark(#475569, #94a3b8));
   pointer-events: none;
 }
@@ -1368,12 +1368,12 @@
 
 .topup-player-nickname {
   color: var(--text-dim, light-dark(#475569, #94a3b8));
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--text-min));
   font-weight: normal;
 }
 
 .topup-player-bal {
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--text-min));
   color: var(--text-dim, light-dark(#475569, #94a3b8));
 }
 
@@ -1385,7 +1385,7 @@
 }
 
 .topup-amount-label {
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--text-min));
   color: var(--text-dim, light-dark(#475569, #94a3b8));
 }
 
@@ -1450,7 +1450,7 @@
 .history-filter-pill {
   padding: 0.35rem 0.8rem;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--text-min));
   font-weight: 700;
   cursor: pointer;
   border: 1px solid light-dark(rgba(15, 23, 42, 0.135), rgba(255, 255, 255, 0.1));
@@ -1500,7 +1500,7 @@
   top: 0;
   z-index: 3;
   background: light-dark(#f7f9fb, #0d1527);
-  font-size: 0.74rem;
+  font-size: max(0.74rem, var(--text-min));
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.6px;
@@ -1537,7 +1537,7 @@
   align-items: center;
   gap: 4px;
   margin-top: 4px;
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--text-min));
   font-weight: 600;
   color: light-dark(#886303, #fbbf24);
   background: rgba(245, 158, 11, 0.12);
@@ -1572,7 +1572,7 @@
   color: light-dark(#a81414, #f87171);
   border-radius: 6px;
   padding: 3px 8px;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--text-min));
   cursor: pointer;
   transition: all 0.2s ease;
   display: inline-flex;
@@ -1681,7 +1681,7 @@
     height: 36px !important;
     min-height: 36px !important;
     padding: 0 0.4rem !important;
-    font-size: 0.78rem !important;
+    font-size: max(0.78rem, var(--text-min)) !important;
     font-weight: 700 !important;
     border-radius: 10px !important;
     display: flex !important;
@@ -1693,12 +1693,12 @@
   }
 
   .funds-filter-pill .pill-dot {
-    font-size: 0.72rem !important;
+    font-size: max(0.72rem, var(--text-min)) !important;
   }
 
   .funds-filter-pill .pill-count {
     opacity: 0.85 !important;
-    font-size: 0.74rem !important;
+    font-size: max(0.74rem, var(--text-min)) !important;
     font-weight: 800 !important;
   }
 
@@ -1746,7 +1746,7 @@
     height: 38px !important;
     min-height: 38px !important;
     padding: 0 0.35rem !important;
-    font-size: 0.78rem !important;
+    font-size: max(0.78rem, var(--text-min)) !important;
     font-weight: 700 !important;
     border-radius: 10px !important;
     display: inline-flex !important;
@@ -1808,7 +1808,7 @@
   }
 
   .funds-modal-header span {
-    font-size: 0.72rem !important;
+    font-size: max(0.72rem, var(--text-min)) !important;
   }
 
   .modal-close-btn {
@@ -1843,7 +1843,7 @@
 
   .topup-config-label {
     min-width: 0 !important;
-    font-size: 0.78rem !important;
+    font-size: max(0.78rem, var(--text-min)) !important;
     color: var(--text-dim, light-dark(#475569, #94a3b8)) !important;
   }
 
@@ -1876,7 +1876,7 @@
     width: 100% !important;
     text-align: center !important;
     padding: 0.42rem 0.15rem !important;
-    font-size: 0.78rem !important;
+    font-size: max(0.78rem, var(--text-min)) !important;
     font-weight: 700 !important;
     border-radius: 8px !important;
     min-height: 34px !important;
@@ -1908,7 +1908,7 @@
     text-align: center !important;
     justify-content: center !important;
     min-height: 36px !important;
-    font-size: 0.78rem !important;
+    font-size: max(0.78rem, var(--text-min)) !important;
   }
 
   /* 4. DANH SÁCH CẦU THỦ NẠP QUỸ (ROW ITEM CO GIÃN THÔNG MINH) */
@@ -1939,7 +1939,7 @@
     width: 24px !important;
     height: 24px !important;
     min-width: 24px !important;
-    font-size: 0.75rem !important;
+    font-size: max(0.75rem, var(--text-min)) !important;
     flex-shrink: 0 !important;
   }
 
@@ -1970,12 +1970,12 @@
 
   .topup-player-nickname {
     color: var(--text-dim, light-dark(#475569, #94a3b8)) !important;
-    font-size: 0.74rem !important;
+    font-size: max(0.74rem, var(--text-min)) !important;
     font-weight: normal !important;
   }
 
   .topup-player-bal {
-    font-size: 0.72rem !important;
+    font-size: max(0.72rem, var(--text-min)) !important;
     color: var(--text-dim, light-dark(#475569, #94a3b8)) !important;
   }
 
@@ -1991,7 +1991,7 @@
   }
 
   .topup-amount-label {
-    font-size: 0.78rem !important;
+    font-size: max(0.78rem, var(--text-min)) !important;
     color: var(--text-dim, light-dark(#475569, #94a3b8)) !important;
     font-weight: 700 !important;
   }
@@ -2140,14 +2140,14 @@
 
   .fund-player-nickname {
     color: var(--text-dim, light-dark(#475569, #94a3b8)) !important;
-    font-size: 0.74rem !important;
+    font-size: max(0.74rem, var(--text-min)) !important;
     white-space: nowrap !important;
   }
 
   .fund-status-badge-inline {
     display: inline-block !important;
     align-self: flex-start !important;
-    font-size: 0.68rem !important;
+    font-size: max(0.68rem, var(--text-min)) !important;
     padding: 2px 7px !important;
   }
 
@@ -2167,7 +2167,7 @@
 
   .mobile-col-label {
     display: block !important;
-    font-size: 0.65rem !important;
+    font-size: max(0.65rem, var(--text-min)) !important;
     color: var(--text-dim, light-dark(#475569, #94a3b8)) !important;
     text-transform: uppercase !important;
     font-weight: 600 !important;
@@ -2206,7 +2206,7 @@
     height: 40px !important;
     padding: 0 0.5rem !important;
     border-radius: 10px !important;
-    font-size: 0.78rem !important;
+    font-size: max(0.78rem, var(--text-min)) !important;
     font-weight: 700 !important;
     display: inline-flex !important;
     align-items: center !important;
@@ -2236,7 +2236,7 @@
 
   .history-filter-pill {
     flex-shrink: 0 !important;
-    font-size: 0.74rem !important;
+    font-size: max(0.74rem, var(--text-min)) !important;
     padding: 0.32rem 0.65rem !important;
   }
 }

@@ -125,7 +125,7 @@ Object.assign(window.tacticsModule, {
 
     if (comments.length === 0) {
       container.innerHTML = `
-        <p style="color: var(--text-muted); font-size: 0.8rem; text-align: center; padding: 1rem;">
+        <p style="color: var(--text-muted); font-size: max(0.8rem, var(--text-min)); text-align: center; padding: 1rem;">
           Chưa có ý kiến góp ý nào. Hãy là người đầu tiên trao đổi về bài chiến thuật này!
         </p>
       `;

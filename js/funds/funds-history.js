@@ -76,7 +76,7 @@
               <span style="font-size: 1.4rem;"><svg class="icon" aria-hidden="true"><use href="#i-script"/></svg></span>
               <div>
                 <h3 style="margin: 0; font-size: 1.15rem; color: var(--text-strong); font-weight: 800;">Lịch Sử Biến Động Số Dư</h3>
-                <span style="font-size: 0.76rem; color: var(--text-dim, #94a3b8);">Nhật ký thu chi & biến động ví toàn đội bóng</span>
+                <span style="font-size: max(0.76rem, var(--text-min)); color: var(--text-dim, #94a3b8);">Nhật ký thu chi & biến động ví toàn đội bóng</span>
               </div>
             </div>
             <button type="button" class="modal-close-btn" onclick="window.TNT.funds.closeHistoryModal()">&times;</button>
@@ -126,7 +126,7 @@
 
           <!-- 3. STICKY FOOTER Ở ĐÁY MODAL -->
           <div class="funds-modal-footer">
-            <span style="font-size: 0.8rem; color: var(--text-dim, #94a3b8);" id="history-footer-count">
+            <span style="font-size: max(0.8rem, var(--text-min)); color: var(--text-dim, #94a3b8);" id="history-footer-count">
             </span>
             <button type="button" class="btn btn-secondary btn-sm" onclick="window.TNT.funds.closeHistoryModal()">
               Đóng
@@ -222,8 +222,8 @@
           : (t.playerNumber !== undefined ? t.playerNumber : '');
 
         const pNumBadge = (playerNum !== '' && playerNum !== null)
-          ? `<span class="fund-player-number-badge" style="width: 24px; height: 24px; font-size: 0.74rem;">${esc(playerNum)}</span>`
-          : `<span class="fund-player-number-badge" style="width: 24px; height: 24px; font-size: 0.74rem; opacity: 0.7;"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg></span>`;
+          ? `<span class="fund-player-number-badge" style="width: 24px; height: 24px; font-size: max(0.74rem, var(--text-min));">${esc(playerNum)}</span>`
+          : `<span class="fund-player-number-badge" style="width: 24px; height: 24px; font-size: max(0.74rem, var(--text-min)); opacity: 0.7;"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg></span>`;
 
         const noteRaw = t.note || '-';
         const sponsorMatch = noteRaw.match(/^(.*?)\s*\((Bảo\s*lãnh[^)]+)\)/i);
@@ -241,7 +241,7 @@
 
         return `
           <tr${t.isReversed ? ' style="opacity: 0.55;" title="Giao dịch này đã được hoàn tác"' : ''}>
-            <td style="font-size: 0.76rem; color: var(--text-dim, #94a3b8); white-space: nowrap;">${dateStr}</td>
+            <td style="font-size: max(0.76rem, var(--text-min)); color: var(--text-dim, #94a3b8); white-space: nowrap;">${dateStr}</td>
             <td>
               <div class="history-player-cell">
                 ${pNumBadge}

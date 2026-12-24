@@ -71,13 +71,13 @@ Object.assign(window.tacticsModule, {
   defaultHomePieces: (typeof window !== 'undefined' && window.DEFAULT_TACTICS_PIECES)
     ? window.DEFAULT_TACTICS_PIECES.DEFAULT_HOME_PIECES
     : [
-        { id: 'home_gk', team: 'home', number: 8, name: 'Giang', role: 'GK', x: 6, y: 50 },
+        { id: 'home_gk', team: 'home', number: 24, name: 'Tố', role: 'GK', x: 6, y: 50 },
         { id: 'home_df_l', team: 'home', number: 6, name: 'Vinh', role: 'DF', x: 26, y: 18 },
         { id: 'home_df_c', team: 'home', number: 5, name: 'Quân', role: 'DF', x: 22, y: 50 },
         { id: 'home_df_r', team: 'home', number: 10, name: 'Hùng', role: 'DF', x: 26, y: 82 },
         { id: 'home_mf', team: 'home', number: 88, name: 'Thành Nam', role: 'MF', x: 42, y: 50 },
         { id: 'home_fw_l', team: 'home', number: 7, name: 'Tài', role: 'FW', x: 65, y: 32 },
-        { id: 'home_fw_r', team: 'home', number: 24, name: 'Tố', role: 'FW', x: 65, y: 68 }
+        { id: 'home_fw_r', team: 'home', number: 8, name: 'Giang', role: 'FW', x: 65, y: 68 }
       ],
 
   defaultAwayPieces: (typeof window !== 'undefined' && window.DEFAULT_TACTICS_PIECES)

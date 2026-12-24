@@ -149,7 +149,7 @@
               ${canEditAvatar ? `
                 <div style="position: relative; cursor: pointer;" onclick="window.playersModule.quickUploadAvatar('${p.id}', event)" title="Bấm để tải ảnh đại diện từ điện thoại/máy tính">
                   <img class="player-avatar-large" src="${escapeHtml(avatarSrc)}" alt="${primaryDisplayName}" onerror="this.src='https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80'">
-                  <div style="position: absolute; bottom: -2px; right: -2px; background: var(--accent-emerald); color: var(--on-accent); font-size: 0.65rem; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border: 2px solid #111; box-shadow: 0 2px 4px rgba(0,0,0,0.6);">
+                  <div style="position: absolute; bottom: -2px; right: -2px; background: var(--accent-emerald); color: var(--on-accent); font-size: max(0.65rem, var(--text-min)); border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border: 2px solid #111; box-shadow: 0 2px 4px rgba(0,0,0,0.6);">
                     <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
                   </div>
                 </div>
@@ -165,7 +165,7 @@
               ${secondaryRealName ? `<div class="player-card-realname-sub" title="Họ và tên: ${secondaryRealName}">${secondaryRealName}</div>` : ''}
               ${isGuest && p.invitedBy ? `<div class="player-guest-sponsor">Bảo lãnh: ${escapeHtml(p.invitedBy)}</div>` : ''}
               ${isGuest && p.note && !p.note.startsWith('Khách của') && p.note !== 'Khách mời' ? `
-                <div style="font-size: 0.68rem; color: var(--text-sky); max-width: 140px; margin: 3px auto 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600;" title="Nhận diện: ${escapeHtml(p.note)}">
+                <div style="font-size: max(0.68rem, var(--text-min)); color: var(--text-sky); max-width: 140px; margin: 3px auto 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600;" title="Nhận diện: ${escapeHtml(p.note)}">
                   <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg> ${escapeHtml(p.note)}
                 </div>
               ` : ''}

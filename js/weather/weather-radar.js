@@ -50,9 +50,9 @@
                   <span class="slot-badge">${activeSlot.name}</span>
                   <span class="slot-status-text">${activeSlot.statusText}</span>
                 </div>
-                <div class="slot-score-circle badge-${activeSlot.status}">
+                <div class="slot-score-circle badge-${activeSlot.status}" title="Điểm thời tiết đá bóng, thang 100">
                   <span class="score-num">${activeSlot.score}</span>
-                  <span class="score-label">Điểm đá</span>
+                  <span class="score-label">/100</span>
                 </div>
               </div>
 

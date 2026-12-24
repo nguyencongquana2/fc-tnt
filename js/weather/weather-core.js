@@ -129,7 +129,7 @@
         html += `
           <div class="weather-day-card ${isSelected ? 'active' : ''}" onclick="window.weatherModule.selectDate('${day.date}')">
             <div class="weather-card-header">
-              <span class="weather-day-name">${this.dayLabel(day)}</span>
+              <span class="weather-day-name">${day.isToday ? 'Hôm nay' : day.isTomorrow ? 'Ngày mai' : day.dayNameVi}</span>
               <span class="weather-date-sub">${day.date.split('-').slice(1).reverse().join('/')}</span>
             </div>
 
@@ -147,11 +147,11 @@
             <div class="weather-card-slots">
               <div class="slot-mini-pill badge-${s1.status}">
                 <span class="slot-time">20h45</span>
-                <span class="slot-score">${s1.score}đ</span>
+                <span class="slot-score">${s1.score}/100</span>
               </div>
               <div class="slot-mini-pill badge-${s2.status}">
                 <span class="slot-time">22h15</span>
-                <span class="slot-score">${s2.score}đ</span>
+                <span class="slot-score">${s2.score}/100</span>
               </div>
             </div>
 
@@ -192,11 +192,11 @@
           <div class="weather-banner-right">
             <div class="slot-summary-badge badge-${s1.status}">
               <span class="slot-label">20h45:</span>
-              <span class="slot-val">${s1.score}đ • ${s1.statusText}</span>
+              <span class="slot-val">${s1.score}/100 • ${s1.statusText}</span>
             </div>
             <div class="slot-summary-badge badge-${s2.status}">
               <span class="slot-label">22h15:</span>
-              <span class="slot-val">${s2.score}đ • ${s2.statusText}</span>
+              <span class="slot-val">${s2.score}/100 • ${s2.statusText}</span>
             </div>
             <span class="btn btn-sm btn-gold weather-cta-btn"><svg class="icon" aria-hidden="true"><use href="#i-cloud-rain"/></svg> Xem Dự Báo 7 Ngày &rarr;</span>
           </div>

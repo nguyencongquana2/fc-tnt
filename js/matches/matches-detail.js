@@ -41,21 +41,21 @@ Object.assign(window.matchesModule, {
             </div>
           </div>
           <div class="match-detail-header-actions">
-            <button class="btn btn-secondary btn-sm" onclick="window.financeModule.openFinanceModal('${m.id}')" title="Quản lý tiền sân, chia tiền & tạo mã VietQR" style="color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.1); padding: 0.25rem 0.55rem; font-size: 0.78rem;">
+            <button class="btn btn-secondary btn-sm" onclick="window.financeModule.openFinanceModal('${m.id}')" title="Quản lý tiền sân, chia tiền & tạo mã VietQR" style="color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.1); padding: 0.25rem 0.55rem; font-size: max(0.78rem, var(--text-min));">
               <svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Tiền Sân
             </button>
-            <button class="btn btn-ai-sparkle btn-sm" onclick="window.matchesModule.openAiRatingModal('${m.id}')" title="Tự động chấm điểm & viết nhận xét bằng AI" style="padding: 0.25rem 0.55rem; font-size: 0.78rem;">
+            ${window.stateManager.isAdmin ? `<button class="btn btn-ai-sparkle btn-sm" onclick="window.matchesModule.openAiRatingModal('${m.id}')" title="Tự động chấm điểm & viết nhận xét bằng AI" style="padding: 0.25rem 0.55rem; font-size: max(0.78rem, var(--text-min));">
               <svg class="icon" aria-hidden="true"><use href="#i-robot"/></svg> AI Chấm Điểm
-            </button>
-            <button class="btn btn-secondary btn-sm" onclick="window.matchesModule.scrollToReviews()" title="Xem toàn bộ nhận xét chi tiết của từng cầu thủ" style="padding: 0.25rem 0.55rem; font-size: 0.78rem;">
+            </button>` : ''}
+            <button class="btn btn-secondary btn-sm" onclick="window.matchesModule.scrollToReviews()" title="Xem toàn bộ nhận xét chi tiết của từng cầu thủ" style="padding: 0.25rem 0.55rem; font-size: max(0.78rem, var(--text-min));">
               <svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> Nhận Xét
             </button>
-            <button class="btn btn-gold btn-sm" onclick="window.posterModule.openPosterModal('${m.id}')" title="Xuất Poster Ảnh Khoe Mạng Xã Hội" style="padding: 0.25rem 0.55rem; font-size: 0.78rem;">
+            <button class="btn btn-gold btn-sm" onclick="window.posterModule.openPosterModal('${m.id}')" title="Xuất Poster Ảnh Khoe Mạng Xã Hội" style="padding: 0.25rem 0.55rem; font-size: max(0.78rem, var(--text-min));">
               <svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg> Poster
             </button>
             ${window.stateManager.isAdmin ? `
-              <button class="btn btn-secondary btn-sm" onclick="window.matchesModule.requestEditMatch('${m.id}')" style="padding: 0.25rem 0.55rem; font-size: 0.78rem;"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> Sửa</button>
-              <button class="btn btn-danger btn-sm" onclick="window.matchesModule.requestDeleteMatch('${m.id}')" style="padding: 0.25rem 0.55rem; font-size: 0.78rem;"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg> Xóa</button>
+              <button class="btn btn-secondary btn-sm" onclick="window.matchesModule.requestEditMatch('${m.id}')" style="padding: 0.25rem 0.55rem; font-size: max(0.78rem, var(--text-min));"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> Sửa</button>
+              <button class="btn btn-danger btn-sm" onclick="window.matchesModule.requestDeleteMatch('${m.id}')" style="padding: 0.25rem 0.55rem; font-size: max(0.78rem, var(--text-min));"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg> Xóa</button>
             ` : ''}
           </div>
         </div>
@@ -169,11 +169,8 @@ Object.assign(window.matchesModule, {
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem; flex-wrap: wrap; gap: 0.4rem;">
             <span style="font-family: var(--font-display); font-size: 0.85rem; font-weight: 800; color: var(--accent-gold); letter-spacing: 0.5px; display: flex; align-items: center; gap: 0.4rem;">
               <svg class="icon" aria-hidden="true"><use href="#i-building-stadium"/></svg> SƠ ĐỒ 3-1-2 TRÊN SÂN
-              <span style="background: rgba(16,185,129,0.2); color: var(--accent-emerald); font-size: 0.7rem; padding: 0.15rem 0.45rem; border-radius: 4px; border: 1px solid rgba(16,185,129,0.4);">
-                <svg class="icon" aria-hidden="true"><use href="#i-hand-stop"/></svg> Kéo thả để đổi vị trí
-              </span>
             </span>
-            <span style="font-size: 0.75rem; color: var(--text-dim);">Bấm để chấm điểm • Kéo để xếp đội hình</span>
+            ${window.stateManager.isAdmin ? '<span style="font-size: max(0.75rem, var(--text-min)); color: var(--text-dim);">Bấm để chấm điểm • Kéo để xếp đội hình</span>' : ''}
           </div>
 
           <div class="sofascore-pitch-container" id="sofascore-pitch-dropzone">
@@ -181,10 +178,6 @@ Object.assign(window.matchesModule, {
             <div class="tactical-pitch-radar">
               <div class="radar-scan-beam"></div>
               <div class="radar-scan-trail"></div>
-            </div>
-            <div class="tactical-radar-live-tag">
-              <span class="radar-live-blip"></span>
-              <span>AI TACTICAL RADAR • LIVE</span>
             </div>
             <div class="pitch-penalty-box-top"></div>
             <div class="pitch-center-circle"></div>
@@ -232,13 +225,13 @@ Object.assign(window.matchesModule, {
               </span>
               <div style="display: flex; align-items: center; gap: 0.4rem;">
                 ${window.stateManager && window.stateManager.isAdmin ? `
-                <button type="button" class="btn btn-secondary btn-sm" onclick="window.matchesModule.requestEditMatch('${m.id}')" title="Thêm hoặc bớt cầu thủ trong trận đấu này (Yêu cầu mã PIN)" style="font-size: 0.72rem; padding: 0.2rem 0.5rem; background: var(--tint-strong); border-color: var(--border-subtle);">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="window.matchesModule.requestEditMatch('${m.id}')" title="Thêm hoặc bớt cầu thủ trong trận đấu này (Yêu cầu mã PIN)" style="font-size: max(0.72rem, var(--text-min)); padding: 0.2rem 0.5rem; background: var(--tint-strong); border-color: var(--border-subtle);">
                   <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> Thêm / Bớt Cầu Thủ
                 </button>
-                ` : ''}
-                <span style="font-size: 0.72rem; color: var(--accent-gold); text-transform: none; font-weight: normal;">
+                <span style="font-size: max(0.72rem, var(--text-min)); color: var(--accent-gold); text-transform: none; font-weight: normal;">
                   Kéo vào sân để thay người
                 </span>
+                ` : ''}
               </div>
             </div>
             <div class="substitutes-grid">
@@ -276,9 +269,9 @@ Object.assign(window.matchesModule, {
                       <span class="sub-rating-badge ${ratingClass}">${rating.toFixed(1)}</span>
                     </div>
                     <div class="sub-name">${window.escapeHtml(displayName)}</div>
-                    <div class="sub-pos">#${p.number} • ${p.position} ${isGuest && p.invitedBy ? `<span style="color: var(--accent-gold); font-size: 0.65rem;">(${window.escapeHtml(p.invitedBy)})</span>` : ''}</div>
-                    ${ps.goals > 0 ? `<span style="font-size: 0.72rem; color: var(--accent-ruby); font-weight:700; margin-top:2px;"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> ${ps.goals}</span>` : ''}
-                    ${ps.assists > 0 ? `<span style="font-size: 0.72rem; color: var(--accent-cyan); font-weight:700;"><svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> ${ps.assists}</span>` : ''}
+                    <div class="sub-pos">#${p.number} • ${p.position} ${isGuest && p.invitedBy ? `<span style="color: var(--accent-gold); font-size: max(0.65rem, var(--text-min));">(${window.escapeHtml(p.invitedBy)})</span>` : ''}</div>
+                    ${ps.goals > 0 ? `<span style="font-size: max(0.72rem, var(--text-min)); color: var(--accent-ruby); font-weight:700; margin-top:2px;"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> ${ps.goals}</span>` : ''}
+                    ${ps.assists > 0 ? `<span style="font-size: max(0.72rem, var(--text-min)); color: var(--accent-cyan); font-weight:700;"><svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> ${ps.assists}</span>` : ''}
                   </div>
                 `;
               }).join('') : '<p style="grid-column: 1/-1; text-align: center; color: var(--text-dim); font-size: 0.85rem; padding: 1rem;">Không có cầu thủ dự bị (Kéo cầu thủ từ sân vào đây để dự bị)</p>'}
@@ -296,13 +289,13 @@ Object.assign(window.matchesModule, {
               <div style="font-weight: 800; font-size: 1.05rem; color: var(--text-strong);">
                 Bảng Nhận Xét & Đánh Giá Phong Độ Cầu Thủ (${playerStats.length} cầu thủ)
               </div>
-              <div style="font-size: 0.75rem; color: var(--text-dim);">
+              <div style="font-size: max(0.75rem, var(--text-min)); color: var(--text-dim);">
                 Chi tiết điểm số, vai trò chiến thuật & lời bình phẩm của từng thành viên
               </div>
             </div>
           </div>
           <div style="display: flex; gap: 0.5rem; align-items: center;">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="window.matchesModule.toggleReviewsCollapse()" style="font-size: 0.78rem; padding: 0.35rem 0.85rem;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="window.matchesModule.toggleReviewsCollapse()" style="font-size: max(0.78rem, var(--text-min)); padding: 0.35rem 0.85rem;">
               <span id="reviews-collapse-btn-text"><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg> Thu gọn</span>
             </button>
           </div>
@@ -371,7 +364,7 @@ Object.assign(window.matchesModule, {
                 ` : ''}
 
                 <div class="review-quote-box">
-                  ${note ? `<svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> "${window.escapeHtml(note)}"` : '<span style="color: var(--text-dim); font-style: italic;">Chưa có nhận xét chi tiết. Hãy dùng "<svg class="icon" aria-hidden="true"><use href="#i-robot"/></svg> AI Chấm Điểm" để tự động sinh nhận xét.</span>'}
+                  ${note ? `<svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> "${window.escapeHtml(note)}"` : '<span style="color: var(--text-dim); font-style: italic;">Chưa có nhận xét chi tiết.' + (window.stateManager.isAdmin ? ' Hãy dùng "<svg class="icon" aria-hidden="true"><use href="#i-robot"/></svg> AI Chấm Điểm" để tự động sinh nhận xét.' : '') + '</span>'}
                 </div>
               </div>
             `;

@@ -16,21 +16,22 @@
 /* Robot */
 .assistant-robot {
   position: fixed;
-  right: 1.25rem;
-  bottom: 1rem;
+  right: 0.4rem;
+  bottom: 0.75rem;
   z-index: 900;
   padding: 0;
   border: 0;
   background: none;
   cursor: pointer;
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
-  transition: transform var(--transition-fast);
+  transition: transform 0.25s ease, opacity 0.25s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
 .assistant-robot img {
   display: block;
-  width: 112px;
+  /* Đủ thấy mà không đè lên các nút ở mép phải trang */
+  width: 56px;
   height: auto;
 }
 
@@ -206,7 +207,7 @@
 
 .assistant-model {
   margin-top: 0.35rem;
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--text-min));
   color: var(--text-muted);
 }
 
@@ -336,7 +337,7 @@
 
 .assistant-history-open small,
 .assistant-empty {
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--text-min));
   font-weight: 500;
   color: var(--text-muted);
 }
@@ -396,13 +397,14 @@
 
 .assistant-note {
   margin-top: 0.55rem;
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--text-min));
   color: var(--text-muted);
 }
 
 /* Bù lại mức thu nhỏ của trang trên máy tính (--page-zoom, base.css) để chữ dễ đọc và khung vừa đúng màn hình */
 @media (min-width: 1024px) {
   body:not(.no-scroll) .assistant {
+    --text-min: 12px;
     zoom: calc(1 / var(--page-zoom, 1));
   }
 }

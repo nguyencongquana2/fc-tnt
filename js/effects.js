@@ -108,12 +108,6 @@
         radar.innerHTML = '<div class="radar-scan-beam"></div><div class="radar-scan-trail"></div>';
         pitch.insertBefore(radar, pitch.firstChild);
       }
-      if (!pitch.querySelector('.tactical-radar-live-tag')) {
-        const tag = document.createElement('div');
-        tag.className = 'tactical-radar-live-tag';
-        tag.innerHTML = '<span class="radar-live-blip"></span><span>AI TACTICAL RADAR • LIVE</span>';
-        pitch.appendChild(tag);
-      }
     });
 
     // Thêm hào quang phát sáng thở cho các cầu thủ rating cao (>= 8.0)

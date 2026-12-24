@@ -276,7 +276,8 @@
             else if (event.target === overlay) close(false);
           });
           document.addEventListener('keydown', onKey, true);
-          document.body.appendChild(overlay);
+          // Trình duyệt chỉ vẽ phần tử đang toàn màn hình (sa bàn), nên hộp thoại phải nằm bên trong nó
+          (document.fullscreenElement || document.body).appendChild(overlay);
           // Hỏi lại thao tác nguy hiểm thì để focus ở nút Hủy, tránh lỡ Enter là xóa
           overlay.querySelector(danger && cancelText ? '[data-answer="no"]' : '[data-answer="yes"]').focus();
         });

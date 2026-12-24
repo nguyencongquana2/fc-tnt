@@ -242,7 +242,8 @@ Object.assign(window.matchesModule, {
 `
       + `Tỉ số ${draft.homeScore} - ${draft.awayScore} và ${(draft.events || []).length} sự kiện sẽ bị xóa trên mọi thiết bị, không lấy lại được.
 `
-      + 'Các trận đã lưu không bị ảnh hưởng.'
+      + 'Các trận đã lưu không bị ảnh hưởng.',
+      { title: 'Hủy trận đang ghi', okText: 'Hủy trận', cancelText: 'Quay lại', danger: true }
     )) return;
 
     clearTimeout(this._syncDebounceTimer); // Không để lượt đồng bộ đang chờ tạo lại bản nháp vừa xóa

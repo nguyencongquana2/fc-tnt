@@ -55,7 +55,7 @@
               <span style="font-size: 1.4rem;"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
               <div>
                 <h3 style="margin: 0; font-size: 1.15rem; color: var(--text-strong); font-weight: 800;">Nạp Quỹ Đội Bóng</h3>
-                <span style="font-size: 0.76rem; color: var(--text-dim, #94a3b8);">Nạp số dư ví cá nhân để tự động trừ tiền sân sau trận</span>
+                <span style="font-size: max(0.76rem, var(--text-min)); color: var(--text-dim, #94a3b8);">Nạp số dư ví cá nhân để tự động trừ tiền sân sau trận</span>
               </div>
             </div>
             <button type="button" class="modal-close-btn" onclick="window.TNT.funds.closeTopupModal()">&times;</button>
