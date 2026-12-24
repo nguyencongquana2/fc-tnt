@@ -620,6 +620,17 @@
 
   .modal-footer {
     padding: 0.75rem 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* Nút dài trong cửa sổ co lại và xuống dòng thay vì bị cắt ở mép màn hình */
+  .modal-footer .btn,
+  .modal-body .btn-ai-action {
+    flex-shrink: 1;
+    max-width: 100%;
+    padding-inline: 0.9rem !important;
+    white-space: normal !important;
+    text-wrap: balance;
   }
 
   .form-row {
@@ -632,8 +643,25 @@
   }
 
   .match-form-split-grid {
-    grid-template-columns: 1fr;
+    /* minmax(0, ...): cột co được theo màn hình, không phình theo nội dung làm ô nhập bị cắt */
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
+  }
+
+  .lineup-select-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Ô chọn cầu thủ hẹp: tên dài xuống dòng thay vì bị cắt, ảnh và ô tích giữ nguyên cỡ */
+  .lineup-item-label > input,
+  .lineup-item-avatar {
+    flex-shrink: 0;
+  }
+
+  .lineup-item-name {
+    white-space: normal;
+    line-height: 1.25;
   }
 
   /* Match Cards Mobile Optimization */

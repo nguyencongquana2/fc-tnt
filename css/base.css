@@ -6,7 +6,7 @@
    FC TNT - MODERN SPORT UI SYSTEM & SOFASCORE PITCH (DRAG & DROP)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 /* Giao diện sáng/tối: js/theme.js đặt data-theme trên <html>, mặc định là tối.
    Mọi màu viết dạng light-dark(màu sáng, màu tối), trình duyệt chọn theo color-scheme của từng khối. */
@@ -15,7 +15,8 @@
   --event-color-strength: 100%;
 
   --font-main: 'Plus Jakarta Sans', sans-serif;
-  --font-display: 'Outfit', sans-serif;
+  /* Font tiêu đề phải có bộ chữ tiếng Việt, nếu không các chữ có dấu (ự, ờ, ế...) sẽ hiện bằng font khác */
+  --font-display: 'Plus Jakarta Sans', sans-serif;
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
@@ -328,6 +329,19 @@ body {
   }
 }
 
+/* Máy tính bảng dọc: Quản trị viên có nhiều nút nhất, bỏ bớt chữ để nút Đăng xuất không bị đẩy ra ngoài màn hình */
+@media (max-width: 900px) and (min-width: 769px) {
+  .auth-role-badge.admin span {
+    display: none;
+  }
+}
+
+@media (max-width: 840px) and (min-width: 769px) {
+  .tab-btn.active span {
+    display: none;
+  }
+}
+
 .nav-actions {
   display: flex;
   align-items: center;
@@ -337,15 +351,15 @@ body {
 }
 
 /* Buttons */
-/* Màu nền tảng cho nút chưa khai báo màu riêng, để không phụ thuộc màu mặc định của trình duyệt */
+/* Màu và font nền tảng cho nút chưa khai báo riêng, để không phụ thuộc mặc định của trình duyệt */
 :where(button) {
+  font-family: inherit;
   background-color: #f0f0f0;
   color: #000;
 }
 
-:where(.btn-emerald) {
-  background-color: light-dark(#0f172a, #f0f0f0);
-  color: light-dark(#fff, #000);
+:where(input, select, textarea) {
+  font-family: inherit;
 }
 
 .btn {
@@ -365,16 +379,29 @@ body {
   flex-shrink: 0;
 }
 
-.btn-primary {
+.btn-primary,
+.btn-emerald {
   background: linear-gradient(135deg, var(--accent-emerald), #059669);
   color: #fff;
   box-shadow: 0 4px 14px var(--accent-emerald-glow);
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+.btn-emerald:hover {
   transform: translateY(-1px);
   box-shadow: 0 6px 20px var(--accent-emerald-glow);
   filter: brightness(1.1);
+}
+
+/* Nút xanh nhạt: thao tác quan trọng đứng cạnh nút chính .btn-primary */
+.btn-emerald-soft {
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--accent-emerald);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+}
+
+.btn-emerald-soft:hover {
+  background: rgba(16, 185, 129, 0.24);
 }
 
 .btn-gold {

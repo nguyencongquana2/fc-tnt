@@ -31,7 +31,7 @@ Object.assign(window.matchesModule, {
         <div class="match-detail-header-compact">
           <div class="match-detail-header-left">
             <div class="match-detail-header-teams">
-              ${window.escapeHtml(teamInfo?.name || 'Đội nhà')} <span class="score-win-highlight">${m.homeScore}</span> : <span class="score-loss-highlight">${m.awayScore}</span> ${escapedOpponent}
+              ${window.escapeHtml(teamInfo?.name || 'Đội nhà')} <span class="${m.homeScore > m.awayScore ? 'score-win-highlight' : m.homeScore < m.awayScore ? 'score-loss-highlight' : ''}">${m.homeScore}</span> : <span>${m.awayScore}</span> ${escapedOpponent}
             </div>
             <div class="match-detail-header-sub">
               <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${window.escapeHtml(window.formatDay(m.date))}</span>

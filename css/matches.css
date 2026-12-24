@@ -7,7 +7,7 @@
    ========================================================================== */
 .match-form-split-grid {
   display: grid;
-  grid-template-columns: 1fr 1.05fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: 1.5rem;
   align-items: start;
 }
@@ -30,6 +30,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.6rem;
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--border-subtle);
   margin-bottom: 0.85rem;
@@ -37,7 +38,7 @@
 
 .lineup-checkbox-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.55rem;
   max-height: 340px;
   overflow-y: auto;
@@ -742,6 +743,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  text-wrap: balance;
 }
 
 .modal-close-btn {
@@ -2225,8 +2227,13 @@
   line-height: 1;
 }
 
+/* Màu theo kết quả của đội nhà; tỉ số đối thủ luôn để màu thường */
 .score-num.win {
   color: var(--accent-emerald);
+}
+
+.score-num.loss {
+  color: light-dark(#a81414, #f87171);
 }
 
 .score-divider {
@@ -2357,6 +2364,7 @@
   flex-direction: column;
   gap: 0.5rem;
   flex: 1;
+  min-width: 0;
 }
 
 .toast {
@@ -2701,7 +2709,7 @@
 
 .match-reviews-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 0.9rem;
 }
 

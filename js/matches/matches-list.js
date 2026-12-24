@@ -149,9 +149,9 @@ Object.assign(window.matchesModule, {
               </div>
 
               <div class="score-display">
-                <span class="score-num ${m.homeScore > m.awayScore ? 'win' : ''}">${m.homeScore}</span>
+                <span class="score-num ${m.homeScore > m.awayScore ? 'win' : m.homeScore < m.awayScore ? 'loss' : ''}">${m.homeScore}</span>
                 <span class="score-divider">-</span>
-                <span class="score-num ${m.awayScore > m.homeScore ? 'win' : ''}">${m.awayScore}</span>
+                <span class="score-num">${m.awayScore}</span>
               </div>
 
               <div class="team-box away">

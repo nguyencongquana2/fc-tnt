@@ -1138,37 +1138,37 @@
   flex-shrink: 0;
 }
 
-.btn-fund-action.btn-topup {
+.btn-fund-action.btn-fund-topup {
   background: linear-gradient(135deg, #f59e0b, #d97706);
   color: #0b0f19;
   font-weight: 800;
 }
 
-.btn-fund-action.btn-topup:hover {
+.btn-fund-action.btn-fund-topup:hover {
   background: linear-gradient(135deg, #fbbf24, #f59e0b);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px light-dark(rgba(245, 158, 11, 0.24), rgba(245, 158, 11, 0.4));
 }
 
-.btn-fund-action.btn-history {
+.btn-fund-action.btn-fund-history {
   background: light-dark(rgba(15, 23, 42, 0.06), rgba(255, 255, 255, 0.08));
   color: light-dark(#0f172a, #e2e8f0);
   border: 1px solid light-dark(rgba(15, 23, 42, 0.162), rgba(255, 255, 255, 0.12));
 }
 
-.btn-fund-action.btn-history:hover {
+.btn-fund-action.btn-fund-history:hover {
   background: light-dark(rgba(15, 23, 42, 0.135), rgba(255, 255, 255, 0.18));
   color: light-dark(#0f172a, #fff);
   transform: translateY(-1px);
 }
 
-.btn-fund-action.btn-adjust {
+.btn-fund-action.btn-fund-adjust {
   background: rgba(100, 116, 139, 0.15);
   color: light-dark(#475569, #94a3b8);
   border: 1px solid rgba(148, 163, 184, 0.2);
 }
 
-.btn-fund-action.btn-adjust:hover {
+.btn-fund-action.btn-fund-adjust:hover {
   background: rgba(100, 116, 139, 0.3);
   color: light-dark(#0f172a, #fff);
   transform: translateY(-1px);

@@ -135,6 +135,21 @@
   }
 }
 
+/* Hàng nút trên đầu: tên cầu thủ dài thì rút gọn, màn hình hẹp chỉ còn biểu tượng Đăng xuất (vẫn có title) */
+@media (max-width: 900px) {
+  .auth-role-badge.player span {
+    max-width: 5.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav-actions #auth-logout-btn span {
+    display: none;
+  }
+}
+
 /* ==========================================================================
    NÚT TRỢ LÝ (ROBOT) TRÊN ĐIỆN THOẠI: NHỎ HƠN, NẰM TRÊN THANH TAB, TỰ ẨN KHI CUỘN XUỐNG
    ========================================================================== */
