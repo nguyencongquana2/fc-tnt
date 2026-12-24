@@ -107,7 +107,7 @@
   flex-shrink: 0;
   background: rgba(251, 191, 36, 0.12);
   border: 1px solid rgba(251, 191, 36, 0.4);
-  color: light-dark(#886303, #fbbf24);
+  color: light-dark(#785702, #fbbf24);
   font-size: max(0.75rem, var(--text-min));
   font-weight: 700;
   padding: 0.35rem 0.7rem;
@@ -624,13 +624,13 @@
 
 .badge-green {
   background: rgba(16, 185, 129, 0.15);
-  color: light-dark(#1a7856, #34d399);
+  color: light-dark(#156848, #34d399);
   border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
 .badge-orange {
   background: rgba(245, 158, 11, 0.15);
-  color: light-dark(#886303, #fbbf24);
+  color: light-dark(#785702, #fbbf24);
   border: 1px solid rgba(245, 158, 11, 0.3);
 }
 
@@ -710,7 +710,7 @@
   background: linear-gradient(135deg, rgba(6, 182, 212, 0.18) 0%, rgba(14, 165, 233, 0.08) 100%);
   border-color: rgba(6, 182, 212, 0.4);
 }
-.live-action-btn.assist .live-action-label { color: light-dark(#057180, #67e8f9); }
+.live-action-btn.assist .live-action-label { color: light-dark(#04616e, #67e8f9); }
 
 .live-action-btn.long-shot {
   background: linear-gradient(135deg, rgba(249, 115, 22, 0.18) 0%, rgba(234, 88, 12, 0.08) 100%);
@@ -1084,7 +1084,7 @@
 .live-roster-badge {
   font-size: max(0.76rem, var(--text-min));
   font-weight: 800;
-  color: light-dark(#0765d9, #60a5fa);
+  color: light-dark(#0658bd, #60a5fa);
   letter-spacing: 0.03em;
 }
 

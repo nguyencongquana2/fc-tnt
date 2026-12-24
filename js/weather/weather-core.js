@@ -127,7 +127,7 @@
         const s1 = day.slots.slot_1;
         const s2 = day.slots.slot_2;
         html += `
-          <div class="weather-day-card ${isSelected ? 'active' : ''}" onclick="window.weatherModule.selectDate('${day.date}')">
+          <div class="weather-day-card ${isSelected ? 'active' : ''}" role="button" tabindex="0" aria-pressed="${isSelected}" onclick="window.weatherModule.selectDate('${day.date}')">
             <div class="weather-card-header">
               <span class="weather-day-name">${day.isToday ? 'Hôm nay' : day.isTomorrow ? 'Ngày mai' : day.dayNameVi}</span>
               <span class="weather-date-sub">${day.date.split('-').slice(1).reverse().join('/')}</span>
@@ -198,7 +198,7 @@
               <span class="slot-label">22h15:</span>
               <span class="slot-val">${s2.score}/100 • ${s2.statusText}</span>
             </div>
-            <span class="btn btn-sm btn-gold weather-cta-btn"><svg class="icon" aria-hidden="true"><use href="#i-cloud-rain"/></svg> Xem Dự Báo 7 Ngày &rarr;</span>
+            <span class="btn btn-sm btn-gold weather-cta-btn" role="button" tabindex="0"><svg class="icon" aria-hidden="true"><use href="#i-cloud-rain"/></svg> Xem Dự Báo 7 Ngày &rarr;</span>
           </div>
         </div>
       `;

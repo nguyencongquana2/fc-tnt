@@ -57,7 +57,7 @@
   --border-subtle: light-dark(rgba(15, 23, 42, 0.12), rgba(255, 255, 255, 0.08));
   --border-glow: light-dark(rgba(4, 120, 87, 0.3), rgba(16, 185, 129, 0.3));
   --border-gold: light-dark(rgba(180, 83, 9, 0.4), rgba(245, 158, 11, 0.4));
-  --accent-emerald: light-dark(#047857, #10b981);
+  --accent-emerald: light-dark(#03694c, #10b981);
   --accent-emerald-glow: light-dark(rgba(4, 120, 87, 0.2), rgba(16, 185, 129, 0.4));
   --accent-cyan: light-dark(#0e7490, #06b6d4);
   --accent-gold: light-dark(#a14a07, #f59e0b);
@@ -67,7 +67,7 @@
   --accent-ruby: light-dark(#be123c, #f43f5e);
   --accent-purple: light-dark(#6d28d9, #8b5cf6);
   --pos-fw: light-dark(#b91c1c, #ef4444);
-  --pos-mf: light-dark(#047857, #10b981);
+  --pos-mf: light-dark(#03694c, #10b981);
   --pos-df: light-dark(#1d4ed8, #3b82f6);
   --pos-gk: light-dark(#a14a07, #f59e0b);
   --text-main: light-dark(#0f172a, #f8fafc);
@@ -706,7 +706,7 @@ body {
   padding: 2px 8px;
   border-radius: var(--radius-full);
   background: rgba(245, 158, 11, 0.15);
-  color: light-dark(#886303, #fbbf24);
+  color: light-dark(#785702, #fbbf24);
   border: 1px solid rgba(245, 158, 11, 0.35);
   vertical-align: middle;
   margin-left: 0.35rem;
@@ -764,7 +764,7 @@ body {
   box-shadow: 0 8px 30px light-dark(rgba(245, 158, 11, 0.15), rgba(245, 158, 11, 0.25));
 }
 .label-mvp {
-  color: light-dark(#886303, #fbbf24) !important;
+  color: light-dark(#785702, #fbbf24) !important;
   font-weight: 800;
 }
 
@@ -891,7 +891,7 @@ body {
 
 .spotlight-stat-pill.badge-mvp {
   background: rgba(245, 158, 11, 0.2);
-  color: light-dark(#886303, #fbbf24);
+  color: light-dark(#785702, #fbbf24);
   border: 1px solid rgba(245, 158, 11, 0.45);
   box-shadow: 0 2px 10px light-dark(rgba(245, 158, 11, 0.09), rgba(245, 158, 11, 0.15));
 }
@@ -905,7 +905,7 @@ body {
 
 .spotlight-stat-pill.badge-assist {
   background: rgba(6, 182, 212, 0.2);
-  color: light-dark(#057180, #67e8f9);
+  color: light-dark(#04616e, #67e8f9);
   border: 1px solid rgba(6, 182, 212, 0.45);
   box-shadow: 0 2px 10px light-dark(rgba(6, 182, 212, 0.09), rgba(6, 182, 212, 0.15));
 }
@@ -953,7 +953,7 @@ body {
 
 .auth-role-badge.player {
   background: rgba(16, 185, 129, 0.15);
-  color: light-dark(#1a7856, #34d399);
+  color: light-dark(#156848, #34d399);
   border: 1px solid rgba(16, 185, 129, 0.4);
   cursor: pointer;
 }
@@ -965,13 +965,13 @@ body {
 
 .auth-role-badge.admin {
   background: rgba(245, 158, 11, 0.15);
-  color: light-dark(#886303, #fbbf24);
+  color: light-dark(#785702, #fbbf24);
   border: 1px solid rgba(245, 158, 11, 0.4);
 }
 
 .auth-role-badge.treasurer {
   background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.25));
-  color: light-dark(#886303, #fbbf24);
+  color: light-dark(#785702, #fbbf24);
   border: 1px solid rgba(245, 158, 11, 0.5);
   cursor: pointer;
 }

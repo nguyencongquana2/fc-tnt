@@ -349,13 +349,13 @@ Thua cùng uống</p>
   <!-- Top Navigation Bar -->
   <header class="navbar">
     <div class="nav-container">
-      <div class="brand-wrapper" onclick="window.appModule.switchTab('dashboard')">
+      <div class="brand-wrapper" role="button" tabindex="0" aria-label="FC TNT, về trang Tổng Quan" onclick="window.appModule.switchTab('dashboard')">
         <img class="brand-crest" src="/assets/images/tnt-logo.webp" alt="FC TNT" width="72" height="21">
       </div>
 
       <!-- Navigation Tabs -->
-      <nav class="nav-tabs" role="tablist">
-        <button class="tab-btn active" data-tab="dashboard" id="tab-btn-dashboard" title="Tổng quan">
+      <nav class="nav-tabs" aria-label="Các mục của trang">
+        <button class="tab-btn active" data-tab="dashboard" id="tab-btn-dashboard" aria-current="page" title="Tổng quan">
           <svg class="icon" aria-hidden="true"><use href="#i-chart-bar"/></svg> <span>Tổng Quan</span>
         </button>
         <button class="tab-btn tab-btn-more" data-tab="awards" id="tab-btn-awards" style="--more-index: 2;" title="Bảng trao thưởng & vinh danh">
@@ -503,7 +503,7 @@ Thua cùng uống</p>
       </div>
 
       <div class="stat-cards-grid spotlight-cards-grid" style="margin-bottom: 2.5rem;">
-        <div class="stat-card spotlight-card spotlight-mvp" onclick="window.appModule.switchTab('awards')" title="Xem chi tiết Bảng Trao Thưởng MVP">
+        <div class="stat-card spotlight-card spotlight-mvp" role="button" tabindex="0" onclick="window.appModule.switchTab('awards')" title="Xem chi tiết Bảng Trao Thưởng MVP">
           <div class="stat-card-header">
             <div class="spotlight-title-wrap">
               <span class="spotlight-icon-badge mvp"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg></span>
@@ -514,7 +514,7 @@ Thua cùng uống</p>
           <div id="dash-mvp-spotlight" class="spotlight-content">Đang cập nhật...</div>
         </div>
 
-        <div class="stat-card spotlight-card spotlight-scorer" onclick="window.appModule.switchTab('awards')" title="Xem chi tiết Bảng Vua Phá Lưới">
+        <div class="stat-card spotlight-card spotlight-scorer" role="button" tabindex="0" onclick="window.appModule.switchTab('awards')" title="Xem chi tiết Bảng Vua Phá Lưới">
           <div class="stat-card-header">
             <div class="spotlight-title-wrap">
               <span class="spotlight-icon-badge scorer"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg></span>
@@ -525,7 +525,7 @@ Thua cùng uống</p>
           <div id="dash-scorer-spotlight" class="spotlight-content">Đang cập nhật...</div>
         </div>
 
-        <div class="stat-card spotlight-card spotlight-assist" onclick="window.appModule.switchTab('awards')" title="Xem chi tiết Bảng Vua Kiến Tạo">
+        <div class="stat-card spotlight-card spotlight-assist" role="button" tabindex="0" onclick="window.appModule.switchTab('awards')" title="Xem chi tiết Bảng Vua Kiến Tạo">
           <div class="stat-card-header">
             <div class="spotlight-title-wrap">
               <span class="spotlight-icon-badge assist"><svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg></span>
@@ -553,7 +553,7 @@ Thua cùng uống</p>
     <section id="tab-awards" class="tab-content">
       <div class="section-header">
         <div class="section-title-wrap">
-          <h2 class="section-title"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg> Bảng Trao Thưởng & Vinh Danh (Hall of Fame)</h2>
+          <h1 class="section-title"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg> Bảng Trao Thưởng & Vinh Danh (Hall of Fame)</h1>
           <p class="section-subtitle" id="awards-period-subtitle">Tôn vinh các cầu thủ xuất sắc nhất qua tất cả các trận đấu</p>
         </div>
         <!-- Kỳ tổng kết: tháng / năm / tất cả (js/awards.js) -->
@@ -583,7 +583,7 @@ Thua cùng uống</p>
             <div class="award-badge-title">
               <div class="award-icon-box mvp"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg></div>
               <div>
-                <h3>Cầu Thủ Xuất Sắc Nhất</h3>
+                <h2>Cầu Thủ Xuất Sắc Nhất</h2>
                 <p>Điểm trung bình (Rating) cao nhất</p>
               </div>
             </div>
@@ -597,7 +597,7 @@ Thua cùng uống</p>
             <div class="award-badge-title">
               <div class="award-icon-box scorer"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg></div>
               <div>
-                <h3>Vua Phá Lưới</h3>
+                <h2>Vua Phá Lưới</h2>
                 <p>Nhiều bàn thắng nhất toàn đội</p>
               </div>
             </div>
@@ -611,7 +611,7 @@ Thua cùng uống</p>
             <div class="award-badge-title">
               <div class="award-icon-box assist"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></div>
               <div>
-                <h3>Vua Kiến Tạo</h3>
+                <h2>Vua Kiến Tạo</h2>
                 <p>Nhiều kiến tạo nhất toàn đội</p>
               </div>
             </div>
@@ -653,7 +653,7 @@ Thua cùng uống</p>
     <section id="tab-matches" class="tab-content">
       <div class="section-header">
         <div class="section-title-wrap">
-          <h2 class="section-title"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> Lịch Sử Trận Đấu & Chấm Điểm</h2>
+          <h1 class="section-title"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> Lịch Sử Trận Đấu & Chấm Điểm</h1>
           <p class="section-subtitle">Bấm vào từng trận để xem sơ đồ 3-1-2 và điểm của anh em</p>
         </div>
         <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
@@ -689,7 +689,7 @@ Thua cùng uống</p>
       <!-- Header bar -->
       <div class="tactics-header-bar">
         <div class="tactics-title-group">
-          <h2 id="active-tactic-title-display"><svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg> Bảng Sa Bàn Chiến Thuật Sân 7 & Thảo Luận Thực Chiến</h2>
+          <h1 id="active-tactic-title-display"><svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg> Bảng Sa Bàn Chiến Thuật Sân 7 & Thảo Luận Thực Chiến</h1>
           <p id="active-tactic-desc-display">Kéo thả vị trí 14 cầu thủ + bóng, vẽ mũi tên chạy chỗ, đường chuyền và thống nhất bài đánh trước trận</p>
         </div>
         <div class="tactics-header-actions" style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
@@ -710,7 +710,7 @@ Thua cùng uống</p>
         </div>
         <div class="mobile-launcher-info">
           <span class="mobile-launcher-badge">SA BÀN CHIẾN THUẬT SÂN 7</span>
-          <h3 id="mobile-launcher-title">Bảng Sa Bàn Thực Chiến</h3>
+          <h2 id="mobile-launcher-title">Bảng Sa Bàn Thực Chiến</h2>
           <p id="mobile-launcher-desc">Chạm nút bên dưới để mở sa bàn toàn màn hình tự động xoay ngang 90°, hỗ trợ kéo thả 14 cầu thủ & vẽ kịch bản chạy chỗ chi tiết.</p>
         </div>
         <button type="button" class="btn-mobile-launch" onclick="window.tacticsModule.openMobileLandscape()">
@@ -746,17 +746,17 @@ Thua cùng uống</p>
             <!-- Color Palette -->
             <div class="color-picker-group">
               <span class="tactics-color-label" style="font-size: max(0.75rem, var(--text-min)); color: var(--text-muted);">Màu:</span>
-              <div class="color-dot active" data-color="#10b981" style="background: #10b981;" title="Xanh Ngọc Lục Bảo"></div>
-              <div class="color-dot" data-color="#f59e0b" style="background: #f59e0b;" title="Vàng Hổ Phách"></div>
-              <div class="color-dot" data-color="#ef4444" style="background: #ef4444;" title="Đỏ Rực"></div>
-              <div class="color-dot" data-color="#38bdf8" style="background: #38bdf8;" title="Xanh Da Trời"></div>
-              <div class="color-dot" data-color="#ffffff" style="background: #ffffff;" title="Trắng"></div>
+              <div class="color-dot active" role="button" tabindex="0" aria-label="Màu nét vẽ: Xanh Ngọc Lục Bảo" aria-pressed="true" data-color="#10b981" style="background: #10b981;" title="Xanh Ngọc Lục Bảo"></div>
+              <div class="color-dot" role="button" tabindex="0" aria-label="Màu nét vẽ: Vàng Hổ Phách" aria-pressed="false" data-color="#f59e0b" style="background: #f59e0b;" title="Vàng Hổ Phách"></div>
+              <div class="color-dot" role="button" tabindex="0" aria-label="Màu nét vẽ: Đỏ Rực" aria-pressed="false" data-color="#ef4444" style="background: #ef4444;" title="Đỏ Rực"></div>
+              <div class="color-dot" role="button" tabindex="0" aria-label="Màu nét vẽ: Xanh Da Trời" aria-pressed="false" data-color="#38bdf8" style="background: #38bdf8;" title="Xanh Da Trời"></div>
+              <div class="color-dot" role="button" tabindex="0" aria-label="Màu nét vẽ: Trắng" aria-pressed="false" data-color="#ffffff" style="background: #ffffff;" title="Trắng"></div>
             </div>
 
             <!-- Quick Formations -->
             <div class="tactics-formation-wrapper" title="Chuyển nhanh sơ đồ đội hình Đội Nhà">
               <span class="tactics-form-team-label" style="font-size: max(0.72rem, var(--text-min)); color: var(--text-muted);"><svg class="icon icon-fill tone-green" aria-hidden="true"><use href="#i-point-f"/></svg> Nhà:</span>
-              <select id="tactics-home-formation" class="tactics-formation-select">
+              <select id="tactics-home-formation" aria-label="Sơ đồ đội nhà" class="tactics-formation-select">
                 <option value="3-1-2" selected>3-1-2 (Phủi)</option>
                 <option value="2-3-1">2-3-1 (Kiểm soát)</option>
                 <option value="3-2-1">3-2-1 (Phòng ngự)</option>
@@ -765,7 +765,7 @@ Thua cùng uống</p>
 
             <div class="tactics-formation-wrapper" title="Chuyển nhanh sơ đồ đội hình Đội Bạn">
               <span class="tactics-form-team-label" style="font-size: max(0.72rem, var(--text-min)); color: var(--text-muted);"><svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-point-f"/></svg> Bạn:</span>
-              <select id="tactics-away-formation" class="tactics-formation-select">
+              <select id="tactics-away-formation" aria-label="Sơ đồ đội bạn" class="tactics-formation-select">
                 <option value="3-2-1" selected>3-2-1 (Thủ cắm)</option>
                 <option value="2-3-1">2-3-1 (Pressing)</option>
                 <option value="3-1-2">3-1-2 (Cân bằng)</option>
@@ -853,10 +853,10 @@ Thua cùng uống</p>
         <div class="tactics-sidebar">
           <!-- Playbook Scenarios Card -->
           <div class="tactics-playbook-card">
-            <h3>
+            <h2>
               <span><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> Kho Bài Tập Mẫu</span>
               <button class="btn btn-secondary btn-sm" onclick="window.tacticsModule.openSaveModal()" style="font-size: max(0.75rem, var(--text-min)); padding: 0.2rem 0.5rem;">+ Tạo Mới</button>
-            </h3>
+            </h2>
 
             <!-- Bộ lọc bài tập mẫu -->
             <div class="playbook-filter-tabs" id="playbook-filter-tabs">
@@ -874,14 +874,14 @@ Thua cùng uống</p>
 
           <!-- Tactics Discussion Box -->
           <div class="tactics-discussion-box">
-            <h4 style="font-size: 0.95rem; color: var(--text-strong); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.4rem;">
+            <h3 style="font-size: 0.95rem; color: var(--text-strong); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.4rem;">
               <span><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> Thảo Luận & Góp Ý</span>
               <span id="tactic-comments-count" style="font-size: max(0.8rem, var(--text-min)); color: var(--text-muted);">(0)</span>
-            </h4>
+            </h3>
             <div id="tactic-comments-container" class="discussion-comments-list"></div>
 
             <form id="tactic-comment-form" style="display: flex; gap: 0.4rem;">
-              <input type="text" id="tactic-comment-input" class="form-control" placeholder="Viết góp ý về bài chiến thuật này..." style="font-size: max(0.82rem, var(--text-min)); padding: 0.4rem 0.6rem;" required autocomplete="off">
+              <input type="text" id="tactic-comment-input" aria-label="Góp ý về bài chiến thuật" class="form-control" placeholder="Viết góp ý về bài chiến thuật này..." style="font-size: max(0.82rem, var(--text-min)); padding: 0.4rem 0.6rem;" required autocomplete="off">
               <button type="submit" class="btn btn-emerald btn-sm" style="white-space: nowrap;">Gửi</button>
             </form>
           </div>
@@ -893,7 +893,7 @@ Thua cùng uống</p>
     <section id="tab-players" class="tab-content">
       <div class="section-header">
         <div class="section-title-wrap">
-          <h2 class="section-title"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> Đội Hình Cầu Thủ</h2>
+          <h1 class="section-title"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> Đội Hình Cầu Thủ</h1>
           <p class="section-subtitle">Quản lý thành viên trong đội bóng, vị trí, số áo và xem hồ sơ</p>
         </div>
         <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
@@ -928,7 +928,7 @@ Thua cùng uống</p>
     <section id="tab-moments" class="tab-content">
       <div class="section-header">
         <div class="section-title-wrap">
-          <h2 class="section-title"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> Khoảnh Khắc & Kỷ Niệm Đội Bóng</h2>
+          <h1 class="section-title"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> Khoảnh Khắc & Kỷ Niệm Đội Bóng</h1>
           <p class="section-subtitle">Lưu giữ những bữa tiệc ăn nhậu <svg class="icon" aria-hidden="true"><use href="#i-beer"/></svg>, du đấu <svg class="icon" aria-hidden="true"><use href="#i-car"/></svg>, sinh nhật <svg class="icon" aria-hidden="true"><use href="#i-cake"/></svg> và khoảnh khắc đẹp của
             FC TNT</p>
         </div>
@@ -970,11 +970,11 @@ Thua cùng uống</p>
             <div id="moments-search-results"></div>
           </section>
           <section class="side-card">
-            <h3 class="side-card-title"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> Danh mục</h3>
+            <h2 class="side-card-title"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> Danh mục</h2>
             <div id="moments-side-categories"><p class="side-empty">Đang tải...</p></div>
           </section>
           <section class="side-card">
-            <h3 class="side-card-title"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Dòng thời gian</h3>
+            <h2 class="side-card-title"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Dòng thời gian</h2>
             <div id="moments-side-timeline"><p class="side-empty">Đang tải...</p></div>
           </section>
         </aside>
@@ -995,7 +995,7 @@ Thua cùng uống</p>
             <span class="venue-pulse-dot"></span>
             <span><svg class="icon" aria-hidden="true"><use href="#i-building-stadium"/></svg> SÂN BÓNG ĐÁ AKKA • 68 ĐẠI LỘ CHU VĂN AN, THANH LIỆT, HÀ NỘI</span>
           </div>
-          <h2 class="section-title"><svg class="icon" aria-hidden="true"><use href="#i-cloud-rain"/></svg> Dự Báo Thời Tiết 7 Ngày Tại Sân</h2>
+          <h1 class="section-title"><svg class="icon" aria-hidden="true"><use href="#i-cloud-rain"/></svg> Dự Báo Thời Tiết 7 Ngày Tại Sân</h1>
           <p class="section-subtitle">Soi chi tiết thời tiết 2 khung giờ vàng của FC TNT: <strong>Slot 20:45</strong> &
             <strong>Slot 22:15</strong> • Dự báo mưa, róc nước & độ trơn sân
           </p>
@@ -1031,7 +1031,7 @@ Thua cùng uống</p>
       <!-- Section Header -->
       <div class="section-header funds-section-header">
         <div class="section-title-wrap">
-          <h2 class="section-title"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Sổ Quỹ Đội & Ví Thành Viên</h2>
+          <h1 class="section-title"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Sổ Quỹ Đội & Ví Thành Viên</h1>
           <p class="section-subtitle">Mô hình Ví Quỹ Trả Trước - Minh bạch số dư, tự động trừ tiền trận & kiểm soát thu chi</p>
         </div>
       </div>
@@ -1056,17 +1056,17 @@ Thua cùng uống</p>
         </p>
 
         <div class="site-footer-keywords">
-          <span class="footer-keyword-badge" onclick="window.appModule.switchTab('dashboard')"><svg class="icon" aria-hidden="true"><use href="#i-chart-bar"/></svg> Quản Lý Đội
+          <span class="footer-keyword-badge" role="button" tabindex="0" onclick="window.appModule.switchTab('dashboard')"><svg class="icon" aria-hidden="true"><use href="#i-chart-bar"/></svg> Quản Lý Đội
             Bóng</span>
-          <span class="footer-keyword-badge" onclick="window.appModule.switchTab('awards')"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg> Bảng Trao Thưởng & Vinh
+          <span class="footer-keyword-badge" role="button" tabindex="0" onclick="window.appModule.switchTab('awards')"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg> Bảng Trao Thưởng & Vinh
             Danh</span>
-          <span class="footer-keyword-badge" onclick="window.appModule.switchTab('matches')"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> Lịch Sử Trận Đấu
+          <span class="footer-keyword-badge" role="button" tabindex="0" onclick="window.appModule.switchTab('matches')"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> Lịch Sử Trận Đấu
             3-1-2</span>
-          <span class="footer-keyword-badge" onclick="window.appModule.switchTab('weather')"><svg class="icon" aria-hidden="true"><use href="#i-cloud-rain"/></svg> Dự Báo Thời Tiết Sân
+          <span class="footer-keyword-badge" role="button" tabindex="0" onclick="window.appModule.switchTab('weather')"><svg class="icon" aria-hidden="true"><use href="#i-cloud-rain"/></svg> Dự Báo Thời Tiết Sân
             AKKA</span>
-          <span class="footer-keyword-badge" onclick="window.appModule.switchTab('moments')"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> Khoảnh Khắc & Kỷ
+          <span class="footer-keyword-badge" role="button" tabindex="0" onclick="window.appModule.switchTab('moments')"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> Khoảnh Khắc & Kỷ
             Niệm</span>
-          <span class="footer-keyword-badge" onclick="window.appModule.switchTab('players')"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> Đội Hình </span>
+          <span class="footer-keyword-badge" role="button" tabindex="0" onclick="window.appModule.switchTab('players')"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> Đội Hình </span>
         </div>
 
         <div class="site-footer-bottom">
@@ -1085,7 +1085,7 @@ Thua cùng uống</p>
     <div class="modal-container modal-xl">
       <div class="modal-header">
         <h3 class="modal-title" id="match-detail-title"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> Chi Tiết & Chấm Điểm Trận Đấu</h3>
-        <button class="modal-close-btn" onclick="window.matchesModule.closeMatchDetailModal()">&times;</button>
+        <button class="modal-close-btn" aria-label="Đóng" onclick="window.matchesModule.closeMatchDetailModal()">&times;</button>
       </div>
       <div class="modal-body">
         <div id="match-detail-info-header"></div>
@@ -1113,7 +1113,7 @@ Thua cùng uống</p>
           <div class="ai-sparkle-badge"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg> AI SPORT ASSISTANT</div>
           <h3 class="modal-title"><svg class="icon" aria-hidden="true"><use href="#i-robot"/></svg> Trợ Lý AI Chấm Điểm & Nhận Xét Trận Đấu</h3>
         </div>
-        <button class="modal-close-btn" onclick="window.matchesModule.closeAiRatingModal()">&times;</button>
+        <button class="modal-close-btn" aria-label="Đóng" onclick="window.matchesModule.closeAiRatingModal()">&times;</button>
       </div>
 
       <div class="modal-body">
@@ -1125,7 +1125,7 @@ Thua cùng uống</p>
           <div class="form-group" style="margin-bottom: 0.85rem;">
             <div
               style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; flex-wrap: wrap; gap: 0.5rem;">
-              <label
+              <label for="ai-match-narration-input"
                 style="font-weight: 700; color: var(--text-strong); font-size: 0.9rem; display: flex; align-items: center; gap: 0.4rem;">
                 <svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> Nhập Diễn Biến & Phong Độ Thi Đấu:
               </label>
@@ -1155,7 +1155,7 @@ Thua cùng uống</p>
                 <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg> Cấu hình Gemini API Key (Tùy chọn)
               </summary>
               <div style="margin-top: 0.5rem; display: flex; gap: 0.5rem; align-items: center;">
-                <input type="password" id="ai-user-gemini-key" class="form-control form-control-sm"
+                <input type="password" id="ai-user-gemini-key" aria-label="Google Gemini API Key" class="form-control form-control-sm"
                   placeholder="Nhập Google Gemini API Key của bạn (nếu có)..." style="font-size: max(0.8rem, var(--text-min));">
                 <button type="button" class="btn btn-secondary btn-sm"
                   onclick="window.matchesModule.saveGeminiKey()">Lưu Key</button>
@@ -1230,7 +1230,7 @@ Thua cùng uống</p>
     <div class="modal-container modal-lg">
       <div class="modal-header">
         <h3 class="modal-title" id="match-form-title"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> Thêm Trận Đấu Mới (Sân 7 • 3-1-2)</h3>
-        <button class="modal-close-btn" onclick="window.matchesModule.closeCreateMatchModal()">&times;</button>
+        <button class="modal-close-btn" aria-label="Đóng" onclick="window.matchesModule.closeCreateMatchModal()">&times;</button>
       </div>
       <form id="match-form">
         <div class="modal-body">
@@ -1239,23 +1239,23 @@ Thua cùng uống</p>
             <div class="match-form-left-col">
               <div class="form-row">
                 <div class="form-group">
-                  <label class="form-label"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Ngày đá</label>
+                  <label for="match-date" class="form-label"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Ngày đá</label>
                   <input type="date" class="form-control" id="match-date" required>
                 </div>
                 <div class="form-group">
-                  <label class="form-label"><svg class="icon" aria-hidden="true"><use href="#i-alarm"/></svg> Giờ đá</label>
+                  <label for="match-time" class="form-label"><svg class="icon" aria-hidden="true"><use href="#i-alarm"/></svg> Giờ đá</label>
                   <input type="time" class="form-control" id="match-time" value="19:30">
                 </div>
               </div>
 
               <div class="form-row">
                 <div class="form-group">
-                  <label class="form-label"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Tên đội đối thủ</label>
+                  <label for="match-opponent" class="form-label"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Tên đội đối thủ</label>
                   <input type="text" class="form-control" id="match-opponent" placeholder="Vd: FC Anh Em Xóm, FC IT..."
                     required>
                 </div>
                 <div class="form-group">
-                  <label class="form-label"><svg class="icon" aria-hidden="true"><use href="#i-building-stadium"/></svg> Loại sân</label>
+                  <label for="match-type" class="form-label"><svg class="icon" aria-hidden="true"><use href="#i-building-stadium"/></svg> Loại sân</label>
                   <select class="form-control" id="match-type">
                     <option value="7">Sân 7 người (Sơ đồ 3-1-2)</option>
                     <option value="5">Sân 5 người</option>
@@ -1265,24 +1265,24 @@ Thua cùng uống</p>
               </div>
 
               <div class="form-group">
-                <label class="form-label"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> Địa điểm / Sân bóng</label>
+                <label for="match-venue" class="form-label"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> Địa điểm / Sân bóng</label>
                 <input type="text" class="form-control" id="match-venue"
                   placeholder="Vd: Sân bóng Chuyên Việt, Sân Cầu Giấy...">
               </div>
 
               <div class="form-row">
                 <div class="form-group">
-                  <label class="form-label"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> Bàn thắng ĐỘI NHÀ</label>
+                  <label for="match-home-score" class="form-label"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> Bàn thắng ĐỘI NHÀ</label>
                   <input type="number" min="0" class="form-control" id="match-home-score" value="0" required>
                 </div>
                 <div class="form-group">
-                  <label class="form-label"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Bàn thắng ĐỐI THỦ</label>
+                  <label for="match-away-score" class="form-label"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Bàn thắng ĐỐI THỦ</label>
                   <input type="number" min="0" class="form-control" id="match-away-score" value="0" required>
                 </div>
               </div>
 
               <div class="form-group">
-                <label class="form-label"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> Ghi chú diễn biến trận</label>
+                <label for="match-note" class="form-label"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> Ghi chú diễn biến trận</label>
                 <input type="text" class="form-control" id="match-note"
                   placeholder="Vd: Sơ đồ 3-1-2 phát huy hiệu quả...">
               </div>
@@ -1345,7 +1345,7 @@ Thua cùng uống</p>
     <div class="modal-container modal-sm" style="max-width: 480px;">
       <div class="modal-header">
         <h3 class="modal-title" id="quick-guest-modal-title"><svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> Thêm Viện Binh / Khách Đi Đá Cùng</h3>
-        <button type="button" class="modal-close-btn" onclick="window.matchesModule.closeQuickAddGuestModal()">&times;</button>
+        <button type="button" class="modal-close-btn" aria-label="Đóng" onclick="window.matchesModule.closeQuickAddGuestModal()">&times;</button>
       </div>
       <form id="quick-add-guest-form" onsubmit="window.matchesModule.handleSaveQuickGuest(event)">
         <div class="modal-body" style="padding: 1.25rem;">
@@ -1437,7 +1437,7 @@ Thua cùng uống</p>
     <div class="modal-container modal-sm" style="max-width: 440px;">
       <div class="modal-header" id="pin-verify-header">
         <h3 class="modal-title" id="pin-verify-title"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Xác Thực Mã PIN Quản Trị</h3>
-        <button class="modal-close-btn" onclick="window.matchesModule.closePinVerifyModal()">&times;</button>
+        <button class="modal-close-btn" aria-label="Đóng" onclick="window.matchesModule.closePinVerifyModal()">&times;</button>
       </div>
       <form id="pin-verify-form" onsubmit="window.matchesModule.handlePinVerifySubmit(event)">
         <div class="modal-body">
@@ -1446,7 +1446,7 @@ Thua cùng uống</p>
             Vui lòng nhập Mã PIN Quản trị viên để tiếp tục.
           </p>
           <div class="form-group">
-            <label class="form-label" style="display: flex; justify-content: space-between; align-items: center;">
+            <label for="pin-verify-input" class="form-label" style="display: flex; justify-content: space-between; align-items: center;">
               <span><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg> Mã PIN Quản Trị:</span>
               <span id="pin-verify-error" style="color: var(--text-red); font-size: max(0.78rem, var(--text-min)); display: none;"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg> Mã PIN không đúng!</span>
             </label>
@@ -1466,28 +1466,28 @@ Thua cùng uống</p>
     <div class="modal-container" style="max-width: 600px;">
       <div class="modal-header">
         <h3 class="modal-title" id="player-modal-title"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Thêm Cầu Thủ Mới</h3>
-        <button class="modal-close-btn" onclick="window.playersModule.closePlayerModal()">&times;</button>
+        <button class="modal-close-btn" aria-label="Đóng" onclick="window.playersModule.closePlayerModal()">&times;</button>
       </div>
       <form id="player-form">
         <div class="modal-body">
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">Họ và Tên Cầu Thủ</label>
+              <label for="player-name" class="form-label">Họ và Tên Cầu Thủ</label>
               <input type="text" class="form-control" id="player-name" placeholder="Vd: Nguyễn Văn Tuấn" required>
             </div>
             <div class="form-group">
-              <label class="form-label">Biệt danh (Nickname)</label>
+              <label for="player-nickname" class="form-label">Biệt danh (Nickname)</label>
               <input type="text" class="form-control" id="player-nickname" placeholder="Vd: Tuấn Đạt, Long Tanker...">
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">Số Áo Thi Đấu</label>
+              <label for="player-number" class="form-label">Số Áo Thi Đấu</label>
               <input type="number" min="1" max="99" class="form-control" id="player-number" placeholder="10" required>
             </div>
             <div class="form-group">
-              <label class="form-label">Vị Trí Thi Đấu Sở Trường</label>
+              <label for="player-position" class="form-label">Vị Trí Thi Đấu Sở Trường</label>
               <select class="form-control" id="player-position">
                 <option value="FW">Tiền Đạo (FW)</option>
                 <option value="MF">Tiền Vệ (MF)</option>
@@ -1508,7 +1508,7 @@ Thua cùng uống</p>
               <div class="avatar-preview-container"
                 onclick="document.getElementById('player-avatar-file-input').click()"
                 title="Bấm để tải ảnh từ máy tính / điện thoại">
-                <img id="player-avatar-preview"
+                <img id="player-avatar-preview" alt="Ảnh đại diện đang chọn"
                   src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80">
                 <div class="avatar-overlay-btn"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> Đổi ảnh</div>
               </div>
@@ -1523,7 +1523,7 @@ Thua cùng uống</p>
                 </button>
 
                 <div style="display: flex; gap: 0.5rem; width: 100%;">
-                  <select class="form-control" id="player-avatar-preset" style="flex: 1; font-size: max(0.8rem, var(--text-min));">
+                  <select class="form-control" id="player-avatar-preset" aria-label="Chọn ảnh mẫu có sẵn" style="flex: 1; font-size: max(0.8rem, var(--text-min));">
                     <option value="">-- Hoặc chọn mẫu có sẵn --</option>
                     <option
                       value="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80">
@@ -1543,7 +1543,7 @@ Thua cùng uống</p>
                   </select>
                 </div>
 
-                <input type="text" class="form-control" id="player-avatar-custom"
+                <input type="text" class="form-control" id="player-avatar-custom" aria-label="Link ảnh đại diện"
                   placeholder="Hoặc dán URL link ảnh bất kỳ..." style="font-size: max(0.78rem, var(--text-min));">
               </div>
             </div>
@@ -1551,11 +1551,11 @@ Thua cùng uống</p>
 
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">Số Điện Thoại / Zalo</label>
+              <label for="player-phone" class="form-label">Số Điện Thoại / Zalo</label>
               <input type="text" class="form-control" id="player-phone" placeholder="09xxxxxxxxx">
             </div>
             <div class="form-group">
-              <label class="form-label">Đặc Điểm Thi Đấu</label>
+              <label for="player-note" class="form-label">Đặc Điểm Thi Đấu</label>
               <input type="text" class="form-control" id="player-note" placeholder="Vd: Chân trái khéo, sút xa tốt...">
             </div>
           </div>
@@ -1577,7 +1577,7 @@ Thua cùng uống</p>
             </div>
             <div class="form-row">
               <div class="form-group">
-                <label class="form-label">Ngân Hàng</label>
+                <label for="player-bank-code" class="form-label">Ngân Hàng</label>
                 <select class="form-control" id="player-bank-code">
                   <option value="">-- Chọn ngân hàng --</option>
                   <option value="MB">MB Bank (Quân Đội)</option>
@@ -1597,12 +1597,12 @@ Thua cùng uống</p>
                 </select>
               </div>
               <div class="form-group">
-                <label class="form-label">Số Tài Khoản</label>
+                <label for="player-bank-acc-number" class="form-label">Số Tài Khoản</label>
                 <input type="text" class="form-control" id="player-bank-acc-number" placeholder="Vd: 0123456789">
               </div>
             </div>
             <div class="form-group" style="margin-bottom: 0;">
-              <label class="form-label">Tên Chủ Tài Khoản (Không Dấu)</label>
+              <label for="player-bank-acc-name" class="form-label">Tên Chủ Tài Khoản (Không Dấu)</label>
               <input type="text" class="form-control" id="player-bank-acc-name" placeholder="Vd: NGUYEN VAN A">
             </div>
           </div>
@@ -1620,7 +1620,7 @@ Thua cùng uống</p>
     <div class="modal-container" style="max-width: 680px;">
       <div class="modal-header">
         <h3 class="modal-title"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg> Hồ Sơ Phong Độ Cầu Thủ</h3>
-        <button class="modal-close-btn" onclick="window.playersModule.closeProfileModal()">&times;</button>
+        <button class="modal-close-btn" aria-label="Đóng" onclick="window.playersModule.closeProfileModal()">&times;</button>
       </div>
       <div class="modal-body" id="player-profile-content"></div>
       <div class="modal-footer">
@@ -1634,17 +1634,17 @@ Thua cùng uống</p>
     <div class="modal-container" style="max-width: 500px;">
       <div class="modal-header">
         <h3 class="modal-title"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Cài Đặt Thông Tin Đội Bóng</h3>
-        <button class="modal-close-btn"
+        <button class="modal-close-btn" aria-label="Đóng"
           onclick="document.getElementById('team-modal').classList.remove('active')">&times;</button>
       </div>
       <form id="team-form">
         <div class="modal-body">
           <div class="form-group">
-            <label class="form-label">Tên Đội Bóng</label>
+            <label for="team-name-input" class="form-label">Tên Đội Bóng</label>
             <input type="text" class="form-control" id="team-name-input" placeholder="Vd: FC TNT" required>
           </div>
           <div class="form-group">
-            <label class="form-label">Khẩu Hiệu / Slogan</label>
+            <label for="team-slogan-input" class="form-label">Khẩu Hiệu / Slogan</label>
             <input type="text" class="form-control" id="team-slogan-input"
               placeholder="Vd: Đá hết mình - Thắng cùng mừng, Thua cùng uống">
           </div>
@@ -1735,7 +1735,7 @@ Thua cùng uống</p>
     <div class="modal-container" style="max-width: 440px; text-align: center;">
       <div class="modal-header" style="justify-content: center; position: relative;">
         <h3 class="modal-title"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Đăng Nhập Ban Quản Trị</h3>
-        <button class="modal-close-btn" style="position: absolute; right: 1rem;"
+        <button class="modal-close-btn" aria-label="Đóng" style="position: absolute; right: 1rem;"
           onclick="window.appModule.closeAdminModal()">&times;</button>
       </div>
       <form id="admin-pin-form">
@@ -1749,7 +1749,7 @@ Thua cùng uống</p>
 
           <div class="form-group" style="margin-bottom: 1rem;">
             <div style="position: relative; max-width: 280px; margin: 0 auto;">
-              <input type="password" class="form-control" id="admin-pin-input" placeholder="Nhập mã PIN..."
+              <input type="password" class="form-control" id="admin-pin-input" aria-label="Mã PIN" placeholder="Nhập mã PIN..."
                 maxlength="12"
                 style="font-size: 1.3rem; text-align: center; letter-spacing: 4px; font-family: monospace; font-weight: 800; padding: 0.75rem 1rem;"
                 autofocus required>
@@ -1785,7 +1785,7 @@ Thua cùng uống</p>
         <h3 class="modal-title" style="margin: 0; font-size: 1.15rem; display: flex; align-items: center; gap: 0.5rem;">
           <span><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg></span> <span>Đăng Nhập</span>
         </h3>
-        <button class="modal-close-btn" style="position: absolute; right: 1rem;"
+        <button class="modal-close-btn" aria-label="Đóng" style="position: absolute; right: 1rem;"
           onclick="window.appModule.closePlayerLoginModal()">&times;</button>
       </div>
 
@@ -1863,12 +1863,12 @@ Thua cùng uống</p>
     <div class="modal-container" style="max-width: 620px;">
       <div class="modal-header">
         <h3 class="modal-title"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg> Hồ Sơ Cá Nhân - FC TNT</h3>
-        <button class="modal-close-btn" onclick="window.appModule.closeMyProfileModal()">&times;</button>
+        <button class="modal-close-btn" aria-label="Đóng" onclick="window.appModule.closeMyProfileModal()">&times;</button>
       </div>
       <div class="modal-body" style="padding: 1.5rem; max-height: 75vh; overflow-y: auto;">
         <!-- Top Profile Card Preview -->
         <div style="display: flex; align-items: center; gap: 1.25rem; background: var(--tint); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
-          <div style="position: relative; cursor: pointer;" onclick="document.getElementById('my-profile-avatar-file').click()" title="Bấm để tải ảnh avatar từ máy">
+          <div role="button" tabindex="0" aria-label="Đổi ảnh đại diện" style="position: relative; cursor: pointer;" onclick="document.getElementById('my-profile-avatar-file').click()" title="Bấm để tải ảnh avatar từ máy">
             <img id="my-profile-avatar-preview" src="" alt="Avatar" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent-emerald);">
             <div style="position: absolute; bottom: -2px; right: -2px; background: var(--accent-emerald); color: var(--on-accent); border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: max(0.7rem, var(--text-min)); border: 2px solid #111;">
               <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
@@ -2033,7 +2033,7 @@ Thua cùng uống</p>
     <div class="modal-container" style="max-width: 440px;">
       <div class="modal-header">
         <h3 class="modal-title"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Đổi Mật Khẩu Thành Viên</h3>
-        <button class="modal-close-btn" onclick="window.appModule.closePlayerChangePasswordModal()">&times;</button>
+        <button class="modal-close-btn" aria-label="Đóng" onclick="window.appModule.closePlayerChangePasswordModal()">&times;</button>
       </div>
       <form id="player-change-password-form">
         <div class="modal-body" style="padding: 1.5rem;">
@@ -2073,13 +2073,13 @@ Thua cùng uống</p>
     <div class="modal-container" style="max-width: 500px;">
       <div class="modal-header">
         <h3 class="modal-title" id="provision-modal-title"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg> Cấp Tài Khoản Cho Cầu Thủ</h3>
-        <button class="modal-close-btn" onclick="document.getElementById('admin-provision-modal').classList.remove('active')">&times;</button>
+        <button class="modal-close-btn" aria-label="Đóng" onclick="document.getElementById('admin-provision-modal').classList.remove('active')">&times;</button>
       </div>
       <form id="admin-provision-form">
         <input type="hidden" id="provision-player-id">
         <div class="modal-body" style="padding: 1.5rem;">
           <div style="background: var(--tint); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 0.75rem 1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
-            <img id="provision-player-avatar" src="" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-emerald);">
+            <img id="provision-player-avatar" alt="" src="" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-emerald);">
             <div>
               <div id="provision-player-name" style="font-weight: 700; font-size: 1.1rem; color: var(--text-strong);">--</div>
               <div id="provision-player-status" style="font-size: max(0.8rem, var(--text-min)); color: var(--text-muted);">Trạng thái: Chưa cấp tài khoản</div>
@@ -2109,7 +2109,7 @@ Thua cùng uống</p>
             <div id="provision-result-title" style="font-weight: 700; color: var(--accent-emerald); margin-bottom: 0.4rem; font-size: 0.9rem;">
               <svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg> Cấp tài khoản thành công!
             </div>
-            <textarea id="provision-share-text" readonly style="width: 100%; height: 90px; background: var(--bg-inset); border: 1px solid var(--border-subtle); color: var(--text-strong); font-family: monospace; font-size: max(0.82rem, var(--text-min)); padding: 0.5rem; border-radius: 4px; resize: none; margin-bottom: 0.6rem;"></textarea>
+            <textarea id="provision-share-text" aria-label="Nội dung gửi cho cầu thủ" readonly style="width: 100%; height: 90px; background: var(--bg-inset); border: 1px solid var(--border-subtle); color: var(--text-strong); font-family: monospace; font-size: max(0.82rem, var(--text-min)); padding: 0.5rem; border-radius: 4px; resize: none; margin-bottom: 0.6rem;"></textarea>
             <button type="button" class="btn btn-emerald btn-sm" id="provision-copy-btn" onclick="window.playersModule.copyProvisionText()" style="width: 100%;">
               <svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg> Sao Chép Gửi Zalo / Messenger
             </button>
@@ -2130,7 +2130,7 @@ Thua cùng uống</p>
     <div class="modal-container poster-modal-container">
       <div class="modal-header">
         <h3 class="modal-title"><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg> Xuất Poster Ảnh Khoe Mạng Xã Hội</h3>
-        <button class="modal-close-btn" onclick="window.posterModule.closePosterModal()">&times;</button>
+        <button class="modal-close-btn" aria-label="Đóng" onclick="window.posterModule.closePosterModal()">&times;</button>
       </div>
       <div class="modal-body poster-modal-body">
         <div class="poster-preview-panel">
@@ -2141,7 +2141,7 @@ Thua cùng uống</p>
         <div class="poster-controls-panel">
           <!-- Ratio Selection -->
           <div class="poster-control-group">
-            <label class="poster-control-label"><svg class="icon" aria-hidden="true"><use href="#i-ruler"/></svg> Tỉ Lệ Khung Hình</label>
+            <div class="poster-control-label"><svg class="icon" aria-hidden="true"><use href="#i-ruler"/></svg> Tỉ Lệ Khung Hình</div>
             <div class="poster-button-grid">
               <button type="button" class="btn btn-secondary poster-ratio-btn active" data-ratio="1:1">
                 <svg class="icon" aria-hidden="true"><use href="#i-square"/></svg> 1:1 Vuông (FB / Zalo Feed)
@@ -2154,7 +2154,7 @@ Thua cùng uống</p>
 
           <!-- Theme Selection -->
           <div class="poster-control-group">
-            <label class="poster-control-label"><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg> Phong Cách Đồ Họa</label>
+            <div class="poster-control-label"><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg> Phong Cách Đồ Họa</div>
             <div class="poster-theme-grid">
               <button type="button" class="poster-theme-btn active" data-theme="cyber">
                 <svg class="icon" aria-hidden="true"><use href="#i-moon-stars"/></svg> Cyber Neon
@@ -2173,7 +2173,7 @@ Thua cùng uống</p>
 
           <!-- Content Options -->
           <div class="poster-control-group">
-            <label class="poster-control-label"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg> Tùy Chọn Hiển Thị</label>
+            <div class="poster-control-label"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg> Tùy Chọn Hiển Thị</div>
             <div class="poster-checkbox-list">
               <label class="poster-checkbox-item">
                 <input type="checkbox" id="poster-opt-showMotm" checked>
@@ -2227,18 +2227,18 @@ Thua cùng uống</p>
     <div class="modal-container modal-lg">
       <div class="modal-header">
         <h3 class="modal-title" id="moment-form-title"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> Đăng Khoảnh Khắc / Kỷ Niệm Mới</h3>
-        <button class="modal-close-btn" onclick="window.momentsModule.closeCreateMomentModal()">&times;</button>
+        <button class="modal-close-btn" aria-label="Đóng" onclick="window.momentsModule.closeCreateMomentModal()">&times;</button>
       </div>
       <form id="moment-form">
         <div class="modal-body">
           <div class="form-row">
             <div class="form-group" style="flex: 2;">
-              <label class="form-label">Tiêu đề kỷ niệm *</label>
+              <label for="moment-input-title" class="form-label">Tiêu đề kỷ niệm *</label>
               <input type="text" class="form-control" id="moment-input-title"
                 placeholder="Vd: Liên hoan tất niên thắng trận 5-2..." required>
             </div>
             <div class="form-group" style="flex: 1;">
-              <label class="form-label">Thể loại</label>
+              <label for="moment-input-category" class="form-label">Thể loại</label>
               <select class="form-control" id="moment-input-category">
                 <option value="party">Ăn Nhậu / Liên Hoan</option>
                 <option value="match">Sau Trận Đấu</option>
@@ -2252,18 +2252,18 @@ Thua cùng uống</p>
 
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Ngày diễn ra *</label>
+              <label for="moment-input-date" class="form-label"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Ngày diễn ra *</label>
               <input type="date" class="form-control" id="moment-input-date" required>
             </div>
             <div class="form-group">
-              <label class="form-label"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> Địa điểm</label>
+              <label for="moment-input-location" class="form-label"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> Địa điểm</label>
               <input type="text" class="form-control" id="moment-input-location"
                 placeholder="Vd: Quán Lẩu 79, Sân PVV...">
             </div>
           </div>
 
           <div class="form-group">
-            <label class="form-label"><svg class="icon" aria-hidden="true"><use href="#i-notes"/></svg> Câu chuyện / Cảm nghĩ / Lời chúc</label>
+            <label for="moment-input-description" class="form-label"><svg class="icon" aria-hidden="true"><use href="#i-notes"/></svg> Câu chuyện / Cảm nghĩ / Lời chúc</label>
             <textarea class="form-control" id="moment-input-description" rows="3"
               placeholder="Chia sẻ cảm xúc, những pha bóng vui, chém gió về buổi liên hoan..."></textarea>
           </div>
@@ -2292,7 +2292,7 @@ Thua cùng uống</p>
               </button>
 
               <div class="media-url-input-wrap">
-                <input type="url" class="form-control form-control-sm" id="moment-media-url-input"
+                <input type="url" class="form-control form-control-sm" id="moment-media-url-input" aria-label="Link ảnh hoặc video"
                   placeholder="Hoặc dán link ảnh online / link YouTube / TikTok / Facebook / MP4...">
                 <button type="button" class="btn btn-secondary btn-sm"
                   onclick="window.momentsModule.addMediaUrlManual()">+ Thêm</button>
@@ -2336,10 +2336,10 @@ Thua cùng uống</p>
   <!-- ========================================== -->
   <!-- MODAL: LIGHTBOX XEM ẢNH & VIDEO FULL HD    -->
   <!-- ========================================== -->
-  <div class="modal-overlay lightbox-overlay" id="moment-lightbox-modal">
+  <div class="modal-overlay lightbox-overlay" id="moment-lightbox-modal" aria-label="Xem ảnh và video">
     <div class="lightbox-wrapper">
-      <button class="lightbox-close-btn" onclick="window.momentsModule.closeLightbox()">&times;</button>
-      <button class="lightbox-nav-btn prev" onclick="window.momentsModule.prevLightbox()">&#10094;</button>
+      <button class="lightbox-close-btn" aria-label="Đóng" onclick="window.momentsModule.closeLightbox()">&times;</button>
+      <button class="lightbox-nav-btn prev" aria-label="Ảnh trước" onclick="window.momentsModule.prevLightbox()">&#10094;</button>
       <div class="lightbox-content">
         <img id="lightbox-current-img" src="" alt="Ảnh phóng to HD">
         <div id="lightbox-video-wrap" class="lightbox-video-wrap" style="display: none;">
@@ -2350,7 +2350,7 @@ Thua cùng uống</p>
         </div>
         <div class="lightbox-counter-badge" id="lightbox-counter">1 / 1</div>
       </div>
-      <button class="lightbox-nav-btn next" onclick="window.momentsModule.nextLightbox()">&#10095;</button>
+      <button class="lightbox-nav-btn next" aria-label="Ảnh sau" onclick="window.momentsModule.nextLightbox()">&#10095;</button>
     </div>
   </div>
 
@@ -2363,7 +2363,7 @@ Thua cùng uống</p>
         <div class="delete-confirm-icon-pulse">
           <span class="trash-icon"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></span>
         </div>
-        <button type="button" class="modal-close-btn" onclick="window.momentsModule.closeDeleteCommentModal()">&times;</button>
+        <button type="button" class="modal-close-btn" aria-label="Đóng" onclick="window.momentsModule.closeDeleteCommentModal()">&times;</button>
       </div>
       <div class="delete-confirm-body">
         <h3 class="delete-confirm-title">Xóa bình luận này?</h3>
@@ -2392,7 +2392,7 @@ Thua cùng uống</p>
     <div class="modal-container" style="max-width: 920px; width: 95%;">
       <div class="modal-header">
         <h3 class="modal-title"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Quản Lý Tiền Sân & Chia Tiền Đầu Người</h3>
-        <button class="modal-close-btn" onclick="window.financeModule.closeFinanceModal()">&times;</button>
+        <button class="modal-close-btn" aria-label="Đóng" onclick="window.financeModule.closeFinanceModal()">&times;</button>
       </div>
       <div class="modal-body" id="match-finance-modal-body">
         <!-- Rendered by window.financeModule.renderFinanceModal -->
@@ -2403,7 +2403,7 @@ Thua cùng uống</p>
   <!-- ========================================== -->
   <!-- MODAL: TRỢ LÝ SÂN CỎ TRỰC TIẾP & VOICE LOG -->
   <!-- ========================================== -->
-  <div class="modal-overlay live-companion-overlay" id="live-companion-modal">
+  <div class="modal-overlay live-companion-overlay" id="live-companion-modal" aria-label="Trợ lý ghi trận trực tiếp">
     <div class="modal-container live-companion-container">
       <!-- Top Header: Match Info, Timer & Screen Wake Lock -->
       <div class="live-companion-header">
@@ -2421,7 +2421,7 @@ Thua cùng uống</p>
             title="Tự động giữ sáng màn hình điện thoại khi ở ngoài sân">
             <svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg> <span id="live-wakelock-text">Giữ sáng MH: BẬT</span>
           </button>
-          <button type="button" class="modal-close-btn live-close-btn"
+          <button type="button" class="modal-close-btn live-close-btn" aria-label="Đóng"
             onclick="window.matchesModule.closeLiveCompanionModal()">&times;</button>
         </div>
       </div>
@@ -2455,9 +2455,9 @@ Thua cùng uống</p>
               <div class="live-score-number" id="live-home-score">0</div>
               <div class="live-score-stepper">
                 <button type="button" class="live-step-btn"
-                  onclick="window.matchesModule.adjustLiveScore('home', -1)">-</button>
+                  onclick="window.matchesModule.adjustLiveScore('home', -1)" aria-label="Bớt một bàn cho đội nhà">-</button>
                 <button type="button" class="live-step-btn"
-                  onclick="window.matchesModule.adjustLiveScore('home', 1)">+</button>
+                  onclick="window.matchesModule.adjustLiveScore('home', 1)" aria-label="Thêm một bàn cho đội nhà">+</button>
               </div>
             </div>
 
@@ -2465,14 +2465,14 @@ Thua cùng uống</p>
 
             <!-- Away Team -->
             <div class="live-team-score-box away">
-              <input type="text" class="live-away-name-input" id="live-away-team-input" value="FC Đối Thủ"
+              <input type="text" class="live-away-name-input" id="live-away-team-input" aria-label="Tên đội đối thủ" value="FC Đối Thủ"
                 placeholder="Nhập tên đối thủ...">
               <div class="live-score-number" id="live-away-score">0</div>
               <div class="live-score-stepper">
                 <button type="button" class="live-step-btn"
-                  onclick="window.matchesModule.adjustLiveScore('away', -1)">-</button>
+                  onclick="window.matchesModule.adjustLiveScore('away', -1)" aria-label="Bớt một bàn cho đối thủ">-</button>
                 <button type="button" class="live-step-btn"
-                  onclick="window.matchesModule.adjustLiveScore('away', 1)">+</button>
+                  onclick="window.matchesModule.adjustLiveScore('away', 1)" aria-label="Thêm một bàn cho đối thủ">+</button>
               </div>
             </div>
           </div>
@@ -2636,11 +2636,11 @@ Thua cùng uống</p>
 
           <!-- Controls row: Cancel & Submit buttons -->
           <div class="live-voice-controls-row" id="live-voice-controls-row" style="display: none;">
-            <input type="text" class="live-voice-input-edit" id="live-voice-input-edit"
+            <input type="text" class="live-voice-input-edit" id="live-voice-input-edit" aria-label="Nội dung sự kiện"
               placeholder="Nội dung sự kiện..."
               onkeydown="if(event.key==='Enter') window.matchesModule.submitVoiceRecording()">
             <div class="live-voice-btn-group">
-              <button type="button" class="live-voice-cancel-btn" onclick="window.matchesModule.cancelVoiceRecording()"
+              <button type="button" class="live-voice-cancel-btn" aria-label="Hủy câu nói này" onclick="window.matchesModule.cancelVoiceRecording()"
                 title="Hủy bỏ câu nói này">✕</button>
               <button type="button" class="live-voice-submit-btn" onclick="window.matchesModule.submitVoiceRecording()"
                 title="Ghi nhận sự kiện ngay">✓ Ghi nhận</button>
@@ -2693,7 +2693,7 @@ Thua cùng uống</p>
               <span class="live-picker-tag" id="live-picker-action-tag"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> BÀN THẮNG</span>
               <h4 class="live-picker-title" id="live-picker-title">Chọn cầu thủ ghi bàn:</h4>
             </div>
-            <button type="button" class="live-picker-close-btn"
+            <button type="button" class="live-picker-close-btn" aria-label="Đóng"
               onclick="window.matchesModule.closeLivePlayerPicker()">&times;</button>
           </div>
 
@@ -2734,7 +2734,7 @@ Thua cùng uống</p>
                 Chỉ những người được tích chọn mới được ghi nhận sự kiện & chấm điểm AI.
               </div>
             </div>
-            <button type="button" class="live-picker-close-btn"
+            <button type="button" class="live-picker-close-btn" aria-label="Đóng"
               onclick="window.matchesModule.closeLiveRosterModal()">&times;</button>
           </div>
 
@@ -2793,7 +2793,7 @@ Thua cùng uống</p>
   <input type="file" id="global-player-avatar-file" accept="image/*" style="display: none;">
 
   <!-- Toast Notification Hub -->
-  <div class="toast-container" id="toast-container"></div>
+  <div class="toast-container" id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
 
   <!-- Modal Lưu Kịch Bản Chiến Thuật -->
   <!-- Modal Lưu Kịch Bản Chiến Thuật -->
@@ -2801,7 +2801,7 @@ Thua cùng uống</p>
     <div class="modal-container" style="max-width: 520px;">
       <div class="modal-header">
         <h3 class="modal-title"><svg class="icon" aria-hidden="true"><use href="#i-device-floppy"/></svg> Lưu Kịch Bản Sa Bàn Chiến Thuật</h3>
-        <button type="button" class="modal-close-btn" onclick="window.tacticsModule.closeSaveModal()">&times;</button>
+        <button type="button" class="modal-close-btn" aria-label="Đóng" onclick="window.tacticsModule.closeSaveModal()">&times;</button>
       </div>
       <form id="save-tactic-form">
         <div class="modal-body tactic-save-modal-body">
@@ -2839,7 +2839,7 @@ Thua cùng uống</p>
     <div class="modal-container" style="max-width: 440px;">
       <div class="modal-header">
         <h3 class="modal-title" id="edit-piece-modal-title"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> Chỉnh Sửa Quân Cờ</h3>
-        <button type="button" class="modal-close-btn" onclick="window.tacticsModule.closeEditPieceModal()">&times;</button>
+        <button type="button" class="modal-close-btn" aria-label="Đóng" onclick="window.tacticsModule.closeEditPieceModal()">&times;</button>
       </div>
       <form id="edit-piece-form">
         <div class="modal-body" style="display: flex; flex-direction: column; gap: 0.9rem;">

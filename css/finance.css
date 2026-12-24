@@ -175,7 +175,7 @@ span.fin-toggle-paid-btn:hover {
 
 .fin-toggle-paid-btn.btn-paid {
   background: rgba(16, 185, 129, 0.15);
-  color: light-dark(#1a7856, #34d399);
+  color: light-dark(#156848, #34d399);
   border: 1px solid rgba(16, 185, 129, 0.4);
 }
 

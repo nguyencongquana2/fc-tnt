@@ -220,17 +220,17 @@
                 
                 <div class="fin-input-grid">
                   <div class="form-group">
-                    <label>Tiền sân (VNĐ):</label>
+                    <label for="fin-pitch-fee">Tiền sân (VNĐ):</label>
                     <input type="number" id="fin-pitch-fee" value="${fin.pitchFee}" step="10000" oninput="window.financeModule.recalculateAndRefresh()" class="form-control">
                   </div>
 
                   <div class="form-group">
-                    <label>Tiền nước & đá (VNĐ):</label>
+                    <label for="fin-water-fee">Tiền nước & đá (VNĐ):</label>
                     <input type="number" id="fin-water-fee" value="${fin.waterFee}" step="5000" oninput="window.financeModule.recalculateAndRefresh()" class="form-control">
                   </div>
 
                   <div class="form-group" style="grid-column: span 2;">
-                    <label>Chi phí khác (nếu có):</label>
+                    <label for="fin-other-fee">Chi phí khác (nếu có):</label>
                     <input type="number" id="fin-other-fee" value="${fin.otherFee || 0}" step="5000" oninput="window.financeModule.recalculateAndRefresh()" class="form-control">
                   </div>
                 </div>
@@ -345,7 +345,7 @@
               ` : ''}
 
               <!-- Bảng Checklist -->
-              <div class="fin-table-wrapper">
+              <div class="fin-table-wrapper" role="region" aria-label="Danh sách đóng tiền" tabindex="0">
                 <table class="fin-table">
                   <thead>
                     <tr>

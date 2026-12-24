@@ -60,7 +60,7 @@ Object.assign(window.matchesModule, {
     grid.innerHTML = (present.length > 0 ? present : allPlayers).filter(p => p.id !== excludedId).map(p => {
       const displayName = window.escapeHtml(this.getPlayerShortName(p));
       return `
-        <div class="live-picker-card" onclick="window.matchesModule.selectPlayerForLiveAction('${window.escapeHtml(p.id)}')">
+        <div class="live-picker-card" role="button" tabindex="0" onclick="window.matchesModule.selectPlayerForLiveAction('${window.escapeHtml(p.id)}')">
           <img class="live-picker-avatar" src="${window.escapeHtml(p.avatar)}" alt="${displayName}">
           <div style="overflow: hidden;">
             <div class="live-picker-name">${displayName}</div>

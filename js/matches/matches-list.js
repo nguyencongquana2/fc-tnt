@@ -178,7 +178,7 @@ Object.assign(window.matchesModule, {
                   </div>
                 ` : '<span></span>'}
                 
-                <div class="match-view-detail-btn">
+                <div class="match-view-detail-btn" role="button" tabindex="0" aria-label="Xem Sơ Đồ 3-1-2${window.stateManager?.isAdmin ? ' & Chấm Điểm' : ''}, trận gặp ${escapedOpponent} ${escapedDate}">
                   <svg class="icon" aria-hidden="true"><use href="#i-building-stadium"/></svg> Xem Sơ Đồ 3-1-2${window.stateManager?.isAdmin ? ' & Chấm Điểm' : ''} →
                 </div>
               </div>

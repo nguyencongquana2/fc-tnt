@@ -161,7 +161,7 @@
             </div>
 
             <div class="player-jersey-section">
-              <div class="player-jersey-name" title="${primaryDisplayName}">${primaryDisplayName}</div>
+              <div class="player-jersey-name" title="${primaryDisplayName}" ${isAdmin ? 'role="button" tabindex="0"' : ''}>${primaryDisplayName}</div>
               ${secondaryRealName ? `<div class="player-card-realname-sub" title="Họ và tên: ${secondaryRealName}">${secondaryRealName}</div>` : ''}
               ${isGuest && p.invitedBy ? `<div class="player-guest-sponsor">Bảo lãnh: ${escapeHtml(p.invitedBy)}</div>` : ''}
               ${isGuest && p.note && !p.note.startsWith('Khách của') && p.note !== 'Khách mời' ? `

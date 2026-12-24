@@ -60,7 +60,7 @@
              ondragover="window.matchesModule.handleSlotDragOver(event)"
              ondragleave="window.matchesModule.handleSlotDragLeave(event)"
              ondrop="window.matchesModule.handleSlotDrop(event, '${slotId}', '${p.id}')"
-             onclick="window.matchesModule.openQuickEdit('${p.id}')"
+             role="button" tabindex="0" onclick="window.matchesModule.openQuickEdit('${p.id}')"
              title="${escapeHtml(displayName)}${isGuest ? ' (Viện binh / Khách)' : ''} - Kéo để đổi vị trí hoặc bấm để chấm điểm">
           
           <div class="sofascore-avatar-box">

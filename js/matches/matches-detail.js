@@ -258,7 +258,7 @@ Object.assign(window.matchesModule, {
                        ondragover="window.matchesModule.handleSubCardDragOver(event)"
                        ondragleave="window.matchesModule.handleSubCardDragLeave(event)"
                        ondrop="window.matchesModule.handleSubCardDrop(event, '${p.id}')"
-                       onclick="window.matchesModule.openQuickEdit('${p.id}')">
+                       role="button" tabindex="0" onclick="window.matchesModule.openQuickEdit('${p.id}')">
                     ${isGuest 
                       ? `<span class="sub-guest-badge-icon" title="Viện binh / Khách"><svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg></span>` 
                       : `<span class="sub-official-badge-icon" title="Thành viên chính thức FC TNT"><svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg></span>`

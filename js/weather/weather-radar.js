@@ -98,7 +98,7 @@
           <!-- Hourly Timeline (17h -> 23h) -->
           <div class="hourly-radar-section">
             <div class="radar-title-wrap">
-              <h4 class="radar-title"><svg class="icon" aria-hidden="true"><use href="#i-stopwatch"/></svg> Diễn Biến Theo Giờ (17:00 – 24:00)</h4>
+              <h2 class="radar-title"><svg class="icon" aria-hidden="true"><use href="#i-stopwatch"/></svg> Diễn Biến Theo Giờ (17:00 – 24:00)</h2>
               <span class="radar-sub">Theo dõi thời điểm bắt đầu mưa và thời điểm tạnh ráo để dự đoán sân</span>
             </div>
 

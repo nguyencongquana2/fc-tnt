@@ -73,13 +73,13 @@ Object.assign(window.matchesModule, {
       const isSelected = selectedSet.has(p.id);
       const displayName = (p.nickname && p.nickname.trim()) ? p.nickname.trim() : p.name;
       return `
-        <div class="live-roster-card ${isSelected ? 'active' : ''}" onclick="window.matchesModule.togglePlayerInRoster('${p.id}')">
+        <div class="live-roster-card ${isSelected ? 'active' : ''}" role="button" tabindex="0" aria-pressed="${isSelected}" onclick="window.matchesModule.togglePlayerInRoster('${p.id}')">
           <img class="live-roster-avatar" src="${window.escapeHtml(p.avatar)}" alt="${window.escapeHtml(displayName)}">
           <div class="live-roster-card-info">
             <div class="live-roster-card-name">${window.escapeHtml(displayName)}</div>
             <div class="live-roster-card-sub">#${Number(p.number) || 0} • ${window.escapeHtml(p.position)}</div>
           </div>
-          <div class="live-roster-check-icon">✓</div>
+          <div class="live-roster-check-icon" aria-hidden="true">✓</div>
         </div>
       `;
     }).join('');

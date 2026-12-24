@@ -30,7 +30,7 @@
   margin-bottom: 1rem;
 }
 
-.tactics-title-group h2 {
+.tactics-title-group h1 {
   font-family: var(--font-display);
   font-size: 1.4rem;
   color: light-dark(#0f172a, #fff);
@@ -366,7 +366,7 @@
   padding: 1.25rem;
 }
 
-.tactics-playbook-card h3 {
+.tactics-playbook-card h2 {
   font-family: var(--font-display);
   font-size: 1.15rem;
   color: light-dark(#0f172a, #fff);
@@ -471,12 +471,12 @@
   font-weight: 700;
 }
 
-.tag-corner { background: rgba(245, 158, 11, 0.15); color: light-dark(#886303, #fbbf24); border: 1px solid rgba(245, 158, 11, 0.3); }
-.tag-pressing_escape { background: rgba(16, 185, 129, 0.15); color: light-dark(#1a7856, #34d399); border: 1px solid rgba(16, 185, 129, 0.3); }
-.tag-throw_in { background: rgba(59, 130, 246, 0.15); color: light-dark(#0765d9, #60a5fa); border: 1px solid rgba(59, 130, 246, 0.3); }
+.tag-corner { background: rgba(245, 158, 11, 0.15); color: light-dark(#785702, #fbbf24); border: 1px solid rgba(245, 158, 11, 0.3); }
+.tag-pressing_escape { background: rgba(16, 185, 129, 0.15); color: light-dark(#156848, #34d399); border: 1px solid rgba(16, 185, 129, 0.3); }
+.tag-throw_in { background: rgba(59, 130, 246, 0.15); color: light-dark(#0658bd, #60a5fa); border: 1px solid rgba(59, 130, 246, 0.3); }
 .tag-freekick { background: rgba(239, 68, 68, 0.15); color: light-dark(#a81414, #f87171); border: 1px solid rgba(239, 68, 68, 0.3); }
 .tag-attack { background: rgba(249, 115, 22, 0.15); color: light-dark(#a94e04, #fb923c); border: 1px solid rgba(249, 115, 22, 0.3); }
-.tag-defense { background: rgba(99, 102, 241, 0.15); color: light-dark(#4253f5, #818cf8); border: 1px solid rgba(99, 102, 241, 0.3); }
+.tag-defense { background: rgba(99, 102, 241, 0.15); color: light-dark(#3344dd, #818cf8); border: 1px solid rgba(99, 102, 241, 0.3); }
 .tag-custom { background: rgba(168, 85, 247, 0.15); color: light-dark(#9026f9, #c084fc); border: 1px solid rgba(168, 85, 247, 0.3); }
 
 .playbook-item-desc {
@@ -1085,7 +1085,7 @@ body.no-scroll {
   .mobile-launcher-badge {
     font-size: max(0.72rem, var(--text-min));
     font-weight: 800;
-    color: light-dark(#1a7856, #34d399);
+    color: light-dark(#156848, #34d399);
     background: rgba(16, 185, 129, 0.15);
     border: 1px solid rgba(16, 185, 129, 0.3);
     border-radius: 9999px;
@@ -1095,7 +1095,7 @@ body.no-scroll {
     display: inline-block;
   }
 
-  .tactics-mobile-launcher-card h3 {
+  .tactics-mobile-launcher-card h2 {
     font-size: 1.25rem;
     font-weight: 800;
     color: light-dark(#0f172a, #fff);
@@ -1149,7 +1149,7 @@ body.no-scroll {
     margin-bottom: 1.25rem !important;
   }
 
-  .tactics-playbook-card h3 {
+  .tactics-playbook-card h2 {
     margin-bottom: 0.65rem !important;
     font-size: 1.1rem !important;
     flex-shrink: 0 !important;

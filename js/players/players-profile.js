@@ -212,14 +212,14 @@
         <div style="display: flex; gap: 1.5rem; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap;">
           ${canEditProfileAvatar ? `
             <div style="position: relative; cursor: pointer;" onclick="window.playersModule.quickUploadAvatar('${player.id}')" title="Bấm để tải ảnh đại diện từ điện thoại/máy tính">
-              <img src="${escapeHtml(player.avatar)}" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; ${isGuest ? 'border: 2.5px dashed rgba(245, 158, 11, 0.6);' : 'border: 3.5px solid var(--accent-emerald); box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);'}">
+              <img src="${escapeHtml(player.avatar)}" alt="Ảnh của ${primaryDisplayName}" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; ${isGuest ? 'border: 2.5px dashed rgba(245, 158, 11, 0.6);' : 'border: 3.5px solid var(--accent-emerald); box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);'}">
               <div style="position: absolute; bottom: 0; right: 0; background: var(--accent-emerald); color: var(--on-accent); font-size: max(0.75rem, var(--text-min)); font-weight: 800; border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.6);">
                 <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
               </div>
             </div>
           ` : `
             <div style="position: relative;">
-              <img src="${escapeHtml(player.avatar)}" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; ${isGuest ? 'border: 2.5px dashed rgba(245, 158, 11, 0.6);' : 'border: 3.5px solid var(--accent-emerald); box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);'}">
+              <img src="${escapeHtml(player.avatar)}" alt="Ảnh của ${primaryDisplayName}" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; ${isGuest ? 'border: 2.5px dashed rgba(245, 158, 11, 0.6);' : 'border: 3.5px solid var(--accent-emerald); box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);'}">
             </div>
           `}
           <div>
@@ -307,7 +307,7 @@
           </div>
         </div>
 
-        <h4 style="font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.85rem; color: var(--text-strong);">Lịch Sử Chấm Điểm Từng Trận</h4>
+        <h3 style="font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.85rem; color: var(--text-strong);">Lịch Sử Chấm Điểm Từng Trận</h3>
         <div id="profile-match-history" style="display: flex; flex-direction: column; gap: 0.6rem;"></div>
       `;
 

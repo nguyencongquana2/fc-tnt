@@ -229,7 +229,7 @@ window.awardsModule = {
       <div class="podium-wrapper category-${categoryType}">
         <!-- Rank 2 -->
         ${top2 ? `
-          <div class="podium-step rank-2" onclick="window.playersModule.viewPlayerProfile('${top2.player.id}')" style="cursor: pointer;">
+          <div class="podium-step rank-2" role="button" tabindex="0" onclick="window.playersModule.viewPlayerProfile('${top2.player.id}')" style="cursor: pointer;">
             <div class="podium-player-card">
               <div class="podium-avatar-wrap">
                 <img class="podium-avatar" src="${window.escapeHtml(top2.player.avatar)}" alt="${window.escapeHtml(top2.player.name)}">
@@ -246,7 +246,7 @@ window.awardsModule = {
 
         <!-- Rank 1 (Champion) -->
         ${top1 ? `
-          <div class="podium-step rank-1" onclick="window.playersModule.viewPlayerProfile('${top1.player.id}')" style="cursor: pointer;">
+          <div class="podium-step rank-1" role="button" tabindex="0" onclick="window.playersModule.viewPlayerProfile('${top1.player.id}')" style="cursor: pointer;">
             <div class="podium-player-card">
               <span class="podium-crown">${rank1Crown}</span>
               <div class="podium-avatar-wrap">
@@ -264,7 +264,7 @@ window.awardsModule = {
 
         <!-- Rank 3 -->
         ${top3 ? `
-          <div class="podium-step rank-3" onclick="window.playersModule.viewPlayerProfile('${top3.player.id}')" style="cursor: pointer;">
+          <div class="podium-step rank-3" role="button" tabindex="0" onclick="window.playersModule.viewPlayerProfile('${top3.player.id}')" style="cursor: pointer;">
             <div class="podium-player-card">
               <div class="podium-avatar-wrap">
                 <img class="podium-avatar" src="${window.escapeHtml(top3.player.avatar)}" alt="${window.escapeHtml(top3.player.name)}">
@@ -287,12 +287,12 @@ window.awardsModule = {
       listHtml = `
         <div class="leaderboard-list category-${categoryType}">
           ${restList.map((item, idx) => `
-            <div class="leaderboard-row row-${categoryType}" onclick="window.playersModule.viewPlayerProfile('${item.player.id}')" style="cursor: pointer;">
+            <div class="leaderboard-row row-${categoryType}" role="button" tabindex="0" onclick="window.playersModule.viewPlayerProfile('${item.player.id}')" style="cursor: pointer;">
               <div class="row-left">
                 <span class="rank-num">#${idx + 4}</span>
                 <img class="row-avatar" src="${window.escapeHtml(item.player.avatar)}" alt="${window.escapeHtml(item.player.name)}">
                 <div class="row-info">
-                  <h4>${window.escapeHtml(item.player.nickname || item.player.name)}</h4>
+                  <h3>${window.escapeHtml(item.player.nickname || item.player.name)}</h3>
                   <span>${item.player.position} #${item.player.number} • ${item.matchesPlayed} trận</span>
                 </div>
               </div>
@@ -343,8 +343,8 @@ window.awardsModule = {
         <tr style="border-bottom: 1px solid var(--border-subtle); transition: background 0.2s;" onmouseover="this.style.background='var(--tint)'" onmouseout="this.style.background='transparent'">
           <td style="padding: 1rem; font-weight: 800; font-family: var(--font-display); color: ${index < 3 ? 'var(--accent-gold)' : 'var(--text-dim)'};">${rankBadge}</td>
           <td style="padding: 1rem;">
-            <div style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer;" onclick="window.playersModule.viewPlayerProfile('${st.player.id}')">
-              <img src="${window.escapeHtml(st.player.avatar)}" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-subtle);">
+            <div style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer;" role="button" tabindex="0" onclick="window.playersModule.viewPlayerProfile('${st.player.id}')">
+              <img src="${window.escapeHtml(st.player.avatar)}" alt="" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-subtle);">
               <div>
                 <div style="font-weight: 700; color: var(--text-strong);">${window.escapeHtml(displayName)}</div>
                 <div style="font-size: max(0.75rem, var(--text-min)); color: var(--text-dim);">#${st.player.number} ${realName ? `• ${window.escapeHtml(realName)}` : `• ${st.player.position}`}</div>

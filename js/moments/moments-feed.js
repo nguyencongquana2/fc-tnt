@@ -15,9 +15,9 @@ Object.assign(window.momentsModule, {
       case 'trip':
         return { label: 'Du Đấu / Du Lịch', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-car"/></svg>', color: 'var(--accent-cyan)', bg: 'rgba(6, 182, 212, 0.15)' };
       case 'jersey':
-        return { label: 'Áo Đấu Mới', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-shirt-sport"/></svg>', color: 'var(--accent-purple)', bg: 'rgba(139, 92, 246, 0.15)' };
+        return { label: 'Áo Đấu Mới', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-shirt-sport"/></svg>', color: 'light-dark(#6d28d9, #a78bfa)', bg: 'rgba(139, 92, 246, 0.15)' };
       case 'birthday':
-        return { label: 'Sinh Nhật Thành Viên', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-cake"/></svg>', color: 'var(--accent-ruby)', bg: 'rgba(244, 63, 94, 0.15)' };
+        return { label: 'Sinh Nhật Thành Viên', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-cake"/></svg>', color: 'light-dark(#be123c, #fb7185)', bg: 'rgba(244, 63, 94, 0.15)' };
       default:
         return { label: 'Kỷ Niệm Đội Bóng', emoji: '<svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>', color: 'var(--accent-silver)', bg: 'rgba(255, 255, 255, 0.1)' };
     }
@@ -192,7 +192,7 @@ Object.assign(window.momentsModule, {
             <form class="moment-comment-form" onsubmit="window.momentsModule.handleCommentSubmit(event, '${m.id}')">
               <div class="comment-inputs-row">
                 ${commentAuthorBadgeHtml}
-                <input type="text" class="form-control comment-content-input" id="comment-content-${m.id}" placeholder="${commentPlaceholder}" required autocomplete="off">
+                <input type="text" class="form-control comment-content-input" id="comment-content-${m.id}" aria-label="Viết bình luận" placeholder="${commentPlaceholder}" required autocomplete="off">
                 <button type="submit" class="btn btn-primary btn-sm comment-submit-btn">Gửi <svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg></button>
               </div>
             </form>
@@ -364,6 +364,7 @@ Object.assign(window.momentsModule, {
       <div class="moment-photo-gallery photo-grid-1">
         <div class="moment-photo-item moment-single ${item.type === 'video' ? 'is-video-item' : ''}"
           style="aspect-ratio: ${this.singleRatio(ratio)};"
+          role="button" tabindex="0" aria-label="${item.type === 'video' ? 'Xem video' : 'Xem ảnh'}"
           onclick="window.momentsModule.openMomentLightbox('${momentId}', 0)">
           ${backdrop ? `<img class="moment-single-backdrop" src="${this.escapeHtml(this.mediaSrc(backdrop, 120))}" alt="" aria-hidden="true" loading="lazy">` : ''}
           ${this.renderMediaTile(item, 1200, '(max-width: 640px) 100vw, 720px', `class="moment-single-media" ${fitOnLoad}`)}
@@ -395,7 +396,9 @@ Object.assign(window.momentsModule, {
           // Ô lớn (ảnh đầu ở bố cục có ô nổi bật) cần ảnh to hơn
           const isFeature = index === 0 && (count === 3 || /is-wide-first|is-stacked/.test(layout));
           return `
-            <div class="moment-photo-item ${item.type === 'video' ? 'is-video-item' : ''}" onclick="window.momentsModule.openMomentLightbox('${momentId}', ${index})">
+            <div class="moment-photo-item ${item.type === 'video' ? 'is-video-item' : ''}" role="button" tabindex="0"
+              aria-label="${item.type === 'video' ? 'Xem video' : 'Xem ảnh'} ${index + 1} trên ${count}"
+              onclick="window.momentsModule.openMomentLightbox('${momentId}', ${index})">
               ${this.renderMediaTile(item, isFeature ? 1200 : 800, isFeature ? '(max-width: 640px) 100vw, 720px' : '(max-width: 640px) 50vw, 360px')}
               ${isLastShown ? `
                 <div class="photo-overlay-more">

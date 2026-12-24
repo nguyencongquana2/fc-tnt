@@ -121,8 +121,10 @@ window.appModule = {
     document.querySelectorAll('.tab-btn').forEach(btn => {
       if (btn.getAttribute('data-tab') === tabName) {
         btn.classList.add('active');
+        btn.setAttribute('aria-current', 'page');
       } else {
         btn.classList.remove('active');
+        btn.removeAttribute('aria-current');
       }
     });
 
@@ -296,7 +298,7 @@ window.appModule = {
             </div>
             <div class="recent-match-score">
               <span class="recent-match-result"><strong>${m.homeScore} - ${m.awayScore}</strong><small>${outcomeText}</small></span>
-              <span class="btn btn-secondary btn-sm">${window.stateManager.isAdmin ? 'Chấm điểm' : 'Xem trận'} →</span>
+              <span class="btn btn-secondary btn-sm" role="button" tabindex="0" aria-label="${window.stateManager.isAdmin ? 'Chấm điểm' : 'Xem trận'} gặp ${window.escapeHtml(m.opponent)}">${window.stateManager.isAdmin ? 'Chấm điểm' : 'Xem trận'} →</span>
             </div>
           </div>
         `;

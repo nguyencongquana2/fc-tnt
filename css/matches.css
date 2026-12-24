@@ -484,19 +484,19 @@
 }
 
 .rating-green {
-  background: #16a34a !important;
+  background: #15803d !important;
 }
 
 .rating-emerald {
-  background: #059669 !important;
+  background: #047857 !important;
 }
 
 .rating-gold {
-  background: #ca8a04 !important;
+  background: #a16207 !important;
 }
 
 .rating-yellow {
-  background: #d97706 !important;
+  background: #b45309 !important;
 }
 
 .rating-red {
@@ -618,7 +618,7 @@
   font-weight: 800;
   padding: 0.02rem 0.3rem;
   border-radius: var(--radius-sm);
-  color: light-dark(#0f172a, #fff);
+  color: #fff;
 }
 
 .sub-name {
@@ -1122,7 +1122,7 @@
 }
 .award-tag-pill.pill-mvp {
   background: rgba(245, 158, 11, 0.18);
-  color: light-dark(#886303, #fbbf24);
+  color: light-dark(#785702, #fbbf24);
   border: 1px solid rgba(245, 158, 11, 0.45);
 }
 .award-tag-pill.pill-scorer {
@@ -1132,7 +1132,7 @@
 }
 .award-tag-pill.pill-assist {
   background: rgba(6, 182, 212, 0.18);
-  color: light-dark(#057180, #67e8f9);
+  color: light-dark(#04616e, #67e8f9);
   border: 1px solid rgba(6, 182, 212, 0.45);
 }
 
@@ -1164,7 +1164,7 @@
   background: linear-gradient(135deg, #06b6d4, #0d9488);
 }
 
-.award-card-header h3 {
+.award-card-header h2 {
   font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 800;
@@ -1314,13 +1314,13 @@
   font-weight: 800;
 }
 .category-mvp .podium-name-rank1 {
-  color: light-dark(#886303, #fbbf24);
+  color: light-dark(#785702, #fbbf24);
 }
 .category-scorer .podium-name-rank1 {
   color: light-dark(#a81414, #fca5a5);
 }
 .category-assist .podium-name-rank1 {
-  color: light-dark(#057180, #67e8f9);
+  color: light-dark(#04616e, #67e8f9);
 }
 
 /* Podium Player Stat Badges */
@@ -1346,7 +1346,7 @@
 
 .stat-pill-mvp {
   background: rgba(245, 158, 11, 0.18);
-  color: light-dark(#886303, #fbbf24);
+  color: light-dark(#785702, #fbbf24);
   border: 1px solid rgba(245, 158, 11, 0.4);
 }
 .stat-pill-scorer {
@@ -1356,7 +1356,7 @@
 }
 .stat-pill-assist {
   background: rgba(6, 182, 212, 0.2);
-  color: light-dark(#057180, #67e8f9);
+  color: light-dark(#04616e, #67e8f9);
   border: 1px solid rgba(6, 182, 212, 0.45);
 }
 
@@ -1457,7 +1457,7 @@
 
 .stat-badge-mvp {
   background: rgba(245, 158, 11, 0.15);
-  color: light-dark(#886303, #fbbf24);
+  color: light-dark(#785702, #fbbf24);
   border: 1px solid rgba(245, 158, 11, 0.35);
 }
 
@@ -1495,7 +1495,7 @@
   object-fit: cover;
 }
 
-.row-info h4 {
+.row-info h3 {
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-main);
@@ -1578,7 +1578,7 @@
   border-radius: 20px;
   background: rgba(245, 158, 11, 0.15);
   border: 1px solid rgba(245, 158, 11, 0.4);
-  color: light-dark(#886303, #fbbf24);
+  color: light-dark(#785702, #fbbf24);
   font-size: max(0.72rem, var(--text-min));
   font-weight: 800;
   letter-spacing: 0.3px;
@@ -1595,7 +1595,7 @@
 .player-footer-btn-promote {
   background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(16, 185, 129, 0.2)) !important;
   border-color: rgba(245, 158, 11, 0.5) !important;
-  color: light-dark(#886303, #fbbf24) !important;
+  color: light-dark(#785702, #fbbf24) !important;
 }
 
 .player-footer-btn-promote:hover {
@@ -1809,14 +1809,14 @@
 
 .player-fund-pill.fund-pos {
   background: rgba(16, 185, 129, 0.18);
-  color: light-dark(#1a7856, #34d399);
+  color: light-dark(#156848, #34d399);
   border: 1px solid rgba(16, 185, 129, 0.45);
   box-shadow: 0 2px 8px light-dark(rgba(16, 185, 129, 0.12), rgba(16, 185, 129, 0.2));
 }
 
 .player-fund-pill.fund-warn {
   background: rgba(245, 158, 11, 0.18);
-  color: light-dark(#886303, #fbbf24);
+  color: light-dark(#785702, #fbbf24);
   border: 1px solid rgba(245, 158, 11, 0.45);
   box-shadow: 0 2px 8px light-dark(rgba(245, 158, 11, 0.12), rgba(245, 158, 11, 0.2));
 }
@@ -1842,7 +1842,7 @@
 .player-nickname-pill {
   font-size: 0.85rem;
   font-weight: 700;
-  color: light-dark(#1a7856, #34d399);
+  color: light-dark(#156848, #34d399);
   background: rgba(16, 185, 129, 0.12);
   border: 1px solid rgba(16, 185, 129, 0.35);
   padding: 0.25rem 0.65rem;
@@ -1887,19 +1887,19 @@
 
 .pos-mf {
   background: rgba(16, 185, 129, 0.2);
-  color: light-dark(#1a7856, #34d399);
+  color: light-dark(#156848, #34d399);
   border: 1px solid rgba(16, 185, 129, 0.4);
 }
 
 .pos-df {
   background: rgba(59, 130, 246, 0.2);
-  color: light-dark(#0765d9, #60a5fa);
+  color: light-dark(#0658bd, #60a5fa);
   border: 1px solid rgba(59, 130, 246, 0.4);
 }
 
 .pos-gk {
   background: rgba(245, 158, 11, 0.2);
-  color: light-dark(#886303, #fbbf24);
+  color: light-dark(#785702, #fbbf24);
   border: 1px solid rgba(245, 158, 11, 0.4);
 }
 
@@ -1952,7 +1952,7 @@
   font-size: 2.6rem;
   line-height: 1;
   margin-top: 0.2rem;
-  color: light-dark(#886303, #fbbf24);
+  color: light-dark(#785702, #fbbf24);
   letter-spacing: 2px;
   text-shadow: 0 3px 6px light-dark(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.8));
 }
@@ -2135,13 +2135,13 @@
 
 .result-win {
   background: rgba(16, 185, 129, 0.2);
-  color: light-dark(#1a7856, #34d399);
+  color: light-dark(#156848, #34d399);
   border: 1px solid rgba(16, 185, 129, 0.4);
 }
 
 .result-draw {
   background: rgba(245, 158, 11, 0.2);
-  color: light-dark(#886303, #fbbf24);
+  color: light-dark(#785702, #fbbf24);
   border: 1px solid rgba(245, 158, 11, 0.4);
 }
 
@@ -2398,7 +2398,7 @@
    ========================================================================== */
 .btn-ai-sparkle {
   background: rgba(6, 182, 212, 0.14);
-  color: light-dark(#057180, #67e8f9);
+  color: light-dark(#04616e, #67e8f9);
   border: 1px solid rgba(6, 182, 212, 0.45);
   font-weight: 800;
   transition: all var(--transition-fast);

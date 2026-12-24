@@ -49,10 +49,10 @@ Object.assign(window.tacticsModule, {
       return `
         <div class="playbook-item ${isActive ? 'active' : ''}" onclick="window.tacticsModule.loadTactic('${t.id}')">
           <div class="playbook-item-header">
-            <span class="playbook-item-title">${window.escapeHtml(t.title)}</span>
+            <span class="playbook-item-title" role="button" tabindex="0" aria-pressed="${isActive}">${window.escapeHtml(t.title)}</span>
             <div style="display: flex; gap: 0.35rem; align-items: center;">
               <span class="playbook-category-tag tag-${t.category || 'custom'}">${categoryLabel}</span>
-              ${canDelete ? `<button type="button" class="tactic-item-del-btn" onclick="event.stopPropagation(); window.tacticsModule.deleteTactic('${t.id}')" title="Xóa bài chiến thuật">✕</button>` : ''}
+              ${canDelete ? `<button type="button" class="tactic-item-del-btn" onclick="event.stopPropagation(); window.tacticsModule.deleteTactic('${t.id}')" title="Xóa bài chiến thuật" aria-label="Xóa bài ${window.escapeHtml(t.title)}">✕</button>` : ''}
             </div>
           </div>
           <div class="playbook-item-desc">${window.escapeHtml(t.description || 'Chưa có mô tả chi tiết')}</div>
@@ -60,7 +60,7 @@ Object.assign(window.tacticsModule, {
             <span><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg> ${window.escapeHtml(t.author ? t.author.name : 'FC TNT')}</span>
             <div style="display: flex; gap: 0.6rem; align-items: center;">
               <span><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> ${t.comments ? t.comments.length : 0}</span>
-              <button type="button" class="tactic-like-btn ${isLiked ? 'liked' : ''}" onclick="event.stopPropagation(); window.tacticsModule.toggleLike('${t.id}')" title="Yêu thích bài này">
+              <button type="button" class="tactic-like-btn ${isLiked ? 'liked' : ''}" onclick="event.stopPropagation(); window.tacticsModule.toggleLike('${t.id}')" title="Yêu thích bài này" aria-label="Yêu thích, ${t.likes ? t.likes.length : 0} lượt" aria-pressed="${Boolean(isLiked)}">
                 <svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-heart-f"/></svg> <span>${t.likes ? t.likes.length : 0}</span>
               </button>
             </div>
