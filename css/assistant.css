@@ -29,7 +29,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Bên dưới có nút (js/assistant.js): nép vào mép phải, chừa 24px vừa bằng lề trang. Rê chuột hoặc Tab tới thì trượt ra. */
+/* Bên dưới có nút, hoặc có chữ khi xem trên điện thoại (js/assistant.js): nép vào mép phải, chừa 24px vừa bằng lề trang. Rê chuột hoặc Tab tới thì trượt ra. */
 .assistant-robot.is-tucked:not(:hover, :focus-visible) {
   translate: calc(100% + 0.5rem - 24px) 0;
   scale: 0.75;
