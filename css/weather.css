@@ -40,10 +40,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--text-min));
   font-weight: 800;
   letter-spacing: 0.5px;
-  color: light-dark(#1a7856, #34d399);
+  color: light-dark(#156848, #34d399);
   text-transform: uppercase;
 }
 
@@ -86,7 +86,7 @@
   flex-direction: column;
   padding: 0.35rem 0.65rem;
   border-radius: var(--radius-sm);
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--text-min));
   background: light-dark(rgba(15, 23, 42, 0.06), rgba(0, 0, 0, 0.3));
   border: 1px solid var(--border-subtle);
 }
@@ -94,14 +94,14 @@
 .slot-summary-badge.badge-ideal {
   border-color: rgba(16, 185, 129, 0.4);
   background: rgba(16, 185, 129, 0.1);
-  color: light-dark(#1a7856, #34d399);
+  color: light-dark(#156848, #34d399);
 }
 
 .slot-summary-badge.badge-playable,
 .slot-summary-badge.badge-caution {
   border-color: rgba(245, 158, 11, 0.4);
   background: rgba(245, 158, 11, 0.1);
-  color: light-dark(#886303, #fbbf24);
+  color: light-dark(#785702, #fbbf24);
 }
 
 .slot-summary-badge.badge-cancel {
@@ -120,7 +120,7 @@
 }
 
 .weather-cta-btn {
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--text-min));
   padding: 0.5rem 0.85rem;
   font-weight: 700;
 }
@@ -137,7 +137,7 @@
   border: 1px solid rgba(16, 185, 129, 0.3);
   padding: 0.35rem 0.85rem;
   border-radius: var(--radius-full);
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--text-min));
   font-weight: 700;
   color: var(--accent-emerald);
   margin-bottom: 0.5rem;
@@ -180,7 +180,7 @@
 }
 
 .weather-carousel-hint {
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--text-min));
   color: var(--text-dim);
 }
 
@@ -198,6 +198,7 @@
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
+    padding-top: 4px; /* Thẻ đang chọn nhích lên 3px, khung cuộn không cắt mất viền trên */
     padding-bottom: 0.75rem;
   }
 }
@@ -248,7 +249,7 @@
 }
 
 .weather-date-sub {
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--text-min));
   color: var(--text-dim);
   white-space: nowrap;
 }
@@ -280,11 +281,11 @@
 }
 
 .temp-min {
-  color: light-dark(#0765d9, #60a5fa);
+  color: light-dark(#0658bd, #60a5fa);
 }
 
 .weather-card-desc {
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--text-min));
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -305,7 +306,7 @@
   align-items: center;
   padding: 0.25rem;
   border-radius: var(--radius-sm);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--text-min));
   background: light-dark(rgba(15, 23, 42, 0.07), rgba(0, 0, 0, 0.35));
   border: 1px solid var(--border-subtle);
 }
@@ -313,14 +314,14 @@
 .slot-mini-pill.badge-ideal {
   background: rgba(16, 185, 129, 0.12);
   border-color: rgba(16, 185, 129, 0.35);
-  color: light-dark(#1a7856, #34d399);
+  color: light-dark(#156848, #34d399);
 }
 
 .slot-mini-pill.badge-playable,
 .slot-mini-pill.badge-caution {
   background: rgba(245, 158, 11, 0.12);
   border-color: rgba(245, 158, 11, 0.35);
-  color: light-dark(#886303, #fbbf24);
+  color: light-dark(#785702, #fbbf24);
 }
 
 .slot-mini-pill.badge-cancel {
@@ -336,14 +337,27 @@
 
 .slot-mini-pill .slot-score {
   font-weight: 900;
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--text-min));
+}
+
+/* Thẻ ngày hẹp (danh sách cuộn ngang): hai khung giờ xếp hai dòng, đặt cạnh nhau thì tràn ra ngoài thẻ */
+@media (max-width: 1100px) {
+  .weather-card-slots {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .slot-mini-pill {
+    flex-direction: row;
+    justify-content: space-between;
+  }
 }
 
 .weather-card-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--text-min));
   border-top: 1px solid light-dark(rgba(15, 23, 42, 0.068), rgba(255, 255, 255, 0.05));
   padding-top: 0.4rem;
 }
@@ -385,7 +399,7 @@
 }
 
 .venue-tag {
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--text-min));
   font-weight: 700;
   color: var(--accent-gold);
   background: rgba(245, 158, 11, 0.12);
@@ -413,7 +427,7 @@
   border: none;
   color: var(--text-muted);
   font-family: inherit;
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--text-min));
   font-weight: 700;
   padding: 0.45rem 1rem;
   border-radius: var(--radius-full);
@@ -498,10 +512,10 @@
 }
 .slot-focus-card.badge-ideal .score-num,
 .slot-score-circle.badge-ideal .score-num {
-  color: light-dark(#1a7856, #34d399);
+  color: light-dark(#156848, #34d399);
 }
 .slot-focus-card.badge-ideal .slot-status-text {
-  color: light-dark(#1a7856, #34d399);
+  color: light-dark(#156848, #34d399);
 }
 
 /* 🟡 Điểm Khá / Cân Nhắc / Sân Ẩm (Vàng Cam) */
@@ -516,11 +530,11 @@
 .slot-focus-card.badge-caution .score-num,
 .slot-score-circle.badge-playable .score-num,
 .slot-score-circle.badge-caution .score-num {
-  color: light-dark(#886303, #fbbf24);
+  color: light-dark(#785702, #fbbf24);
 }
 .slot-focus-card.badge-playable .slot-status-text,
 .slot-focus-card.badge-caution .slot-status-text {
-  color: light-dark(#886303, #fbbf24);
+  color: light-dark(#785702, #fbbf24);
 }
 
 /* 🔴 Điểm Thấp / Cảnh Báo Mưa To / Sân Ướt (Đỏ Nổi Bật) */
@@ -538,7 +552,7 @@
 }
 
 .score-label {
-  font-size: 0.58rem;
+  font-size: max(0.58rem, var(--text-min));
   color: var(--text-dim);
   text-transform: uppercase;
 }
@@ -570,7 +584,7 @@
 }
 
 .slot-stat-item .stat-label {
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--text-min));
   color: var(--text-dim);
 }
 
@@ -599,7 +613,7 @@
 }
 
 .analysis-title {
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--text-min));
   font-weight: 800;
   color: var(--accent-emerald);
   margin-bottom: 0.35rem;
@@ -635,7 +649,7 @@
 }
 
 .radar-sub {
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--text-min));
   color: var(--text-dim);
 }
 
@@ -666,7 +680,7 @@
 }
 
 .hour-tag {
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--text-min));
   font-weight: 800;
   color: light-dark(#0f172a, #fff);
 }
@@ -699,13 +713,13 @@
 }
 
 .hour-rain-mm {
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--text-min));
   font-weight: 700;
   color: light-dark(#075985, #38bdf8);
 }
 
 .hour-pitch-state {
-  font-size: 0.65rem;
+  font-size: max(0.65rem, var(--text-min));
   font-weight: 600;
   color: var(--text-dim);
   background: light-dark(rgba(15, 23, 42, 0.03), rgba(255, 255, 255, 0.04));

@@ -121,6 +121,7 @@ FC-TNT/
 │   │   ├── assistant-store.js # Lịch sử trò chuyện trên thiết bị, tự xóa khi đăng xuất
 │   │   └── assistant-view.js  # Robot, khung trò chuyện, danh sách lịch sử
 │   ├── landing.js        # Trang giới thiệu cho người chưa đăng nhập
+│   ├── a11y.js           # Bàn phím và trình đọc màn hình: focus trong cửa sổ, thẻ bấm được bằng Enter/Space
 │   ├── navigation.js     # Nút Back và phím Esc: đóng cửa sổ đang mở, hoặc về tab trước
 │   ├── mobile-nav.js     # Điện thoại: nút "Thêm" của thanh tab dưới đáy, ẩn nút trợ lý khi cuộn xuống
 │   ├── visits.js         # Lượt truy cập: báo mỗi lần mở web, cửa sổ xem số của Quản trị viên
@@ -271,8 +272,9 @@ Chứa toàn bộ logic giao diện, nghiệp vụ và tương tác dữ liệu:
 - `weather.js` & `weather/`: [Mô-đun hoá] Thời tiết sân AKKA. Cách đọc giờ mưa, điểm nên đá và gợi ý giày chỉ nằm ở `utils/forecast.js`, máy chủ và trình duyệt dùng chung. Phân tách thành 2 submodule:
   - `weather/weather-core.js`: Tải dự báo từ máy chủ (máy chủ không có thì tự hỏi Open-Meteo), lưới thẻ 7 ngày và khung thời tiết ở trang Tổng quan.
   - `weather/weather-radar.js`: Hiển thị chi tiết ngày thi đấu, 2 khung giờ 20h45 & 22h15, dự đoán mặt sân và diễn biến theo giờ (17:00 – 24:00).
-- `assistant.js` & `assistant/`: Trợ lý FC TNT, robot nổi ở góc phải mọi trang. Client chỉ gửi câu hỏi và vẽ câu trả lời; lịch sử trò chuyện nằm ở `localStorage`, bị xóa ngay khi một phiên đăng nhập đã dùng để hỏi không còn nữa vì câu trả lời có thể chứa số dư.
+- `assistant.js` & `assistant/`: Trợ lý FC TNT, robot nổi ở góc phải mọi trang. Dưới robot có nút thì robot tự nép vào mép phải (`keepOffControls`), hết che thì đứng lại như cũ. Client chỉ gửi câu hỏi và vẽ câu trả lời; lịch sử trò chuyện nằm ở `localStorage`, bị xóa ngay khi một phiên đăng nhập đã dùng để hỏi không còn nữa vì câu trả lời có thể chứa số dư.
 - `landing.js`: Trang giới thiệu, màn hình duy nhất khi chưa đăng nhập. `appModule.start()` chỉ chạy khi đã có phiên; mất phiên cuối cùng thì xóa dữ liệu trên máy và mở lại trang. Máy chủ chặn bằng `requireTeamAccess` (mọi `/api` trừ `landing`, `auth`, `health`, `status`), Socket.IO kiểm tra token khi bắt tay, ảnh khoảnh khắc dùng đường dẫn có chữ ký.
+- `a11y.js`: Dùng web bằng bàn phím và trình đọc màn hình. Cửa sổ mở ra thì nhận focus, phím Tab chỉ chạy trong cửa sổ trên cùng, đóng lại thì focus về nút đã mở nó; `role="dialog"` và tên cửa sổ (lấy từ `.modal-title` hoặc `aria-label`) cũng gắn ở đây, nên cửa sổ mới dùng `.modal-overlay` không phải làm gì thêm. Thẻ hoặc nhãn bấm được mà không phải `<button>` thì viết thêm `role="button" tabindex="0"`; thẻ có nút thật bên trong thì đặt ở một dòng chữ trong thẻ, không đặt ở cả thẻ. Nút chỉ có ký hiệu (×, ◀) cần `aria-label`, ô nhập cần `<label for>` hoặc `aria-label`.
 - `navigation.js`: Giữ lịch sử trình duyệt khớp với tab và số cửa sổ đang mở. Nút Back đóng cửa sổ trên cùng trước, hết cửa sổ mới về tab trước. Phím Esc cũng đóng cửa sổ trên cùng theo cùng cách (bấm nút đóng của cửa sổ đó), nên module không tự bắt Esc nữa; hộp thoại xác nhận và menu "⋯" xử lý Esc trước để không đóng lan xuống cửa sổ bên dưới.
 - `mobile-nav.js`: Trên điện thoại (≤ 768px) thanh tab nằm dưới đáy với 4 tab chính và nút "Thêm" mở các tab phụ (đánh dấu `.tab-btn-more`: Giải Thưởng, Sa Bàn, Thời Tiết); đang ở tab phụ thì nút "Thêm" sáng lên. Cuộn xuống thì ẩn nút trợ lý cho khỏi che nội dung.
 - `visits.js`: Đếm lượt truy cập. Mỗi máy có một mã ngẫu nhiên trong `localStorage`; mở lại sau 30 phút là lượt mới, máy đang đăng nhập Quản trị viên không tính. Cả đội dùng chung Mã đội nên chỉ có số lượt và số máy, không có tên.

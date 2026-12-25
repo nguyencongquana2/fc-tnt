@@ -135,7 +135,7 @@ Object.assign(window.matchesModule, {
               </div>
               
               <div class="match-meta-right" onclick="event.stopPropagation()">
-                <button class="btn btn-secondary btn-sm match-finance-btn" onclick="window.financeModule.openFinanceModal('${escapedId}')" title="Quản lý tiền sân, chia tiền & tạo mã VietQR" style="padding: 0.25rem 0.55rem; color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.1); font-size: 0.78rem;">
+                <button class="btn btn-secondary btn-sm match-finance-btn" onclick="window.financeModule.openFinanceModal('${escapedId}')" title="Quản lý tiền sân, chia tiền & tạo mã VietQR" style="padding: 0.25rem 0.55rem; color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.1); font-size: max(0.78rem, var(--text-min));">
                   <svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Tiền Sân ${financeTotalCount > 0 ? `(${financePaidCount}/${financeTotalCount})` : ''}
                 </button>
                 <span class="match-result-badge ${resultClass}">${resultText}</span>
@@ -149,9 +149,9 @@ Object.assign(window.matchesModule, {
               </div>
 
               <div class="score-display">
-                <span class="score-num ${m.homeScore > m.awayScore ? 'win' : ''}">${m.homeScore}</span>
+                <span class="score-num ${m.homeScore > m.awayScore ? 'win' : m.homeScore < m.awayScore ? 'loss' : ''}">${m.homeScore}</span>
                 <span class="score-divider">-</span>
-                <span class="score-num ${m.awayScore > m.homeScore ? 'win' : ''}">${m.awayScore}</span>
+                <span class="score-num">${m.awayScore}</span>
               </div>
 
               <div class="team-box away">
@@ -172,14 +172,14 @@ Object.assign(window.matchesModule, {
                     <span><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> MOTM: <strong>${window.escapeHtml(motmName)}</strong> (${highestRating.toFixed(1)}<svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg>)</span>
                   </div>
                 ` : escapedNote ? `
-                  <div style="font-size: 0.78rem; color: var(--text-dim); display: flex; gap: 0.6rem;">
+                  <div style="font-size: max(0.78rem, var(--text-min)); color: var(--text-dim); display: flex; gap: 0.6rem;">
                     <span><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> ${totalGoals} bàn</span>
                     <span><svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> ${totalAssists} kiến tạo</span>
                   </div>
                 ` : '<span></span>'}
                 
-                <div class="match-view-detail-btn">
-                  <svg class="icon" aria-hidden="true"><use href="#i-building-stadium"/></svg> Xem Sơ Đồ 3-1-2 & Chấm Điểm →
+                <div class="match-view-detail-btn" role="button" tabindex="0" aria-label="Xem Sơ Đồ 3-1-2${window.stateManager?.isAdmin ? ' & Chấm Điểm' : ''}, trận gặp ${escapedOpponent} ${escapedDate}">
+                  <svg class="icon" aria-hidden="true"><use href="#i-building-stadium"/></svg> Xem Sơ Đồ 3-1-2${window.stateManager?.isAdmin ? ' & Chấm Điểm' : ''} →
                 </div>
               </div>
             </div>

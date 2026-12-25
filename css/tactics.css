@@ -30,7 +30,7 @@
   margin-bottom: 1rem;
 }
 
-.tactics-title-group h2 {
+.tactics-title-group h1 {
   font-family: var(--font-display);
   font-size: 1.4rem;
   color: light-dark(#0f172a, #fff);
@@ -343,7 +343,7 @@
   background: rgba(0, 0, 0, 0.75);
   backdrop-filter: blur(4px);
   color: #fff;
-  font-size: 0.65rem;
+  font-size: max(0.65rem, var(--text-min));
   font-family: var(--font-sans);
   font-weight: 700;
   padding: 1px 5px;
@@ -366,7 +366,7 @@
   padding: 1.25rem;
 }
 
-.tactics-playbook-card h3 {
+.tactics-playbook-card h2 {
   font-family: var(--font-display);
   font-size: 1.15rem;
   color: light-dark(#0f172a, #fff);
@@ -417,11 +417,13 @@
 }
 
 .playbook-category-tag {
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--text-min));
   font-weight: 800;
   padding: 2px 6px;
   border-radius: 4px;
   text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Bộ lọc danh mục Playbook */
@@ -447,7 +449,7 @@
   background: light-dark(rgba(15, 23, 42, 0.038), rgba(255, 255, 255, 0.05));
   border: 1px solid light-dark(rgba(15, 23, 42, 0.135), rgba(255, 255, 255, 0.1));
   color: var(--text-dim);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--text-min));
   font-weight: 600;
   padding: 0.25rem 0.6rem;
   border-radius: 9999px;
@@ -469,16 +471,16 @@
   font-weight: 700;
 }
 
-.tag-corner { background: rgba(245, 158, 11, 0.15); color: light-dark(#886303, #fbbf24); border: 1px solid rgba(245, 158, 11, 0.3); }
-.tag-pressing_escape { background: rgba(16, 185, 129, 0.15); color: light-dark(#1a7856, #34d399); border: 1px solid rgba(16, 185, 129, 0.3); }
-.tag-throw_in { background: rgba(59, 130, 246, 0.15); color: light-dark(#0765d9, #60a5fa); border: 1px solid rgba(59, 130, 246, 0.3); }
+.tag-corner { background: rgba(245, 158, 11, 0.15); color: light-dark(#785702, #fbbf24); border: 1px solid rgba(245, 158, 11, 0.3); }
+.tag-pressing_escape { background: rgba(16, 185, 129, 0.15); color: light-dark(#156848, #34d399); border: 1px solid rgba(16, 185, 129, 0.3); }
+.tag-throw_in { background: rgba(59, 130, 246, 0.15); color: light-dark(#0658bd, #60a5fa); border: 1px solid rgba(59, 130, 246, 0.3); }
 .tag-freekick { background: rgba(239, 68, 68, 0.15); color: light-dark(#a81414, #f87171); border: 1px solid rgba(239, 68, 68, 0.3); }
 .tag-attack { background: rgba(249, 115, 22, 0.15); color: light-dark(#a94e04, #fb923c); border: 1px solid rgba(249, 115, 22, 0.3); }
-.tag-defense { background: rgba(99, 102, 241, 0.15); color: light-dark(#4253f5, #818cf8); border: 1px solid rgba(99, 102, 241, 0.3); }
+.tag-defense { background: rgba(99, 102, 241, 0.15); color: light-dark(#3344dd, #818cf8); border: 1px solid rgba(99, 102, 241, 0.3); }
 .tag-custom { background: rgba(168, 85, 247, 0.15); color: light-dark(#9026f9, #c084fc); border: 1px solid rgba(168, 85, 247, 0.3); }
 
 .playbook-item-desc {
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--text-min));
   color: var(--text-dim);
   line-height: 1.35;
   display: -webkit-box;
@@ -492,7 +494,7 @@
   justify-content: space-between;
   align-items: center;
   margin-top: 0.5rem;
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--text-min));
   color: var(--text-muted);
 }
 
@@ -529,12 +531,12 @@
 
 .tactic-comment-author {
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--text-min));
   color: var(--accent-emerald);
 }
 
 .tactic-comment-time {
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--text-min));
   color: var(--text-muted);
 }
 
@@ -544,7 +546,7 @@
   color: var(--text-muted);
   cursor: pointer;
   padding: 1px 4px;
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--text-min));
   border-radius: 3px;
   transition: all 0.15s ease;
 }
@@ -555,7 +557,7 @@
 }
 
 .tactic-comment-content {
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--text-min));
   color: light-dark(#0f172a, #e2e8f0);
   line-height: 1.4;
 }
@@ -565,7 +567,7 @@
   background: none;
   border: none;
   color: var(--text-muted);
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--text-min));
   cursor: pointer;
   padding: 1px 5px;
   border-radius: 3px;
@@ -584,7 +586,7 @@
   color: var(--text-muted);
   border-radius: 9999px;
   padding: 2px 7px;
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--text-min));
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -634,7 +636,7 @@
   border: none;
   color: light-dark(#0f172a, #fff);
   font-weight: 700;
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--text-min));
   cursor: pointer;
   outline: none;
 }
@@ -668,7 +670,7 @@ body.no-scroll {
   color: light-dark(#0f172a, #fff);
   border-radius: var(--radius-sm, 6px);
   padding: 6px 12px;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--text-min));
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
@@ -703,7 +705,7 @@ body.no-scroll {
   color: light-dark(#0f172a, #fff);
   border-radius: var(--radius-sm, 6px);
   padding: 6px 12px;
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--text-min));
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
@@ -849,7 +851,7 @@ body.no-scroll {
 }
 
 .is-fullscreen .tactics-toolbar .tactics-formation-select {
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--text-min));
   padding: 2px 4px;
   max-width: 95px;
 }
@@ -992,18 +994,18 @@ body.no-scroll {
 .is-fullscreen .tactic-piece {
   width: 28px !important;
   height: 28px !important;
-  font-size: 0.75rem !important;
+  font-size: max(0.75rem, var(--text-min)) !important;
   font-weight: 800 !important;
 }
 
 .is-fullscreen .tactic-piece.ball {
   width: 20px !important;
   height: 20px !important;
-  font-size: 0.8rem !important;
+  font-size: max(0.8rem, var(--text-min)) !important;
 }
 
 .is-fullscreen .tactic-piece-label {
-  font-size: 0.58rem !important;
+  font-size: max(0.58rem, var(--text-min)) !important;
   padding: 0px 4px !important;
   border-radius: 3px !important;
   bottom: -15px !important;
@@ -1034,7 +1036,7 @@ body.no-scroll {
     justify-content: center !important;
     text-align: center !important;
     padding: 0.45rem 0.6rem !important;
-    font-size: 0.82rem !important;
+    font-size: max(0.82rem, var(--text-min)) !important;
   }
 
   /* Trên Mobile thường: Ẩn thanh toolbar và sa bàn trong luồng dọc để tiết kiệm diện tích */
@@ -1081,9 +1083,9 @@ body.no-scroll {
   }
 
   .mobile-launcher-badge {
-    font-size: 0.72rem;
+    font-size: max(0.72rem, var(--text-min));
     font-weight: 800;
-    color: light-dark(#1a7856, #34d399);
+    color: light-dark(#156848, #34d399);
     background: rgba(16, 185, 129, 0.15);
     border: 1px solid rgba(16, 185, 129, 0.3);
     border-radius: 9999px;
@@ -1093,7 +1095,7 @@ body.no-scroll {
     display: inline-block;
   }
 
-  .tactics-mobile-launcher-card h3 {
+  .tactics-mobile-launcher-card h2 {
     font-size: 1.25rem;
     font-weight: 800;
     color: light-dark(#0f172a, #fff);
@@ -1147,7 +1149,7 @@ body.no-scroll {
     margin-bottom: 1.25rem !important;
   }
 
-  .tactics-playbook-card h3 {
+  .tactics-playbook-card h2 {
     margin-bottom: 0.65rem !important;
     font-size: 1.1rem !important;
     flex-shrink: 0 !important;
@@ -1169,7 +1171,7 @@ body.no-scroll {
 
   .playbook-filter-btn {
     padding: 0.35rem 0.75rem !important;
-    font-size: 0.78rem !important;
+    font-size: max(0.78rem, var(--text-min)) !important;
     white-space: nowrap !important;
     flex-shrink: 0 !important;
     border-radius: var(--radius-sm, 6px) !important;
@@ -1196,7 +1198,7 @@ body.no-scroll {
   }
 
   .playbook-item-desc {
-    font-size: 0.78rem !important;
+    font-size: max(0.78rem, var(--text-min)) !important;
     line-height: 1.45 !important;
     display: -webkit-box !important;
     -webkit-line-clamp: 2 !important;
@@ -1206,7 +1208,7 @@ body.no-scroll {
   }
 
   .playbook-item-footer {
-    font-size: 0.75rem !important;
+    font-size: max(0.75rem, var(--text-min)) !important;
   }
 }
 
@@ -1268,7 +1270,7 @@ body.no-scroll {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--text-min));
   font-weight: 800;
   cursor: pointer;
   transition: transform 0.15s ease, background 0.15s ease;

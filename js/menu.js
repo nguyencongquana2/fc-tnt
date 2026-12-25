@@ -67,8 +67,9 @@
       else open(menu);
       return;
     }
-    // Chọn một mục hoặc bấm ra ngoài: đóng menu (mục vẫn chạy onclick của nó)
-    close();
+    // Chọn một mục hoặc bấm ra ngoài: đóng menu (mục vẫn chạy onclick của nó).
+    // Chọn mục thì focus về nút "⋯", để cửa sổ mục đó mở ra biết chỗ quay lại khi đóng.
+    close({ restoreFocus: Boolean(event.target.closest('.tnt-menu-item')) });
   }, true);
 
   document.addEventListener('keydown', event => {
@@ -76,6 +77,8 @@
     if (event.key === 'Escape') {
       event.stopImmediatePropagation(); // Esc chỉ đóng menu, không đóng cửa sổ bên dưới
       close({ restoreFocus: true });
+    } else if (event.key === 'Tab') {
+      close({ restoreFocus: true }); // Rồi trình duyệt đi tiếp từ nút "⋯"
     } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
       const items = [...current.list.querySelectorAll('.tnt-menu-item')];

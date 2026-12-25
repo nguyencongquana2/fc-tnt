@@ -11,6 +11,11 @@
 
   const isPhone = () => root.matchMedia('(max-width: 640px)').matches;
 
+  const CONTROLS = 'button, a[href], input, select, textarea, summary, [role="button"]';
+  // Hàng hoặc ô rộng hơn mức này thì robot chỉ đè một góc, phần còn lại vẫn bấm được
+  const WIDE_CONTROL = 240;
+  const SETTLE_MS = 150;
+
   const assistantModule = {
     ...root.TNTAssistantMixins.store,
     ...root.TNTAssistantMixins.view,
@@ -22,6 +27,7 @@
       this.loadChats();
       this.buildPanel();
       this.bindEvents();
+      this.keepOffControls();
       root.stateManager.subscribe((_data, types) => {
         if (!types.includes('auth')) return;
         if (this.syncSessions()) {
@@ -47,6 +53,40 @@
         // Hộp thoại khác đang mở phía trên thì phím Esc là của hộp thoại đó
         if (event.key === 'Escape' && this.isOpen() && !document.querySelector('.modal-overlay.active')) this.close();
       });
+    },
+
+    /** Dưới chỗ đứng của robot có nút nào không. Tính từ vị trí gốc, kể cả khi robot đang nép. */
+    isRobotOverControl() {
+      const { robot } = this.el;
+      const { right, bottom } = getComputedStyle(robot);
+      const { offsetWidth: width, offsetHeight: height } = robot;
+      const left = document.documentElement.clientWidth - parseFloat(right) - width;
+      const top = root.innerHeight - parseFloat(bottom) - height;
+      const steps = [0.02, 0.26, 0.5, 0.74, 0.98]; // Dày hơn cạnh của nút nhỏ nhất
+      return steps.some(x => steps.some(y => document.elementsFromPoint(left + x * width, top + y * height).some(element => {
+        const control = element.closest(CONTROLS);
+        return control && !control.closest('.assistant') && control.getBoundingClientRect().width < WIDE_CONTROL;
+      })));
+    },
+
+    /** Robot nép vào mép phải khi sắp che một nút (css/assistant.css), hết che thì đứng lại như cũ. */
+    keepOffControls() {
+      let timer = 0;
+      const check = () => {
+        timer = 0;
+        if (!this.isOpen()) this.el.robot.classList.toggle('is-tucked', this.isRobotOverControl());
+      };
+      // Đang cuộn thì chờ dừng hẳn, để robot không ra vào liên tục
+      const checkWhenStill = () => {
+        clearTimeout(timer);
+        timer = setTimeout(check, SETTLE_MS);
+      };
+      root.addEventListener('scroll', checkWhenStill, { passive: true });
+      root.addEventListener('resize', checkWhenStill);
+      // Chuyển tab, vẽ lại danh sách
+      new MutationObserver(() => { timer = timer || setTimeout(check, SETTLE_MS); })
+        .observe(document.querySelector('.main-wrapper'), { subtree: true, childList: true, attributeFilter: ['class', 'style'] });
+      checkWhenStill();
     },
 
     onPanelClick(event) {
@@ -117,6 +157,7 @@
       this.el.robot.hidden = false;
       this.el.robot.setAttribute('aria-expanded', 'false');
       this.el.robot.focus({ preventScroll: true });
+      this.el.robot.classList.toggle('is-tucked', this.isRobotOverControl());
     },
 
     /** Trên điện thoại, đặt con trỏ vào ô nhập sẽ bật bàn phím che mất nội dung nên chỉ làm khi dùng chuột. */

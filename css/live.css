@@ -64,7 +64,7 @@
   background: rgba(239, 68, 68, 0.15);
   border: 1px solid rgba(239, 68, 68, 0.4);
   color: light-dark(#a81414, #ef4444);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--text-min));
   font-weight: 900;
   letter-spacing: 0.05em;
   padding: 0.25rem 0.6rem;
@@ -107,8 +107,8 @@
   flex-shrink: 0;
   background: rgba(251, 191, 36, 0.12);
   border: 1px solid rgba(251, 191, 36, 0.4);
-  color: light-dark(#886303, #fbbf24);
-  font-size: 0.75rem;
+  color: light-dark(#785702, #fbbf24);
+  font-size: max(0.75rem, var(--text-min));
   font-weight: 700;
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
@@ -181,7 +181,7 @@
   display: inline-block;
   margin-top: 0.35rem;
   margin-bottom: 0.6rem;
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--text-min));
   font-weight: 800;
   color: var(--accent-gold);
   background: rgba(245, 158, 11, 0.15);
@@ -203,7 +203,7 @@
   border: 1px solid rgba(16, 185, 129, 0.5);
   color: light-dark(#0f172a, #fff);
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--text-min));
   padding: 0.35rem 0.85rem;
   border-radius: 8px;
   cursor: pointer;
@@ -483,7 +483,7 @@
   background: rgba(239, 68, 68, 0.15);
   border: 1px solid rgba(239, 68, 68, 0.4);
   color: light-dark(#a81414, #fca5a5);
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--text-min));
   font-weight: 700;
   padding: 0.4rem 0.9rem;
   border-radius: 8px;
@@ -499,7 +499,7 @@
   background: linear-gradient(135deg, #10b981, #059669);
   border: none;
   color: #fff;
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--text-min));
   font-weight: 800;
   padding: 0.4rem 1.1rem;
   border-radius: 8px;
@@ -523,7 +523,7 @@
 }
 
 .live-section-subtitle {
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--text-min));
   font-weight: 800;
   color: var(--text-dim);
   letter-spacing: 0.05em;
@@ -534,6 +534,67 @@
   margin-bottom: 0.85rem;
 }
 
+.live-action-category:last-child {
+  margin-bottom: 0;
+}
+
+/* Bàn thắng là sự kiện quan trọng nhất: nút rộng gấp đôi, đứng đầu */
+.live-actions-main .live-action-btn.goal {
+  grid-column: span 2;
+  justify-content: center;
+  min-height: 56px;
+}
+
+.live-actions-main .live-action-btn.goal .live-action-label {
+  font-size: 1rem;
+}
+
+.live-more-actions {
+  border: 1px solid light-dark(rgba(15, 23, 42, 0.135), rgba(255, 255, 255, 0.1));
+  border-radius: 12px;
+}
+
+.live-more-actions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+  cursor: pointer;
+  list-style: none;
+}
+
+.live-more-actions summary::-webkit-details-marker {
+  display: none;
+}
+
+.live-more-actions summary small {
+  font-size: max(0.78rem, var(--text-min));
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.live-more-actions summary .icon {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.live-more-actions[open] summary .icon {
+  transform: rotate(180deg);
+}
+
+.live-more-actions[open] {
+  padding-bottom: 0.75rem;
+}
+
+.live-more-actions .live-action-category {
+  padding-inline: 0.75rem;
+}
+
 .live-category-header {
   margin-bottom: 0.4rem;
   display: flex;
@@ -541,7 +602,7 @@
 }
 
 .live-category-badge {
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--text-min));
   font-weight: 800;
   padding: 0.15rem 0.55rem;
   border-radius: 6px;
@@ -563,13 +624,13 @@
 
 .badge-green {
   background: rgba(16, 185, 129, 0.15);
-  color: light-dark(#1a7856, #34d399);
+  color: light-dark(#156848, #34d399);
   border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
 .badge-orange {
   background: rgba(245, 158, 11, 0.15);
-  color: light-dark(#886303, #fbbf24);
+  color: light-dark(#785702, #fbbf24);
   border: 1px solid rgba(245, 158, 11, 0.3);
 }
 
@@ -586,12 +647,13 @@
 }
 
 @media (min-width: 768px) {
-  .live-actions-grid {
+  .live-actions-grid:not(.live-actions-main) {
     grid-template-columns: repeat(4, 1fr);
   }
 }
 
 .live-action-btn {
+  color: var(--text-main); /* Màu biểu tượng; chữ có màu riêng theo từng loại sự kiện */
   display: flex;
   align-items: center;
   gap: 0.55rem;
@@ -619,7 +681,7 @@
 }
 
 .live-action-label {
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--text-min));
   font-weight: 800;
   color: light-dark(#0f172a, #fff);
   line-height: 1.2;
@@ -648,7 +710,7 @@
   background: linear-gradient(135deg, rgba(6, 182, 212, 0.18) 0%, rgba(14, 165, 233, 0.08) 100%);
   border-color: rgba(6, 182, 212, 0.4);
 }
-.live-action-btn.assist .live-action-label { color: light-dark(#057180, #67e8f9); }
+.live-action-btn.assist .live-action-label { color: light-dark(#04616e, #67e8f9); }
 
 .live-action-btn.long-shot {
   background: linear-gradient(135deg, rgba(249, 115, 22, 0.18) 0%, rgba(234, 88, 12, 0.08) 100%);
@@ -763,7 +825,7 @@
 .live-empty-timeline {
   text-align: center;
   color: var(--text-dim);
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--text-min));
   font-style: italic;
   padding: 1.2rem 0.5rem;
 }
@@ -786,7 +848,7 @@
 }
 
 .live-event-minute {
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--text-min));
   font-weight: 800;
   color: var(--accent-gold);
   background: rgba(245, 158, 11, 0.12);
@@ -811,7 +873,7 @@
   font-weight: 700;
   border-radius: 4px;
   padding: 0.1rem 0.35rem;
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--text-min));
 }
 
 .live-event-del-btn {
@@ -866,7 +928,7 @@
 }
 
 .live-picker-tag {
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--text-min));
   font-weight: 900;
   color: var(--accent-emerald);
   text-transform: uppercase;
@@ -931,7 +993,7 @@
 }
 
 .live-picker-name {
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--text-min));
   font-weight: 800;
   color: light-dark(#0f172a, #fff);
   line-height: 1.2;
@@ -941,7 +1003,7 @@
 }
 
 .live-picker-sub {
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--text-min));
   color: var(--text-dim);
 }
 
@@ -956,20 +1018,21 @@
 .live-footer-actions {
   display: flex;
   gap: 0.5rem;
-  justify-content: flex-end;
-  flex-wrap: wrap;
 }
 
-.live-footer-actions .btn {
+.live-footer-menu {
+  flex-shrink: 0;
+}
+
+.live-footer-menu .btn {
+  height: 100%;
+}
+
+.live-footer-actions > .btn {
   flex: 1 1 auto; /* Rộng theo chữ, không chia đều, để nhãn dài không bị cắt */
   padding-inline: 0.75rem;
   white-space: nowrap;
   justify-content: center;
-}
-
-/* Nút hủy chỉ rộng vừa chữ và tách màu để không bấm nhầm */
-.live-footer-actions .live-discard-btn {
-  flex-grow: 0;
 }
 
 .live-discard-btn {
@@ -1019,9 +1082,9 @@
 }
 
 .live-roster-badge {
-  font-size: 0.76rem;
+  font-size: max(0.76rem, var(--text-min));
   font-weight: 800;
-  color: light-dark(#0765d9, #60a5fa);
+  color: light-dark(#0658bd, #60a5fa);
   letter-spacing: 0.03em;
 }
 
@@ -1034,12 +1097,12 @@
 }
 
 .live-roster-hint {
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--text-min));
   color: var(--text-dim);
 }
 
 .live-roster-names-preview {
-  font-size: 0.76rem;
+  font-size: max(0.76rem, var(--text-min));
   color: light-dark(#0f172a, #e2e8f0);
   white-space: nowrap;
   overflow: hidden;
@@ -1051,7 +1114,7 @@
   background: rgba(59, 130, 246, 0.15);
   border: 1px solid rgba(59, 130, 246, 0.35);
   color: light-dark(#0566d3, #93c5fd);
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--text-min));
   font-weight: 700;
   padding: 0.35rem 0.65rem;
   border-radius: 8px;
@@ -1190,7 +1253,7 @@
 }
 
 .live-roster-card-sub {
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--text-min));
   color: var(--text-dim);
   margin-top: 0.1rem;
 }
@@ -1203,7 +1266,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--text-min));
   color: transparent;
   flex-shrink: 0;
   transition: all 0.15s ease;
@@ -1248,7 +1311,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--text-min));
   font-weight: 800;
   color: light-dark(#a81414, #f87171);
 }
@@ -1279,7 +1342,7 @@
   flex-wrap: wrap;
   gap: 0.35rem 0.9rem;
   margin-top: 0.3rem;
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--text-min));
   color: var(--text-muted);
 }
 
@@ -1291,4 +1354,105 @@
   .live-wakelock-btn {
     padding: 0.4rem;
   }
+
+  /* Bảng tỉ số gọn lại để các nút ghi sự kiện nằm ngay trong tầm tay, không phải cuộn */
+  .live-label-long {
+    display: none;
+  }
+
+  .live-companion-body {
+    gap: 0.75rem;
+    padding: 0.75rem 0.85rem;
+  }
+
+  .live-scoreboard-card {
+    padding: 0.75rem;
+  }
+
+  .live-match-timer-zone {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 0.85rem;
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.7rem;
+  }
+
+  .live-timer-display {
+    font-size: 2rem;
+  }
+
+  .live-timer-period-badge {
+    margin: 0;
+  }
+
+  .live-timer-controls {
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+
+  .live-timer-btn {
+    min-height: 38px;
+    padding-inline: 0.7rem;
+    white-space: nowrap;
+  }
+
+  /* [-] số [+] trên cùng một hàng */
+  .live-team-score-box {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    align-items: center;
+    justify-items: center;
+  }
+
+  .live-team-score-box .live-team-name,
+  .live-team-score-box .live-away-name-input {
+    grid-column: 1 / -1;
+  }
+
+  .live-team-score-box .live-score-number {
+    grid-area: 2 / 2;
+    font-size: 2.4rem;
+  }
+
+  .live-score-stepper {
+    display: contents;
+  }
+
+  .live-score-stepper .live-step-btn {
+    grid-area: 2 / 1;
+    width: 40px;
+    height: 40px;
+  }
+
+  .live-score-stepper .live-step-btn:last-child {
+    grid-area: 2 / 3;
+  }
+
+  .live-score-divider {
+    align-self: flex-end;
+    line-height: 40px;
+  }
+
+  .live-footer-bar {
+    padding: 0.6rem 0.85rem;
+  }
+
+  .live-footer-actions > .btn {
+    padding-inline: 0.5rem;
+    font-size: 0.84rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .live-footer-actions > .btn .icon {
+    display: none;
+  }
+}
+
+/* Đang ghi trực tiếp: thông báo hiện trên cùng để không che các nút đang bấm */
+body:has(#live-companion-modal.active) .toast-container {
+  top: 0.75rem;
+  bottom: auto !important;
 }

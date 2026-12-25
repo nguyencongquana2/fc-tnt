@@ -265,7 +265,7 @@ window.momentsModule = window.momentsModule || {};
       if (!container) return;
       const card = (className, title, body) => body ? `
         <section class="side-card ${className}">
-          <h3 class="side-card-title">${title}</h3>
+          <h2 class="side-card-title">${title}</h2>
           ${body}
         </section>` : '';
       container.innerHTML = [
@@ -405,7 +405,7 @@ window.momentsModule = window.momentsModule || {};
       const recent = liked(this.overview.filter(m => m.date >= monthAgo));
       const top = recent.length > 0 ? recent : liked(this.overview);
       const topHtml = top.length === 0 ? '' : `
-        <h4 class="side-subtitle">${icon('heart-f')} Được yêu thích nhất${recent.length > 0 ? ' 30 ngày qua' : ''}</h4>
+        <h3 class="side-subtitle">${icon('heart-f')} Được yêu thích nhất${recent.length > 0 ? ' 30 ngày qua' : ''}</h3>
         ${top.map(m => this.renderMomentLink(m, `${m.reactionCount} cảm xúc · ${m.commentCount} bình luận`)).join('')}`;
 
       const counts = new Map();
@@ -417,7 +417,7 @@ window.momentsModule = window.momentsModule || {};
         .sort((a, b) => b.count - a.count)
         .slice(0, 5);
       const facesHtml = faces.length === 0 ? '' : `
-        <h4 class="side-subtitle">${icon('users')} Xuất hiện nhiều nhất</h4>
+        <h3 class="side-subtitle">${icon('users')} Xuất hiện nhiều nhất</h3>
         ${faces.map(({ p, count }) => `
           <button type="button" class="side-person side-person-btn" data-name="${esc(playerName(p))}"
             onclick="window.momentsModule.searchFor(this.dataset.name)" title="Xem các bài có ${esc(playerName(p))}">

@@ -518,6 +518,9 @@
       const logoutBtn = document.getElementById('auth-logout-btn');
 
       if (badge) {
+        // Chỉ nhãn của cầu thủ bấm được (mở hồ sơ)
+        badge.removeAttribute('role');
+        badge.removeAttribute('tabindex');
         if (isAdmin) {
           badge.style.display = 'inline-flex';
           badge.className = 'auth-role-badge admin';
@@ -537,8 +540,10 @@
           badge.style.color = '';
           badge.style.fontWeight = '';
           const name = window.escapeHtml(currentPlayer.nickname || currentPlayer.name);
-          badge.innerHTML = '<img src="' + window.escapeHtml(currentPlayer.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80') + '" style="width: 20px; height: 20px; border-radius: 50%; object-fit: cover; border: 1px solid #10b981;"> <span>' + name + '</span>';
+          badge.innerHTML = '<img src="' + window.escapeHtml(currentPlayer.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80') + '" alt="" style="width: 20px; height: 20px; border-radius: 50%; object-fit: cover; border: 1px solid #10b981;"> <span>' + name + '</span>';
           badge.onclick = () => this.openMyProfileModal();
+          badge.setAttribute('role', 'button');
+          badge.tabIndex = 0;
           badge.title = 'Bấm để xem & chỉnh sửa hồ sơ của bạn';
         } else {
           // Vào bằng Mã đội: không cần nhãn vai trò

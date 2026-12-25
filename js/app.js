@@ -49,7 +49,7 @@ window.appModule = {
 
   // Nhóm dữ liệu mà mỗi tab hiển thị. Tab đang ẩn không cần vẽ lại vì switchTab() sẽ vẽ khi mở.
   TAB_DATA: {
-    dashboard: ['players', 'matches', 'team'],
+    dashboard: ['players', 'matches', 'team', 'auth'],
     players: ['players', 'matches', 'auth'],
     matches: ['players', 'matches', 'team', 'auth'],
     awards: ['players', 'matches'],
@@ -121,8 +121,10 @@ window.appModule = {
     document.querySelectorAll('.tab-btn').forEach(btn => {
       if (btn.getAttribute('data-tab') === tabName) {
         btn.classList.add('active');
+        btn.setAttribute('aria-current', 'page');
       } else {
         btn.classList.remove('active');
+        btn.removeAttribute('aria-current');
       }
     });
 
@@ -174,6 +176,7 @@ window.appModule = {
     const overview = window.stateManager.getTeamOverview();
     const leaderboards = window.stateManager.getLeaderboards();
 
+    this.renderMySummary();
     if (window.weatherModule) {
       window.weatherModule.renderDashboardWidget();
     }
@@ -291,11 +294,11 @@ window.appModule = {
           <div class="recent-match-row ${outcomeClass}" onclick="window.matchesModule.openMatchDetailModal('${window.escapeHtml(m.id)}')">
             <div class="recent-match-info">
               <div style="font-weight: 700; color: var(--text-strong);">vs ${window.escapeHtml(m.opponent)}</div>
-              <div style="font-size: 0.75rem; color: var(--text-dim);">${window.escapeHtml(window.formatDay(m.date))} • ${window.escapeHtml(m.venue)}</div>
+              <div style="font-size: max(0.75rem, var(--text-min)); color: var(--text-dim);">${window.escapeHtml(window.formatDay(m.date))} • ${window.escapeHtml(m.venue)}</div>
             </div>
             <div class="recent-match-score">
               <span class="recent-match-result"><strong>${m.homeScore} - ${m.awayScore}</strong><small>${outcomeText}</small></span>
-              <span class="btn btn-secondary btn-sm">Chấm điểm →</span>
+              <span class="btn btn-secondary btn-sm" role="button" tabindex="0" aria-label="${window.stateManager.isAdmin ? 'Chấm điểm' : 'Xem trận'} gặp ${window.escapeHtml(m.opponent)}">${window.stateManager.isAdmin ? 'Chấm điểm' : 'Xem trận'} →</span>
             </div>
           </div>
         `;

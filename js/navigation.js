@@ -41,6 +41,7 @@
     const isStillOpen = layer => shown.some(({ element }) => element === layer.element);
     const isNew = layer => !openLayers.some(({ element }) => element === layer.element);
     openLayers = [...openLayers.filter(isStillOpen), ...shown.filter(isNew)];
+    root.TNT.a11y.setLayers(openLayers.map(({ element }) => element)); // Focus đi theo cửa sổ
   }
 
   /** Thêm hoặc bỏ bớt mục lịch sử cho khớp với số cửa sổ đang mở. */

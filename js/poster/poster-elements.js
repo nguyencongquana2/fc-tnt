@@ -48,7 +48,7 @@
       ctx.font = '28px sans-serif';
       ctx.fillText('⚽', homeTeamX, centerY - 26);
 
-      ctx.font = '800 26px "Outfit", sans-serif';
+      ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
       ctx.fillStyle = '#ffffff';
       ctx.fillText(teamInfo.name || 'FC TNT', homeTeamX, centerY + 28);
 
@@ -62,7 +62,7 @@
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
       ctx.stroke();
 
-      ctx.font = '900 48px "Outfit", sans-serif';
+      ctx.font = '900 48px "Plus Jakarta Sans", sans-serif';
       ctx.fillStyle = isWin ? '#10b981' : '#ffffff';
       ctx.fillText(homeScore, scoreCenterX - 45, centerY - 5);
       
@@ -111,7 +111,7 @@
       ctx.font = '28px sans-serif';
       ctx.fillText('🛡️', awayTeamX, centerY - 26);
 
-      ctx.font = '800 24px "Outfit", sans-serif';
+      ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
       ctx.fillStyle = '#cbd5e1';
       
       // Cắt bớt tên đối thủ nếu quá dài
@@ -186,7 +186,7 @@
       ctx.textBaseline = 'middle';
 
       // Tên cầu thủ
-      ctx.font = '800 28px "Outfit", sans-serif';
+      ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
       ctx.fillStyle = '#ffffff';
       ctx.fillText(`${motm.name || 'Cầu thủ'} #${motm.number || ''}`, infoX, infoCenterY - 18);
 
@@ -215,7 +215,7 @@
       ctx.stroke();
 
       ctx.textAlign = 'center';
-      ctx.font = '900 32px "Outfit", sans-serif';
+      ctx.font = '900 32px "Plus Jakarta Sans", sans-serif';
       ctx.fillStyle = '#f59e0b';
       ctx.fillText(Number(motm.rating).toFixed(1), ratingBoxX + ratingBoxW / 2, ratingBoxY + ratingBoxH / 2 - 2);
 

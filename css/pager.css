@@ -60,7 +60,7 @@
 .pager-dots,
 .pager-info {
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--text-min));
 }
 
 .history-table-container + .pager,

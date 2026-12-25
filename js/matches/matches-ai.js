@@ -50,11 +50,11 @@
               <span style="font-weight: 800; color: var(--text-strong); font-size: 1.05rem;">
                 ${window.escapeHtml(teamInfo?.name || 'FC TNT')} <span style="color: var(--accent-emerald);">${m.homeScore}</span> - <span style="color: var(--text-red);">${m.awayScore}</span> ${window.escapeHtml(m.opponent)}
               </span>
-              <span style="font-size: 0.8rem; color: var(--text-dim); margin-left: 0.5rem;">
+              <span style="font-size: max(0.8rem, var(--text-min)); color: var(--text-dim); margin-left: 0.5rem;">
                 <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${window.escapeHtml(window.formatDay(m.date))} • Sơ đồ 3-1-2 • ${startersCount} đá chính • ${subsCount} dự bị
               </span>
             </div>
-            <div style="font-size: 0.78rem; background: var(--tint-strong); padding: 0.2rem 0.6rem; border-radius: 999px; color: var(--accent-gold);">
+            <div style="font-size: max(0.78rem, var(--text-min)); background: var(--tint-strong); padding: 0.2rem 0.6rem; border-radius: 999px; color: var(--accent-gold);">
               ${m.result === 'WIN' ? '<svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg> Thắng' : m.result === 'LOSS' ? '<svg class="icon" aria-hidden="true"><use href="#i-heart-broken"/></svg> Thua' : '<svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> Hòa'}
             </div>
           </div>
@@ -274,7 +274,7 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
                   <img src="${escapeHtml(motmPlayer.avatar)}" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--accent-gold); object-fit: cover;">
                   <div>
                     <div style="font-weight: 800; font-size: 1.05rem; color: var(--text-strong);">${escapeHtml(motmPlayer.name)} #${motmPlayer.number}</div>
-                    <div style="font-size: 0.78rem; color: var(--accent-gold);">${motmPlayer.position} • "${escapeHtml(motmRating.note)}"</div>
+                    <div style="font-size: max(0.78rem, var(--text-min)); color: var(--accent-gold);">${motmPlayer.position} • "${escapeHtml(motmRating.note)}"</div>
                   </div>
                   <div style="margin-left: auto; font-family: var(--font-display); font-size: 1.6rem; font-weight: 900; color: var(--accent-gold);">
                     ${Number(motmRating.rating).toFixed(1)} <svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg>
@@ -307,7 +307,7 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
                 <div>
                   <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-strong);">${escapeHtml(p.name)} #${p.number}</div>
                   <div style="display: flex; align-items: center; gap: 0.35rem; margin-top: 0.1rem;">
-                    <span style="font-size: 0.7rem; color: var(--text-dim);">${p.position}</span>
+                    <span style="font-size: max(0.7rem, var(--text-min)); color: var(--text-dim);">${p.position}</span>
                     ${r.tag ? `<span class="ai-role-tag-pill">${escapeHtml(r.tag)}</span>` : ''}
                   </div>
                 </div>

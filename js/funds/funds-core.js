@@ -136,11 +136,16 @@
       return '';
     }
 
+    _getAriaSort(field) {
+      return { [`${field}_asc`]: 'ascending', [`${field}_desc`]: 'descending' }[this.sortBy] || 'none';
+    }
+
     _updateSortHeaders() {
       const balTh = document.querySelector('.funds-table th.col-balance');
       const balInd = document.getElementById('th-sort-balance');
       if (balTh && balInd) {
         balTh.classList.toggle('active-sort', this.sortBy === 'balance_desc' || this.sortBy === 'balance_asc');
+        balTh.setAttribute('aria-sort', this._getAriaSort('balance'));
         balInd.textContent = this._getSortIndicator('balance');
       }
 
@@ -148,6 +153,7 @@
       const jerInd = document.getElementById('th-sort-jersey');
       if (jerTh && jerInd) {
         jerTh.classList.toggle('active-sort', this.sortBy === 'jersey_asc');
+        jerTh.setAttribute('aria-sort', this._getAriaSort('jersey'));
         jerInd.textContent = this._getSortIndicator('jersey');
       }
     }
@@ -377,8 +383,8 @@
           <div class="funds-toolbar-left">
             <div class="funds-search-box">
               <span class="funds-search-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
-              <input type="text" class="funds-search-input" placeholder="Tìm theo tên, số áo..." value="${esc(this.searchQuery)}" oninput="window.TNT.funds.onSearchInput(this.value)">
-              <button type="button" class="funds-search-clear-btn" style="${this.searchQuery ? 'display:flex;' : 'display:none;'}" onclick="window.TNT.funds.clearSearch()" title="Xóa tìm kiếm">&times;</button>
+              <input type="text" class="funds-search-input" aria-label="Tìm cầu thủ theo tên hoặc số áo" placeholder="Tìm theo tên, số áo..." value="${esc(this.searchQuery)}" oninput="window.TNT.funds.onSearchInput(this.value)">
+              <button type="button" class="funds-search-clear-btn" style="${this.searchQuery ? 'display:flex;' : 'display:none;'}" onclick="window.TNT.funds.clearSearch()" title="Xóa tìm kiếm" aria-label="Xóa tìm kiếm">&times;</button>
             </div>
             <div class="funds-sort-box">
               <span class="funds-sort-icon">⇅</span>
@@ -443,15 +449,15 @@
           <table class="fin-table funds-table">
             <thead>
               <tr>
-                <th class="col-jersey th-sortable ${this.sortBy === 'jersey_asc' ? 'active-sort' : ''}" onclick="window.TNT.funds.toggleJerseySort()" title="Bấm để sắp xếp theo số áo">
-                  <div class="th-sort-inner">
+                <th class="col-jersey th-sortable ${this.sortBy === 'jersey_asc' ? 'active-sort' : ''}" aria-sort="${this._getAriaSort('jersey')}" onclick="window.TNT.funds.toggleJerseySort()" title="Bấm để sắp xếp theo số áo">
+                  <div class="th-sort-inner" role="button" tabindex="0">
                     <span>Số Áo</span>
                     <span class="sort-indicator" id="th-sort-jersey">${this._getSortIndicator('jersey')}</span>
                   </div>
                 </th>
                 <th class="col-player-info">Cầu Thủ</th>
-                <th class="col-balance th-sortable ${this.sortBy === 'balance_desc' || this.sortBy === 'balance_asc' ? 'active-sort' : ''}" onclick="window.TNT.funds.toggleBalanceSort()" title="Bấm để đổi sắp xếp: Cao ➔ Thấp / Thấp ➔ Cao">
-                  <div class="th-sort-inner th-sort-inner-right">
+                <th class="col-balance th-sortable ${this.sortBy === 'balance_desc' || this.sortBy === 'balance_asc' ? 'active-sort' : ''}" aria-sort="${this._getAriaSort('balance')}" onclick="window.TNT.funds.toggleBalanceSort()" title="Bấm để đổi sắp xếp: Cao ➔ Thấp / Thấp ➔ Cao">
+                  <div class="th-sort-inner th-sort-inner-right" role="button" tabindex="0">
                     <span>Số Dư Ví</span>
                     <span class="sort-indicator" id="th-sort-balance">${this._getSortIndicator('balance')}</span>
                   </div>

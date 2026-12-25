@@ -60,7 +60,7 @@ Object.assign(window.matchesModule, {
     grid.innerHTML = (present.length > 0 ? present : allPlayers).filter(p => p.id !== excludedId).map(p => {
       const displayName = window.escapeHtml(this.getPlayerShortName(p));
       return `
-        <div class="live-picker-card" onclick="window.matchesModule.selectPlayerForLiveAction('${window.escapeHtml(p.id)}')">
+        <div class="live-picker-card" role="button" tabindex="0" onclick="window.matchesModule.selectPlayerForLiveAction('${window.escapeHtml(p.id)}')">
           <img class="live-picker-avatar" src="${window.escapeHtml(p.avatar)}" alt="${displayName}">
           <div style="overflow: hidden;">
             <div class="live-picker-name">${displayName}</div>
@@ -258,8 +258,8 @@ Object.assign(window.matchesModule, {
           </span>
           ${evt.playerAvatar ? `<img src="${window.escapeHtml(evt.playerAvatar)}" style="width: 22px; height: 22px; border-radius: 50%; object-fit: cover;">` : ''}
           <span style="font-weight: 700; color: var(--text-strong);">${window.escapeHtml(evt.playerName || '')}</span>
-          ${evt.assistPlayerName ? `<span style="font-size: 0.76rem; color: var(--accent-cyan);">(<svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> ${window.escapeHtml(evt.assistPlayerName)})</span>` : ''}
-          ${evt.note && evt.note !== `${evt.playerName} ghi bàn` ? `<span style="font-size: 0.78rem; color: var(--text-muted); font-style: italic;">• ${window.escapeHtml(evt.note)}</span>` : ''}
+          ${evt.assistPlayerName ? `<span style="font-size: max(0.76rem, var(--text-min)); color: var(--accent-cyan);">(<svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> ${window.escapeHtml(evt.assistPlayerName)})</span>` : ''}
+          ${evt.note && evt.note !== `${evt.playerName} ghi bàn` ? `<span style="font-size: max(0.78rem, var(--text-min)); color: var(--text-muted); font-style: italic;">• ${window.escapeHtml(evt.note)}</span>` : ''}
         </div>
         <button type="button" class="live-event-del-btn" onclick="window.matchesModule.deleteLiveEvent(${idx})" title="Xóa sự kiện">&times;</button>
       </div>

@@ -54,11 +54,11 @@
             <div style="display: flex; align-items: center; gap: 0.65rem;">
               <span style="font-size: 1.4rem;"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
               <div>
-                <h3 style="margin: 0; font-size: 1.15rem; color: var(--text-strong); font-weight: 800;">Nạp Quỹ Đội Bóng</h3>
-                <span style="font-size: 0.76rem; color: var(--text-dim, #94a3b8);">Nạp số dư ví cá nhân để tự động trừ tiền sân sau trận</span>
+                <h3 id="modal-funds-topup-title" style="margin: 0; font-size: 1.15rem; color: var(--text-strong); font-weight: 800;">Nạp Quỹ Đội Bóng</h3>
+                <span style="font-size: max(0.76rem, var(--text-min)); color: var(--text-dim, #94a3b8);">Nạp số dư ví cá nhân để tự động trừ tiền sân sau trận</span>
               </div>
             </div>
-            <button type="button" class="modal-close-btn" onclick="window.TNT.funds.closeTopupModal()">&times;</button>
+            <button type="button" class="modal-close-btn" aria-label="Đóng" onclick="window.TNT.funds.closeTopupModal()">&times;</button>
           </div>
 
           <!-- 2. MODAL BODY (CUỘN ĐỘC LẬP BÊN TRONG) -->
@@ -66,7 +66,7 @@
             <!-- THANH THIẾT LẬP NHANH -->
             <div class="topup-config-box">
               <div class="topup-config-row">
-                <span class="topup-config-label">Số tiền mặc định:</span>
+                <label class="topup-config-label" for="topup-default-amount">Số tiền mặc định:</label>
                 <input type="number" id="topup-default-amount" value="${defaultAmount}" step="10000" class="form-control topup-default-input" oninput="window.TNT.funds.onDefaultAmountChange(this.value)">
                 <div class="topup-amount-chips">
                   <button type="button" class="topup-chip-btn" onclick="window.TNT.funds.setDefaultAmount(50000)">+50k</button>
@@ -76,7 +76,7 @@
                 </div>
               </div>
               <div class="topup-config-row">
-                <span class="topup-config-label">Nội dung thu:</span>
+                <label class="topup-config-label" for="topup-bulk-note">Nội dung thu:</label>
                 <input type="text" id="topup-bulk-note" class="form-control topup-note-input" placeholder="VD: Nạp quỹ tháng 10" value="Nạp quỹ tháng ${new Date().getMonth() + 1}">
               </div>
             </div>
@@ -85,7 +85,7 @@
             <div class="topup-select-toolbar">
               <div class="topup-search-box">
                 <span class="topup-search-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
-                <input type="text" class="topup-search-input" placeholder="Tìm nhanh cầu thủ để tick..." oninput="window.TNT.funds.onTopupSearch(this.value)">
+                <input type="text" class="topup-search-input" aria-label="Tìm nhanh cầu thủ" placeholder="Tìm nhanh cầu thủ để tick..." oninput="window.TNT.funds.onTopupSearch(this.value)">
               </div>
               <div class="topup-select-actions">
                 <button type="button" class="btn btn-secondary btn-sm" onclick="window.TNT.funds.toggleSelectAllTopup(true)">✓ Chọn tất cả</button>
@@ -103,7 +103,7 @@
                 return `
                   <div class="topup-player-row ${isPre ? 'active' : ''}" id="topup-row-${esc(p.id)}" data-name="${esc(p.name)}" data-nickname="${esc(p.nickname || '')}" data-number="${esc(p.number || '')}">
                     <div class="topup-player-info">
-                      <input type="checkbox" value="${esc(p.id)}" class="topup-chk" id="chk-topup-${esc(p.id)}" ${isPre ? 'checked' : ''} onchange="window.TNT.funds.onTopupCheckboxChange(this)">
+                      <input type="checkbox" value="${esc(p.id)}" class="topup-chk" id="chk-topup-${esc(p.id)}" aria-label="Nạp quỹ cho ${esc(p.name)}" ${isPre ? 'checked' : ''} onchange="window.TNT.funds.onTopupCheckboxChange(this)">
                       <span class="fund-player-number-badge topup-number-badge">${esc(p.number || '-')}</span>
                       <img src="${esc(p.avatar || 'assets/images/default-avatar.png')}" alt="" class="fin-table-avatar topup-avatar" onerror="this.src='assets/images/default-avatar.png'">
                       <div class="topup-player-details">
@@ -117,7 +117,7 @@
                     </div>
                     <div class="topup-amount-field">
                       <span class="topup-amount-label">Nạp:</span>
-                      <input type="number" class="form-control topup-amount-input" data-player-id="${esc(p.id)}" value="${defaultAmount}" step="10000" oninput="window.TNT.funds.updateTopupSummary()">
+                      <input type="number" class="form-control topup-amount-input" data-player-id="${esc(p.id)}" aria-label="Số tiền nạp cho ${esc(p.name)}" value="${defaultAmount}" step="10000" oninput="window.TNT.funds.updateTopupSummary()">
                     </div>
                   </div>
                 `;

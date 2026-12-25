@@ -50,9 +50,9 @@
                   <span class="slot-badge">${activeSlot.name}</span>
                   <span class="slot-status-text">${activeSlot.statusText}</span>
                 </div>
-                <div class="slot-score-circle badge-${activeSlot.status}">
+                <div class="slot-score-circle badge-${activeSlot.status}" title="Điểm thời tiết đá bóng, thang 100">
                   <span class="score-num">${activeSlot.score}</span>
-                  <span class="score-label">Điểm đá</span>
+                  <span class="score-label">/100</span>
                 </div>
               </div>
 
@@ -98,7 +98,7 @@
           <!-- Hourly Timeline (17h -> 23h) -->
           <div class="hourly-radar-section">
             <div class="radar-title-wrap">
-              <h4 class="radar-title"><svg class="icon" aria-hidden="true"><use href="#i-stopwatch"/></svg> Diễn Biến Theo Giờ (17:00 – 24:00)</h4>
+              <h2 class="radar-title"><svg class="icon" aria-hidden="true"><use href="#i-stopwatch"/></svg> Diễn Biến Theo Giờ (17:00 – 24:00)</h2>
               <span class="radar-sub">Theo dõi thời điểm bắt đầu mưa và thời điểm tạnh ráo để dự đoán sân</span>
             </div>
 

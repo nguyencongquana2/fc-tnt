@@ -20,6 +20,11 @@ textarea,
   outline-offset: 2px;
 }
 
+/* Cả cửa sổ nhận focus lúc mở (js/a11y.js): không vẽ viền quanh màn hình */
+[data-layer]:focus {
+  outline: none;
+}
+
 /* Tỉ số, điểm, số tiền, đồng hồ: chữ số rộng đều để thẳng cột và không nhảy khi đổi giá trị */
 .stat-card-value,
 .score-num,

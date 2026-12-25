@@ -115,6 +115,47 @@
       }
     },
 
+    /** Tổng quan: số dư quỹ và điểm trận gần nhất của cầu thủ đang đăng nhập (ẩn với các vai trò khác). */
+    renderMySummary() {
+      const box = document.getElementById('dash-my-summary');
+      if (!box) return;
+      const state = window.stateManager;
+      const me = state.isPlayerLoggedIn() ? { ...state.currentPlayer, ...state.getPlayerById(state.currentPlayer.id) } : null;
+      if (!me) {
+        box.innerHTML = '';
+        return;
+      }
+
+      const esc = window.escapeHtml;
+      const balance = Number(me.fundBalance) || 0;
+      const fund = window.fundStatus(balance);
+      const statOf = match => (match.playerStats || []).find(stat => stat.playerId === me.id);
+      const match = state.getMatches().find(statOf);
+      const rating = match ? Number(statOf(match).rating) || 0 : 0;
+      const outcome = match && (match.homeScore > match.awayScore ? 'Thắng' : match.homeScore === match.awayScore ? 'Hòa' : 'Thua');
+
+      box.innerHTML = `
+        <div class="my-summary">
+          <button type="button" class="my-summary-item my-summary-me" onclick="window.appModule.openMyProfileModal()" title="Xem và sửa hồ sơ của bạn">
+            <img src="${esc(me.avatar)}" alt="">
+            <span class="my-summary-text"><small>Chào bạn</small><strong>${esc(me.nickname || me.name)}</strong></span>
+          </button>
+          <button type="button" class="my-summary-item" onclick="window.TNT.funds.openHistoryModal('${esc(me.id)}')" title="Xem lịch sử nạp và trừ quỹ của bạn">
+            <span class="my-summary-text"><small>Số dư quỹ của bạn</small><strong class="${balance < 0 ? 'is-debt' : 'is-ok'}">${balance > 0 ? '+' : ''}${formatMoney(balance)}</strong></span>
+            <span class="fund-status-badge ${fund.badgeClass}"><svg class="icon icon-fill ${fund.tone}" aria-hidden="true"><use href="#i-point-f"/></svg> ${fund.label}</span>
+          </button>
+          ${match ? `
+          <button type="button" class="my-summary-item" onclick="window.matchesModule.openMatchDetailModal('${esc(match.id)}')" title="Xem chi tiết trận này">
+            <span class="my-summary-text"><small>Trận gần nhất bạn đá • ${esc(window.formatDay(match.date))}</small><strong>${outcome} ${Number(match.homeScore) || 0}-${Number(match.awayScore) || 0} vs ${esc(match.opponent)}</strong></span>
+            ${rating > 0
+              ? `<span class="sofa-rating-box ${window.matchesModule.getRatingClass(rating)}" title="Điểm của bạn">${rating.toFixed(1)}</span>`
+              : '<span class="my-summary-none">Chưa chấm điểm</span>'}
+          </button>` : `
+          <div class="my-summary-item"><span class="my-summary-text"><small>Trận gần nhất bạn đá</small><strong>Chưa có trận nào</strong></span></div>`}
+        </div>
+      `;
+    },
+
     openMyProfileModal() {
       const player = window.stateManager ? window.stateManager.currentPlayer : null;
       if (!player) {

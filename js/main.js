@@ -109,6 +109,7 @@ import './landing.js';
 import './effects.js';
 
 // Khởi động ứng dụng
+import './a11y.js';
 import './navigation.js';
 import './visits.js';
 import './app/app-auth.js';

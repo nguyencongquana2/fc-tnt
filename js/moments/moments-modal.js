@@ -40,7 +40,7 @@ Object.assign(window.momentsModule, {
       tagsContainer.innerHTML = allPlayers.map(p => `
         <label class="tag-player-checkbox-label">
           <input type="checkbox" name="tagged_player" value="${this.escapeHtml(p.id)}">
-          <img src="${this.escapeHtml(p.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80')}" alt="${this.escapeHtml(p.name)}">
+          <img src="${this.escapeHtml(p.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80')}" alt="">
           <span>${this.escapeHtml(p.name)} (#${this.escapeHtml(p.number || '')})</span>
         </label>
       `).join('');
@@ -234,9 +234,9 @@ Object.assign(window.momentsModule, {
             </div>
           `}
           <div class="media-preview-actions">
-            ${idx > 0 ? `<button type="button" class="media-action-btn" onclick="window.momentsModule.moveMediaItem(${idx}, -1)" title="Chuyển sang trái">◀</button>` : ''}
-            ${idx < this.uploadedMedia.length - 1 ? `<button type="button" class="media-action-btn" onclick="window.momentsModule.moveMediaItem(${idx}, 1)" title="Chuyển sang phải">▶</button>` : ''}
-            <button type="button" class="media-action-btn del" onclick="window.momentsModule.removeMediaItem(${idx})" title="Xóa tệp này">&times;</button>
+            ${idx > 0 ? `<button type="button" class="media-action-btn" onclick="window.momentsModule.moveMediaItem(${idx}, -1)" title="Chuyển sang trái" aria-label="Chuyển tệp ${idx + 1} sang trái">◀</button>` : ''}
+            ${idx < this.uploadedMedia.length - 1 ? `<button type="button" class="media-action-btn" onclick="window.momentsModule.moveMediaItem(${idx}, 1)" title="Chuyển sang phải" aria-label="Chuyển tệp ${idx + 1} sang phải">▶</button>` : ''}
+            <button type="button" class="media-action-btn del" onclick="window.momentsModule.removeMediaItem(${idx})" title="Xóa tệp này" aria-label="Xóa tệp ${idx + 1}">&times;</button>
           </div>
         </div>
       `;

@@ -93,9 +93,9 @@ Object.assign(window.matchesModule, {
         <img class="lineup-item-avatar" src="${esc(avatar)}" alt="${esc(p.name)}">
         <div style="overflow: hidden;">
           <div class="lineup-item-name" style="${isGuest ? 'color: var(--accent-gold);' : ''}">
-            ${esc(p.name)}${nickname && nickname !== p.name ? ` (${esc(nickname)})` : ''} ${isGuest ? '<span style="font-size: 0.62rem; background: rgba(245,158,11,0.2); padding: 1px 4px; border-radius: 3px;">Khách</span>' : ''}
+            ${esc(p.name)}${nickname && nickname !== p.name ? ` (${esc(nickname)})` : ''} ${isGuest ? '<span style="font-size: max(0.62rem, var(--text-min)); background: rgba(245,158,11,0.2); padding: 1px 4px; border-radius: 3px;">Khách</span>' : ''}
           </div>
-          <div style="font-size: 0.68rem; color: var(--text-dim);">#${esc(p.number)} • ${esc(p.position)} ${isGuest && p.invitedBy ? `(${esc(p.invitedBy)})` : ''}</div>
+          <div style="font-size: max(0.68rem, var(--text-min)); color: var(--text-dim);">#${esc(p.number)} • ${esc(p.position)} ${isGuest && p.invitedBy ? `(${esc(p.invitedBy)})` : ''}</div>
         </div>
       </label>
     `;
@@ -285,7 +285,7 @@ Object.assign(window.matchesModule, {
               ${match.homeScore} - ${match.awayScore}
             </span>
           </div>
-          <div style="font-size: 0.78rem; color: var(--text-dim);">
+          <div style="font-size: max(0.78rem, var(--text-min)); color: var(--text-dim);">
             <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Ngày: ${window.escapeHtml(window.formatDay(match.date))} • <svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> ${window.escapeHtml(match.venue || 'Sân bóng')} • Sân 7 (3-1-2)
           </div>
         `;

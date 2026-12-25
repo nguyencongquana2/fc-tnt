@@ -83,8 +83,10 @@ Object.assign(window.tacticsModule, {
     // Chọn màu nét vẽ
     document.querySelectorAll('.color-dot').forEach(dot => {
       dot.addEventListener('click', () => {
-        document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
-        dot.classList.add('active');
+        document.querySelectorAll('.color-dot').forEach(d => {
+          d.classList.toggle('active', d === dot);
+          d.setAttribute('aria-pressed', String(d === dot));
+        });
         this.currentColor = dot.getAttribute('data-color') || '#10b981';
       });
     });

@@ -123,7 +123,7 @@
   background: light-dark(rgba(242, 245, 249, 0.85), rgba(30, 41, 59, 0.85));
   backdrop-filter: blur(8px);
   color: var(--text-dim);
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--text-min));
   text-transform: uppercase;
   letter-spacing: 0.5px;
   padding: 0.55rem 0.75rem;
@@ -157,7 +157,7 @@
   border: none;
   cursor: pointer;
   font-family: inherit;
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--text-min));
   font-weight: 800;
   padding: 0.35rem 0.75rem;
   border-radius: 20px;
@@ -175,7 +175,7 @@ span.fin-toggle-paid-btn:hover {
 
 .fin-toggle-paid-btn.btn-paid {
   background: rgba(16, 185, 129, 0.15);
-  color: light-dark(#1a7856, #34d399);
+  color: light-dark(#156848, #34d399);
   border: 1px solid rgba(16, 185, 129, 0.4);
 }
 
