@@ -1697,7 +1697,6 @@
   }
 
   .funds-filter-pill .pill-count {
-    opacity: 0.85;
     font-size: max(0.74rem, var(--text-min));
     font-weight: 800;
   }
