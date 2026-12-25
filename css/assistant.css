@@ -35,6 +35,19 @@
   scale: 0.75;
 }
 
+/* Chỗ nép vẫn có chữ: thu nhỏ cho vừa lề trang điện thoại (0.85rem). Vùng chạm vẫn rộng 24px như khi nép thường. */
+.assistant-robot.is-tucked-small:not(:hover, :focus-visible) {
+  translate: calc(100% + 0.5rem - 0.85rem) 0;
+  scale: 0.43;
+}
+
+/* Không bỏ khi :hover: chạm vào là :hover, vùng chạm mất đi giữa chừng thì cú chạm trượt xuống trang */
+.assistant-robot.is-tucked-small::before {
+  content: '';
+  position: absolute;
+  inset: -17px 0 -17px -24px;
+}
+
 .assistant-robot img {
   display: block;
   /* Đủ thấy mà không đè lên các nút ở mép phải trang */
