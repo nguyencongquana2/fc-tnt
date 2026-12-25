@@ -104,7 +104,7 @@
             </div>
 
             <!-- BẢNG LỊCH SỬ GIAO DỊCH -->
-            <div class="history-table-container">
+            <div class="history-table-container" role="region" aria-label="Danh sách giao dịch" tabindex="0">
               <table class="fin-table history-table">
                 <thead>
                   <tr>
