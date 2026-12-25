@@ -10,11 +10,32 @@
   'use strict';
 
   const isPhone = () => root.matchMedia('(max-width: 640px)').matches;
+  // Có thanh tab dưới đáy (css/ux.css): trang hẹp, robot luôn đứng ngay trên nội dung
+  const hasTabBar = () => root.matchMedia('(max-width: 768px)').matches;
 
   const CONTROLS = 'button, a[href], input, select, textarea, summary, [role="button"]';
   // Hàng hoặc ô rộng hơn mức này thì robot chỉ đè một góc, phần còn lại vẫn bấm được
   const WIDE_CONTROL = 240;
   const SETTLE_MS = 150;
+  // Robot đang nép: phần còn thấy, và phần nằm gọn trong lề trang điện thoại (css/assistant.css)
+  const TUCKED = { width: 24, scale: 0.75, gutter: 13.6 };
+
+  /** Các phần tử của trang nằm dưới khung box. */
+  const elementsUnder = box => {
+    const steps = [0.02, 0.14, 0.26, 0.38, 0.5, 0.62, 0.74, 0.86, 0.98]; // Dày hơn một dòng chữ nhỏ
+    const found = steps.flatMap(x => steps.flatMap(y => document.elementsFromPoint(
+      box.left + x * (box.right - box.left), box.top + y * (box.bottom - box.top))));
+    return [...new Set(found)].filter(element => !element.closest('.assistant'));
+  };
+
+  /** Có dòng chữ nào viết thẳng trong phần tử này chạm vào khung box không. */
+  const hasTextIn = (element, box) => [...element.childNodes].some(node => {
+    if (node.nodeType !== Node.TEXT_NODE || !node.data.trim()) return false;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    return [...range.getClientRects()].some(line =>
+      line.left < box.right && line.right > box.left && line.top < box.bottom && line.bottom > box.top);
+  });
 
   const assistantModule = {
     ...root.TNTAssistantMixins.store,
@@ -27,7 +48,7 @@
       this.loadChats();
       this.buildPanel();
       this.bindEvents();
-      this.keepOffControls();
+      this.keepOutOfTheWay();
       root.stateManager.subscribe((_data, types) => {
         if (!types.includes('auth')) return;
         if (this.syncSessions()) {
@@ -55,33 +76,53 @@
       });
     },
 
-    /** Dưới chỗ đứng của robot có nút nào không. Tính từ vị trí gốc, kể cả khi robot đang nép. */
-    isRobotOverControl() {
+    /** Khung của robot ở vị trí gốc, kể cả khi robot đang nép. */
+    robotHome() {
       const { robot } = this.el;
-      const { right, bottom } = getComputedStyle(robot);
-      const { offsetWidth: width, offsetHeight: height } = robot;
-      const left = document.documentElement.clientWidth - parseFloat(right) - width;
-      const top = root.innerHeight - parseFloat(bottom) - height;
-      const steps = [0.02, 0.26, 0.5, 0.74, 0.98]; // Dày hơn cạnh của nút nhỏ nhất
-      return steps.some(x => steps.some(y => document.elementsFromPoint(left + x * width, top + y * height).some(element => {
-        const control = element.closest(CONTROLS);
-        return control && !control.closest('.assistant') && control.getBoundingClientRect().width < WIDE_CONTROL;
-      })));
+      const style = getComputedStyle(robot);
+      const right = document.documentElement.clientWidth - parseFloat(style.right);
+      const bottom = root.innerHeight - parseFloat(style.bottom);
+      return { left: right - robot.offsetWidth, right, top: bottom - robot.offsetHeight, bottom };
     },
 
-    /** Robot nép vào mép phải khi sắp che một nút (css/assistant.css), hết che thì đứng lại như cũ. */
-    keepOffControls() {
+    /** Chỗ đứng của robot có che nút nào không, trên điện thoại thì tính cả chữ. */
+    isRobotInTheWay() {
+      const home = this.robotHome();
+      const countsText = hasTabBar();
+      return elementsUnder(home).some(element => {
+        const control = element.closest(CONTROLS);
+        return (control && control.getBoundingClientRect().width < WIDE_CONTROL) || (countsText && hasTextIn(element, home));
+      });
+    },
+
+    /** Đã nép mà phần lấn qua lề trang vẫn chạm chữ, ví dụ bảng đang kéo ngang. */
+    isTuckedRobotOverText() {
+      const { top, bottom } = this.robotHome();
+      const edge = document.documentElement.clientWidth;
+      const inset = (bottom - top) * (1 - TUCKED.scale) / 2;
+      const strip = { left: edge - TUCKED.width, right: edge - TUCKED.gutter, top: top + inset, bottom: bottom - inset };
+      return hasTabBar() && elementsUnder(strip).some(element => hasTextIn(element, strip));
+    },
+
+    placeRobot() {
+      const isTucked = this.isRobotInTheWay();
+      this.el.robot.classList.toggle('is-tucked', isTucked);
+      this.el.robot.classList.toggle('is-tucked-small', isTucked && this.isTuckedRobotOverText());
+    },
+
+    /** Robot nép vào mép phải khi sắp che nút hoặc chữ (css/assistant.css), hết che thì đứng lại như cũ. */
+    keepOutOfTheWay() {
       let timer = 0;
       const check = () => {
         timer = 0;
-        if (!this.isOpen()) this.el.robot.classList.toggle('is-tucked', this.isRobotOverControl());
+        if (!this.isOpen()) this.placeRobot();
       };
       // Đang cuộn thì chờ dừng hẳn, để robot không ra vào liên tục
       const checkWhenStill = () => {
         clearTimeout(timer);
         timer = setTimeout(check, SETTLE_MS);
       };
-      root.addEventListener('scroll', checkWhenStill, { passive: true });
+      root.addEventListener('scroll', checkWhenStill, { passive: true, capture: true }); // capture: cả khi kéo ngang một bảng
       root.addEventListener('resize', checkWhenStill);
       // Chuyển tab, vẽ lại danh sách
       new MutationObserver(() => { timer = timer || setTimeout(check, SETTLE_MS); })
@@ -157,7 +198,7 @@
       this.el.robot.hidden = false;
       this.el.robot.setAttribute('aria-expanded', 'false');
       this.el.robot.focus({ preventScroll: true });
-      this.el.robot.classList.toggle('is-tucked', this.isRobotOverControl());
+      this.placeRobot();
     },
 
     /** Trên điện thoại, đặt con trỏ vào ô nhập sẽ bật bàn phím che mất nội dung nên chỉ làm khi dùng chuột. */

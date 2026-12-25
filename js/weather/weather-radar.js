@@ -102,7 +102,7 @@
               <span class="radar-sub">Theo dõi thời điểm bắt đầu mưa và thời điểm tạnh ráo để dự đoán sân</span>
             </div>
 
-            <div class="hourly-timeline-grid">
+            <div class="hourly-timeline-grid" role="region" aria-label="Diễn biến theo giờ" tabindex="0">
               ${day.eveningTimeline.map(h => {
                 let barColor = '#10b981'; // Xanh lá
                 if (h.rainMm > 2) barColor = '#ef4444'; // Đỏ

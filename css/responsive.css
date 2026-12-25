@@ -171,55 +171,20 @@
     transform: scale(0.95) !important;
   }
 
-  /* Hero Banner - Ẩn trên Mobile để đẩy widget thời tiết và thống kê lên đầu ngay khi mở app */
+  /* Hero Banner - Ẩn trên Mobile để đẩy widget thời tiết và thống kê lên đầu ngay khi mở app.
+     Chỉ còn tên đội cho trình đọc màn hình, vì đó là tiêu đề chính (h1) của trang Tổng Quan. */
   .hero-banner {
-    display: none !important;
-  }
-
-  .hero-team-info {
-    flex-direction: column;
-    align-items: center;
-    gap: 0.6rem;
-  }
-
-  .team-crest-large {
-    width: 123px;
-    height: 36px;
-    margin: 0 auto;
-  }
-
-  .hero-team-name {
-    font-size: 1.7rem;
-    letter-spacing: 0.5px;
-    white-space: normal;
-  }
-
-  .hero-team-slogan {
-    font-size: 0.85rem;
-    margin-top: 0.2rem;
-  }
-
-  .hero-banner > div:last-child {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-    width: 100%;
-  }
-
-  .hero-banner > div:last-child button:nth-child(2) {
-    grid-column: 1 / -1;
-    width: 100%;
-    font-size: 0.95rem;
-    padding: 0.75rem 1rem;
-    justify-content: center;
-  }
-
-  .hero-banner > div:last-child button:not(:nth-child(2)) {
-    width: 100%;
-    font-size: max(0.8rem, var(--text-min));
-    padding: 0.6rem 0.4rem;
-    justify-content: center;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    clip-path: inset(50%);
     white-space: nowrap;
+  }
+
+  .hero-banner :is(.team-crest-large, .hero-team-slogan, .hero-actions) {
+    display: none;
   }
 
   /* Stat Cards */
