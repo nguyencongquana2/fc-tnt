@@ -51,11 +51,11 @@
 
           <!-- 1. MODAL HEADER (CỐ ĐỊNH Ở TRÊN) -->
           <div class="modal-header funds-modal-header">
-            <div style="display: flex; align-items: center; gap: 0.65rem;">
-              <span style="font-size: 1.4rem;"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
+            <div class="media-row">
+              <span class="funds-modal-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
               <div>
-                <h3 id="modal-funds-topup-title" style="margin: 0; font-size: 1.15rem; color: var(--text-strong); font-weight: 800;">Nạp Quỹ Đội Bóng</h3>
-                <span style="font-size: max(0.76rem, var(--text-min)); color: var(--text-dim, #94a3b8);">Nạp số dư ví cá nhân để tự động trừ tiền sân sau trận</span>
+                <h3 class="text-strong fw-heavy m-0 funds-modal-title" id="modal-funds-topup-title">Nạp Quỹ Đội Bóng</h3>
+                <span class="text-dim funds-modal-sub">Nạp số dư ví cá nhân để tự động trừ tiền sân sau trận</span>
               </div>
             </div>
             <button type="button" class="modal-close-btn" aria-label="Đóng" onclick="window.TNT.funds.closeTopupModal()">&times;</button>
@@ -128,9 +128,9 @@
           <!-- 3. STICKY FOOTER Ở ĐÁY MODAL (LUÔN DÍNH CHẶT DƯỚI ĐÁY) -->
           <div class="funds-modal-footer topup-modal-footer">
             <div class="topup-footer-summary">
-              <span>Đang chọn: <strong id="topup-summary-count" style="color: var(--text-sky);">0 người</strong></span>
+              <span>Đang chọn: <strong class="text-sky" id="topup-summary-count">0 người</strong></span>
               <span class="topup-footer-divider">|</span>
-              <span>Tổng tiền: <strong id="topup-summary-total" style="color: var(--accent-gold, #f59e0b);">0đ</strong></span>
+              <span>Tổng tiền: <strong class="text-gold" id="topup-summary-total">0đ</strong></span>
             </div>
             <button type="button" class="btn btn-submit-topup" id="btn-submit-topup" onclick="window.TNT.funds.submitTopup()">
               <svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg> Xác Nhận Nạp Quỹ

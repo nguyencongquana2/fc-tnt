@@ -21,7 +21,7 @@ Object.assign(window.tacticsModule, {
 
     if (tactics.length === 0) {
       container.innerHTML = `
-        <div style="text-align: center; padding: 1.5rem; color: var(--text-muted); font-size: 0.85rem;">
+        <div class="text-center text-muted fs-md tactics-empty">
           Chưa có bài chiến thuật nào trong danh mục này.
         </div>
       `;
@@ -50,7 +50,7 @@ Object.assign(window.tacticsModule, {
         <div class="playbook-item ${isActive ? 'active' : ''}" onclick="window.tacticsModule.loadTactic('${t.id}')">
           <div class="playbook-item-header">
             <span class="playbook-item-title" role="button" tabindex="0" aria-pressed="${isActive}">${window.escapeHtml(t.title)}</span>
-            <div style="display: flex; gap: 0.35rem; align-items: center;">
+            <div class="tactic-card-tags">
               <span class="playbook-category-tag tag-${t.category || 'custom'}">${categoryLabel}</span>
               ${canDelete ? `<button type="button" class="tactic-item-del-btn" onclick="event.stopPropagation(); window.tacticsModule.deleteTactic('${t.id}')" title="Xóa bài chiến thuật" aria-label="Xóa bài ${window.escapeHtml(t.title)}">✕</button>` : ''}
             </div>
@@ -58,7 +58,7 @@ Object.assign(window.tacticsModule, {
           <div class="playbook-item-desc">${window.escapeHtml(t.description || 'Chưa có mô tả chi tiết')}</div>
           <div class="playbook-item-footer">
             <span><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg> ${window.escapeHtml(t.author ? t.author.name : 'FC TNT')}</span>
-            <div style="display: flex; gap: 0.6rem; align-items: center;">
+            <div class="tactic-card-meta">
               <span><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> ${t.comments ? t.comments.length : 0}</span>
               <button type="button" class="tactic-like-btn ${isLiked ? 'liked' : ''}" onclick="event.stopPropagation(); window.tacticsModule.toggleLike('${t.id}')" title="Yêu thích bài này" aria-label="Yêu thích, ${t.likes ? t.likes.length : 0} lượt" aria-pressed="${Boolean(isLiked)}">
                 <svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-heart-f"/></svg> <span>${t.likes ? t.likes.length : 0}</span>
@@ -125,7 +125,7 @@ Object.assign(window.tacticsModule, {
 
     if (comments.length === 0) {
       container.innerHTML = `
-        <p style="color: var(--text-muted); font-size: max(0.8rem, var(--text-min)); text-align: center; padding: 1rem;">
+        <p class="text-center text-muted tactic-comments-empty">
           Chưa có góp ý nào cho bài này.
         </p>
       `;
@@ -143,7 +143,7 @@ Object.assign(window.tacticsModule, {
         <div class="tactic-comment-bubble" id="tactic-comment-${c.id}">
           <div class="tactic-comment-header">
             <span class="tactic-comment-author"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> ${window.escapeHtml(c.authorName)}</span>
-            <div style="display: flex; align-items: center; gap: 0.4rem;">
+            <div class="row-sm">
               <span class="tactic-comment-time">${timeStr}</span>
               ${canDelete ? `<button type="button" class="tactic-comment-del-btn" onclick="window.tacticsModule.deleteComment('${tactic.id}', '${c.id}')" title="Xóa góp ý">✕</button>` : ''}
             </div>

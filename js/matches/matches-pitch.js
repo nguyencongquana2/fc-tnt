@@ -28,10 +28,9 @@
                ondragover="window.matchesModule.handleSlotDragOver(event)"
                ondragleave="window.matchesModule.handleSlotDragLeave(event)"
                ondrop="window.matchesModule.handleSlotDrop(event, '${slotId}')"
-               style="border: 2px dashed rgba(255,255,255,0.3); border-radius: 50%; width: 52px; height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(0,0,0,0.25); cursor: pointer;"
                title="Kéo cầu thủ vào vị trí này">
-            <span style="font-size: 1.2rem; opacity: 0.6;"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
-            <div style="font-size: max(0.58rem, var(--text-min)); color: rgba(255,255,255,0.7); font-weight:700; position: absolute; bottom: -18px; white-space: nowrap;">${roleLabel}</div>
+            <span class="empty-slot-plus"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
+            <div class="empty-slot-label">${roleLabel}</div>
           </div>
         `;
       }
@@ -99,7 +98,7 @@
           </div>
 
           <div class="sofascore-player-name">${p.number} ${escapeHtml(displayName)} ${guestSponsorTag}</div>
-          <div style="font-size: max(0.62rem, var(--text-min)); color: rgba(255,255,255,0.85); text-shadow: 0 1px 2px #000; font-weight:700;">${escapeHtml(roleLabel)}</div>
+          <div class="pitch-player-pos">${escapeHtml(roleLabel)}</div>
         </div>
       `;
     },

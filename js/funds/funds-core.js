@@ -214,7 +214,7 @@
       if (filtered.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="5" style="text-align: center; padding: 2.5rem 1rem; color: var(--text-dim, #94a3b8); font-size: 0.88rem;">
+            <td class="text-center text-dim funds-empty" colspan="5">
               <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> Không tìm thấy thành viên nào phù hợp với bộ lọc hiện tại.
             </td>
           </tr>
@@ -357,7 +357,7 @@
         <div class="funds-health-card">
           <div class="funds-health-header">
             <div class="funds-health-title">
-              <span style="font-size: 1.1rem;"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></span>
+              <span class="funds-coverage-icon"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></span>
               <div>
                 <strong>Tình Trạng Ví Thành Viên</strong>
                 <span class="funds-health-sub">${goodPlayers + lowPlayers}/${totalPlayers} người còn tiền trong ví</span>

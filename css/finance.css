@@ -194,3 +194,255 @@ span.fin-toggle-paid-btn:hover {
   background: rgba(244, 63, 94, 0.25);
   transform: scale(1.03);
 }
+
+/* ==========================================================================
+   ĐẦU CỬA SỔ VÀ QUYỀN
+   ========================================================================== */
+.modal-container.finance-modal {
+  max-width: 920px;
+  width: 95%;
+}
+
+.fin-role {
+  font-size: var(--text-min);
+  padding: 0.25rem 0.6rem;
+}
+
+.auth-role-badge.fin-role-both {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(16, 185, 129, 0.25));
+  border-color: rgba(245, 158, 11, 0.5);
+}
+
+.auth-role-badge.fin-role-admin {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.5);
+  color: var(--accent-emerald);
+}
+
+.fin-head {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.fin-head-label {
+  font-size: max(0.8rem, var(--text-min));
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.fin-head-title {
+  margin: 0.2rem 0;
+  color: var(--text-strong);
+  font-size: 1.2rem;
+}
+
+.fin-copy-btn {
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+/* ==========================================================================
+   CHI PHÍ VÀ TỔNG KẾT
+   ========================================================================== */
+.fin-payer {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border-color);
+}
+
+.fin-payer-title {
+  margin-bottom: 0.75rem;
+}
+
+.fin-bill {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+}
+
+.fin-bill-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.fin-bill-total {
+  display: flex;
+  justify-content: space-between;
+}
+
+.fin-summary {
+  margin-top: 1.25rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.fin-summary-label {
+  font-size: max(0.8rem, var(--text-min));
+  color: var(--text-dim);
+}
+
+.fin-summary-value {
+  font-size: 1.1rem;
+}
+
+.fin-progress-box {
+  margin-bottom: 1.25rem;
+  background: var(--bg-panel);
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+}
+
+.fin-progress-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.fin-progress-fill {
+  width: 0%;
+}
+
+.fin-progress-foot {
+  margin-top: 0.5rem;
+}
+
+/* ==========================================================================
+   DANH SÁCH CHIA TIỀN
+   ========================================================================== */
+.fin-picker {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+}
+
+.fin-picker-summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent-cyan);
+}
+
+.fin-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  max-height: 140px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.fin-picker-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  background: var(--bg-inset);
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+.fin-col-index {
+  width: 40px;
+}
+
+.fin-footer {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.fin-footer-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.fin-empty {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--text-dim);
+}
+
+.fin-cell-index {
+  font-weight: 600;
+}
+
+.fin-player {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.fin-avatar {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+.fin-avatar.is-guest {
+  border-color: rgba(245, 158, 11, 0.7);
+}
+
+.fin-avatar.is-paid {
+  border-color: var(--accent-emerald);
+}
+
+.fin-player-name-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.fin-player-name {
+  color: var(--text-main);
+  font-size: 0.95rem;
+}
+
+.fin-guest-badge {
+  background: rgba(245, 158, 11, 0.2);
+  color: var(--accent-gold);
+  font-size: var(--text-min);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.fin-sponsor-badge {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--accent-gold);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  font-size: var(--text-min);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.fin-player-sub {
+  margin-top: 1px;
+}

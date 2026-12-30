@@ -205,8 +205,8 @@ window.awardsModule = {
 
     if (!list || list.length === 0) {
       container.innerHTML = `
-        <div style="text-align: center; padding: 2.5rem 1rem; color: var(--text-dim);">
-          <div style="font-size: 2.5rem; margin-bottom: 0.5rem;"><svg class="icon" aria-hidden="true"><use href="#i-chart-bar"/></svg></div>
+        <div class="text-center text-dim awards-empty">
+          <div class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart-bar"/></svg></div>
           Chưa có đủ dữ liệu trận đấu để trao giải danh mục này.
         </div>
       `;
@@ -229,7 +229,7 @@ window.awardsModule = {
       <div class="podium-wrapper category-${categoryType}">
         <!-- Rank 2 -->
         ${top2 ? `
-          <div class="podium-step rank-2" role="button" tabindex="0" onclick="window.playersModule.viewPlayerProfile('${top2.player.id}')" style="cursor: pointer;">
+          <div class="podium-step rank-2 clickable" role="button" tabindex="0" onclick="window.playersModule.viewPlayerProfile('${top2.player.id}')">
             <div class="podium-player-card">
               <div class="podium-avatar-wrap">
                 <img class="podium-avatar" src="${window.escapeHtml(window.TNTGuestJersey.avatarOf(top2.player))}" alt="${window.escapeHtml(top2.player.name)}">
@@ -246,7 +246,7 @@ window.awardsModule = {
 
         <!-- Rank 1 (Champion) -->
         ${top1 ? `
-          <div class="podium-step rank-1" role="button" tabindex="0" onclick="window.playersModule.viewPlayerProfile('${top1.player.id}')" style="cursor: pointer;">
+          <div class="podium-step rank-1 clickable" role="button" tabindex="0" onclick="window.playersModule.viewPlayerProfile('${top1.player.id}')">
             <div class="podium-player-card">
               <span class="podium-crown">${rank1Crown}</span>
               <div class="podium-avatar-wrap">
@@ -264,7 +264,7 @@ window.awardsModule = {
 
         <!-- Rank 3 -->
         ${top3 ? `
-          <div class="podium-step rank-3" role="button" tabindex="0" onclick="window.playersModule.viewPlayerProfile('${top3.player.id}')" style="cursor: pointer;">
+          <div class="podium-step rank-3 clickable" role="button" tabindex="0" onclick="window.playersModule.viewPlayerProfile('${top3.player.id}')">
             <div class="podium-player-card">
               <div class="podium-avatar-wrap">
                 <img class="podium-avatar" src="${window.escapeHtml(window.TNTGuestJersey.avatarOf(top3.player))}" alt="${window.escapeHtml(top3.player.name)}">
@@ -287,7 +287,7 @@ window.awardsModule = {
       listHtml = `
         <div class="leaderboard-list category-${categoryType}">
           ${restList.map((item, idx) => `
-            <div class="leaderboard-row row-${categoryType}" role="button" tabindex="0" onclick="window.playersModule.viewPlayerProfile('${item.player.id}')" style="cursor: pointer;">
+            <div class="leaderboard-row row-${categoryType} clickable" role="button" tabindex="0" onclick="window.playersModule.viewPlayerProfile('${item.player.id}')">
               <div class="row-left">
                 <span class="rank-num">#${idx + 4}</span>
                 <img class="row-avatar" src="${window.escapeHtml(window.TNTGuestJersey.avatarOf(item.player))}" alt="${window.escapeHtml(item.player.name)}">
@@ -323,7 +323,7 @@ window.awardsModule = {
     if (sorted.length === 0) {
       tableBody.innerHTML = `
         <tr>
-          <td colspan="8" style="text-align: center; padding: 2rem; color: var(--text-dim);">Chưa có dữ liệu thống kê cầu thủ</td>
+          <td class="text-center text-dim rank-empty" colspan="8">Chưa có dữ liệu thống kê cầu thủ</td>
         </tr>
       `;
       return;
@@ -340,23 +340,23 @@ window.awardsModule = {
       const realName = (st.player.name && st.player.name.trim() && st.player.name.trim().toLowerCase() !== displayName.toLowerCase()) ? st.player.name.trim() : '';
 
       return `
-        <tr style="border-bottom: 1px solid var(--border-subtle); transition: background 0.2s;" onmouseover="this.style.background='var(--tint)'" onmouseout="this.style.background='transparent'">
-          <td style="padding: 1rem; font-weight: 800; font-family: var(--font-display); color: ${index < 3 ? 'var(--accent-gold)' : 'var(--text-dim)'};">${rankBadge}</td>
-          <td style="padding: 1rem;">
-            <div style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer;" role="button" tabindex="0" onclick="window.playersModule.viewPlayerProfile('${st.player.id}')">
-              <img src="${window.escapeHtml(window.TNTGuestJersey.avatarOf(st.player))}" alt="" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-subtle);">
+        <tr class="rank-row">
+          <td class="rank-cell rank-index${index < 3 ? ' is-top' : ''}">${rankBadge}</td>
+          <td class="rank-cell">
+            <div class="clickable rank-player" role="button" tabindex="0" onclick="window.playersModule.viewPlayerProfile('${st.player.id}')">
+              <img class="rank-avatar" src="${window.escapeHtml(window.TNTGuestJersey.avatarOf(st.player))}" alt="">
               <div>
-                <div style="font-weight: 700; color: var(--text-strong);">${window.escapeHtml(displayName)}</div>
-                <div style="font-size: max(0.75rem, var(--text-min)); color: var(--text-dim);">#${st.player.number} ${realName ? `• ${window.escapeHtml(realName)}` : `• ${st.player.position}`}</div>
+                <div class="fw-bold text-strong">${window.escapeHtml(displayName)}</div>
+                <div class="caption-dim">#${st.player.number} ${realName ? `• ${window.escapeHtml(realName)}` : `• ${st.player.position}`}</div>
               </div>
             </div>
           </td>
-          <td style="padding: 1rem; text-align: center;"><span class="pos-tag pos-${(st.player.position || 'FW').toLowerCase()}">${st.player.position}</span></td>
-          <td style="padding: 1rem; text-align: center; font-weight: 700;">${st.matchesPlayed}</td>
-          <td style="padding: 1rem; text-align: center; font-weight: 800; color: var(--accent-ruby);">${st.totalGoals}</td>
-          <td style="padding: 1rem; text-align: center; font-weight: 800; color: var(--accent-cyan);">${st.totalAssists}</td>
-          <td style="padding: 1rem; text-align: center; font-weight: 800; color: var(--accent-gold);">${st.motmCount} <svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg></td>
-          <td style="padding: 1rem; text-align: center; font-family: var(--font-display); font-size: 1.15rem; font-weight: 900; color: ${window.playersModule ? window.playersModule.getRatingColor(st.avgRating) : 'var(--accent-emerald)'};">
+          <td class="rank-cell text-center"><span class="pos-tag pos-${(st.player.position || 'FW').toLowerCase()}">${st.player.position}</span></td>
+          <td class="rank-cell text-center fw-bold">${st.matchesPlayed}</td>
+          <td class="rank-cell text-center fw-heavy text-ruby">${st.totalGoals}</td>
+          <td class="rank-cell text-center fw-heavy text-cyan">${st.totalAssists}</td>
+          <td class="rank-cell text-center fw-heavy text-gold">${st.motmCount} <svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg></td>
+          <td class="rank-cell rank-rating" style="color: ${window.playersModule ? window.playersModule.getRatingColor(st.avgRating) : 'var(--accent-emerald)'}">
             ${st.avgRating > 0 ? st.avgRating : '--'}
           </td>
         </tr>

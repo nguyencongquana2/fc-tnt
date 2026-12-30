@@ -50,10 +50,10 @@
         <div class="modal-card modal-funds-card modal-funds-card-history">
           <div class="modal-sheet-drag-handle"></div>
           <div class="modal-header funds-modal-header">
-            <h3 id="modal-funds-history-title" style="margin: 0; font-size: 1.15rem; color: var(--text-strong); font-weight: 800;"><svg class="icon" aria-hidden="true"><use href="#i-script"/></svg> Đang tải lịch sử giao dịch...</h3>
+            <h3 class="text-strong fw-heavy m-0 funds-modal-title" id="modal-funds-history-title"><svg class="icon" aria-hidden="true"><use href="#i-script"/></svg> Đang tải lịch sử giao dịch...</h3>
             <button type="button" class="modal-close-btn" aria-label="Đóng" onclick="window.TNT.funds.closeHistoryModal()">&times;</button>
           </div>
-          <div class="modal-body funds-modal-body" style="padding: 2.5rem; text-align: center; color: var(--text-dim, #94a3b8);">
+          <div class="modal-body funds-modal-body text-center text-dim funds-modal-loading">
             <svg class="icon" aria-hidden="true"><use href="#i-hourglass"/></svg> Đang nạp danh sách biến động số dư từ máy chủ...
           </div>
         </div>
@@ -72,11 +72,11 @@
           <div class="modal-sheet-drag-handle"></div>
           <!-- 1. MODAL HEADER Ở TRÊN CÙNG -->
           <div class="modal-header funds-modal-header">
-            <div style="display: flex; align-items: center; gap: 0.65rem;">
-              <span style="font-size: 1.4rem;"><svg class="icon" aria-hidden="true"><use href="#i-script"/></svg></span>
+            <div class="media-row">
+              <span class="funds-modal-icon"><svg class="icon" aria-hidden="true"><use href="#i-script"/></svg></span>
               <div>
-                <h3 id="modal-funds-history-title" style="margin: 0; font-size: 1.15rem; color: var(--text-strong); font-weight: 800;">Lịch Sử Biến Động Số Dư</h3>
-                <span style="font-size: max(0.76rem, var(--text-min)); color: var(--text-dim, #94a3b8);">Nhật ký thu chi & biến động ví toàn đội bóng</span>
+                <h3 class="text-strong fw-heavy m-0 funds-modal-title" id="modal-funds-history-title">Lịch Sử Biến Động Số Dư</h3>
+                <span class="text-dim funds-modal-sub">Nhật ký thu chi & biến động ví toàn đội bóng</span>
               </div>
             </div>
             <button type="button" class="modal-close-btn" aria-label="Đóng" onclick="window.TNT.funds.closeHistoryModal()">&times;</button>
@@ -110,11 +110,11 @@
                   <tr>
                     <th>Thời Gian</th>
                     <th>Cầu Thủ</th>
-                    <th style="text-align: center;">Loại Giao Dịch</th>
-                    <th style="text-align: right;">Biến Động</th>
-                    <th style="text-align: right;">Số Dư Sau</th>
+                    <th class="text-center">Loại Giao Dịch</th>
+                    <th class="text-right">Biến Động</th>
+                    <th class="text-right">Số Dư Sau</th>
                     <th>Nội Dung</th>
-                    ${this.isTreasurer() ? '<th style="text-align: center; width: 60px;">Thao Tác</th>' : ''}
+                    ${this.isTreasurer() ? '<th class="text-center funds-col-actions">Thao Tác</th>' : ''}
                   </tr>
                 </thead>
                 <tbody id="history-table-tbody">
@@ -126,7 +126,7 @@
 
           <!-- 3. STICKY FOOTER Ở ĐÁY MODAL -->
           <div class="funds-modal-footer">
-            <span style="font-size: max(0.8rem, var(--text-min)); color: var(--text-dim, #94a3b8);" id="history-footer-count">
+            <span class="text-dim funds-footer-count" id="history-footer-count">
             </span>
             <button type="button" class="btn btn-secondary btn-sm" onclick="window.TNT.funds.closeHistoryModal()">
               Đóng
@@ -194,7 +194,7 @@
       if (list.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="${this.isTreasurer() ? 7 : 6}" style="text-align: center; padding: 2.5rem 1rem; color: var(--text-dim, #94a3b8); font-size: 0.88rem;">
+            <td class="text-center text-dim funds-empty" colspan="${this.isTreasurer() ? 7 : 6}">
               <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> Không tìm thấy giao dịch nào phù hợp với bộ lọc hiện tại.
             </td>
           </tr>
@@ -222,8 +222,8 @@
           : (t.playerNumber !== undefined ? t.playerNumber : '');
 
         const pNumBadge = (playerNum !== '' && playerNum !== null)
-          ? `<span class="fund-player-number-badge" style="width: 24px; height: 24px; font-size: max(0.74rem, var(--text-min));">${esc(playerNum)}</span>`
-          : `<span class="fund-player-number-badge" style="width: 24px; height: 24px; font-size: max(0.74rem, var(--text-min)); opacity: 0.7;"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg></span>`;
+          ? `<span class="fund-player-number-badge fund-badge-sm">${esc(playerNum)}</span>`
+          : `<span class="fund-player-number-badge fund-badge-sm fund-badge-reversed"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg></span>`;
 
         const noteRaw = t.note || '-';
         const sponsorMatch = noteRaw.match(/^(.*?)\s*\((Bảo\s*lãnh[^)]+)\)/i);
@@ -241,25 +241,25 @@
 
         return `
           <tr${t.isReversed ? ' style="opacity: 0.55;" title="Giao dịch này đã được hoàn tác"' : ''}>
-            <td style="font-size: max(0.76rem, var(--text-min)); color: var(--text-dim, #94a3b8); white-space: nowrap;">${dateStr}</td>
+            <td class="text-dim nowrap funds-cell-date">${dateStr}</td>
             <td>
               <div class="history-player-cell">
                 ${pNumBadge}
-                <strong style="color: var(--text-strong); font-size: 0.88rem;">${esc(t.playerName || player?.name || 'Thành viên')}</strong>
+                <strong class="text-strong funds-cell-name">${esc(t.playerName || player?.name || 'Thành viên')}</strong>
               </div>
             </td>
-            <td style="text-align: center;">${typeBadge}</td>
-            <td style="text-align: right; font-weight: 800; font-family: var(--font-display, monospace); color: ${isPositive ? 'var(--accent-emerald, #10b981)' : '#f87171'};">
+            <td class="text-center">${typeBadge}</td>
+            <td class="funds-cell-amount${isPositive ? '' : ' is-minus'}">
               ${isPositive ? '+' : ''}${this.formatMoney(t.amount)}
             </td>
-            <td style="text-align: right; color: var(--text-dim, #94a3b8); font-size: 0.85rem; font-family: monospace;">
+            <td class="text-right funds-cell-balance">
               ${this.formatMoney(t.balanceAfter)}
             </td>
             <td class="history-note-col" title="${esc(noteRaw)}">
               ${noteContentHtml}
             </td>
             ${this.isTreasurer() ? `
-              <td style="text-align: center; white-space: nowrap;">
+              <td class="text-center nowrap">
                 ${canReverse ? `
                   <button type="button" class="btn-history-delete" onclick="window.TNT.funds.reverseTransaction('${esc(t.id)}')" title="Hoàn tác giao dịch này (Chỉ Thủ Quỹ)">
                     <svg class="icon" aria-hidden="true"><use href="#i-arrow-back-up"/></svg>

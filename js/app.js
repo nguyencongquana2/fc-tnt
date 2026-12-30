@@ -286,7 +286,7 @@ window.appModule = {
     if (recentMatchesContainer) {
       const recentMatches = window.stateManager.getMatches().slice(0, 2);
       if (recentMatches.length === 0) {
-        recentMatchesContainer.innerHTML = '<p style="color: var(--text-dim);">Chưa có trận đấu nào gần đây.</p>';
+        recentMatchesContainer.innerHTML = '<p class="text-dim">Chưa có trận đấu nào gần đây.</p>';
       } else {
         // Kết quả ghi cả bằng chữ, không chỉ bằng màu
         const outcomeOf = m => m.homeScore > m.awayScore ? ['is-win', 'Thắng'] : m.homeScore === m.awayScore ? ['is-draw', 'Hòa'] : ['is-loss', 'Thua'];
@@ -295,8 +295,8 @@ window.appModule = {
           return `
           <div class="recent-match-row ${outcomeClass}" onclick="window.matchesModule.openMatchDetailModal('${window.escapeHtml(m.id)}')">
             <div class="recent-match-info">
-              <div style="font-weight: 700; color: var(--text-strong);">vs ${window.escapeHtml(m.opponent)}</div>
-              <div style="font-size: max(0.75rem, var(--text-min)); color: var(--text-dim);">${window.escapeHtml(window.formatDay(m.date))} • ${window.escapeHtml(m.venue)}</div>
+              <div class="fw-bold text-strong">vs ${window.escapeHtml(m.opponent)}</div>
+              <div class="caption-dim">${window.escapeHtml(window.formatDay(m.date))} • ${window.escapeHtml(m.venue)}</div>
             </div>
             <div class="recent-match-score">
               <span class="recent-match-result"><strong>${m.homeScore} - ${m.awayScore}</strong><small>${outcomeText}</small></span>

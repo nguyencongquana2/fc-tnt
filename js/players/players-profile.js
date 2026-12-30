@@ -200,106 +200,106 @@
       const isGuest = isGuestCheck(player);
 
       content.innerHTML = `
-        <div style="display: flex; gap: 1.5rem; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap;">
+        <div class="profile-head">
           ${canEditProfileAvatar ? `
-            <div style="position: relative; cursor: pointer;" onclick="window.playersModule.quickUploadAvatar('${player.id}')" title="Bấm để tải ảnh đại diện từ điện thoại/máy tính">
-              <img src="${escapeHtml(root.TNTGuestJersey.avatarOf(player))}" alt="Ảnh của ${primaryDisplayName}" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; ${isGuest ? 'border: 2.5px dashed rgba(245, 158, 11, 0.6);' : 'border: 3.5px solid var(--accent-emerald); box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);'}">
-              <div style="position: absolute; bottom: 0; right: 0; background: var(--accent-emerald); color: var(--on-accent); font-size: max(0.75rem, var(--text-min)); font-weight: 800; border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.6);">
+            <div class="avatar-edit" onclick="window.playersModule.quickUploadAvatar('${player.id}')" title="Bấm để tải ảnh đại diện từ điện thoại/máy tính">
+              <img src="${escapeHtml(root.TNTGuestJersey.avatarOf(player))}" alt="Ảnh của ${primaryDisplayName}" class="profile-avatar${isGuest ? ' is-guest' : ''}">
+              <div class="profile-avatar-badge">
                 <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
               </div>
             </div>
           ` : `
-            <div style="position: relative;">
-              <img src="${escapeHtml(root.TNTGuestJersey.avatarOf(player))}" alt="Ảnh của ${primaryDisplayName}" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; ${isGuest ? 'border: 2.5px dashed rgba(245, 158, 11, 0.6);' : 'border: 3.5px solid var(--accent-emerald); box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);'}">
+            <div class="relative">
+              <img src="${escapeHtml(root.TNTGuestJersey.avatarOf(player))}" alt="Ảnh của ${primaryDisplayName}" class="profile-avatar${isGuest ? ' is-guest' : ''}">
             </div>
           `}
           <div>
-            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-              <h2 style="font-family: var(--font-display); font-size: 1.6rem; color: var(--text-strong);">${primaryDisplayName}</h2>
+            <div class="action-row-center">
+              <h2 class="profile-name">${primaryDisplayName}</h2>
               <span class="pos-tag pos-${(player.position || 'FW').toLowerCase()}">${player.position}</span>
               ${canEditProfileAvatar ? `
-                <button class="btn btn-secondary btn-sm" onclick="window.playersModule.quickUploadAvatar('${player.id}')" style="font-size: max(0.75rem, var(--text-min)); padding: 0.25rem 0.6rem; margin-left: 0.5rem;">
+                <button class="btn btn-secondary btn-sm btn-xs profile-edit-btn" onclick="window.playersModule.quickUploadAvatar('${player.id}')">
                   <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> ${isAdmin ? 'Đổi Ảnh' : 'Đổi Ảnh Của Tôi'}
                 </button>
               ` : ''}
               ${isAdmin ? `
                 ${isGuest ? `
-                  <button class="btn btn-secondary btn-sm" onclick="window.playersModule.promotePlayer('${player.id}', event)" style="font-size: max(0.75rem, var(--text-min)); padding: 0.25rem 0.6rem; color: var(--accent-gold);" title="Thăng hạng lên thành viên chính thức">
+                  <button class="btn btn-secondary btn-sm btn-xs text-gold" onclick="window.playersModule.promotePlayer('${player.id}', event)" title="Thăng hạng lên thành viên chính thức">
                     <svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg> Thăng Hạng
                   </button>
                 ` : `
-                  <button class="btn btn-secondary btn-sm" onclick="window.playersModule.openProvisionModal('${player.id}')" style="font-size: max(0.75rem, var(--text-min)); padding: 0.25rem 0.6rem; color: var(--accent-gold);">
+                  <button class="btn btn-secondary btn-sm btn-xs text-gold" onclick="window.playersModule.openProvisionModal('${player.id}')">
                     <svg class="icon" aria-hidden="true"><use href="#i-key"/></svg> ${player.username ? 'Đổi Mật Khẩu TK' : 'Cấp Tài Khoản'}
                   </button>
                 `}
-                <button class="btn btn-secondary btn-sm" onclick="window.playersModule.closeProfileModal(); window.playersModule.openPlayerModal('${player.id}')" style="font-size: max(0.75rem, var(--text-min)); padding: 0.25rem 0.6rem;">
+                <button class="btn btn-secondary btn-sm btn-xs" onclick="window.playersModule.closeProfileModal(); window.playersModule.openPlayerModal('${player.id}')">
                   <svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> Sửa Thông Tin
                 </button>
-                <button class="btn btn-danger btn-sm" onclick="window.playersModule.closeProfileModal(); window.playersModule.deletePlayer('${player.id}')" style="font-size: max(0.75rem, var(--text-min)); padding: 0.25rem 0.6rem;">
+                <button class="btn btn-danger btn-sm btn-xs" onclick="window.playersModule.closeProfileModal(); window.playersModule.deletePlayer('${player.id}')">
                   <svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg> Xóa Cầu Thủ
                 </button>
               ` : ''}
             </div>
-            <p style="color: var(--accent-emerald); font-weight: 600; font-size: 1rem;">
+            <p class="profile-position">
               #${player.number} ${secondaryRealName ? `• Họ tên: "${secondaryRealName}"` : ''}
               ${isGuest 
-                ? `<span style="font-size: max(0.72rem, var(--text-min)); background: rgba(245, 158, 11, 0.2); color: var(--accent-gold); padding: 2px 7px; border-radius: 4px; margin-left: 6px; font-weight: 700;"><svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> KHÁCH MỜI</span>` 
-                : `<span style="font-size: max(0.72rem, var(--text-min)); background: rgba(16, 185, 129, 0.2); color: var(--accent-emerald); border: 1px solid rgba(16, 185, 129, 0.45); padding: 2px 7px; border-radius: 4px; margin-left: 6px; font-weight: 700;"><svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg> THÀNH VIÊN CHÍNH THỨC</span>`
+                ? `<span class="text-gold fw-bold profile-tag profile-tag-guest"><svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> KHÁCH MỜI</span>` 
+                : `<span class="text-emerald fw-bold profile-tag profile-tag-official"><svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg> THÀNH VIÊN CHÍNH THỨC</span>`
               }
             </p>
             ${isGuest ? `
-              <div style="display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.35rem;">
+              <div class="profile-guest">
                 ${player.invitedBy ? `
-                  <div style="font-size: 0.84rem; color: var(--accent-gold); display: flex; align-items: center; gap: 0.35rem;">
+                  <div class="text-gold profile-sponsor">
                     <span><svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg></span> <span>Người bảo lãnh: <strong>${escapeHtml(player.invitedBy)}</strong></span>
                   </div>
                 ` : ''}
-                <div style="display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 6px; padding: 4px 10px; font-size: 0.84rem; color: var(--text-sky); width: fit-content;">
+                <div class="profile-guest-note">
                   <span><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></span> <span><strong>Đặc điểm nhận diện:</strong> ${escapeHtml(player.note || 'Chưa có ghi chú đặc điểm (VD: Đeo kính, người cao...)')}</span>
                 </div>
               </div>
             ` : `
-              <p style="color: var(--text-dim); font-size: 0.85rem; margin-top: 0.25rem;">${escapeHtml(player.note || 'Chưa có ghi chú đặc biệt')}</p>
+              <p class="note-dim profile-contact">${escapeHtml(player.note || 'Chưa có ghi chú đặc biệt')}</p>
             `}
             ${player.bankAccountNumber ? `
-              <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 6px; padding: 3px 8px; margin-top: 0.4rem; font-size: max(0.8rem, var(--text-min)); color: var(--accent-gold);">
+              <div class="profile-bank">
                 <svg class="icon" aria-hidden="true"><use href="#i-credit-card"/></svg> <strong>${escapeHtml(player.bankCode || 'NH')}:</strong> ${escapeHtml(player.bankAccountNumber)} ${player.bankAccountName ? `(${escapeHtml(player.bankAccountName)})` : ''}
               </div>
             ` : ''}
             ${(player.fundBalance !== undefined) ? `
-              <div style="display: flex; align-items: center; gap: 0.5rem; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 6px; padding: 3px 10px; margin-top: 0.4rem; font-size: max(0.82rem, var(--text-min)); width: fit-content;">
-                <span><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Ví: <strong style="color: ${player.fundBalance >= 0 ? 'var(--accent-emerald)' : '#ef4444'};">${player.fundBalance >= 0 ? '+' : ''}${formatMoney(player.fundBalance)}</strong></span>
+              <div class="profile-fund">
+                <span><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Ví: <strong class="${player.fundBalance >= 0 ? 'text-emerald' : 'text-debt'}">${player.fundBalance >= 0 ? '+' : ''}${formatMoney(player.fundBalance)}</strong></span>
                 <button class="btn btn-secondary btn-xs" onclick="window.TNT.funds.openHistoryModal('${player.id}')" title="Xem lịch sử biến động số dư"><svg class="icon" aria-hidden="true"><use href="#i-script"/></svg> Lịch sử</button>
               </div>
             ` : ''}
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem;">
-          <div style="background: var(--tint); padding: 1rem; border-radius: var(--radius-md); text-align: center; border: 1px solid var(--border-subtle);">
-            <div style="font-size: max(0.75rem, var(--text-min)); color: var(--text-muted); text-transform: uppercase;">Điểm TB</div>
-            <div style="font-size: 1.6rem; font-weight: 800; color: ${this.getRatingColor(stats.avgRating)}; font-family: var(--font-display);">${stats.avgRating || '--'}</div>
+        <div class="profile-stats">
+          <div class="profile-stat">
+            <div class="stat-caption">Điểm TB</div>
+            <div class="profile-stat-value" style="color: ${this.getRatingColor(stats.avgRating)}">${stats.avgRating || '--'}</div>
           </div>
-          <div style="background: var(--tint); padding: 1rem; border-radius: var(--radius-md); text-align: center; border: 1px solid var(--border-subtle);">
-            <div style="font-size: max(0.75rem, var(--text-min)); color: var(--text-muted); text-transform: uppercase;">Số Trận</div>
-            <div style="font-size: 1.6rem; font-weight: 800; color: var(--text-strong); font-family: var(--font-display);">${stats.matchesPlayed}</div>
+          <div class="profile-stat">
+            <div class="stat-caption">Số Trận</div>
+            <div class="text-strong profile-stat-value">${stats.matchesPlayed}</div>
           </div>
-          <div style="background: var(--tint); padding: 1rem; border-radius: var(--radius-md); text-align: center; border: 1px solid var(--border-subtle);">
-            <div style="font-size: max(0.75rem, var(--text-min)); color: var(--text-muted); text-transform: uppercase;">Bàn Thắng</div>
-            <div style="font-size: 1.6rem; font-weight: 800; color: var(--accent-ruby); font-family: var(--font-display);">${stats.totalGoals}</div>
+          <div class="profile-stat">
+            <div class="stat-caption">Bàn Thắng</div>
+            <div class="text-ruby profile-stat-value">${stats.totalGoals}</div>
           </div>
-          <div style="background: var(--tint); padding: 1rem; border-radius: var(--radius-md); text-align: center; border: 1px solid var(--border-subtle);">
-            <div style="font-size: max(0.75rem, var(--text-min)); color: var(--text-muted); text-transform: uppercase;">Kiến Tạo</div>
-            <div style="font-size: 1.6rem; font-weight: 800; color: var(--accent-cyan); font-family: var(--font-display);">${stats.totalAssists}</div>
+          <div class="profile-stat">
+            <div class="stat-caption">Kiến Tạo</div>
+            <div class="text-cyan profile-stat-value">${stats.totalAssists}</div>
           </div>
-          <div style="background: var(--tint); padding: 1rem; border-radius: var(--radius-md); text-align: center; border: 1px solid var(--border-subtle);">
-            <div style="font-size: max(0.75rem, var(--text-min)); color: var(--text-muted); text-transform: uppercase;">Cầu thủ hay nhất</div>
-            <div style="font-size: 1.6rem; font-weight: 800; color: var(--accent-gold); font-family: var(--font-display);">${stats.motmCount} <svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg></div>
+          <div class="profile-stat">
+            <div class="stat-caption">Cầu thủ hay nhất</div>
+            <div class="text-gold profile-stat-value">${stats.motmCount} <svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg></div>
           </div>
         </div>
 
-        <h3 style="font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.85rem; color: var(--text-strong);">Lịch Sử Chấm Điểm Từng Trận</h3>
-        <div id="profile-match-history" style="display: flex; flex-direction: column; gap: 0.6rem;"></div>
+        <h3 class="profile-history-title">Lịch Sử Chấm Điểm Từng Trận</h3>
+        <div class="profile-history" id="profile-match-history"></div>
       `;
 
       root.TNT.pager.reset('profile-history');
@@ -312,21 +312,21 @@
       const view = root.TNT.pager.slice('profile-history', history, { size: 5 });
       root.TNT.pager.show(list, view, { noun: 'trận', onChange: () => this.renderMatchHistory(history) });
       if (history.length === 0) {
-        list.innerHTML = '<p style="color: var(--text-dim); text-align: center; padding: 1.5rem;">Cầu thủ này chưa tham gia trận đấu nào.</p>';
+        list.innerHTML = '<p class="profile-empty">Cầu thủ này chưa tham gia trận đấu nào.</p>';
         return;
       }
       list.innerHTML = view.items.map(mh => `
-        <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; background: var(--bg-inset); border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+        <div class="profile-match">
           <div>
-            <div style="font-weight: 700; color: var(--text-strong);">vs ${escapeHtml(mh.opponent)} <span style="font-size: max(0.8rem, var(--text-min)); color: var(--text-dim);">(${mh.score})</span></div>
-            <div style="font-size: max(0.75rem, var(--text-min)); color: var(--text-dim);">${escapeHtml(window.formatDay(mh.date))} • ${escapeHtml(mh.note || 'Thi đấu tròn vai')}</div>
+            <div class="fw-bold text-strong">vs ${escapeHtml(mh.opponent)} <span class="profile-match-score">(${mh.score})</span></div>
+            <div class="caption-dim">${escapeHtml(window.formatDay(mh.date))} • ${escapeHtml(mh.note || 'Thi đấu tròn vai')}</div>
           </div>
-          <div style="display: flex; align-items: center; gap: 1rem;">
-            <div style="font-size: 0.85rem;">
-              ${mh.goals > 0 ? `<span style="color: var(--accent-ruby); font-weight: 700;"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> ${mh.goals}</span> ` : ''}
-              ${mh.assists > 0 ? `<span style="color: var(--accent-cyan); font-weight: 700;"><svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> ${mh.assists}</span>` : ''}
+          <div class="profile-match-side">
+            <div class="fs-md">
+              ${mh.goals > 0 ? `<span class="fw-bold text-ruby"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> ${mh.goals}</span> ` : ''}
+              ${mh.assists > 0 ? `<span class="fw-bold text-cyan"><svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> ${mh.assists}</span>` : ''}
             </div>
-            <div style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 900; color: ${this.getRatingColor(mh.rating)};">
+            <div class="profile-match-rating" style="color: ${this.getRatingColor(mh.rating)}">
               ${mh.rating}/10
             </div>
           </div>

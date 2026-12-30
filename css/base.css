@@ -1115,3 +1115,31 @@ body {
     gap: 0.25rem;
   }
 }
+
+/* ==========================================================================
+   TRANG TỔNG QUAN
+   ========================================================================== */
+.dash-weather-slot {
+  margin-bottom: 1.5rem;
+}
+
+.dash-spotlight-grid {
+  margin-bottom: 2.5rem;
+}
+
+.dash-match-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
+   ẢNH TRÊN THANH MENU
+   ========================================================================== */
+.nav-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #10b981;
+}

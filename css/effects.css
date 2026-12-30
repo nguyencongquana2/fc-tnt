@@ -295,3 +295,21 @@
   }
 }
 
+/* ==========================================================================
+   NÚT TẢI VÀ CHIA SẺ POSTER
+   ========================================================================== */
+.poster-download-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.poster-actions-row {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.poster-action {
+  flex: 1;
+  justify-content: center;
+}

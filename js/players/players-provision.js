@@ -121,7 +121,7 @@
 
         if (hasCustomPassword) {
           if (stEl) {
-            stEl.innerHTML = `Trạng thái: <strong style="color: var(--accent-emerald);">Đã đổi mật khẩu cá nhân</strong> (@${escapeHtml(player.username)})`;
+            stEl.innerHTML = `Trạng thái: <strong class="text-emerald">Đã đổi mật khẩu cá nhân</strong> (@${escapeHtml(player.username)})`;
           }
           if (warningBanner) {
             warningBanner.style.display = 'block';
@@ -130,7 +130,7 @@
           if (passLabel) passLabel.innerText = 'Mật khẩu tạm thời mới (Sẽ ghi đè mật khẩu hiện tại)';
         } else {
           if (stEl) {
-            stEl.innerHTML = `Trạng thái: <strong style="color: var(--accent-gold);">Chưa đổi mật khẩu lần đầu</strong> (@${escapeHtml(player.username)})`;
+            stEl.innerHTML = `Trạng thái: <strong class="text-gold">Chưa đổi mật khẩu lần đầu</strong> (@${escapeHtml(player.username)})`;
           }
           if (warningBanner) {
             warningBanner.style.display = 'block';

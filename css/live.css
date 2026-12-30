@@ -1448,3 +1448,67 @@ body:has(#live-companion-modal.active) .toast-container {
   top: 0.75rem;
   bottom: auto !important;
 }
+
+/* ==========================================================================
+   CỬA SỔ GHI TRẬN
+   ========================================================================== */
+.live-section-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-strong);
+}
+
+.live-clear-btn {
+  font-size: var(--text-min);
+  padding: 0.2rem 0.6rem;
+  color: var(--accent-gold);
+}
+
+.live-note-row {
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.live-note-btn {
+  font-size: max(0.76rem, var(--text-min));
+  width: 100%;
+}
+
+.live-assist-prompt {
+  padding: 0.75rem;
+  background: var(--bg-inset);
+  border-radius: var(--radius-md);
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.live-assist-title {
+  font-size: 0.85rem;
+  color: var(--accent-cyan);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.live-picker-hint {
+  font-size: var(--text-min);
+  color: var(--text-dim);
+  margin-top: 0.25rem;
+}
+
+/* ==========================================================================
+   DÒNG SỰ KIỆN
+   ========================================================================== */
+.live-event-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.live-event-assist {
+  font-size: max(0.76rem, var(--text-min));
+}
+
+.live-event-note {
+  font-style: italic;
+}

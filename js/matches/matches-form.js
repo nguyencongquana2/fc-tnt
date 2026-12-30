@@ -86,11 +86,11 @@ Object.assign(window.matchesModule, {
       <label class="lineup-item-label ${isChecked ? 'selected-item' : ''} ${isGuest ? 'is-guest-item' : ''}" id="lineup-label-${esc(p.id)}">
         <input type="checkbox" name="selected_players" value="${esc(p.id)}" ${isChecked ? 'checked' : ''} onchange="this.closest('.lineup-item-label').classList.toggle('selected-item', this.checked)">
         <img class="lineup-item-avatar" src="${esc(window.TNTGuestJersey.avatarOf(p))}" alt="${esc(p.name)}">
-        <div style="overflow: hidden;">
-          <div class="lineup-item-name" style="${isGuest ? 'color: var(--accent-gold);' : ''}">
-            ${esc(p.name)}${nickname && nickname !== p.name ? ` (${esc(nickname)})` : ''} ${isGuest ? '<span style="font-size: max(0.62rem, var(--text-min)); background: rgba(245,158,11,0.2); padding: 1px 4px; border-radius: 3px;">Khách</span>' : ''}
+        <div class="overflow-hidden">
+          <div class="lineup-item-name${isGuest ? ' text-gold' : ''}">
+            ${esc(p.name)}${nickname && nickname !== p.name ? ` (${esc(nickname)})` : ''} ${isGuest ? '<span class="lineup-guest-tag">Khách</span>' : ''}
           </div>
-          <div style="font-size: max(0.68rem, var(--text-min)); color: var(--text-dim);">#${esc(p.number)} • ${esc(p.position)} ${isGuest && p.invitedBy ? `(${esc(p.invitedBy)})` : ''}</div>
+          <div class="caption-dim">#${esc(p.number)} • ${esc(p.position)} ${isGuest && p.invitedBy ? `(${esc(p.invitedBy)})` : ''}</div>
         </div>
       </label>
     `;
@@ -274,13 +274,13 @@ Object.assign(window.matchesModule, {
       if (match) {
         infoEl.style.display = 'block';
         infoEl.innerHTML = `
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
-            <span style="font-weight: 800; font-size: 0.95rem; color: var(--text-strong);"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> vs ${window.escapeHtml(match.opponent)}</span>
-            <span style="font-size: 0.85rem; font-weight: 800; color: var(--accent-emerald); background: var(--bg-inset); padding: 0.15rem 0.5rem; border-radius: 4px;">
+          <div class="label-split pin-match-head">
+            <span class="fw-heavy text-strong pin-match-name"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> vs ${window.escapeHtml(match.opponent)}</span>
+            <span class="pin-match-score">
               ${match.homeScore} - ${match.awayScore}
             </span>
           </div>
-          <div style="font-size: max(0.78rem, var(--text-min)); color: var(--text-dim);">
+          <div class="text-dim fs-sm">
             <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Ngày: ${window.escapeHtml(window.formatDay(match.date))} • <svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> ${window.escapeHtml(match.venue || 'Sân bóng')} • Sân 7 (3-1-2)
           </div>
         `;

@@ -1,0 +1,611 @@
+/**
+ * FC TNT - Cửa sổ của trận đấu
+ * Chi tiết trận, thẻ sửa nhanh trên sân, chấm điểm, form trận, khách mời
+ */
+
+/* ==========================================================================
+   CHẤM ĐIỂM TRẬN
+   ========================================================================== */
+.ai-notes-group {
+  margin-bottom: 0.85rem;
+}
+
+.ai-notes-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.4rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ai-notes-label {
+  font-weight: 700;
+  color: var(--text-strong);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ai-notes-hint {
+  font-size: max(0.78rem, var(--text-min));
+  color: var(--text-dim);
+  margin-top: 0.35rem;
+}
+
+.ai-key-summary {
+  font-size: max(0.8rem, var(--text-min));
+  color: var(--accent-cyan);
+  cursor: pointer;
+  user-select: none;
+}
+
+.ai-key-row {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.ai-key-input {
+  font-size: max(0.8rem, var(--text-min));
+}
+
+.ai-key-hint {
+  font-size: var(--text-min);
+  color: var(--text-dim);
+  margin-top: 0.25rem;
+}
+
+.ai-submit-row {
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+.ai-loading {
+  text-align: center;
+  padding: 2.5rem 1rem;
+}
+
+.ai-loading-icon {
+  font-size: 2.5rem;
+}
+
+.ai-loading-title {
+  color: var(--text-strong);
+  margin-top: 1rem;
+  font-size: 1.15rem;
+}
+
+.ai-loading-text {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  max-width: 400px;
+  margin: 0.3rem auto 0;
+}
+
+.ai-result-headline {
+  color: var(--text-strong);
+  font-size: 1.1rem;
+  margin: 0.3rem 0;
+}
+
+.ai-result-summary {
+  color: var(--text-main);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.ai-result-motm {
+  margin-top: 0.75rem;
+}
+
+.ai-result-list {
+  margin-top: 1rem;
+}
+
+.ai-result-list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.ai-result-list-title {
+  font-weight: 700;
+  color: var(--text-strong);
+  font-size: 0.85rem;
+}
+
+.ai-source-label {
+  font-size: var(--text-min);
+  color: var(--accent-emerald);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   FORM TRẬN ĐẤU
+   ========================================================================== */
+.match-form-inline-label {
+  margin-bottom: 0;
+  color: var(--text-strong);
+}
+
+.match-form-quick-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.match-form-guest-btn {
+  font-size: var(--text-min);
+  padding: 0.2rem 0.55rem;
+  font-weight: 700;
+}
+
+.match-form-danger-zone {
+  margin-top: 1.25rem;
+  padding: 0.85rem 1.1rem;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px dashed rgba(239, 68, 68, 0.4);
+  border-radius: var(--radius-md);
+}
+
+.danger-zone-title {
+  font-weight: 700;
+  color: var(--text-red);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.danger-zone-text {
+  font-size: var(--text-min);
+  color: var(--text-dim);
+  margin-top: 0.15rem;
+}
+
+.danger-zone-btn {
+  font-size: max(0.78rem, var(--text-min));
+  padding: 0.35rem 0.75rem;
+}
+
+/* ==========================================================================
+   KHÁCH MỜI
+   ========================================================================== */
+.guest-modal {
+  z-index: 10050;
+}
+
+.modal-body.guest-modal-body {
+  padding: 1.25rem;
+}
+
+.guest-modal-desc {
+  font-size: max(0.8rem, var(--text-min));
+  color: var(--text-dim);
+  margin-bottom: 1.1rem;
+  line-height: 1.45;
+}
+
+.guest-field {
+  margin-bottom: 0.9rem;
+}
+
+.guest-fields-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.guest-fields-row-wide {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.guest-preview {
+  background: var(--bg-panel);
+  border: 1px dashed var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.guest-preview-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.guest-preview-name {
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.guest-preview-sub {
+  font-size: var(--text-min);
+  color: var(--accent-emerald);
+  margin-top: 2px;
+}
+
+.modal-footer.guest-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.85rem 1.25rem;
+}
+
+/* ==========================================================================
+   THẺ SỬA NHANH TRÊN SÂN
+   ========================================================================== */
+.quick-edit-view {
+  border-color: var(--border-subtle);
+}
+
+.quick-edit-head {
+  margin-bottom: 0.85rem;
+}
+
+.quick-edit-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent-emerald);
+}
+
+.quick-edit-name {
+  font-size: 1rem;
+}
+
+.quick-edit-sub {
+  font-size: var(--text-min);
+  font-weight: 600;
+}
+
+.quick-edit-close {
+  padding: 0.2rem 0.6rem;
+}
+
+.quick-edit-stats {
+  display: flex;
+  justify-content: space-around;
+  background: var(--bg-inset);
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 0.85rem;
+}
+
+.quick-edit-stat {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+.quick-edit-comment {
+  font-size: max(0.82rem, var(--text-min));
+  color: var(--text-main);
+  font-style: italic;
+  background: var(--tint);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.85rem;
+}
+
+.quick-edit-hint {
+  text-align: center;
+  font-size: max(0.78rem, var(--text-min));
+  color: var(--text-dim);
+  padding-top: 0.4rem;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.quick-edit-avatar-sm {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent-emerald);
+}
+
+.quick-edit-rating-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.quick-edit-label {
+  font-size: max(0.8rem, var(--text-min));
+}
+
+.quick-edit-rating {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.quick-edit-steppers {
+  margin-bottom: 0.85rem;
+}
+
+.quick-edit-note-field {
+  margin-bottom: 0.85rem;
+}
+
+.quick-edit-note-input {
+  font-size: max(0.82rem, var(--text-min));
+  padding: 0.5rem 0.75rem;
+}
+
+.quick-edit-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   CHI TIẾT TRẬN
+   ========================================================================== */
+.btn.btn-match {
+  padding: 0.25rem 0.55rem;
+  font-size: max(0.78rem, var(--text-min));
+}
+
+.match-detail-empty {
+  padding: 2rem;
+}
+
+.pitch-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.35rem;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.pitch-head-title {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.pitch-row-center {
+  justify-content: center;
+}
+
+.pitch-row-mid {
+  justify-content: space-between;
+  padding: 0 4%;
+}
+
+.pitch-row-attack {
+  justify-content: space-around;
+  padding: 0 10%;
+}
+
+.bench-toggle {
+  background: var(--tint-strong);
+  border-color: var(--border-subtle);
+}
+
+.bench-hint {
+  font-size: var(--text-min);
+  text-transform: none;
+  font-weight: normal;
+}
+
+.bench-rating {
+  font-size: var(--text-min);
+}
+
+.bench-stat {
+  font-size: var(--text-min);
+}
+
+.bench-stat-first {
+  margin-top: 2px;
+}
+
+.bench-empty {
+  grid-column: 1/-1;
+  padding: 1rem;
+}
+
+.reviews-head-icon {
+  font-size: 1.35rem;
+}
+
+.reviews-head-title {
+  font-size: 1.05rem;
+}
+
+.reviews-toggle {
+  padding: 0.35rem 0.85rem;
+}
+
+.tag-yellow-card {
+  background: rgba(245, 158, 11, 0.2);
+  color: var(--text-amber);
+}
+
+.tag-red-card {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--text-red);
+}
+
+.sofa-rating-box.review-rating {
+  display: inline-block;
+  font-size: 0.95rem;
+  font-weight: 900;
+  padding: 0.2rem 0.55rem;
+  min-width: 40px;
+  text-align: center;
+}
+
+.review-empty {
+  font-style: italic;
+}
+
+/* ==========================================================================
+   KẾT QUẢ CHẤM ĐIỂM
+   ========================================================================== */
+.ai-match-meta {
+  font-size: max(0.8rem, var(--text-min));
+  color: var(--text-dim);
+  margin-left: 0.5rem;
+}
+
+.ai-match-chip {
+  background: var(--tint-strong);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.ai-motm {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.ai-motm-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-gold);
+  object-fit: cover;
+}
+
+.ai-motm-rating {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 900;
+}
+
+.ai-row-player {
+  flex: 1.2;
+  min-width: 150px;
+}
+
+.ai-row-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ai-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.1rem;
+}
+
+.sofa-rating-box.ai-row-rating {
+  min-width: 38px;
+  font-size: 0.88rem;
+  font-weight: 900;
+  padding: 0.2rem 0.45rem;
+}
+
+/* ==========================================================================
+   DANH SÁCH RA SÂN VÀ XÁC NHẬN PIN
+   ========================================================================== */
+.lineup-guest-tag {
+  font-size: var(--text-min);
+  background: rgba(245, 158, 11, 0.2);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.pin-match-head {
+  margin-bottom: 0.25rem;
+}
+
+.pin-match-name {
+  font-size: 0.95rem;
+}
+
+.pin-match-score {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--accent-emerald);
+  background: var(--bg-inset);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   DANH SÁCH TRẬN
+   ========================================================================== */
+.matches-empty {
+  grid-column: 1/-1;
+  padding: 3rem 1rem;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border-subtle);
+}
+
+.matches-empty-text {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.match-card-meta {
+  display: flex;
+  gap: 0.6rem;
+}
+
+/* ==========================================================================
+   Ô TRỐNG VÀ NHÃN VỊ TRÍ TRÊN SÂN
+   ========================================================================== */
+.empty-slot {
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.empty-slot-plus {
+  font-size: 1.2rem;
+  opacity: 0.6;
+}
+
+.empty-slot-label {
+  font-size: var(--text-min);
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 700;
+  position: absolute;
+  bottom: -18px;
+  white-space: nowrap;
+}
+
+.pitch-player-pos {
+  font-size: var(--text-min);
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 2px #000;
+  font-weight: 700;
+}

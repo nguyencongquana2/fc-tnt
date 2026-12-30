@@ -83,9 +83,9 @@ Object.assign(window.matchesModule, {
 
     if (matches.length === 0) {
       container.innerHTML = `
-        <div style="grid-column: 1/-1; text-align: center; padding: 3rem 1rem; color: var(--text-muted); background: var(--bg-card); border-radius: var(--radius-lg); border: 1px dashed var(--border-subtle);">
-          <div style="font-size: 2.5rem; margin-bottom: 0.5rem;"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg></div>
-          <p style="font-size: 1.1rem; margin-bottom: 1rem;">Chưa có trận đấu nào được ghi nhận.</p>
+        <div class="text-center text-muted matches-empty">
+          <div class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg></div>
+          <p class="matches-empty-text">Chưa có trận đấu nào được ghi nhận.</p>
           <button class="btn btn-primary" onclick="window.matchesModule.openCreateMatchModal()">+ Thêm Trận Đấu Đầu Tiên</button>
         </div>
       `;
@@ -134,7 +134,7 @@ Object.assign(window.matchesModule, {
               </div>
               
               <div class="match-meta-right" onclick="event.stopPropagation()">
-                <button class="btn btn-secondary btn-sm match-finance-btn" onclick="window.financeModule.openFinanceModal('${escapedId}')" title="Quản lý tiền sân, chia tiền & trừ quỹ" style="padding: 0.25rem 0.55rem; color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.1); font-size: max(0.78rem, var(--text-min));">
+                <button class="btn btn-secondary btn-sm match-finance-btn btn-tint-emerald btn-match" onclick="window.financeModule.openFinanceModal('${escapedId}')" title="Quản lý tiền sân, chia tiền & trừ quỹ">
                   <svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Tiền Sân ${financeTotalCount > 0 ? `(${financePaidCount}/${financeTotalCount})` : ''}
                 </button>
                 <span class="match-result-badge ${resultClass}">${resultText}</span>
@@ -171,7 +171,7 @@ Object.assign(window.matchesModule, {
                     <span><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> MOTM: <strong>${window.escapeHtml(motmName)}</strong> (${highestRating.toFixed(1)}<svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg>)</span>
                   </div>
                 ` : escapedNote ? `
-                  <div style="font-size: max(0.78rem, var(--text-min)); color: var(--text-dim); display: flex; gap: 0.6rem;">
+                  <div class="text-dim fs-sm match-card-meta">
                     <span><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> ${totalGoals} bàn</span>
                     <span><svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> ${totalAssists} kiến tạo</span>
                   </div>
