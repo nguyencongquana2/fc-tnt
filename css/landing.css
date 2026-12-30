@@ -5,7 +5,7 @@
 
 html:not(.is-locked) .landing,
 html.is-locked :is(.navbar, .main-wrapper, .assistant) {
-  display: none !important;
+  display: none;
 }
 
 /* Đã có hình sân riêng nên bỏ vạch sân ở nền */

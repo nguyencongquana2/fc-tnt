@@ -1446,7 +1446,7 @@
 /* Đang ghi trực tiếp: thông báo hiện trên cùng để không che các nút đang bấm */
 body:has(#live-companion-modal.active) .toast-container {
   top: 0.75rem;
-  bottom: auto !important;
+  bottom: auto;
 }
 
 /* ==========================================================================

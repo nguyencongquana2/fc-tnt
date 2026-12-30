@@ -131,7 +131,7 @@ body {
   }
 
   body.no-scroll {
-    zoom: 1 !important;
+    zoom: 1;
     --page-zoom: 1;
   }
 }
@@ -253,14 +253,14 @@ body {
   background: transparent;
   border: none;
   cursor: pointer;
-  white-space: nowrap !important;
-  word-break: keep-all !important;
+  white-space: nowrap;
+  word-break: keep-all;
   transition: all var(--transition-fast);
 }
 
 .tab-btn span {
-  white-space: nowrap !important;
-  word-break: keep-all !important;
+  white-space: nowrap;
+  word-break: keep-all;
 }
 
 .tab-btn:hover {
@@ -333,8 +333,8 @@ body {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  flex-shrink: 0 !important;
-  white-space: nowrap !important;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 /* Buttons */
@@ -362,7 +362,7 @@ body {
   border: none;
   cursor: pointer;
   transition: all var(--transition-fast);
-  white-space: nowrap !important;
+  white-space: nowrap;
   flex-shrink: 0;
 }
 
@@ -431,9 +431,9 @@ body {
   font-size: max(0.8rem, var(--text-min));
   font-weight: 700;
   border-radius: var(--radius-full);
-  white-space: nowrap !important;
-  word-break: keep-all !important;
-  flex-shrink: 0 !important;
+  white-space: nowrap;
+  word-break: keep-all;
+  flex-shrink: 0;
   height: 35px;
   box-sizing: border-box;
   line-height: 1;
@@ -441,8 +441,8 @@ body {
 
 .btn-sm span,
 .btn-sm i {
-  white-space: nowrap !important;
-  word-break: keep-all !important;
+  white-space: nowrap;
+  word-break: keep-all;
 }
 
 /* Main Layout */
@@ -716,17 +716,17 @@ body {
 
 /* Màu riêng của từng danh hiệu chỉ nằm ở nhãn, vòng ảnh và con số; thẻ giữ nền chung */
 .label-mvp {
-  color: light-dark(#785702, #fbbf24) !important;
+  color: light-dark(#785702, #fbbf24);
   font-weight: 800;
 }
 
 .label-scorer {
-  color: light-dark(#a81414, #f87171) !important;
+  color: light-dark(#a81414, #f87171);
   font-weight: 800;
 }
 
 .label-assist {
-  color: light-dark(#0a7281, #22d3ee) !important;
+  color: light-dark(#0a7281, #22d3ee);
   font-weight: 800;
 }
 
@@ -860,9 +860,9 @@ body {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  white-space: nowrap !important;
-  word-break: keep-all !important;
-  flex-shrink: 0 !important;
+  white-space: nowrap;
+  word-break: keep-all;
+  flex-shrink: 0;
   height: 35px;
   box-sizing: border-box;
   line-height: 1;
@@ -870,8 +870,8 @@ body {
 }
 
 .auth-role-badge span {
-  white-space: nowrap !important;
-  word-break: keep-all !important;
+  white-space: nowrap;
+  word-break: keep-all;
 }
 
 .auth-role-badge.viewer {
@@ -1040,8 +1040,8 @@ body {
 /* ==========================================================================
    Unified Login Modal Tab Switcher UI/UX
    ========================================================================== */
-.login-unified-modal {
-  max-width: 440px !important;
+.modal-container.login-unified-modal {
+  max-width: 440px;
   text-align: left;
 }
 

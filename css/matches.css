@@ -434,27 +434,27 @@
 }
 
 .rating-blue {
-  background: #2563eb !important;
+  background: #2563eb;
 }
 
 .rating-green {
-  background: #15803d !important;
+  background: #15803d;
 }
 
 .rating-emerald {
-  background: #047857 !important;
+  background: #047857;
 }
 
 .rating-gold {
-  background: #a16207 !important;
+  background: #a16207;
 }
 
 .rating-yellow {
-  background: #b45309 !important;
+  background: #b45309;
 }
 
 .rating-red {
-  background: #dc2626 !important;
+  background: #dc2626;
 }
 
 .sofascore-player-name {
@@ -2187,9 +2187,9 @@
 }
 
 .ai-modal-glass {
-  background: linear-gradient(145deg, light-dark(rgba(247, 248, 251, 0.95), rgba(15, 23, 42, 0.95)), light-dark(rgba(250, 251, 252, 0.98), rgba(8, 14, 28, 0.98))) !important;
-  border: 1px solid rgba(6, 182, 212, 0.3) !important;
-  box-shadow: 0 15px 45px light-dark(rgba(15, 23, 42, 0.224), rgba(0, 0, 0, 0.8)) !important; 
+  background: linear-gradient(145deg, light-dark(rgba(247, 248, 251, 0.95), rgba(15, 23, 42, 0.95)), light-dark(rgba(250, 251, 252, 0.98), rgba(8, 14, 28, 0.98)));
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  box-shadow: 0 15px 45px light-dark(rgba(15, 23, 42, 0.224), rgba(0, 0, 0, 0.8)); 
 }
 
 .ai-modal-header {
@@ -2237,20 +2237,20 @@
 }
 
 .ai-textarea {
-  background: light-dark(rgba(15, 23, 42, 0.09), rgba(0, 0, 0, 0.45)) !important;
-  border: 1px solid light-dark(rgba(15, 23, 42, 0.203), rgba(255, 255, 255, 0.15)) !important;
-  color: light-dark(#0f172a, #fff) !important;
-  font-size: 0.88rem !important;
-  line-height: 1.55 !important;
-  border-radius: var(--radius-md) !important;
-  transition: all var(--transition-fast) !important;
+  background: light-dark(rgba(15, 23, 42, 0.09), rgba(0, 0, 0, 0.45));
+  border: 1px solid light-dark(rgba(15, 23, 42, 0.203), rgba(255, 255, 255, 0.15));
+  color: light-dark(#0f172a, #fff);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
   resize: vertical;
 }
 
 .ai-textarea:focus {
-  border-color: var(--accent-cyan) !important;
-  box-shadow: 0 0 0 3px light-dark(rgba(6, 182, 212, 0.18), rgba(6, 182, 212, 0.3)) !important; 
-  background: rgba(0, 0, 0, 0.6) !important;
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 3px light-dark(rgba(6, 182, 212, 0.18), rgba(6, 182, 212, 0.3)); 
+  background: rgba(0, 0, 0, 0.6);
 }
 
 .ai-key-accordion {
@@ -2262,20 +2262,20 @@
 }
 
 .btn-ai-action {
-  background: var(--accent-emerald) !important;
-  color: light-dark(#ffffff, #051910) !important;
-  font-weight: 900 !important;
-  font-size: 0.95rem !important;
-  padding: 0.8rem 2rem !important;
-  border-radius: var(--radius-full) !important;
-  letter-spacing: 0.5px !important;
-  border: 1px solid var(--accent-emerald) !important;
-  transition: all var(--transition-fast) !important;
+  background: var(--accent-emerald);
+  color: light-dark(#ffffff, #051910);
+  font-weight: 900;
+  font-size: 0.95rem;
+  padding: 0.8rem 2rem;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.5px;
+  border: 1px solid var(--accent-emerald);
+  transition: all var(--transition-fast);
 }
 
 .btn-ai-action:hover {
   filter: brightness(1.08);
-  transform: translateY(-1px) !important;
+  transform: translateY(-1px);
 }
 
 /* Pulsing Orb Loading */
@@ -2612,8 +2612,8 @@
 
 
 .sofascore-pitch-container {
-  position: relative !important;
-  overflow: hidden !important;
+  position: relative;
+  overflow: hidden;
 }
 
 .pitch-formation-grid,
