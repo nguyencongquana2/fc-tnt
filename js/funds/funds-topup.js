@@ -105,7 +105,7 @@
                     <div class="topup-player-info">
                       <input type="checkbox" value="${esc(p.id)}" class="topup-chk" id="chk-topup-${esc(p.id)}" aria-label="Nạp quỹ cho ${esc(p.name)}" ${isPre ? 'checked' : ''} onchange="window.TNT.funds.onTopupCheckboxChange(this)">
                       <span class="fund-player-number-badge topup-number-badge">${esc(p.number || '-')}</span>
-                      <img src="${esc(p.avatar || 'assets/images/default-avatar.png')}" alt="" class="fin-table-avatar topup-avatar" onerror="this.src='assets/images/default-avatar.png'">
+                      <img src="${esc(root.TNTGuestJersey.avatarOf(p))}" alt="" class="fin-table-avatar topup-avatar" onerror="this.src='assets/images/default-avatar.png'">
                       <div class="topup-player-details">
                         <strong class="topup-player-name">
                           ${esc(p.name)} ${p.nickname ? `<span class="topup-player-nickname">(${esc(p.nickname)})</span>` : ''}
@@ -232,7 +232,7 @@
     async submitTopup() {
       const checkedBoxes = Array.from(document.querySelectorAll('.topup-chk:checked'));
       if (checkedBoxes.length === 0) {
-        window.TNT.ui.alert('Vui lòng tích chọn ít nhất 1 thành viên để nạp quỹ!');
+        window.TNT.ui.alert('Vui lòng tích chọn ít nhất 1 thành viên để nạp quỹ.');
         return;
       }
 
@@ -244,7 +244,7 @@
         const amountInput = document.querySelector(`.topup-amount-input[data-player-id="${pId}"]`);
         const amount = Number(amountInput?.value) || 0;
         if (!Number.isInteger(amount) || amount < 1000 || amount > 50000000) {
-          window.TNT.ui.alert(`Số tiền nạp của cầu thủ không hợp lệ (từ 1.000đ đến 50.000.000đ)!`);
+          window.TNT.ui.alert(`Số tiền nạp của cầu thủ không hợp lệ (từ 1.000đ đến 50.000.000đ).`);
           return;
         }
         items.push({ playerId: pId, amount, note: bulkNote });
@@ -262,7 +262,7 @@
       if (result.ok || result.status === 409) this._topupRequestId = null;
       if (result.ok) {
         const repeated = result.data.alreadyRecorded;
-        window.showToast(`${repeated ? 'ℹ️' : '🎉'} ${result.data.message}`, repeated ? 'info' : 'success');
+        window.showToast(result.data.message, repeated ? 'info' : 'success');
         this.closeTopupModal();
         await this.afterLedgerChange();
       } else {

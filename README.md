@@ -85,6 +85,7 @@ Truy cập **http://localhost:3000**. Sửa giao diện xong chỉ cần tải l
 | `npm run build` | Đóng gói giao diện vào `dist/` |
 | `npm test` | Chạy test trên MongoDB trong bộ nhớ, không chạm dữ liệu thật |
 | `npm run check` | Lint, kiểm tra kiểu, test và build. Nên chạy trước khi đẩy code |
+| `node src/db/clean-fake-data.ts` | Liệt kê bài đăng, bình luận, lượt thích bịa mà bản cũ từng thêm vào database trong `.env`. Thêm `--delete` để xóa thật, chỉ dùng sau khi web đã chạy bản mới |
 
 Lần chạy test đầu tiên sẽ tải MongoDB về máy nên lâu hơn những lần sau.
 

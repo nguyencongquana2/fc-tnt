@@ -113,12 +113,9 @@
         // Ghi rõ là số dư quỹ: "Quỹ +120k", "Quỹ 0đ", "Quỹ -30k"
         const fundValText = bal === 0 ? 'Quỹ 0đ' : `Quỹ ${bal > 0 ? '+' : ''}${Math.round(bal / 1000)}k`;
 
-        // Avatar fallback: Nếu là khách và có jerseyColor, dùng avatar áo đấu SVG
-        let avatarSrc = p.avatar;
-        if ((!avatarSrc || avatarSrc.includes('unsplash')) && isGuest && root.TNTGuestJersey) {
-          avatarSrc = root.TNTGuestJersey.generateJerseyDataUri(p.jerseyColor || 'white', p.number || 'K', p.invitedBy);
-        }
-        if (!avatarSrc) avatarSrc = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
+        const avatarSrc = root.TNTGuestJersey.avatarOf(p);
+        // Link ảnh bị hỏng thì hiện áo đấu mang số của cầu thủ
+        const jerseySrc = root.TNTGuestJersey.avatarOf({ ...p, avatar: '' });
         
         return `
           <div class="player-fifa-card ${isGuest ? 'is-guest' : ''}" onclick="window.playersModule.viewPlayerProfile('${p.id}')">
@@ -148,14 +145,14 @@
 
               ${canEditAvatar ? `
                 <div style="position: relative; cursor: pointer;" onclick="window.playersModule.quickUploadAvatar('${p.id}', event)" title="Bấm để tải ảnh đại diện từ điện thoại/máy tính">
-                  <img class="player-avatar-large" src="${escapeHtml(avatarSrc)}" alt="${primaryDisplayName}" onerror="this.src='https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80'">
+                  <img class="player-avatar-large" src="${escapeHtml(avatarSrc)}" alt="${primaryDisplayName}" data-jersey="${escapeHtml(jerseySrc)}" onerror="this.onerror = null; this.src = this.dataset.jersey">
                   <div style="position: absolute; bottom: -2px; right: -2px; background: var(--accent-emerald); color: var(--on-accent); font-size: max(0.65rem, var(--text-min)); border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border: 2px solid #111; box-shadow: 0 2px 4px rgba(0,0,0,0.6);">
                     <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
                   </div>
                 </div>
               ` : `
                 <div style="position: relative;">
-                  <img class="player-avatar-large" src="${escapeHtml(avatarSrc)}" alt="${primaryDisplayName}" onerror="this.src='https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80'">
+                  <img class="player-avatar-large" src="${escapeHtml(avatarSrc)}" alt="${primaryDisplayName}" data-jersey="${escapeHtml(jerseySrc)}" onerror="this.onerror = null; this.src = this.dataset.jersey">
                 </div>
               `}
             </div>
@@ -241,18 +238,18 @@
     async promotePlayer(id, event) {
       if (event) event.stopPropagation();
       if (!window.stateManager || !window.stateManager.isAdmin) {
-        if (typeof root.showToast === 'function') root.showToast('Chỉ Quản trị viên mới có quyền thăng hạng cầu thủ!', 'error');
+        if (typeof root.showToast === 'function') root.showToast('Chỉ Quản trị viên mới có quyền thăng hạng cầu thủ.', 'error');
         return;
       }
       const player = window.stateManager.getPlayerById(id);
       if (!player) return;
 
-      const confirmMsg = `Xác nhận chuyển "${player.nickname || player.name}" thành Thành Viên Chính Thức của FC TNT?\n(Toàn bộ số trận, bàn thắng, kiến tạo trước đó sẽ được giữ nguyên!)`;
+      const confirmMsg = `Xác nhận chuyển "${player.nickname || player.name}" thành Thành Viên Chính Thức của FC TNT?\n(Toàn bộ số trận, bàn thắng, kiến tạo trước đó sẽ được giữ nguyên)`;
       if (!await window.TNT.ui.confirm(confirmMsg)) return;
 
       await root.TNT.ui.attempt(
         () => window.stateManager.promotePlayer(id, {}),
-        `🎉 Chúc mừng ${player.name} đã trở thành Thành Viên Chính Thức của FC TNT!`
+        `${player.name} đã là thành viên chính thức.`
       );
     }
   };

@@ -31,7 +31,7 @@
       const titleEl = document.getElementById('quick-guest-modal-title');
       if (titleEl) titleEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> Thêm Viện Binh / Khách Đi Đá Cùng';
       const descEl = document.getElementById('quick-guest-modal-desc');
-      if (descEl) descEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> Thêm nhanh bạn của anh em đi đá cùng. Tự động sinh avatar áo đấu nhận diện, không lo rác danh sách đội bóng chính thức!';
+      if (descEl) descEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> Thêm bạn của anh em đi đá cùng. Khách nằm ở mục riêng, không lẫn vào danh sách thành viên chính thức.';
       const submitBtn = document.getElementById('quick-guest-submit-btn');
       if (submitBtn) submitBtn.innerHTML = '✓ Xác Nhận Thêm Viện Binh';
 
@@ -73,7 +73,7 @@
 
     openEditGuestModal(playerId) {
       if (!window.stateManager || !window.stateManager.isAdmin) {
-        showToast('Vui lòng đăng nhập Quản trị viên để sửa thông tin!', 'error');
+        showToast('Vui lòng đăng nhập Quản trị viên để sửa thông tin.', 'error');
         if (window.appModule && window.appModule.openAdminModal) {
           window.appModule.openAdminModal();
         }
@@ -82,7 +82,7 @@
 
       const player = window.stateManager ? window.stateManager.getPlayerById(playerId) : null;
       if (!player) {
-        showToast('Không tìm thấy thông tin cầu thủ!', 'error');
+        showToast('Không tìm thấy thông tin cầu thủ.', 'error');
         return;
       }
 
@@ -199,7 +199,7 @@
       const rawName = nameInput ? nameInput.value.trim() : '';
       const rawNote = noteInput ? noteInput.value.trim() : '';
       if (!rawName && !rawFullName) {
-        showToast('Vui lòng nhập họ tên hoặc tên gọi của khách!', 'error');
+        showToast('Vui lòng nhập họ tên hoặc tên gọi của khách.', 'error');
         return;
       }
 
@@ -253,7 +253,7 @@
 
           await window.stateManager.updatePlayer(this.currentEditGuestId, updatedGuest);
           this.closeQuickAddGuestModal();
-          showToast(`✓ Đã lưu thông tin khách "${finalName}" (#${playerNumber})!`, 'success');
+          showToast(`Đã lưu thông tin khách ${finalName} (#${playerNumber})`, 'success');
         } catch (err) {
           console.warn('[Matches] Cập nhật khách thất bại:', err.message);
           showToast(`Không thể cập nhật thông tin khách mời: ${err.message}`, 'error');
@@ -277,7 +277,7 @@
       try {
         const created = await window.stateManager.addPlayer(newGuest);
         this.closeQuickAddGuestModal();
-        showToast(`🤝 Đã thêm viện binh "${finalName}" (#${playerNumber})!`, 'success');
+        showToast(`Đã thêm khách ${finalName} (#${playerNumber})`, 'success');
 
         // Nếu form trận đấu đang mở: Tự động thêm vào danh sách và tick chọn
         const playersContainer = document.getElementById('match-lineup-selection');

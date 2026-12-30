@@ -4,7 +4,7 @@
  * thao tác ghi khi mất kết nối bị requireDatabase từ chối bằng mã 503.
  */
 
-import { INITIAL_MOMENTS, OFFICIAL_PLAYERS, OFFICIAL_TACTICS } from '../shared/shared-utils.ts';
+import { OFFICIAL_PLAYERS, OFFICIAL_TACTICS } from '../shared/shared-utils.ts';
 import type { Match, Moment, Player, Tactic } from '../shared/types.ts';
 import { isDatabaseConnected } from './connection.ts';
 
@@ -34,7 +34,7 @@ const snapshot: Snapshot = {
   teamInfo: DEFAULT_TEAM,
   players: OFFICIAL_PLAYERS,
   matches: [],
-  moments: INITIAL_MOMENTS,
+  moments: [],
   tactics: OFFICIAL_TACTICS
 };
 

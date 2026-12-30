@@ -152,16 +152,16 @@ FC-TNT/
 │   │   ├── weather/      # Lấy dự báo Open-Meteo, giữ bản gần nhất khi bị từ chối
 │   │   ├── assistant/    # Trợ lý FC TNT: understand (hiểu câu hỏi) -> *-answers (lấy số liệu thật, trả lời)
 │   │   └── upload/       # Chữ ký tải ảnh/video lên Cloudinary
-│   ├── db/               # models.ts (kiểu cho models/), connection (withTransaction), seed, read-snapshot
+│   ├── db/               # models.ts (kiểu cho models/), connection (databaseUri, withTransaction), seed, read-snapshot;
+│   │                     #   clean-fake-data (lệnh dọn dữ liệu mẫu bịa của bản cũ, phần xử lý ở fake-data)
 │   ├── middlewares/      # rate-limiter, security-headers, require-database (503 khi mất DB), error-handler
 │   ├── shared/           # types, validate, errors, realtime, gemini, llm (Gemini/mô hình tự cài), cors, client-ip, shared-utils (nạp utils/)
 │   └── web/static.ts     # Phục vụ dist/ ở production hoặc mã nguồn khi phát triển (danh sách thư mục cho phép)
-├── tests/                # node:test: access, assistant, funds, payments, social, system (helpers.ts dựng MongoDB trong bộ nhớ)
+├── tests/                # node:test: access, assistant, avatar, fake-data, funds, payments, social, system (helpers.ts dựng MongoDB trong bộ nhớ)
 ├── utils/                # [DRY - Shared Logic] Mô-đun dùng chung giữa Backend & Frontend (UMD)
 │   ├── officialPlayers.js # Nguồn sự thật duy nhất (SSOT) cho 15 cầu thủ mặc định ban đầu
-│   ├── initialMoments.js # Dữ liệu khoảnh khắc mẫu ban đầu (SSOT) dùng chung cho khởi tạo hệ thống
-│   ├── guestJersey.js    # Nhận diện khách mời (SSOT), sinh avatar Áo Đấu SVG theo màu & người bảo lãnh
-│   ├── officialTactics.js # Kịch bản bài tập chiến thuật sân 7 chuẩn mẫu (SSOT)
+│   ├── guestJersey.js    # Nhận diện khách mời (SSOT), chọn ảnh đại diện để hiển thị (avatarOf), sinh Áo Đấu SVG
+│   ├── officialTactics.js # Bài chiến thuật mẫu sân 7, chỉ thêm khi database chưa có bài nào
 │   ├── tacticsPieces.js  # 15 quân cờ sân 7 mặc định & bóng dùng chung Server/Client (SSOT)
 │   ├── officialAliases.js # Bảng biệt danh của anh em, chỉ máy chủ nạp
 │   ├── playerAliases.js   # Phân giải tên cầu thủ cho AI NLP & Voice
@@ -307,13 +307,13 @@ Toàn bộ stylesheet được mô-đun hóa chuyên biệt theo từng miền g
 ### `utils/` (Mô-đun Dùng Chung - Nguyên Tắc DRY)
 Áp dụng mẫu Universal Module Definition (UMD) để tái sử dụng mã nguồn đồng thời trên cả Node.js Backend (`module.exports`) và Trình duyệt Frontend (`window` global) mà không phụ thuộc vào bundler. Backend nạp chúng qua `src/shared/shared-utils.ts`:
 - `officialPlayers.js`: Nguồn sự thật duy nhất (Single Source of Truth - SSOT) cho danh sách 15 cầu thủ chính thức mặc định. Có thông tin riêng nên chỉ máy chủ dùng, không gửi xuống trình duyệt.
-- `guestJersey.js`: Nguồn sự thật duy nhất (SSOT) cho phân hệ Khách Mời / Viện Binh: bảng màu áo thi đấu (Trắng, Đỏ, Xanh, Vàng, Bra, Arg...), tự động sinh Vector SVG Avatar áo đấu theo màu sắc kèm ký hiệu/số áo, nhận diện `isGuestPlayer` và thuật toán phân giải người bảo lãnh `resolveGuestSponsor` dùng chung Client/Server (hỗ trợ tự động trừ ví người bảo lãnh).
-- `officialTactics.js`: Kịch bản các bài tập chiến thuật sân 7 chuẩn mẫu (phạt góc, ném biên, thoát pressing), chỉ máy chủ dùng để tạo dữ liệu ban đầu.
+- `guestJersey.js`: Nguồn sự thật duy nhất (SSOT) cho phân hệ Khách Mời / Viện Binh: bảng màu áo thi đấu (Trắng, Đỏ, Xanh, Vàng, Bra, Arg...), tự động sinh Vector SVG Avatar áo đấu theo màu sắc kèm ký hiệu/số áo, nhận diện `isGuestPlayer` và thuật toán phân giải người bảo lãnh `resolveGuestSponsor` dùng chung Client/Server (hỗ trợ tự động trừ ví người bảo lãnh). Mọi chỗ hiện ảnh cầu thủ đều gọi `avatarOf(player)`: ảnh thật của người đó, chưa có thì áo đấu mang số áo; không gán ảnh người lạ. `ownPhoto(url)` bỏ qua ảnh mẫu Unsplash còn lưu trong database cũ.
+- `officialTactics.js`: Kịch bản các bài tập chiến thuật sân 7 chuẩn mẫu (phạt góc, ném biên, thoát pressing), chỉ máy chủ dùng để tạo dữ liệu ban đầu. Không kèm bình luận hay lượt thích; chỉ thêm khi chưa có bài nào nên bài đã xóa không quay lại.
 - `tacticsPieces.js`: Nguồn sự thật duy nhất (SSOT) cho 15 quân cờ sân 7 và bóng mặc định, dùng chung giữa `src/modules/tactics/` và `js/tactics/tactics-pieces.js`.
 - `officialAliases.js`: Bảng biệt danh phủi. Có tên thật nên chỉ máy chủ nạp; trình duyệt nhận qua `/api/data` sau khi đăng nhập.
 - `playerAliases.js`: Thuật toán chuẩn hóa tên cầu thủ (`getPlayerAliases`). Phục vụ phân tích giọng nói (Voice-to-Event) ở frontend và NLP rating trận đấu của Gemini AI ở backend.
 - `forecast.js`: Biến dữ liệu Open-Meteo thành dự báo 7 ngày và điểm nên đá của 2 khung giờ. Open-Meteo ghi mưa từ 20h đến 21h ở mốc 21h, nên giờ `H` phải đọc ở mốc `H + 1`.
-- `matchRating.js`: Bộ chấm điểm theo luật (`analyzeMatchWithNLP`), đếm bàn thắng và kiến tạo từ sự kiện Live (`countEventStats`), quy tắc số liệu cuối cùng (`reconcileStats`): AI không được làm mất bàn thắng, kiến tạo đã lưu. Máy chủ dùng khi không có Gemini, trình duyệt dùng khi mất kết nối.
+- `matchRating.js`: Bộ chấm điểm theo luật (`analyzeMatchWithNLP`), đếm bàn thắng và kiến tạo từ sự kiện Live (`countEventStats`), quy tắc số liệu cuối cùng (`reconcileStats`): AI không được làm mất bàn thắng, kiến tạo đã lưu. Máy chủ dùng khi không có Gemini, trình duyệt dùng khi mất kết nối. Kết quả ghi rõ `source` là bộ luật hay Gemini, kèm `notice` khi Gemini lỗi phải dùng bộ luật; cầu thủ không được nhắc tới thì nhận xét để trống.
 - `playerStats.js`: `computePlayerStats`, `rankPlayerStats`, cùng `filterMatchesByPeriod` / `listMatchPeriods` để tổng kết theo kỳ (`all`, `YYYY`, `YYYY-MM`). Trang Vinh danh, hồ sơ cầu thủ và Trợ lý dùng chung nên luôn ra cùng con số.
 - `privateFields.js`: Danh sách trường cầu thủ chỉ dành cho người đã đăng nhập.
 - `validators.js`: Bộ kiểm chuẩn dữ liệu đầu vào (URL Scheme an toàn chống javascript:/vbscript:/data:, Avatar 2.5MB, Comment, Reactions) dùng chung UMD.

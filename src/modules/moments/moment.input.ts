@@ -16,8 +16,8 @@ function mediaUrl(value: unknown, stored: Moment | null, required: boolean): str
   if (!url && !required) return '';
   if (!isValidMediaUrl(url)) {
     throw badRequest(url.startsWith('blob:')
-      ? 'Video quá lớn để lưu trực tiếp. Vui lòng dán link video hoặc cấu hình Cloudinary!'
-      : 'Đường dẫn ảnh hoặc video không hợp lệ (cần bắt đầu bằng http:// hoặc https://)!');
+      ? 'Video quá lớn để lưu trực tiếp. Vui lòng dán link video hoặc cấu hình Cloudinary.'
+      : 'Đường dẫn ảnh hoặc video không hợp lệ (cần bắt đầu bằng http:// hoặc https://).');
   }
   return url;
 }
@@ -42,15 +42,15 @@ export function pickMomentFields(body: Record<string, unknown>, stored: Moment |
     if (body[field] !== undefined) fields[field] = text(body[field], maxLength);
   }
   if (body.date !== undefined) fields.date = text(body.date, 30);
-  if (fields.title === '' || fields.date === '') throw badRequest('Tiêu đề và ngày diễn ra kỷ niệm là bắt buộc!');
+  if (fields.title === '' || fields.date === '') throw badRequest('Tiêu đề và ngày diễn ra kỷ niệm là bắt buộc.');
 
   if (body.taggedPlayerIds !== undefined) {
-    if (!Array.isArray(body.taggedPlayerIds)) throw badRequest('Danh sách gắn thẻ không hợp lệ!');
+    if (!Array.isArray(body.taggedPlayerIds)) throw badRequest('Danh sách gắn thẻ không hợp lệ.');
     fields.taggedPlayerIds = body.taggedPlayerIds.filter(isSafeId).slice(0, 100);
   }
   for (const field of ['media', 'images'] as const) {
     if (body[field] !== undefined && (!Array.isArray(body[field]) || body[field].length > MAX_MEDIA)) {
-      throw badRequest(`Mỗi bài đăng tối đa ${MAX_MEDIA} ảnh/video!`);
+      throw badRequest(`Mỗi bài đăng tối đa ${MAX_MEDIA} ảnh/video.`);
     }
   }
   if (body.media !== undefined) fields.media = (body.media as unknown[]).map(item => parseMediaItem(item, stored));
@@ -67,7 +67,7 @@ export function pickMomentFields(body: Record<string, unknown>, stored: Moment |
     ...(fields.media ?? []).flatMap(m => [m.url, m.thumbnail ?? '']), ...(fields.images ?? []), fields.videoUrl ?? ''
   ].reduce((total, url) => total + (isDataUri(url) ? url.length : 0), 0);
   if (embedded > MAX_EMBEDDED_CHARS) {
-    throw badRequest('Tổng dung lượng ảnh/video của bài đăng quá lớn! Vui lòng bớt tệp hoặc dán link video.');
+    throw badRequest('Tổng dung lượng ảnh/video của bài đăng quá lớn. Vui lòng bớt tệp hoặc dán link video.');
   }
   return fields;
 }

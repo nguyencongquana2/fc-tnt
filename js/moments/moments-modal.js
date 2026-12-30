@@ -18,7 +18,7 @@ Object.assign(window.momentsModule, {
 
     if (!isAdmin && !isPlayer) {
       if (window.showToast) {
-        window.showToast('Vui lòng đăng nhập tài khoản Cầu thủ để đăng khoảnh khắc!', 'info');
+        window.showToast('Vui lòng đăng nhập tài khoản Cầu thủ để đăng khoảnh khắc.', 'info');
       }
       if (window.appModule && window.appModule.openPlayerLoginModal) {
         window.appModule.openPlayerLoginModal();
@@ -40,7 +40,7 @@ Object.assign(window.momentsModule, {
       tagsContainer.innerHTML = allPlayers.map(p => `
         <label class="tag-player-checkbox-label">
           <input type="checkbox" name="tagged_player" value="${this.escapeHtml(p.id)}">
-          <img src="${this.escapeHtml(p.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80')}" alt="">
+          <img src="${this.escapeHtml(window.TNTGuestJersey.avatarOf(p))}" alt="">
           <span>${this.escapeHtml(p.name)} (#${this.escapeHtml(p.number || '')})</span>
         </label>
       `).join('');
@@ -151,7 +151,7 @@ Object.assign(window.momentsModule, {
     if (fileInput) fileInput.value = '';
 
     if (skipped.length > 0) {
-      window.showToast(`Không đọc được ${skipped.length} tệp: ${skipped.join(', ')}. Hãy đổi sang ảnh JPG/PNG hoặc video MP4 rồi chọn lại!`, 'warning');
+      window.showToast(`Không đọc được ${skipped.length} tệp: ${skipped.join(', ')}. Hãy đổi sang ảnh JPG/PNG hoặc video MP4 rồi chọn lại.`, 'warning');
     }
     this.renderMediaQueuePreview();
   },
@@ -255,7 +255,7 @@ Object.assign(window.momentsModule, {
     const taggedPlayerIds = Array.from(taggedCheckboxes).map(cb => cb.value);
 
     if (!title || !date) {
-      window.showToast('Vui lòng nhập tiêu đề và ngày diễn ra kỷ niệm!', 'warning');
+      window.showToast('Vui lòng nhập tiêu đề và ngày diễn ra kỷ niệm.', 'warning');
       return;
     }
 
@@ -310,10 +310,10 @@ Object.assign(window.momentsModule, {
 
       if (this.currentEditMomentId) {
         await window.stateManager.updateMoment(this.currentEditMomentId, payload);
-        window.showToast('✅ Cập nhật khoảnh khắc thành công!', 'success');
+        window.showToast('Cập nhật khoảnh khắc thành công.', 'success');
       } else {
         await window.stateManager.addMoment(payload);
-        window.showToast('🎉 Đăng khoảnh khắc kỷ niệm mới thành công!', 'success');
+        window.showToast('Đăng khoảnh khắc kỷ niệm mới thành công.', 'success');
       }
 
       this.closeCreateMomentModal();

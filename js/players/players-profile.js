@@ -39,7 +39,7 @@
           if (!file) return;
 
           if (file.size > 10 * 1024 * 1024) {
-            showToast('Vui lòng chọn ảnh dung lượng dưới 10MB!', 'warning');
+            showToast('Vui lòng chọn ảnh dung lượng dưới 10MB.', 'warning');
             avatarFileInput.value = '';
             return;
           }
@@ -50,10 +50,10 @@
             const customInput = document.getElementById('player-avatar-custom');
             if (preview) preview.src = base64;
             if (customInput) customInput.value = base64;
-            showToast('📸 Đã tải ảnh avatar lên thành công!', 'success');
+            showToast('Đã tải ảnh avatar lên thành công.', 'success');
           } catch (err) {
             console.error('[Players] Lỗi nén file ảnh:', err);
-            showToast('Lỗi khi đọc file ảnh!', 'error');
+            showToast('Lỗi khi đọc file ảnh.', 'error');
           }
         });
       }
@@ -66,7 +66,7 @@
           if (!file || !this.quickUploadPlayerId) return;
 
           if (file.size > 10 * 1024 * 1024) {
-            showToast('Vui lòng chọn ảnh dung lượng dưới 10MB!', 'warning');
+            showToast('Vui lòng chọn ảnh dung lượng dưới 10MB.', 'warning');
             globalFileInput.value = '';
             return;
           }
@@ -76,7 +76,7 @@
             const p = window.stateManager ? window.stateManager.getPlayerById(this.quickUploadPlayerId) : null;
             if (p) {
               await window.stateManager.updatePlayerAvatar(this.quickUploadPlayerId, base64);
-              showToast(`📸 Đã cập nhật ảnh đại diện cho ${p.name}!`, 'success');
+              showToast(`Đã cập nhật ảnh đại diện cho ${p.name}.`, 'success');
 
               const profileModal = document.getElementById('player-profile-modal');
               if (profileModal && profileModal.classList.contains('active')) this.viewPlayerProfile(p.id);
@@ -84,7 +84,7 @@
             }
           } catch (err) {
             console.error('[Players] Lỗi cập nhật avatar nhanh:', err);
-            showToast(err.message || 'Lỗi khi tải ảnh!', 'error');
+            showToast(err.message || 'Lỗi khi tải ảnh.', 'error');
           } finally {
             this.quickUploadPlayerId = null;
             globalFileInput.value = '';
@@ -92,29 +92,20 @@
         });
       }
 
-      // Preset avatar select
-      const avatarSelect = document.getElementById('player-avatar-preset');
-      if (avatarSelect) {
-        avatarSelect.addEventListener('change', (e) => {
-          const customInput = document.getElementById('player-avatar-custom');
-          const preview = document.getElementById('player-avatar-preview');
-          if (e.target.value) {
-            if (customInput) customInput.value = e.target.value;
-            if (preview) preview.src = e.target.value;
-          }
-        });
-      }
+      // Dán link ảnh hoặc đổi số áo thì ảnh xem trước đổi theo
+      ['player-avatar-custom', 'player-number'].forEach(id => {
+        document.getElementById(id)?.addEventListener('input', () => this.refreshAvatarPreview());
+      });
+    },
 
-      // Custom avatar url input
-      const customAvatarInput = document.getElementById('player-avatar-custom');
-      if (customAvatarInput) {
-        customAvatarInput.addEventListener('input', (e) => {
-          const preview = document.getElementById('player-avatar-preview');
-          if (preview) {
-            preview.src = e.target.value || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
-          }
-        });
-      }
+    /** Ảnh xem trước trong form thêm/sửa: ảnh đã chọn, chưa có thì áo đấu mang số đang nhập. */
+    refreshAvatarPreview() {
+      const preview = document.getElementById('player-avatar-preview');
+      if (!preview) return;
+      preview.src = root.TNTGuestJersey.avatarOf({
+        avatar: document.getElementById('player-avatar-custom')?.value,
+        number: document.getElementById('player-number')?.value
+      });
     },
 
     processImageUpload(file, maxWidth = 300, maxHeight = 300, quality = 0.88) {
@@ -162,7 +153,7 @@
     quickUploadAvatar(playerId, e = null) {
       if (e) e.stopPropagation();
       if (!window.stateManager || !window.stateManager.canEditPlayerAvatar(playerId)) {
-        showToast('Bạn chỉ có thể đổi ảnh đại diện của chính mình hoặc cần quyền Quản trị viên!', 'warning');
+        showToast('Bạn chỉ có thể đổi ảnh đại diện của chính mình hoặc cần quyền Quản trị viên.', 'warning');
         return;
       }
       this.quickUploadPlayerId = playerId;
@@ -212,14 +203,14 @@
         <div style="display: flex; gap: 1.5rem; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap;">
           ${canEditProfileAvatar ? `
             <div style="position: relative; cursor: pointer;" onclick="window.playersModule.quickUploadAvatar('${player.id}')" title="Bấm để tải ảnh đại diện từ điện thoại/máy tính">
-              <img src="${escapeHtml(player.avatar)}" alt="Ảnh của ${primaryDisplayName}" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; ${isGuest ? 'border: 2.5px dashed rgba(245, 158, 11, 0.6);' : 'border: 3.5px solid var(--accent-emerald); box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);'}">
+              <img src="${escapeHtml(root.TNTGuestJersey.avatarOf(player))}" alt="Ảnh của ${primaryDisplayName}" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; ${isGuest ? 'border: 2.5px dashed rgba(245, 158, 11, 0.6);' : 'border: 3.5px solid var(--accent-emerald); box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);'}">
               <div style="position: absolute; bottom: 0; right: 0; background: var(--accent-emerald); color: var(--on-accent); font-size: max(0.75rem, var(--text-min)); font-weight: 800; border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.6);">
                 <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
               </div>
             </div>
           ` : `
             <div style="position: relative;">
-              <img src="${escapeHtml(player.avatar)}" alt="Ảnh của ${primaryDisplayName}" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; ${isGuest ? 'border: 2.5px dashed rgba(245, 158, 11, 0.6);' : 'border: 3.5px solid var(--accent-emerald); box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);'}">
+              <img src="${escapeHtml(root.TNTGuestJersey.avatarOf(player))}" alt="Ảnh của ${primaryDisplayName}" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; ${isGuest ? 'border: 2.5px dashed rgba(245, 158, 11, 0.6);' : 'border: 3.5px solid var(--accent-emerald); box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);'}">
             </div>
           `}
           <div>

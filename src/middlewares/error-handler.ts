@@ -17,14 +17,14 @@ export function errorHandler(err: unknown, req: Request, res: Response, next: Ne
   if (e.type === 'entity.too.large') {
     res.status(413).json({
       success: false,
-      error: `Dung lượng dữ liệu gửi lên quá lớn (tối đa ${Math.round((e.limit ?? 0) / 1024 / 1024)}MB)! ` +
+      error: `Dung lượng dữ liệu gửi lên quá lớn (tối đa ${Math.round((e.limit ?? 0) / 1024 / 1024)}MB). ` +
         'Vui lòng nén bớt ảnh hoặc dán link video ngoài.',
       code: 'PAYLOAD_TOO_LARGE'
     });
     return;
   }
   if (e.type === 'entity.parse.failed') {
-    res.status(400).json({ success: false, error: 'Dữ liệu JSON gửi lên máy chủ không đúng định dạng!', code: 'INVALID_JSON' });
+    res.status(400).json({ success: false, error: 'Dữ liệu JSON gửi lên máy chủ không đúng định dạng.', code: 'INVALID_JSON' });
     return;
   }
   if (e.name === 'ValidationError' || e.name === 'CastError') {
@@ -33,10 +33,10 @@ export function errorHandler(err: unknown, req: Request, res: Response, next: Ne
   }
 
   if (e.code === 11000) {
-    res.status(409).json({ success: false, error: 'Dữ liệu này đã tồn tại trong hệ thống!' });
+    res.status(409).json({ success: false, error: 'Dữ liệu này đã tồn tại trong hệ thống.' });
     return;
   }
 
   console.error(`[${req.method} ${req.path}]`, err);
-  res.status(500).json({ success: false, error: 'Máy chủ gặp lỗi khi xử lý. Vui lòng thử lại!', retryable: true });
+  res.status(500).json({ success: false, error: 'Máy chủ gặp lỗi khi xử lý. Vui lòng thử lại.', retryable: true });
 }

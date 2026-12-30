@@ -113,6 +113,23 @@ describe('Vận hành', () => {
     assert.equal((await PlayerModel.findOne({ id: 'p_1' }).lean())?.bankAccountNumber, '111');
   });
 
+  test('dữ liệu khởi tạo không có bài đăng, bình luận, lượt thích hay ảnh người lạ', async () => {
+    await seedInitialData();
+    assert.equal(await MomentModel.countDocuments(), 0);
+    for (const tactic of await TacticModel.find().lean()) {
+      assert.deepEqual([tactic.comments?.length ?? 0, tactic.likes?.length ?? 0], [0, 0], tactic.title);
+    }
+    assert.equal(await PlayerModel.countDocuments({ avatar: /unsplash/ }), 0);
+  });
+
+  test('bài chiến thuật mẫu đã xóa không quay lại khi máy chủ khởi động', async () => {
+    await seedInitialData();
+    const removed = (await TacticModel.findOne().lean())!.id;
+    await TacticModel.deleteOne({ id: removed });
+    await seedInitialData();
+    assert.equal(await TacticModel.countDocuments({ id: removed }), 0);
+  });
+
   test('gửi lại yêu cầu tạo trận không tạo trùng', async () => {
     const admin = await login('admin');
     const body = { id: 'm_5', date: '2026-09-10', opponent: 'FC Mạng Yếu', homeScore: 2 };
@@ -145,6 +162,21 @@ describe('Vận hành', () => {
     assert.equal(reply.status, 200, JSON.stringify(reply.body));
     assert.equal(reply.body.ratings[0].playerId, 'p_1');
     assert.equal(reply.body.ratings[0].goals, 2);
+  });
+
+  test('không có Gemini thì nói rõ là chấm theo luật và không tự nghĩ ra lời khen', async () => {
+    const { body } = await call('POST', '/api/ai/rate-match', {
+      matchInfo: { opponent: 'FC A', homeScore: 3, awayScore: 0, result: 'WIN' },
+      playerList: [
+        { id: 'p_1', name: 'Trường Giang', nickname: 'Giang', number: 8, position: 'FW' },
+        { id: 'p_3', name: 'Đức Bắc', nickname: 'Bắc', number: 4, position: 'DF' }
+      ],
+      matchNarration: 'Giang ghi 2 bàn.'
+    }, await login('admin'));
+    assert.match(body.source, /không dùng AI/);
+    const notes = new Map(body.ratings.map((r: { playerId: string; note: string }) => [r.playerId, r.note]));
+    assert.equal(notes.get('p_3'), '', 'không ai nhắc tới Bắc nên để trống');
+    assert.doesNotMatch(body.matchSummary, /Bắc/);
   });
 
   test('AI chấm điểm không làm mất bàn thắng, kiến tạo đã lưu', async () => {

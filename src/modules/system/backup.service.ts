@@ -173,7 +173,7 @@ export async function restoreBackup(body: Record<string, unknown>, viewer: Pick<
   const transactions = parseTransactions(body.fundTransactions);
   const team = pickTeamFields(record(body.teamInfo));
   if (players.length + matches.length + moments.length + tactics.length === 0) {
-    throw badRequest(skipped[0] ?? 'File sao lưu không có dữ liệu cầu thủ, trận đấu hay khoảnh khắc nào!');
+    throw badRequest(skipped[0] ?? 'File sao lưu không có dữ liệu cầu thủ, trận đấu hay khoảnh khắc nào.');
   }
 
   const now = new Date();
@@ -193,7 +193,7 @@ export async function restoreBackup(body: Record<string, unknown>, viewer: Pick<
     const bringsMoney = lostLedger.length > 0 || players.some(p => lost.has(p.id) && p.create.fundBalance !== 0);
     if (bringsMoney && !viewer.isTreasurer) {
       throw forbidden('File có số dư quỹ của cầu thủ không còn trong đội. '
-        + 'Hãy mở khóa thêm quyền Thủ quỹ trên máy này rồi khôi phục lại!');
+        + 'Hãy mở khóa thêm quyền Thủ quỹ trên máy này rồi khôi phục lại.');
     }
 
     // Model có kiểu khác nhau nên phải gọi riêng từng bulkWrite; mảng rỗng bị MongoDB từ chối.
@@ -209,7 +209,7 @@ export async function restoreBackup(body: Record<string, unknown>, viewer: Pick<
     if (Object.keys(team).length) await TeamModel.updateOne({}, { $set: team }, { ...options, upsert: true });
   });
 
-  broadcastDataUpdate('all', '💾 Dữ liệu vừa được khôi phục từ bản sao lưu!');
+  broadcastDataUpdate('all', 'Dữ liệu vừa được khôi phục từ bản sao lưu.');
   return {
     success: true,
     restored: { players: players.length, matches: matches.length, moments: moments.length, tactics: tactics.length },

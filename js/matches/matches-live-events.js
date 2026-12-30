@@ -21,23 +21,23 @@ Object.assign(window.matchesModule, {
 
     const actionConfig = {
       GOAL: { tag: '⚽ BÀN THẮNG (+1)', title: 'Ai là người ghi bàn?', color: '#ef4444' },
-      OWN_GOAL: { tag: '🤦‍♂️ PHẢN LƯỚI NHÀ (OG)', title: 'Ai vô tình phản lưới nhà (+1 cho đội bạn)?', color: '#f87171' },
+      OWN_GOAL: { tag: '🤦‍♂️ PHẢN LƯỚI NHÀ (OG)', title: 'Ai phản lưới nhà (+1 cho đội bạn)?', color: '#f87171' },
       ASSIST: { tag: '👟 KIẾN TẠO (+1)', title: 'Ai là người kiến tạo?', color: '#06b6d4' },
-      SAVE: { tag: '🧤 CỨU THUA XUẤT THẦN', title: 'Ai là người cản phá cứu thua?', color: '#f59e0b' },
-      GK_BLUNDER: { tag: '🧤❌ SAI LẦM THỦ MÔN', title: 'Thủ môn nào mắc sai lầm bắt bóng lỗi?', color: '#fb7185' },
-      WONDERGOAL: { tag: '🌟 SIÊU PHẨM / SOLO', title: 'Ai vừa lập siêu phẩm / solo qua người?', color: '#fbbf24' },
-      LONG_SHOT: { tag: '🚀 NÃ ĐẠI BÁC / SÚT XA', title: 'Ai vừa tung cú sút xa / nã đại bác uy lực?', color: '#f97316' },
-      WOODWORK: { tag: '🪵 SÚT XÀ / CỘT DỌC', title: 'Ai sút bóng trúng khung gỗ?', color: '#d97706' },
-      MISS: { tag: '💨 BỎ LỠ ĐÁNG TIẾC', title: 'Ai vừa bỏ lỡ cơ hội ngon ăn?', color: '#94a3b8' },
-      KEYPASS: { tag: '🎯 CHỌC KHE XÉ GIÓ', title: 'Ai vừa tung đường chuyền chọc khe xé gió?', color: '#38bdf8' },
-      PRESSING_ESCAPE: { tag: '🌪️ THOÁT PRESSING', title: 'Ai vừa xoay sở thoát pressing đẳng cấp?', color: '#a78bfa' },
-      INTERCEPT: { tag: '🧲 ĐÁNH CHẶN TRỤC GIỮA', title: 'Ai vừa phán đoán cắt bóng / đánh chặn trục giữa?', color: '#2dd4bf' },
-      DEFENSE: { tag: '🧱 BỌC LÓT / CẮT BÓNG HAY', title: 'Ai vừa phòng ngự / bọc lót hay?', color: '#10b981' },
-      TACKLE: { tag: '💥 TRANH CHẤP LỬA / XOẠC', title: 'Ai vừa lăn xả tranh chấp / xoạc bóng đoạt lại bóng?', color: '#eab308' },
-      TACTICAL_FOUL: { tag: '🛑 PHẠM LỖI CHIẾN THUẬT', title: 'Ai vừa phạm lỗi chiến thuật bẻ gãy phản công?', color: '#fb923c' },
-      WON_FOUL: { tag: '🤕 KIẾM ĐÁ PHẠT / PEN', title: 'Ai vừa bị phạm lỗi mang về quả phạt nguy hiểm?', color: '#34d399' },
-      TURNOVER: { tag: '⚠️ MẤT BÓNG NGUY HIỂM', title: 'Ai vừa để mất bóng nguy hiểm sân nhà?', color: '#f43f5e' },
-      FUNNY: { tag: '😂 PHA TẤU HÀI SÂN CỎ', title: 'Ai vừa tạo khoảnh khắc tấu hài mang lại tiếng cười?', color: '#c084fc' }
+      SAVE: { tag: '🧤 CỨU THUA', title: 'Ai cứu thua?', color: '#f59e0b' },
+      GK_BLUNDER: { tag: '🧤❌ SAI LẦM THỦ MÔN', title: 'Thủ môn nào bắt bóng lỗi?', color: '#fb7185' },
+      WONDERGOAL: { tag: '🌟 SIÊU PHẨM / SOLO', title: 'Ai ghi siêu phẩm?', color: '#fbbf24' },
+      LONG_SHOT: { tag: '🚀 SÚT XA', title: 'Ai sút xa?', color: '#f97316' },
+      WOODWORK: { tag: '🪵 SÚT XÀ / CỘT DỌC', title: 'Ai sút trúng xà hoặc cột?', color: '#d97706' },
+      MISS: { tag: '💨 BỎ LỠ', title: 'Ai bỏ lỡ cơ hội?', color: '#94a3b8' },
+      KEYPASS: { tag: '🎯 CHỌC KHE', title: 'Ai chọc khe?', color: '#38bdf8' },
+      PRESSING_ESCAPE: { tag: '🌪️ THOÁT PRESSING', title: 'Ai thoát pressing?', color: '#a78bfa' },
+      INTERCEPT: { tag: '🧲 ĐÁNH CHẶN TRỤC GIỮA', title: 'Ai đánh chặn?', color: '#2dd4bf' },
+      DEFENSE: { tag: '🧱 BỌC LÓT / CẮT BÓNG', title: 'Ai bọc lót, cắt bóng?', color: '#10b981' },
+      TACKLE: { tag: '💥 TRANH CHẤP / XOẠC', title: 'Ai tranh chấp, xoạc được bóng?', color: '#eab308' },
+      TACTICAL_FOUL: { tag: '🛑 PHẠM LỖI CHIẾN THUẬT', title: 'Ai phạm lỗi chiến thuật?', color: '#fb923c' },
+      WON_FOUL: { tag: '🤕 KIẾM ĐÁ PHẠT / PEN', title: 'Ai kiếm được đá phạt?', color: '#34d399' },
+      TURNOVER: { tag: '⚠️ MẤT BÓNG NGUY HIỂM', title: 'Ai để mất bóng?', color: '#f43f5e' },
+      FUNNY: { tag: '😂 PHA TẤU HÀI', title: 'Ai có pha tấu hài?', color: '#c084fc' }
     };
 
     const cfg = actionConfig[actionType] || { tag: '⚡ SỰ KIỆN', title: 'Chọn cầu thủ liên quan:', color: '#fff' };
@@ -61,7 +61,7 @@ Object.assign(window.matchesModule, {
       const displayName = window.escapeHtml(this.getPlayerShortName(p));
       return `
         <div class="live-picker-card" role="button" tabindex="0" onclick="window.matchesModule.selectPlayerForLiveAction('${window.escapeHtml(p.id)}')">
-          <img class="live-picker-avatar" src="${window.escapeHtml(p.avatar)}" alt="${displayName}">
+          <img class="live-picker-avatar" src="${window.escapeHtml(window.TNTGuestJersey.avatarOf(p))}" alt="${displayName}">
           <div style="overflow: hidden;">
             <div class="live-picker-name">${displayName}</div>
             <div class="live-picker-sub">#${Number(p.number) || 0} • ${window.escapeHtml(p.position)}</div>
@@ -95,7 +95,7 @@ Object.assign(window.matchesModule, {
           tagEl.innerText = `BÀN THẮNG: ${pShort}`;
           tagEl.style.color = 'var(--text-red)';
         }
-        if (titleEl) titleEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> Ai là người kiến tạo đường chuyền?';
+        if (titleEl) titleEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> Ai là người kiến tạo?';
         if (assistBox) assistBox.style.display = 'block';
 
         this.renderLivePickerGrid(playerId); // Người ghi bàn không tự kiến tạo cho mình
@@ -106,7 +106,7 @@ Object.assign(window.matchesModule, {
         const scorerShort = this.getPlayerShortName(scorer);
         this.recordLiveEvent('GOAL', scorer.id, p.id, `${scorerShort} ghi bàn (Người kiến tạo: ${pShort})`);
         this.adjustLiveScore('home', 1);
-        window.showToast(`⚽ +1 Bàn thắng cho ${scorerShort} (Người kiến tạo: ${pShort})!`);
+        window.showToast(`+1 bàn cho ${scorerShort} (kiến tạo: ${pShort})`);
         this.closeLivePlayerPicker();
         return;
       }
@@ -115,58 +115,58 @@ Object.assign(window.matchesModule, {
     // Các sự kiện khác
     const action = this.livePitchState.currentAction;
     if (action === 'WONDERGOAL') {
-      this.recordLiveEvent('WONDERGOAL', p.id, null, `${pShort} lập siêu phẩm solo / sút xa đẹp mắt`);
+      this.recordLiveEvent('WONDERGOAL', p.id, null, `${pShort} ghi siêu phẩm`);
       this.adjustLiveScore('home', 1);
-      window.showToast(`🌟 +1 Siêu phẩm cho ${pShort}! Quá đẳng cấp!`);
+      window.showToast(`+1 siêu phẩm cho ${pShort}`);
     } else if (action === 'OWN_GOAL') {
-      this.recordLiveEvent('OWN_GOAL', p.id, null, `${pShort} vô tình phản lưới nhà (OG)`);
+      this.recordLiveEvent('OWN_GOAL', p.id, null, `${pShort} phản lưới nhà`);
       this.adjustLiveScore('away', 1);
-      window.showToast(`🤦‍♂️ Bàn phản lưới nhà của ${pShort}! (+1 bàn cho đối thủ)`, 'warning');
+      window.showToast(`${pShort} phản lưới nhà, +1 bàn cho đối thủ`, 'warning');
     } else if (action === 'ASSIST') {
-      this.recordLiveEvent('ASSIST', p.id, null, `${pShort} có đường chuyền dọn cỗ`);
-      window.showToast(`👟 +1 Kiến tạo cho ${pShort}!`);
+      this.recordLiveEvent('ASSIST', p.id, null, `${pShort} kiến tạo`);
+      window.showToast(`+1 kiến tạo cho ${pShort}`);
     } else if (action === 'SAVE') {
-      this.recordLiveEvent('SAVE', p.id, null, `${pShort} cản phá xuất thần cứu thua mười mươi`);
-      window.showToast(`🧤 Cứu thua xuất thần: ${pShort}!`);
+      this.recordLiveEvent('SAVE', p.id, null, `${pShort} cứu thua`);
+      window.showToast(`Đã ghi cứu thua: ${pShort}`);
     } else if (action === 'GK_BLUNDER') {
-      this.recordLiveEvent('GK_BLUNDER', p.id, null, `Thủ môn ${pShort} mắc sai lầm bắt bóng lỗi`);
-      window.showToast(`🧤❌ Sai lầm thủ môn: ${pShort}!`, 'warning');
+      this.recordLiveEvent('GK_BLUNDER', p.id, null, `${pShort} bắt bóng lỗi`);
+      window.showToast(`Đã ghi lỗi thủ môn: ${pShort}`, 'warning');
     } else if (action === 'LONG_SHOT') {
-      this.recordLiveEvent('LONG_SHOT', p.id, null, `${pShort} nã đại bác sút xa uy lực`);
-      window.showToast(`🚀 Nã đại bác sút xa: ${pShort}!`);
+      this.recordLiveEvent('LONG_SHOT', p.id, null, `${pShort} sút xa`);
+      window.showToast(`Đã ghi sút xa: ${pShort}`);
     } else if (action === 'WOODWORK') {
-      this.recordLiveEvent('WOODWORK', p.id, null, `${pShort} dứt điểm dội xà ngang / cột dọc`);
-      window.showToast(`🪵 Sút trúng xà/cột: ${pShort}!`);
+      this.recordLiveEvent('WOODWORK', p.id, null, `${pShort} sút trúng xà/cột`);
+      window.showToast(`Đã ghi sút trúng xà/cột: ${pShort}`);
     } else if (action === 'MISS') {
-      this.recordLiveEvent('MISS', p.id, null, `${pShort} bỏ lỡ cơ hội đáng tiếc trước gôn`);
-      window.showToast(`💨 Bỏ lỡ đáng tiếc: ${pShort}!`);
+      this.recordLiveEvent('MISS', p.id, null, `${pShort} bỏ lỡ cơ hội`);
+      window.showToast(`Đã ghi bỏ lỡ: ${pShort}`);
     } else if (action === 'KEYPASS') {
-      this.recordLiveEvent('KEYPASS', p.id, null, `${pShort} có đường chọc khe vượt tuyến sắc lẹm`);
-      window.showToast(`🎯 Chọc khe xé gió: ${pShort}!`);
+      this.recordLiveEvent('KEYPASS', p.id, null, `${pShort} chọc khe`);
+      window.showToast(`Đã ghi chọc khe: ${pShort}`);
     } else if (action === 'PRESSING_ESCAPE') {
-      this.recordLiveEvent('PRESSING_ESCAPE', p.id, null, `${pShort} xoay sở thoát pressing đẳng cấp`);
-      window.showToast(`🌪️ Thoát pressing: ${pShort}!`);
+      this.recordLiveEvent('PRESSING_ESCAPE', p.id, null, `${pShort} thoát pressing`);
+      window.showToast(`Đã ghi thoát pressing: ${pShort}`);
     } else if (action === 'INTERCEPT') {
-      this.recordLiveEvent('INTERCEPT', p.id, null, `${pShort} phán đoán đánh chặn trục giữa chuẩn xác`);
-      window.showToast(`🧲 Đánh chặn trục giữa: ${pShort}!`);
+      this.recordLiveEvent('INTERCEPT', p.id, null, `${pShort} đánh chặn`);
+      window.showToast(`Đã ghi đánh chặn: ${pShort}`);
     } else if (action === 'DEFENSE') {
-      this.recordLiveEvent('DEFENSE', p.id, null, `${pShort} bọc lót và cắt bóng chuẩn xác`);
-      window.showToast(`🧱 Phòng ngự chắc chắn: ${pShort}!`);
+      this.recordLiveEvent('DEFENSE', p.id, null, `${pShort} bọc lót, cắt bóng`);
+      window.showToast(`Đã ghi bọc lót, cắt bóng: ${pShort}`);
     } else if (action === 'TACKLE') {
-      this.recordLiveEvent('TACKLE', p.id, null, `${pShort} tranh chấp lăn xả quyết liệt đoạt lại bóng`);
-      window.showToast(`💥 Tranh chấp lửa: ${pShort}!`);
+      this.recordLiveEvent('TACKLE', p.id, null, `${pShort} tranh chấp được bóng`);
+      window.showToast(`Đã ghi tranh chấp: ${pShort}`);
     } else if (action === 'TACTICAL_FOUL') {
-      this.recordLiveEvent('TACTICAL_FOUL', p.id, null, `${pShort} phạm lỗi chiến thuật bẻ gãy đợt phản công`);
-      window.showToast(`🛑 Phạm lỗi chiến thuật: ${pShort}!`);
+      this.recordLiveEvent('TACTICAL_FOUL', p.id, null, `${pShort} phạm lỗi chiến thuật`);
+      window.showToast(`Đã ghi phạm lỗi chiến thuật: ${pShort}`);
     } else if (action === 'WON_FOUL') {
-      this.recordLiveEvent('WON_FOUL', p.id, null, `${pShort} bị phạm lỗi mang về quả đá phạt nguy hiểm`);
-      window.showToast(`🤕 Kiếm đá phạt: ${pShort}!`);
+      this.recordLiveEvent('WON_FOUL', p.id, null, `${pShort} kiếm được đá phạt`);
+      window.showToast(`Đã ghi kiếm đá phạt: ${pShort}`);
     } else if (action === 'TURNOVER') {
       this.recordLiveEvent('TURNOVER', p.id, null, `${pShort} để mất bóng nguy hiểm`);
-      window.showToast(`⚠️ Mất bóng nguy hiểm: ${pShort}!`, 'warning');
+      window.showToast(`Đã ghi mất bóng: ${pShort}`, 'warning');
     } else if (action === 'FUNNY') {
-      this.recordLiveEvent('FUNNY', p.id, null, `${pShort} có pha xử lý tấu hài mang lại tiếng cười`);
-      window.showToast(`😂 Pha tấu hài: ${pShort}!`);
+      this.recordLiveEvent('FUNNY', p.id, null, `${pShort} có pha tấu hài`);
+      window.showToast(`Đã ghi pha tấu hài: ${pShort}`);
     }
 
     this.closeLivePlayerPicker();
@@ -177,9 +177,9 @@ Object.assign(window.matchesModule, {
       const scorer = window.stateManager.getPlayerById(this.livePitchState.pendingGoalPlayerId);
       if (scorer) {
         const scorerShort = this.getPlayerShortName(scorer);
-        this.recordLiveEvent('GOAL', scorer.id, null, `${scorerShort} solo lập công (tự dứt điểm, không kiến tạo)`);
+        this.recordLiveEvent('GOAL', scorer.id, null, `${scorerShort} ghi bàn, không có kiến tạo`);
         this.adjustLiveScore('home', 1);
-        window.showToast(`⚽ +1 Bàn thắng solo cho ${scorerShort}!`);
+        window.showToast(`+1 bàn cho ${scorerShort} (không có kiến tạo)`);
       }
     }
     this.closeLivePlayerPicker();
@@ -222,7 +222,7 @@ Object.assign(window.matchesModule, {
       badgeColor: cfg.badgeColor,
       playerId: p ? p.id : null,
       playerName: p ? this.getPlayerShortName(p) : null,
-      playerAvatar: p ? p.avatar : null,
+      playerAvatar: p ? window.TNTGuestJersey.avatarOf(p) : null,
       assistPlayerId: assistP ? assistP.id : null,
       assistPlayerName: assistP ? this.getPlayerShortName(assistP) : null,
       note: extraNote,
@@ -243,7 +243,7 @@ Object.assign(window.matchesModule, {
     if (this.livePitchState.events.length === 0) {
       list.innerHTML = `
         <div class="live-empty-timeline" id="live-empty-timeline">
-          <svg class="icon" aria-hidden="true"><use href="#i-hourglass"/></svg> Chưa có sự kiện nào. Hãy bấm nút sự kiện bên trên hoặc giữ Mic để nói!
+          <svg class="icon" aria-hidden="true"><use href="#i-hourglass"/></svg> Chưa có sự kiện nào. Bấm nút sự kiện bên trên hoặc chạm mic để nói.
         </div>
       `;
       return;
@@ -292,7 +292,7 @@ Object.assign(window.matchesModule, {
     const note = prompt('Nhập diễn biến / ghi chú trực tiếp trên sân:', '');
     if (note && note.trim()) {
       this.recordLiveEvent('NOTE', null, null, note.trim());
-      window.showToast('Đã lưu ghi chú diễn biến!');
+      window.showToast('Đã lưu ghi chú diễn biến.');
     }
   }
 });

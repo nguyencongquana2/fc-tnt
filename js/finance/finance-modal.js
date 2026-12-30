@@ -46,7 +46,7 @@
       this.currentMatchId = matchId;
       const match = window.stateManager ? window.stateManager.getMatchById(matchId) : null;
       if (!match) {
-        window.TNT.ui.alert('Không tìm thấy thông tin trận đấu!');
+        window.TNT.ui.alert('Không tìm thấy thông tin trận đấu.');
         return;
       }
 

@@ -30,7 +30,7 @@
       link.href = canvas.toDataURL('image/png', 1.0);
       link.click();
 
-      showToast('🎉 Đã tải ảnh Poster HD về máy thành công!', 'success');
+      showToast('Đã tải poster về máy.', 'success');
     },
 
     async copyPosterToClipboard() {
@@ -46,7 +46,7 @@
             await navigator.clipboard.write([
               new ClipboardItem({ 'image/png': blob })
             ]);
-            showToast('📋 Đã sao chép ảnh Poster! Dán trực tiếp vào Zalo/Facebook ngay.', 'success');
+            showToast('Đã sao chép poster. Dán vào Zalo hoặc Facebook là xong.', 'success');
           } else {
             // Fallback download if clipboard API is not available
             this.downloadPoster();
@@ -69,7 +69,7 @@
           try {
             await navigator.share({
               title: 'FC TNT Matchday Poster',
-              text: 'Ảnh tổng kết trận đấu FC TNT!',
+              text: 'Kết quả trận đấu FC TNT',
               files: [file]
             });
           } catch (e) {

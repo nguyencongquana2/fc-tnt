@@ -39,11 +39,7 @@
       if (!p) return '';
 
       const isGuest = root.TNTGuestJersey ? root.TNTGuestJersey.isGuestPlayer(p) : Boolean(p.isGuest);
-      let avatarSrc = p.avatar;
-      if ((!avatarSrc || avatarSrc.includes('unsplash')) && isGuest && root.TNTGuestJersey) {
-        avatarSrc = root.TNTGuestJersey.generateJerseyDataUri(p.jerseyColor || 'white', p.number || 'K', p.invitedBy);
-      }
-      if (!avatarSrc) avatarSrc = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
+      const avatarSrc = root.TNTGuestJersey.avatarOf(p);
 
       const rating = Number(ps.rating) || 7.0;
       const ratingClass = typeof this.getRatingClass === 'function' ? this.getRatingClass(rating) : '';

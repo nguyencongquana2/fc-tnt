@@ -26,7 +26,7 @@ export async function listPlayers(canSeePrivate: boolean): Promise<PublicPlayer[
 /** Ngày sinh hợp lệ dạng "MM-DD" (hoặc rỗng để xóa); sai định dạng thì báo lỗi thay vì lặng lẽ bỏ qua. */
 export function birthdayOf(value: unknown): string {
   const birthday = normalizeBirthday(value);
-  if (birthday === null) throw badRequest('Ngày sinh không hợp lệ! Nhập theo dạng ngày/tháng, ví dụ 25/12.');
+  if (birthday === null) throw badRequest('Ngày sinh không hợp lệ. Nhập theo dạng ngày/tháng, ví dụ 25/12.');
   return birthday;
 }
 
@@ -39,7 +39,7 @@ export function pickProfileFields(body: Record<string, unknown>): Partial<Player
   for (const field of NUMBER_FIELDS) {
     if (body[field] === undefined || body[field] === null || body[field] === '') continue;
     const value = Number(body[field]);
-    if (!Number.isFinite(value) || value < 0 || value > 999) throw badRequest('Số áo, chiều cao hoặc cân nặng không hợp lệ!');
+    if (!Number.isFinite(value) || value < 0 || value > 999) throw badRequest('Số áo, chiều cao hoặc cân nặng không hợp lệ.');
     fields[field] = value;
   }
   if (body.position !== undefined) fields.position = body.position as Player['position'];
@@ -47,10 +47,10 @@ export function pickProfileFields(body: Record<string, unknown>): Partial<Player
   if (body.birthday !== undefined) fields.birthday = birthdayOf(body.birthday);
   if (body.isGuest !== undefined) fields.isGuest = body.isGuest === true || body.isGuest === 'true';
   if (body.avatar !== undefined) {
-    if (!isValidManagedAvatar(body.avatar)) throw badRequest('Ảnh đại diện không hợp lệ!');
+    if (!isValidManagedAvatar(body.avatar)) throw badRequest('Ảnh đại diện không hợp lệ.');
     fields.avatar = String(body.avatar).trim();
   }
-  if (fields.name === '') throw badRequest('Tên cầu thủ là bắt buộc!');
+  if (fields.name === '') throw badRequest('Tên cầu thủ là bắt buộc.');
   return fields;
 }
 
@@ -62,12 +62,12 @@ async function nextGuestNumber(): Promise<number> {
 
 export async function createPlayer(body: Record<string, unknown>): Promise<PublicPlayer> {
   const profile = pickProfileFields(body);
-  if (!profile.name) throw badRequest('Tên cầu thủ là bắt buộc!');
-  if (body.id !== undefined && !isSafeId(body.id)) throw badRequest('ID cầu thủ không hợp lệ!');
+  if (!profile.name) throw badRequest('Tên cầu thủ là bắt buộc.');
+  if (body.id !== undefined && !isSafeId(body.id)) throw badRequest('ID cầu thủ không hợp lệ.');
 
   const isGuest = Boolean(profile.isGuest) || isGuestPlayer(profile);
   if (profile.number === undefined) {
-    if (!isGuest) throw badRequest('Tên và số áo cầu thủ là bắt buộc!');
+    if (!isGuest) throw badRequest('Tên và số áo cầu thủ là bắt buộc.');
     profile.number = await nextGuestNumber();
   }
 
@@ -80,8 +80,8 @@ export async function createPlayer(body: Record<string, unknown>): Promise<Publi
     accountStatus: 'unprovisioned'
   });
   broadcastDataUpdate('players', isGuest
-    ? `🤝 Viện binh/Khách mời "${created.name}" vừa được thêm vào trận!`
-    : `👥 Cầu thủ mới "${created.name}" vừa được thêm vào đội hình!`);
+    ? `🤝 Viện binh/Khách mời "${created.name}" vừa được thêm vào trận.`
+    : `👥 Cầu thủ mới "${created.name}" vừa được thêm vào đội hình.`);
   return toMemberView(created.toObject());
 }
 
@@ -89,13 +89,13 @@ async function applyUpdate(id: string, updates: Partial<Player>): Promise<Public
   const updated = await PlayerModel
     .findOneAndUpdate({ id }, { $set: updates }, { returnDocument: 'after', runValidators: true })
     .lean();
-  if (!updated) throw notFound('Không tìm thấy cầu thủ!');
+  if (!updated) throw notFound('Không tìm thấy cầu thủ.');
   return toMemberView(updated);
 }
 
 export async function updatePlayer(id: string, body: Record<string, unknown>): Promise<PublicPlayer> {
   const player = await applyUpdate(id, pickProfileFields(body));
-  broadcastDataUpdate('players', `👤 Thông tin cầu thủ ${player.name} vừa được cập nhật!`);
+  broadcastDataUpdate('players', `Thông tin cầu thủ ${player.name} vừa được cập nhật.`);
   return player;
 }
 
@@ -108,16 +108,16 @@ export async function promoteGuest(id: string, body: Record<string, unknown>): P
     ...(number === undefined ? {} : { number }),
     ...(position === undefined ? {} : { position })
   });
-  broadcastDataUpdate('players', `⭐ Chúc mừng ${player.name} đã trở thành thành viên chính thức của FC TNT!`);
+  broadcastDataUpdate('players', `${player.name} đã là thành viên chính thức.`);
   return player;
 }
 
 export async function updateAvatar(id: string, avatar: unknown): Promise<PublicPlayer> {
   if (!isValidAvatar(avatar)) {
-    throw badRequest('Ảnh đại diện không hợp lệ! Vui lòng chọn ảnh định dạng JPEG, PNG, WEBP, GIF (tối đa 2.5MB) hoặc đường link ảnh web hợp lệ.');
+    throw badRequest('Ảnh đại diện không hợp lệ. Vui lòng chọn ảnh định dạng JPEG, PNG, WEBP, GIF (tối đa 2.5MB) hoặc đường link ảnh web hợp lệ.');
   }
   const player = await applyUpdate(id, { avatar: (avatar as string).trim() });
-  broadcastDataUpdate('players', `📸 Cầu thủ ${player.name} vừa cập nhật avatar mới!`);
+  broadcastDataUpdate('players', `Cầu thủ ${player.name} vừa cập nhật avatar mới.`);
   return player;
 }
 
@@ -126,9 +126,9 @@ export async function deletePlayer(id: string): Promise<void> {
   const deleted = await PlayerModel.findOneAndDelete({ id, fundBalance: { $in: [0, null] } }).select('name').lean();
   if (!deleted) {
     const player = await PlayerModel.findOne({ id }).select('name fundBalance').lean();
-    if (!player) throw notFound('Không tìm thấy cầu thủ!');
+    if (!player) throw notFound('Không tìm thấy cầu thủ.');
     throw conflict(`Chưa xóa được: ví của ${player.name} đang có số dư ${(player.fundBalance ?? 0).toLocaleString('vi-VN')}đ. `
-      + 'Nhờ Thủ quỹ điều chỉnh về 0đ trước đã!');
+      + 'Nhờ Thủ quỹ điều chỉnh về 0đ trước đã.');
   }
-  broadcastDataUpdate('players', `👥 Cầu thủ ${deleted.name} đã được xóa khỏi đội.`);
+  broadcastDataUpdate('players', `Cầu thủ ${deleted.name} đã được xóa khỏi đội.`);
 }

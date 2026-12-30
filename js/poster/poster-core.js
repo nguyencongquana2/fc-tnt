@@ -66,7 +66,7 @@
       this.currentMatchId = matchId;
       const match = window.stateManager ? window.stateManager.getMatchById(matchId) : null;
       if (!match) {
-        showToast('Không tìm thấy dữ liệu trận đấu!', 'error');
+        showToast('Không tìm thấy dữ liệu trận đấu.', 'error');
         return;
       }
 
@@ -149,8 +149,9 @@
 
       // Tiền tải avatar MVP nếu có
       let motmImg = null;
-      if (motm && motm.avatar) {
-        motmImg = await this.preloadImage(motm.avatar);
+      const motmPhoto = root.TNTGuestJersey.ownPhoto(motm?.avatar);
+      if (motmPhoto) {
+        motmImg = await this.preloadImage(motmPhoto);
       }
 
       // 1. VẼ HÌNH NỀN THEO THEME

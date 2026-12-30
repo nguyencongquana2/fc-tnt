@@ -166,7 +166,7 @@
           if (!playerEventsMap[evt.assistPlayerId]) playerEventsMap[evt.assistPlayerId] = [];
           playerEventsMap[evt.assistPlayerId].push({
             type: 'ASSIST',
-            typeLabel: '👟 Kiến Tạo',
+            typeLabel: 'Kiến Tạo',
             minute: evt.minute,
             note: `Kiến tạo cho ${evt.playerName || 'đồng đội'}`
           });
@@ -198,78 +198,78 @@
           if (evt.type === 'WONDERGOAL') {
             goals += 1;
             score += 1.8;
-            noteItems.push(evt.note ? `🌟 Siêu phẩm: ${evt.note}` : '🌟 Ghi siêu phẩm đẳng cấp');
-            if (!roleTag) roleTag = '🌟 Siêu Phẩm Đỉnh Cao';
+            noteItems.push(evt.note || 'Ghi siêu phẩm');
+            if (!roleTag) roleTag = 'Siêu Phẩm';
           } else if (evt.type === 'GOAL') {
             goals += 1;
             score += 1.3;
-            noteItems.push(evt.note ? `⚽ Bàn thắng: ${evt.note}` : '⚽ Ghi bàn thắng quý giá');
-            if (!roleTag) roleTag = '⚽ Ghi Bàn';
+            noteItems.push(evt.note || 'Ghi bàn');
+            if (!roleTag) roleTag = 'Ghi Bàn';
           } else if (evt.type === 'OWN_GOAL') {
             score -= 1.8;
-            noteItems.push(evt.note ? `🤦‍♂️ ${evt.note}` : '🤦‍♂️ Vô tình phản lưới nhà đáng tiếc');
-            if (!roleTag) roleTag = '🤦‍♂️ Phản Lưới Nhà';
+            noteItems.push(evt.note || 'Phản lưới nhà');
+            if (!roleTag) roleTag = 'Phản Lưới Nhà';
           } else if (evt.type === 'ASSIST') {
             assists += 1;
             score += 1.0;
-            noteItems.push(evt.note ? `👟 ${evt.note}` : '👟 Kiến tạo dọn cỗ sắc bén');
-            if (!roleTag) roleTag = '👟 Kiến Tạo';
+            noteItems.push(evt.note || 'Kiến tạo');
+            if (!roleTag) roleTag = 'Kiến Tạo';
           } else if (evt.type === 'SAVE') {
             score += 1.4;
-            noteItems.push(evt.note ? `🧤 Cứu thua: ${evt.note}` : '🧤 Cản phá xuất thần, cứu thua mười mươi');
-            if (!roleTag) roleTag = '🧤 Người Nhện';
+            noteItems.push(evt.note || 'Cứu thua');
+            if (!roleTag) roleTag = 'Cứu Thua';
           } else if (evt.type === 'GK_BLUNDER') {
             score -= 1.8;
-            noteItems.push(evt.note ? `🧤❌ ${evt.note}` : '🧤❌ Sai lầm bắt bóng lỗi');
-            if (!roleTag) roleTag = '🧤❌ Mắc Sai Lầm';
+            noteItems.push(evt.note || 'Bắt bóng lỗi');
+            if (!roleTag) roleTag = 'Bắt Bóng Lỗi';
           } else if (evt.type === 'KEYPASS') {
             score += 0.8;
-            noteItems.push(evt.note ? `🎯 ${evt.note}` : '🎯 Chọc khe vượt tuyến sắc lẹm');
-            if (!roleTag) roleTag = '🎯 Nhạc Trưởng';
+            noteItems.push(evt.note || 'Chọc khe');
+            if (!roleTag) roleTag = 'Chọc Khe';
           } else if (evt.type === 'PRESSING_ESCAPE') {
             score += 0.7;
-            noteItems.push(evt.note ? `🌪️ ${evt.note}` : '🌪️ Thoát pressing cầm nhịp xuất sắc');
-            if (!roleTag) roleTag = '🌪️ Thoát Pressing';
+            noteItems.push(evt.note || 'Thoát pressing');
+            if (!roleTag) roleTag = 'Thoát Pressing';
           } else if (evt.type === 'INTERCEPT') {
             score += 0.8;
-            noteItems.push(evt.note ? `🧲 ${evt.note}` : '🧲 Đánh chặn trục giữa chuẩn xác');
-            if (!roleTag) roleTag = '🧲 Máy Quét Tuyến Giữa';
+            noteItems.push(evt.note || 'Đánh chặn');
+            if (!roleTag) roleTag = 'Đánh Chặn';
           } else if (evt.type === 'LONG_SHOT') {
             score += 0.5;
-            noteItems.push(evt.note ? `🚀 ${evt.note}` : '🚀 Nã đại bác từ xa uy lực');
-            if (!roleTag) roleTag = '🚀 Nã Đại Bác';
+            noteItems.push(evt.note || 'Sút xa');
+            if (!roleTag) roleTag = 'Sút Xa';
           } else if (evt.type === 'DEFENSE') {
             score += 1.0;
-            noteItems.push(evt.note ? `🛡️ ${evt.note}` : '🛡️ Bọc lót, cắt bóng then chốt');
-            if (!roleTag) roleTag = '🛡️ Lá Chắn Thép';
+            noteItems.push(evt.note || 'Bọc lót, cắt bóng');
+            if (!roleTag) roleTag = 'Phòng Ngự';
           } else if (evt.type === 'TACKLE') {
             score += 0.8;
-            noteItems.push(evt.note ? `💥 ${evt.note}` : '💥 Tranh chấp lăn xả dũng mãnh');
-            if (!roleTag) roleTag = '💥 Chiến Binh Thép';
+            noteItems.push(evt.note || 'Tranh chấp, xoạc bóng');
+            if (!roleTag) roleTag = 'Tranh Chấp';
           } else if (evt.type === 'TACTICAL_FOUL') {
             score += 0.2;
-            noteItems.push(evt.note ? `🛑 ${evt.note}` : '🛑 Phạm lỗi chiến thuật bẻ gãy phản công');
-            if (!roleTag) roleTag = '🛑 Phá Phản Công';
+            noteItems.push(evt.note || 'Phạm lỗi chiến thuật');
+            if (!roleTag) roleTag = 'Phạm Lỗi Chiến Thuật';
           } else if (evt.type === 'WON_FOUL') {
             score += 0.4;
-            noteItems.push(evt.note ? `🤕 ${evt.note}` : '🤕 Kiếm về quả đá phạt nguy hiểm');
-            if (!roleTag) roleTag = '🤕 Khắc Tinh Hậu Vệ';
+            noteItems.push(evt.note || 'Kiếm được đá phạt');
+            if (!roleTag) roleTag = 'Kiếm Đá Phạt';
           } else if (evt.type === 'TURNOVER') {
             score -= isDF ? 1.0 : 0.8;
-            noteItems.push(evt.note ? `⚠️ ${evt.note}` : '⚠️ Để mất bóng nguy hiểm');
-            if (!roleTag) roleTag = isDF ? '⚠️ Sai Lầm Hàng Thủ' : '⚠️ Mất Bóng Nguy Hiểm';
+            noteItems.push(evt.note || 'Để mất bóng nguy hiểm');
+            if (!roleTag) roleTag = 'Mất Bóng';
           } else if (evt.type === 'WOODWORK') {
             score += 0.4;
-            noteItems.push(evt.note ? `🪵 Sút xà/cột: ${evt.note}` : '🪵 Dứt điểm hiểm hóc dội xà ngang/cột dọc');
-            if (!roleTag) roleTag = '⚡ Đen Đủi Xà Cột';
+            noteItems.push(evt.note || 'Sút trúng xà/cột');
+            if (!roleTag) roleTag = 'Trúng Xà/Cột';
           } else if (evt.type === 'MISS') {
             score -= 0.9;
-            noteItems.push(evt.note ? `💨 Bỏ lỡ: ${evt.note}` : '💨 Bỏ lỡ cơ hội ngon ăn');
-            if (!roleTag) roleTag = '💨 Bỏ Lỡ Đáng Tiếc';
+            noteItems.push(evt.note || 'Bỏ lỡ cơ hội');
+            if (!roleTag) roleTag = 'Bỏ Lỡ';
           } else if (evt.type === 'FUNNY') {
             score -= 0.3;
-            noteItems.push(evt.note ? `😂 Pha tấu hài: ${evt.note}` : '😂 Có pha xử lý tấu hài sân cỏ');
-            if (!roleTag) roleTag = '😂 Cây Hài Sân Cỏ';
+            noteItems.push(evt.note || 'Có pha tấu hài');
+            if (!roleTag) roleTag = 'Tấu Hài';
           } else if (evt.note) {
             noteItems.push(evt.note);
           }
@@ -287,28 +287,28 @@
           if (playerCtx.includes('poker') || playerCtx.includes('4 bàn')) {
             goals = 4;
             score += 2.6;
-            noteItems.push('⚽ Lập Poker 4 bàn thắng lịch sử');
-            roleTag = '🔥 Poker Thần Sầu';
+            noteItems.push('Ghi 4 bàn');
+            roleTag = 'Poker';
           } else if (playerCtx.includes('hattrick') || playerCtx.includes('3 bàn')) {
             goals = 3;
             score += 2.1;
-            noteItems.push('⚽ Lập hat-trick bùng nổ');
-            roleTag = '🎩 Hat-trick Anh Hùng';
+            noteItems.push('Ghi hat-trick');
+            roleTag = 'Hat-trick';
           } else if (playerCtx.includes('cú đúp') || playerCtx.includes('2 bàn')) {
             goals = 2;
             score += 1.6;
-            noteItems.push('⚽ Lập cú đúp bàn thắng');
-            roleTag = '⚽ Cú Đúp Đẳng Cấp';
+            noteItems.push('Ghi 2 bàn');
+            roleTag = 'Cú Đúp';
           } else if (playerCtx.includes('siêu phẩm') || playerCtx.includes('solo')) {
             goals = 1;
             score += 1.8;
-            noteItems.push('🌟 Ghi siêu phẩm đẳng cấp');
-            if (!roleTag) roleTag = '🌟 Siêu Phẩm Đỉnh Cao';
+            noteItems.push('Ghi siêu phẩm');
+            if (!roleTag) roleTag = 'Siêu Phẩm';
           } else if (playerCtx.includes('ghi được 1 bàn') || playerCtx.includes('ghi 1 bàn') || playerCtx.includes('sút tung lưới') || playerCtx.includes('lập công') || playerCtx.includes('ghi bàn') || playerCtx.includes('nã đại bác') || playerCtx.includes('mở tỉ số') || playerCtx.includes('ấn định')) {
             goals = 1;
             score += 1.3;
-            noteItems.push('⚽ Ghi 1 bàn thắng quan trọng');
-            if (!roleTag) roleTag = '⚽ Ghi Bàn Quý Giá';
+            noteItems.push('Ghi 1 bàn');
+            if (!roleTag) roleTag = 'Ghi Bàn';
           }
         }
 
@@ -320,8 +320,8 @@
             if (playerCtx.includes('2 kiến tạo') || playerCtx.includes('cú đúp kiến tạo')) {
               assists = 2;
               score += 1.5;
-              noteItems.push('👟 2 kiến tạo dọn cỗ sắc bén');
-              if (!roleTag) roleTag = '👟 Vua Kiến Tạo';
+              noteItems.push('2 kiến tạo');
+              if (!roleTag) roleTag = 'Kiến Tạo';
             } else if (
               playerCtx.includes('1 kiến tạo') ||
               /kiến\s*tạo\s*cho/i.test(playerCtx) ||
@@ -332,68 +332,68 @@
             ) {
               assists = 1;
               score += 0.9;
-              noteItems.push('👟 1 kiến tạo chuẩn xác');
-              if (!roleTag) roleTag = '👟 Kiến Tạo Chuẩn Xác';
+              noteItems.push('1 kiến tạo');
+              if (!roleTag) roleTag = 'Kiến Tạo';
             }
           }
         }
 
         if (playerCtx.includes('cực kì tốt') || playerCtx.includes('cực kỳ tốt') || playerCtx.includes('xuất sắc') || playerCtx.includes('gánh đội') || playerCtx.includes('gánh còng lưng') || playerCtx.includes('cháy hết mình')) {
           score += 1.2;
-          noteItems.push('⭐ Thi đấu cực kì xuất sắc');
-          if (!roleTag) roleTag = '⭐ Điểm Sáng Trận Đấu';
+          noteItems.push('Thi đấu xuất sắc');
+          if (!roleTag) roleTag = 'Xuất Sắc';
         }
         if (playerCtx.includes('đá thòng') || playerCtx.includes('bọc lót') || playerCtx.includes('cắt bóng') || playerCtx.includes('không chiến') || playerCtx.includes('khóa chặt')) {
           score += 0.9;
-          noteItems.push('🛡️ Phòng ngự bọc lót chắc chắn');
-          if (!roleTag) roleTag = '🛡️ Lá Chắn Thép';
+          noteItems.push('Phòng ngự, bọc lót');
+          if (!roleTag) roleTag = 'Phòng Ngự';
         }
         if (playerCtx.includes('cản phá') || playerCtx.includes('cứu thua') || playerCtx.includes('bắt chắc tay') || playerCtx.includes('bắt dính') || playerCtx.includes('xuất thần')) {
           score += 1.1;
-          noteItems.push('🧤 Cản phá nhiều cơ hội nguy hiểm');
-          if (!roleTag) roleTag = '🧤 Người Nhện';
+          noteItems.push('Cản phá, cứu thua');
+          if (!roleTag) roleTag = 'Cứu Thua';
         }
         if (playerCtx.includes('phát động tấn công') || playerCtx.includes('cầm nhịp') || playerCtx.includes('chia bài') || playerCtx.includes('làm chủ tuyến giữa')) {
           score += 0.9;
-          noteItems.push('🎯 Cầm nhịp và phát động tấn công sắc nét');
-          if (!roleTag) roleTag = '🎯 Nhạc Trưởng Tuyến Giữa';
+          noteItems.push('Cầm nhịp, phát động tấn công');
+          if (!roleTag) roleTag = 'Cầm Nhịp';
         }
 
         if (playerCtx.includes('triển khai bóng bằng chân yếu') || playerCtx.includes('chân yếu') || playerCtx.includes('bắt bóng lập bập') || playerCtx.includes('ói bóng')) {
           score -= 1.3;
-          noteItems.push('⚠️ Bắt bóng lập bập / xử lý chân yếu');
-          roleTag = '⚠️ Xử Lý Kém';
+          noteItems.push('Xử lý bóng lỗi');
+          roleTag = 'Xử Lý Lỗi';
         }
         if (playerCtx.includes('bỏ lỡ') || playerCtx.includes('chân gỗ')) {
           score -= 0.9;
-          noteItems.push('💨 Bỏ lỡ cơ hội ngon ăn');
-          if (!roleTag) roleTag = '💨 Bỏ Lỡ Đáng Tiếc';
+          noteItems.push('Bỏ lỡ cơ hội');
+          if (!roleTag) roleTag = 'Bỏ Lỡ';
         }
         if (playerCtx.includes('tấu hài') || playerCtx.includes('vấp cỏ')) {
           score -= 0.3;
-          noteItems.push('😂 Có pha tấu hài trên sân');
-          if (!roleTag) roleTag = '😂 Cây Hài Sân Cỏ';
+          noteItems.push('Có pha tấu hài');
+          if (!roleTag) roleTag = 'Tấu Hài';
         }
         if (playerCtx.includes('mắc sai lầm') || playerCtx.includes('lỗi nhiều') || playerCtx.includes('bóp team')) {
           score -= 1.0;
-          noteItems.push('⚠️ Mắc sai lầm xử lý bóng');
-          if (!roleTag) roleTag = '⚠️ Mắc Sai Lầm';
+          noteItems.push('Mắc sai lầm');
+          if (!roleTag) roleTag = 'Mắc Sai Lầm';
         }
         if (playerCtx.includes('dưới sức') || playerCtx.includes('đuối sức') || playerCtx.includes('hết pin')) {
           score -= 0.8;
-          noteItems.push('⚠️ Thi đấu dưới sức');
-          if (!roleTag) roleTag = '⚠️ Dưới Sức';
+          noteItems.push('Đuối sức');
+          if (!roleTag) roleTag = 'Đuối Sức';
         }
 
         if (playerCtx.includes('thẻ đỏ')) {
           redCards = 1;
           score -= 2.0;
-          noteItems.push('🟥 Nhận thẻ đỏ');
-          roleTag = '🟥 Thẻ Đỏ Truất Quyền';
+          noteItems.push('Nhận thẻ đỏ');
+          roleTag = 'Thẻ Đỏ';
         } else if (playerCtx.includes('thẻ vàng')) {
           yellowCards = 1;
           score -= 0.4;
-          noteItems.push('🟨 Nhận thẻ vàng');
+          noteItems.push('Nhận thẻ vàng');
         }
       }
 
@@ -402,66 +402,56 @@
       score += (final.goals - goals) * 1.3 + (final.assists - assists) * 1.0
         - (final.yellowCards - yellowCards) * 0.4 - (final.redCards - redCards) * 2.0;
       if (final.goals > goals) {
-        noteItems.unshift(`⚽ Ghi ${final.goals} bàn thắng`);
-        if (!roleTag) roleTag = '⚽ Ghi Bàn';
+        noteItems.unshift(`Ghi ${final.goals} bàn`);
+        if (!roleTag) roleTag = 'Ghi Bàn';
       }
       if (final.assists > assists) {
-        noteItems.push(`👟 ${final.assists} kiến tạo`);
-        if (!roleTag) roleTag = '👟 Kiến Tạo';
+        noteItems.push(`${final.assists} kiến tạo`);
+        if (!roleTag) roleTag = 'Kiến Tạo';
       }
 
       const hasRecord = final.goals + final.assists + final.yellowCards + final.redCards > 0;
       if (!isMentioned && directEvents.length === 0 && !hasRecord) {
-        // Điều chỉnh theo vị trí khi không có sự kiện nổi bật
+        // Không ai ghi lại gì về cầu thủ này: điểm theo kết quả trận và vị trí, không viết nhận xét thay
         if (isGK && awayScore >= 3) {
           score = Math.max(5.8, score - 0.3);
-          noteItems.push(`Bị thủng lưới ${awayScore} bàn nhưng đã thi đấu nỗ lực`);
-          roleTag = '🧤 Nỗ Lực Giữ Khung Thành';
+          noteItems.push(`Thủng lưới ${awayScore} bàn`);
         } else if (isFW && isHeavyLoss) {
           score = Math.max(5.5, score - 0.4);
-          noteItems.push('Đói bóng trên hàng công, tịt ngòi đáng tiếc');
-          roleTag = '💨 Tịt Ngòi';
-        } else if (isStarter) {
-          score = baseStarterRating;
-          noteItems.push(isWin ? 'Thi đấu tròn vai, hoàn thành tốt nhiệm vụ' : 'Thi đấu tròn vai trên sân');
-          roleTag = isWin ? '⚖️ Tròn Vai Thắng Trận' : '⚖️ Tròn Vai';
+          noteItems.push('Không ghi bàn');
         } else {
-          score = baseSubRating;
-          noteItems.push('Dự bị vào sân thi đấu nỗ lực');
-          roleTag = '🔄 Dự Bị';
+          score = isStarter ? baseStarterRating : baseSubRating;
         }
       }
 
       score = Math.max(4.0, Math.min(9.9, Math.round(score * 10) / 10));
-      let finalNote = noteItems.length > 0 ? noteItems.join(' • ') : (isStarter ? 'Hoàn thành nhiệm vụ trên sân' : 'Dự bị trận đấu');
 
       return {
         playerId: p.id,
         name: p.name,
         rating: score,
         ...final,
-        tag: roleTag || (isStarter ? '⚖️ Tròn Vai' : '🔄 Dự Bị'),
-        note: finalNote
+        tag: roleTag || (isStarter ? 'Đá Chính' : 'Dự Bị'),
+        note: noteItems.join(' • ')
       };
     });
 
     const opponent = matchInfo?.opponent || 'Đối thủ';
-    const matchHeadline = isWin
-      ? `🔥 Chiến Thắng Thuyết Phục ${homeScore} - ${awayScore} Trước ${opponent}!`
-      : isLoss
-        ? `⚡ Trận Cầu Nỗ Lực (${homeScore} - ${awayScore} vs ${opponent})`
-        : `🤝 Màn Rượt Đuổi Tỉ Số Kịch Tính ${homeScore} - ${awayScore} vs ${opponent}`;
+    const matchHeadline = `${isWin ? 'Thắng' : isLoss ? 'Thua' : 'Hòa'} ${opponent} ${homeScore} - ${awayScore}`;
 
-    const matchSummary = isLoss
-      ? `Trận đấu gặp ${opponent} kết thúc với tỉ số ${homeScore} - ${awayScore}. Đội bóng thi đấu nhiệt huyết nhưng còn bộc lộ một số sai sót trước đối thủ, ghi nhận nhiều nỗ lực cá nhân nổi bật.`
-      : `Trận đấu giữa FC TNT và ${opponent} diễn ra sôi nổi với tỉ số chung cuộc ${homeScore} - ${awayScore}. Toàn đội thể hiện tinh thần quyết tâm cao, các cá nhân phối hợp ăn ý và cống hiến hết mình.`;
+    // Tóm tắt chỉ gồm số liệu đã có, không viết thêm diễn biến
+    const namesWith = key => ratings.filter(r => r[key] > 0).map(r => r[key] > 1 ? `${r.name} (${r[key]})` : r.name).join(', ');
+    const scorers = namesWith('goals');
+    const assisters = namesWith('assists');
+    const matchSummary = [scorers && `Ghi bàn: ${scorers}.`, assisters && `Kiến tạo: ${assisters}.`].filter(Boolean).join(' ')
+      || 'Chưa ghi nhận bàn thắng hay kiến tạo nào của cầu thủ trong đội.';
 
     return {
       matchHeadline,
       matchSummary,
       motmPlayerId: bestRatedPlayerId(ratings),
       ratings,
-      source: 'Smart Football Analysis Engine'
+      source: 'Bộ luật có sẵn, không dùng AI'
     };
   }
 

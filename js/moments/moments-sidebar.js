@@ -47,7 +47,6 @@ window.momentsModule = window.momentsModule || {};
     ? window.TNTGuestJersey.isGuestPlayer(player)
     : Boolean(player && (player.isGuest || player.invitedBy)));
   const playerName = player => player.nickname || player.name;
-  const DEFAULT_AVATAR = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
 
   Object.assign(moments, {
     overview: null, // null: chưa tải
@@ -324,7 +323,7 @@ window.momentsModule = window.momentsModule || {};
           </button>` : '';
         return `
           <div class="side-person ${days === 0 ? 'is-today' : ''}">
-            <img src="${esc(p.avatar || DEFAULT_AVATAR)}" alt="" class="side-avatar" loading="lazy">
+            <img src="${esc(window.TNTGuestJersey.avatarOf(p))}" alt="" class="side-avatar" loading="lazy">
             <span class="side-person-text">
               <span class="side-person-name">${esc(playerName(p))}</span>
               <span class="side-link-sub">${birthday.formatBirthday(p.birthday)} · ${when}</span>
@@ -421,7 +420,7 @@ window.momentsModule = window.momentsModule || {};
         ${faces.map(({ p, count }) => `
           <button type="button" class="side-person side-person-btn" data-name="${esc(playerName(p))}"
             onclick="window.momentsModule.searchFor(this.dataset.name)" title="Xem các bài có ${esc(playerName(p))}">
-            <img src="${esc(p.avatar || DEFAULT_AVATAR)}" alt="" class="side-avatar" loading="lazy">
+            <img src="${esc(window.TNTGuestJersey.avatarOf(p))}" alt="" class="side-avatar" loading="lazy">
             <span class="side-person-text">
               <span class="side-person-name">${esc(playerName(p))}</span>
             </span>

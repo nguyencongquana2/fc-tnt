@@ -108,7 +108,7 @@ export async function changePin(role: PinRole, newPin: string): Promise<string> 
       `Hãy đổi giá trị ${envName} trong trang quản trị hosting (Render → Environment).`);
   }
   // Không nói rõ trùng với vai trò nào; route đổi PIN cũng bị giới hạn số lần sai như đăng nhập để không dò được PIN khác.
-  if (await isPinTaken(newPin, role)) throw new HttpError(409, 'Mã này đang được dùng cho vai trò khác. Vui lòng chọn mã khác!');
+  if (await isPinTaken(newPin, role)) throw new HttpError(409, 'Mã này đang được dùng cho vai trò khác. Vui lòng chọn mã khác.');
   const hash = await hashSecret(newPin);
   await TeamModel.updateOne({}, { $set: { [hashField]: hash }, $unset: { [plainField]: 1 } }, { upsert: true });
   recheckSessions();

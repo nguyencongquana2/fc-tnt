@@ -292,12 +292,12 @@ Object.assign(window.tacticsModule, {
     if (this.socket) {
       this.socket.emit('tactics_draw_undo');
     }
-    window.showToast('↩️ Đã hoàn tác nét vẽ gần nhất');
+    window.showToast('Đã hoàn tác nét vẽ gần nhất');
   },
 
   redo() {
     if (this.redoHistory.length === 0) {
-      window.showToast('Không có nét vẽ nào để làm lại!', 'info');
+      window.showToast('Không có nét vẽ nào để làm lại.', 'info');
       return;
     }
     const restored = this.redoHistory.pop();
@@ -306,7 +306,7 @@ Object.assign(window.tacticsModule, {
     if (this.socket) {
       this.socket.emit('tactics_draw_redo', restored);
     }
-    window.showToast('↪️ Đã khôi phục lại nét vẽ');
+    window.showToast('Đã khôi phục lại nét vẽ');
   },
 
   clearDrawings() {
@@ -318,7 +318,7 @@ Object.assign(window.tacticsModule, {
     if (this.socket) {
       this.socket.emit('tactics_draw_clear');
     }
-    window.showToast('🧽 Đã làm sạch toàn bộ nét vẽ');
+    window.showToast('Đã làm sạch toàn bộ nét vẽ');
   },
 
   openInlineNoteEditor(pt) {
@@ -396,7 +396,7 @@ Object.assign(window.tacticsModule, {
           this.socket.emit('tactics_draw_add', shape);
         }
         if (typeof window.showToast === 'function') {
-          window.showToast('🏷️ Đã thêm ghi chú: ' + text);
+          window.showToast('Đã thêm ghi chú: ' + text);
         }
       }
       this.closeInlineNoteEditor();

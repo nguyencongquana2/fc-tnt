@@ -73,9 +73,9 @@ export function requireTeamAccess(req: Request, _res: Response, next: NextFuncti
     if (hasTeamAccess(viewer)) return next();
     // Mã PIN lưu trong database: mất kết nối thì chưa kết luận được, không bắt cả đội đăng nhập lại.
     if (!isDatabaseConnected() && PIN_HEADERS.some(name => req.headers[name])) {
-      return next(new HttpError(503, 'Chưa kiểm tra được phiên đăng nhập. Vui lòng thử lại sau!', { retryable: true }));
+      return next(new HttpError(503, 'Chưa kiểm tra được phiên đăng nhập. Vui lòng thử lại sau.', { retryable: true }));
     }
-    next(unauthorized('Vui lòng đăng nhập để vào trang của đội!', { requireAuth: true, requireTeamLogin: true }));
+    next(unauthorized('Vui lòng đăng nhập để vào trang của đội.', { requireAuth: true, requireTeamLogin: true }));
   }, next);
 }
 
@@ -87,28 +87,28 @@ function guard(allowed: (viewer: Viewer) => boolean, denied: () => HttpError): R
 
 export const requireAdmin = guard(
   viewer => viewer.isAdmin,
-  () => unauthorized('Yêu cầu quyền Quản trị viên! Vui lòng đăng nhập mã PIN để thực hiện thao tác này.')
+  () => unauthorized('Yêu cầu quyền Quản trị viên. Vui lòng đăng nhập mã PIN để thực hiện thao tác này.')
 );
 
 export const requireTreasurer = guard(
   viewer => viewer.isTreasurer,
-  () => unauthorized('Yêu cầu quyền Thủ Quỹ độc quyền! Quản trị viên thông thường không có quyền can thiệp quỹ.',
+  () => unauthorized('Chỉ Thủ quỹ mới thao tác được với quỹ, Quản trị viên cũng không có quyền này.',
     { requireTreasurerAuth: true })
 );
 
 export const requireAdminOrTreasurer = guard(
   viewer => viewer.isAdmin || viewer.isTreasurer,
-  () => unauthorized('Yêu cầu quyền Quản trị viên hoặc Thủ quỹ để thực hiện thao tác này!')
+  () => unauthorized('Yêu cầu quyền Quản trị viên hoặc Thủ quỹ để thực hiện thao tác này.')
 );
 
 export const requireAdminOrPlayer = guard(
   viewer => viewer.isAdmin || viewer.player !== null,
-  () => unauthorized('Vui lòng đăng nhập (mã PIN Quản trị viên hoặc Tài khoản Cầu thủ) để thực hiện thao tác này!')
+  () => unauthorized('Vui lòng đăng nhập (mã PIN Quản trị viên hoặc Tài khoản Cầu thủ) để thực hiện thao tác này.')
 );
 
 export const requirePlayer = guard(
   viewer => viewer.player !== null,
-  () => unauthorized('Phiên đăng nhập thành viên đã hết hạn hoặc không hợp lệ. Vui lòng đăng nhập lại!',
+  () => unauthorized('Phiên đăng nhập thành viên đã hết hạn hoặc không hợp lệ. Vui lòng đăng nhập lại.',
     { requirePlayerLogin: true })
 );
 

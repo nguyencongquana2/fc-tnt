@@ -29,8 +29,8 @@ function parseShares(body: Record<string, unknown>): Share[] {
       shares.set(item.guestPlayerId, { coveredId: item.guestPlayerId, walletId: item.sponsorPlayerId });
     }
   }
-  if (shares.size === 0) throw badRequest('Danh sách cầu thủ trừ tiền không được để trống!');
-  if (shares.size > MAX_ITEMS) throw badRequest(`Tổng số người trừ ví không được vượt quá ${MAX_ITEMS} người/lần!`);
+  if (shares.size === 0) throw badRequest('Danh sách cầu thủ trừ tiền không được để trống.');
+  if (shares.size > MAX_ITEMS) throw badRequest(`Tổng số người trừ ví không được vượt quá ${MAX_ITEMS} người/lần.`);
   return [...shares.values()];
 }
 
@@ -44,7 +44,7 @@ function paymentFor(finance: MatchFinance, player: Player, amount: number): Paym
 }
 
 export async function deductMatch(body: Record<string, unknown>) {
-  const matchId = requireId(body.matchId, 'Vui lòng chọn trận đấu cần trừ tiền sân!');
+  const matchId = requireId(body.matchId, 'Vui lòng chọn trận đấu cần trừ tiền sân.');
   const amount = requireAmount(body.splitAmount, 'Số tiền chia mỗi người');
   const shares = parseShares(body);
 
@@ -52,7 +52,7 @@ export async function deductMatch(body: Record<string, unknown>) {
     const options = { session: session ?? null };
     // Đọc lại trong transaction: hai lần bấm đồng thời thì lần sau sẽ thấy mọi người đã nộp.
     const current = await MatchModel.findOne({ id: matchId }, {}, options).lean();
-    if (!current) throw notFound('Không tìm thấy trận đấu! Vui lòng lưu trận trước khi trừ tiền sân.');
+    if (!current) throw notFound('Không tìm thấy trận đấu. Vui lòng lưu trận trước khi trừ tiền sân.');
 
     const finance = financeOf(current);
     const ids = shares.flatMap(s => [s.coveredId, s.walletId]);
@@ -109,15 +109,15 @@ export async function deductMatch(body: Record<string, unknown>) {
   const summary = `${updatedPlayers.length} thành viên (${guestCount} suất khách bảo lãnh)`;
 
   if (transactions.length > 0) {
-    broadcastDataUpdate('funds', `⚽ Đã trừ tiền sân vào ví quỹ cho ${summary}!`, {
+    broadcastDataUpdate('funds', `Đã trừ tiền sân vào ví quỹ cho ${summary}.`, {
       count: updatedPlayers.length, sponsoredGuestsCount: guestCount, matchId
     });
   }
   return {
     success: true,
     message: transactions.length > 0
-      ? `Đã trừ tiền sân vào ví quỹ thành công cho ${summary}!`
-      : 'Không có thành viên hay khách có bảo lãnh nào cần trừ ví (tất cả đã nộp)!',
+      ? `Đã trừ tiền sân vào ví quỹ thành công cho ${summary}.`
+      : 'Không có thành viên hay khách có bảo lãnh nào cần trừ ví (tất cả đã nộp).',
     count: updatedPlayers.length,
     sponsoredGuestsCount: guestCount,
     updatedPlayers,

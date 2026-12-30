@@ -84,14 +84,14 @@
     showLoadError(container) {
       // Đang có dự báo trên màn hình thì giữ lại, chỉ báo là chưa làm mới được
       if (this.forecastData) {
-        showToast('Chưa tải được dự báo mới, vui lòng thử lại sau!', 'error');
+        showToast('Chưa tải được dự báo mới, vui lòng thử lại sau.', 'error');
         return;
       }
       if (!container) return;
       container.innerHTML = `
         <div class="empty-state-box" style="padding: 2rem;">
           <div style="font-size: 2.5rem; margin-bottom: 0.5rem;"><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg></div>
-          <p style="color: var(--text-muted);">Không thể tải dữ liệu thời tiết. Vui lòng kiểm tra kết nối mạng!</p>
+          <p style="color: var(--text-muted);">Không thể tải dữ liệu thời tiết. Vui lòng kiểm tra kết nối mạng.</p>
           <button class="btn btn-secondary btn-sm" onclick="window.weatherModule.fetchForecast(true)"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg> Thử Lại</button>
         </div>
       `;

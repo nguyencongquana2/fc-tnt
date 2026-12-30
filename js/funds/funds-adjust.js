@@ -24,14 +24,14 @@
         window.showToast(result.error, 'error');
         return;
       }
-      window.showToast('🔓 Đã mở khóa quyền Thủ Quỹ thành công!', 'success');
+      window.showToast('Đã mở khóa quyền Thủ Quỹ thành công.', 'success');
       await this.fetchBalances();
       callback?.();
     },
 
     logoutTreasurer() {
       window.stateManager.logoutTreasurer();
-      window.showToast('🔒 Đã khóa quyền Thủ Quỹ.', 'info');
+      window.showToast('Đã khóa quyền Thủ Quỹ.', 'info');
     },
 
     isTreasurer() {
@@ -58,20 +58,20 @@
 
       const player = (this.playersBalances || []).find(p => p.id === playerId);
       if (!player) {
-        window.TNT.ui.alert('Không tìm thấy thông tin cầu thủ!');
+        window.TNT.ui.alert('Không tìm thấy thông tin cầu thủ.');
         return;
       }
 
       const currentBal = Number(player.fundBalance) || 0;
       const input = prompt(
-        `⚙️ ĐIỀU CHỈNH SỐ DƯ QUỸ:\nCầu thủ: ${player.name} (#${player.number || '?'})\nSố dư hiện tại: ${this.formatMoney(currentBal)}\n\nNhập số dư mới mong muốn (VNĐ):`,
+        `ĐIỀU CHỈNH SỐ DƯ QUỸ:\nCầu thủ: ${player.name} (#${player.number || '?'})\nSố dư hiện tại: ${this.formatMoney(currentBal)}\n\nNhập số dư mới mong muốn (VNĐ):`,
         currentBal
       );
 
       if (input === null) return;
       const cleanNum = parseInt(String(input).replace(/[^0-9-]/g, ''), 10);
       if (isNaN(cleanNum) || cleanNum < -20000000 || cleanNum > 50000000) {
-        window.TNT.ui.alert('Số tiền không hợp lệ! Vui lòng nhập số nguyên từ -20.000.000đ đến 50.000.000đ.');
+        window.TNT.ui.alert('Số tiền không hợp lệ. Vui lòng nhập số nguyên từ -20.000.000đ đến 50.000.000đ.');
         return;
       }
 
@@ -84,7 +84,7 @@
         expectedBalance: currentBal,
         reason: reason.trim() || 'Điều chỉnh thủ công'
       });
-      window.showToast(result.ok ? `✅ ${result.data.message}` : result.error, result.ok ? 'success' : 'error');
+      window.showToast(result.ok ? result.data.message : result.error, result.ok ? 'success' : 'error');
       // 409: số dư vừa đổi, tải lại để lần nhập sau thấy đúng số.
       if (result.ok || result.status === 409) await this.afterLedgerChange();
     },
@@ -101,7 +101,7 @@
 
     copyZaloReport() {
       if (this.playersBalances.length === 0) {
-        window.showToast(this.accessError || 'Chưa có dữ liệu quỹ để báo cáo!', 'error');
+        window.showToast(this.accessError || 'Chưa có dữ liệu quỹ để báo cáo.', 'error');
         return;
       }
       const account = this._fundAccount();
@@ -141,7 +141,7 @@
       if (account) report += `💳 STK Quỹ: ${account}\n`;
       report += `📝 Cú pháp: TNT [Tên bạn] nop quy`;
 
-      root.TNT.utils.copyToClipboard(report, '📋 Đã sao chép báo cáo Zalo vào Clipboard!')
+      root.TNT.utils.copyToClipboard(report, 'Đã sao chép báo cáo Zalo vào Clipboard.')
         .catch(() => window.prompt('Sao chép báo cáo quỹ:', report));
       if (!account) window.showToast('Báo cáo chưa có STK nhận tiền: hồ sơ người giữ quỹ chưa điền tài khoản ngân hàng.', 'warning');
     }

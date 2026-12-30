@@ -12,7 +12,7 @@ import { markPaid, markUnpaid, mergeFinance } from './match-finance.ts';
 import { pickMatchFields } from './match.input.ts';
 import { financeOf, toMatchView } from './match.presenter.ts';
 
-const MATCH_NOT_FOUND = 'Không tìm thấy trận đấu!';
+const MATCH_NOT_FOUND = 'Không tìm thấy trận đấu.';
 
 export async function listMatches(): Promise<Match[]> {
   const matches = await readWithSnapshot('matches', () => MatchModel.find().sort({ createdAt: -1 }).lean());
@@ -22,8 +22,8 @@ export async function listMatches(): Promise<Match[]> {
 /** Tạo trận. Gửi lại cùng một id (do mất phản hồi mạng) sẽ trả về trận đã lưu, không tạo trùng. */
 export async function createMatch(body: Record<string, unknown>): Promise<Match> {
   const fields = pickMatchFields(body);
-  if (!fields.opponent || !fields.date) throw badRequest('Tên đối thủ và ngày thi đấu là bắt buộc!');
-  if (body.id !== undefined && !isSafeId(body.id)) throw badRequest('ID trận đấu không hợp lệ!');
+  if (!fields.opponent || !fields.date) throw badRequest('Tên đối thủ và ngày thi đấu là bắt buộc.');
+  if (body.id !== undefined && !isSafeId(body.id)) throw badRequest('ID trận đấu không hợp lệ.');
 
   const id = (body.id as string | undefined) ?? `m_${Date.now()}`;
   const finance = body.finance === undefined ? {} : { finance: mergeFinance(financeOf({}), body.finance) };
@@ -32,7 +32,7 @@ export async function createMatch(body: Record<string, unknown>): Promise<Match>
     { $setOnInsert: { ...fields, ...finance } },
     { upsert: true, returnDocument: 'after', runValidators: true, setDefaultsOnInsert: true }
   ).lean();
-  broadcastDataUpdate('matches', `⚽ Trận đấu mới gặp "${fields.opponent}" vừa được thêm!`);
+  broadcastDataUpdate('matches', `Trận đấu mới gặp "${fields.opponent}" vừa được thêm.`);
   return toMatchView(match!);
 }
 
@@ -57,7 +57,7 @@ async function editFinance(
 
 export async function updateMatch(id: string, body: Record<string, unknown>, viewer: Viewer): Promise<Match> {
   if (!viewer.isAdmin && body.finance === undefined) {
-    throw forbidden('Thủ quỹ chỉ có quyền cập nhật dữ liệu tài chính của trận đấu!');
+    throw forbidden('Thủ quỹ chỉ có quyền cập nhật dữ liệu tài chính của trận đấu.');
   }
   const fields = viewer.isAdmin ? pickMatchFields(body) : {};
 
@@ -71,13 +71,13 @@ export async function updateMatch(id: string, body: Record<string, unknown>, vie
     if (!updated) throw notFound(MATCH_NOT_FOUND);
     match = toMatchView(updated);
   }
-  broadcastDataUpdate('matches', `⭐ Thông tin trận gặp "${match.opponent}" vừa được cập nhật!`);
+  broadcastDataUpdate('matches', `Thông tin trận gặp "${match.opponent}" vừa được cập nhật.`);
   return match;
 }
 
 export async function saveFinance(id: string, body: Record<string, unknown>): Promise<Match> {
   const match = await editFinance(id, finance => mergeFinance(finance, body));
-  broadcastDataUpdate('matches', '💰 Tiền sân trận đấu vừa được cập nhật!');
+  broadcastDataUpdate('matches', 'Tiền sân trận đấu vừa được cập nhật.');
   return match;
 }
 
@@ -85,21 +85,21 @@ export async function saveFinance(id: string, body: Record<string, unknown>): Pr
 export async function setPaymentStatus(id: string, playerId: string, isPaid: boolean): Promise<Match> {
   const match = await editFinance(id, async (finance, session) => {
     const payment = finance.payments.find(p => p.playerId === playerId);
-    if (!payment) throw notFound('Cầu thủ này không có trong danh sách đóng tiền của trận!');
+    if (!payment) throw notFound('Cầu thủ này không có trong danh sách đóng tiền của trận.');
     if (Boolean(payment.isPaid) === isPaid) return finance;
 
     if (isPaid) {
       markPaid(payment);
     } else {
-      if (playerId === finance.payerPlayerId) throw conflict('Người ứng tiền sân luôn ở trạng thái đã nộp!');
+      if (playerId === finance.payerPlayerId) throw conflict('Người ứng tiền sân luôn ở trạng thái đã nộp.');
       if ((await walletPaidPlayerIds(id, finance.payments, session)).has(playerId)) {
-        throw conflict('Khoản này đã trừ vào ví quỹ. Hãy hoàn tác giao dịch trong Lịch sử quỹ để tiền được trả lại ví!');
+        throw conflict('Khoản này đã trừ vào ví quỹ. Hãy hoàn tác giao dịch trong Lịch sử quỹ để tiền được trả lại ví.');
       }
       markUnpaid(payment);
     }
     return finance;
   });
-  broadcastDataUpdate('matches', isPaid ? '💳 Đã ghi nhận nộp tiền sân thành công!' : '💳 Đã hủy trạng thái nộp tiền sân.');
+  broadcastDataUpdate('matches', isPaid ? 'Đã ghi nhận nộp tiền sân thành công.' : 'Đã hủy trạng thái nộp tiền sân.');
   return match;
 }
 
@@ -115,7 +115,7 @@ export async function setAllPaymentStatuses(id: string, isPaid: boolean): Promis
     }
     return finance;
   });
-  broadcastDataUpdate('matches', isPaid ? '💳 Đã đánh dấu cả đội nộp đủ tiền sân!' : '💳 Đã đặt lại trạng thái nộp tiền sân.');
+  broadcastDataUpdate('matches', isPaid ? 'Đã đánh dấu cả đội nộp đủ tiền sân.' : 'Đã đặt lại trạng thái nộp tiền sân.');
   return match;
 }
 
@@ -126,7 +126,7 @@ export async function deleteMatch(id: string): Promise<void> {
     await assertNoWalletDeductions([id], session);
     await MatchModel.deleteOne({ id }, options);
   });
-  broadcastDataUpdate('matches', '🗑️ Một trận đấu vừa được xóa khỏi lịch sử.');
+  broadcastDataUpdate('matches', 'Một trận đấu vừa được xóa khỏi lịch sử.');
 }
 
 export async function deleteAllMatches(): Promise<void> {
@@ -135,5 +135,5 @@ export async function deleteAllMatches(): Promise<void> {
     await assertNoWalletDeductions(ids, session);
     await MatchModel.deleteMany({ id: { $in: ids } }, session ? { session } : {});
   });
-  broadcastDataUpdate('matches', '🗑️ Danh sách trận đấu đã được làm mới.');
+  broadcastDataUpdate('matches', 'Danh sách trận đấu đã được làm mới.');
 }

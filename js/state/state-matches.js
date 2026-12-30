@@ -41,7 +41,7 @@
      */
     async updateMatch(id, changes) {
       const current = this.getMatchById(id);
-      if (!current) throw new Error('Không tìm thấy trận đấu!');
+      if (!current) throw new Error('Không tìm thấy trận đấu.');
 
       this._matchEdits = this._matchEdits || new Map();
       const edits = this._matchEdits.get(id) || { confirmed: current, queue: Promise.resolve() };

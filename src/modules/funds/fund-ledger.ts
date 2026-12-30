@@ -72,7 +72,7 @@ export async function assertNoWalletDeductions(matchIds: string[], session?: Cli
 
   const opponents = [...new Set(pending.map(tx => tx.matchOpponent).filter(Boolean))].slice(0, 3).join(', ');
   throw conflict(`Chưa xóa được: còn ${pending.length} khoản tiền sân đã trừ vào ví${opponents ? ` (trận gặp ${opponents})` : ''}. `
-    + 'Nhờ Thủ quỹ hoàn tác trong Lịch sử quỹ để trả tiền lại ví trước đã!');
+    + 'Nhờ Thủ quỹ hoàn tác trong Lịch sử quỹ để trả tiền lại ví trước đã.');
 }
 
 /** Những suất của trận đã được trừ vào ví và chưa hoàn tác. */

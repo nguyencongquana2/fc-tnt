@@ -37,7 +37,7 @@
 
     openPlayerModal(id = null) {
       if (!window.stateManager || !window.stateManager.isAdmin) {
-        showToast('Vui lòng đăng nhập Quản trị viên để thêm/sửa cầu thủ!', 'error');
+        showToast('Vui lòng đăng nhập Quản trị viên để thêm/sửa cầu thủ.', 'error');
         if (window.appModule && window.appModule.openAdminModal) {
           window.appModule.openAdminModal();
         }
@@ -67,7 +67,9 @@
       if (id) {
         if (title) title.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> Chỉnh Sửa Cầu Thủ';
         const player = window.stateManager ? window.stateManager.getPlayerById(id) : null;
-        this.formOriginal = player;
+        // Ảnh người mẫu gán sẵn trước đây không phải ảnh của cầu thủ: để trống ô link, chỉ ghi đè khi chọn ảnh mới
+        const ownAvatar = root.TNTGuestJersey.ownPhoto(player?.avatar);
+        this.formOriginal = player && { ...player, avatar: ownAvatar };
         if (player) {
           const nameInput = document.getElementById('player-name');
           const nickInput = document.getElementById('player-nickname');
@@ -79,13 +81,12 @@
           const bankCodeInput = document.getElementById('player-bank-code');
           const bankAccNumInput = document.getElementById('player-bank-acc-number');
           const bankAccNameInput = document.getElementById('player-bank-acc-name');
-          const avPreview = document.getElementById('player-avatar-preview');
 
           if (nameInput) nameInput.value = player.name || '';
           if (nickInput) nickInput.value = player.nickname || '';
           if (numInput) numInput.value = player.number || '';
           if (posInput) posInput.value = player.position || 'FW';
-          if (avCustom) avCustom.value = player.avatar || '';
+          if (avCustom) avCustom.value = ownAvatar;
           if (phoneInput) phoneInput.value = player.phone || '';
           if (noteInput) noteInput.value = player.note || '';
           const birthdayInput = document.getElementById('player-birthday');
@@ -93,30 +94,20 @@
           if (bankCodeInput) bankCodeInput.value = player.bankCode || '';
           if (bankAccNumInput) bankAccNumInput.value = player.bankAccountNumber || '';
           if (bankAccNameInput) bankAccNameInput.value = player.bankAccountName || '';
-          if (avPreview) avPreview.src = player.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
         }
       } else {
         if (title) title.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Thêm Cầu Thủ Mới';
-        const randomAvatars = [
-          'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
-          'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
-          'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80',
-          'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&auto=format&fit=crop&q=80',
-          'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&auto=format&fit=crop&q=80'
-        ];
-        const randomAv = randomAvatars[Math.floor(Math.random() * randomAvatars.length)];
         const avCustom = document.getElementById('player-avatar-custom');
-        const avPreview = document.getElementById('player-avatar-preview');
         const bankCodeInput = document.getElementById('player-bank-code');
         const bankAccNumInput = document.getElementById('player-bank-acc-number');
         const bankAccNameInput = document.getElementById('player-bank-acc-name');
 
-        if (avCustom) avCustom.value = randomAv;
-        if (avPreview) avPreview.src = randomAv;
+        if (avCustom) avCustom.value = '';
         if (bankCodeInput) bankCodeInput.value = '';
         if (bankAccNumInput) bankAccNumInput.value = '';
         if (bankAccNameInput) bankAccNameInput.value = '';
       }
+      this.refreshAvatarPreview();
 
       if (modal) modal.classList.add('active');
     },
@@ -130,18 +121,18 @@
     async handleSavePlayer(e) {
       e.preventDefault();
       if (!window.stateManager || !window.stateManager.isAdmin) {
-        showToast('Vui lòng đăng nhập Quản trị viên để lưu thông tin!', 'error');
+        showToast('Vui lòng đăng nhập Quản trị viên để lưu thông tin.', 'error');
         return;
       }
       const name = document.getElementById('player-name')?.value.trim();
       if (!name) {
-        showToast('Vui lòng nhập tên cầu thủ!', 'error');
+        showToast('Vui lòng nhập tên cầu thủ.', 'error');
         return;
       }
 
       const birthday = root.TNTBirthday.normalizeBirthday(document.getElementById('player-birthday')?.value);
       if (birthday === null) {
-        showToast('Ngày sinh không hợp lệ! Nhập theo dạng ngày/tháng, ví dụ 25/12.', 'error');
+        showToast('Ngày sinh không hợp lệ. Nhập theo dạng ngày/tháng, ví dụ 25/12.', 'error');
         return;
       }
 
@@ -151,7 +142,7 @@
         nickname: document.getElementById('player-nickname')?.value.trim() || '',
         number: parseInt(document.getElementById('player-number')?.value) || 0,
         position: document.getElementById('player-position')?.value || 'FW',
-        avatar: document.getElementById('player-avatar-custom')?.value.trim() || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+        avatar: document.getElementById('player-avatar-custom')?.value.trim() || '',
         phone: document.getElementById('player-phone')?.value.trim() || '',
         note: document.getElementById('player-note')?.value.trim() || '',
         bankCode: document.getElementById('player-bank-code')?.value || '',
@@ -182,7 +173,7 @@
 
     async deletePlayer(id) {
       if (!window.stateManager || !window.stateManager.isAdmin) {
-        showToast('Vui lòng đăng nhập Quản trị viên để xóa cầu thủ!', 'error');
+        showToast('Vui lòng đăng nhập Quản trị viên để xóa cầu thủ.', 'error');
         if (window.appModule && window.appModule.openAdminModal) {
           window.appModule.openAdminModal();
         }

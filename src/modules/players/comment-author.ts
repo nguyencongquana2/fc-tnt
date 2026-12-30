@@ -8,11 +8,7 @@ export interface CommentAuthor {
   avatar: string;
 }
 
-const ADMIN: CommentAuthor = {
-  id: 'admin',
-  name: 'Ban Quản Trị',
-  avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80'
-};
+const ADMIN: CommentAuthor = { id: 'admin', name: 'Ban Quản Trị', avatar: '' };
 
 /**
  * Tên người viết luôn lấy từ phiên đăng nhập, không lấy từ dữ liệu gửi lên, để không ai mạo danh được.

@@ -9,7 +9,7 @@ const MAX_PLAYERS = 60;
 
 function parsePlayerStat(value: unknown): PlayerStat {
   const stat = record(value);
-  if (!isSafeId(stat.playerId)) throw badRequest('ID cầu thủ trong đội hình không hợp lệ!');
+  if (!isSafeId(stat.playerId)) throw badRequest('ID cầu thủ trong đội hình không hợp lệ.');
   const count = (n: unknown) => integer(n, { min: 0, max: 99, fallback: 0 });
   const rating = Number(stat.rating ?? 7);
   return {
@@ -30,11 +30,11 @@ export function pickMatchFields(body: Record<string, unknown>): Partial<Match> {
   for (const [field, maxLength] of Object.entries(TEXT_FIELDS) as [keyof typeof TEXT_FIELDS, number][]) {
     if (body[field] !== undefined) fields[field] = text(body[field], maxLength);
   }
-  if (fields.opponent === '') throw badRequest('Tên đối thủ là bắt buộc!');
+  if (fields.opponent === '') throw badRequest('Tên đối thủ là bắt buộc.');
 
   if (body.date !== undefined) {
     const date = text(body.date, 30).slice(0, 10);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw badRequest('Ngày thi đấu không hợp lệ!');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw badRequest('Ngày thi đấu không hợp lệ.');
     fields.date = date;
   }
   for (const field of ['homeScore', 'awayScore'] as const) {
@@ -44,7 +44,7 @@ export function pickMatchFields(body: Record<string, unknown>): Partial<Match> {
 
   if (body.playerStats !== undefined) {
     if (!Array.isArray(body.playerStats) || body.playerStats.length > MAX_PLAYERS) {
-      throw badRequest('Danh sách cầu thủ của trận không hợp lệ!');
+      throw badRequest('Danh sách cầu thủ của trận không hợp lệ.');
     }
     fields.playerStats = body.playerStats.map(parsePlayerStat);
   }

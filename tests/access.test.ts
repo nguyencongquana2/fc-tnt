@@ -173,7 +173,7 @@ describe('Cổng đăng nhập', () => {
   test('tên thật và thông tin liên hệ của cầu thủ không nằm trong tệp gửi xuống trình duyệt', async () => {
     const { body } = await call('GET', '/js/main.js');
     assert.doesNotMatch(body, /utils\/official/);
-    for (const file of ['officialPlayers', 'officialAliases', 'officialTactics', 'initialMoments']) {
+    for (const file of ['officialPlayers', 'officialAliases', 'officialTactics']) {
       assert.equal((await call('GET', `/utils/${file}.js`)).status, 404, file);
     }
     assert.ok(OFFICIAL_PLAYERS.every(p => !p.phone && !p.bankAccountNumber), 'SĐT và STK chỉ được nằm trong database');

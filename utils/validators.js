@@ -90,7 +90,7 @@
       cleanAuthor = authorName.trim().slice(0, 60);
     }
 
-    let cleanAvatar = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
+    let cleanAvatar = '';
     if (avatar && typeof avatar === 'string') {
       const trimmedAvatar = avatar.trim();
       // Avatar comment giới hạn 500KB

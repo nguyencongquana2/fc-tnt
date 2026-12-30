@@ -8,7 +8,7 @@ import {
   saveFinance, setAllPaymentStatuses, setPaymentStatus, updateMatch
 } from './match.service.ts';
 
-const matchId = (value: unknown) => requireId(value, 'ID trận đấu không hợp lệ!');
+const matchId = (value: unknown) => requireId(value, 'ID trận đấu không hợp lệ.');
 
 export function createMatchesRouter(): Router {
   const router = Router();
@@ -34,7 +34,7 @@ export function createMatchesRouter(): Router {
     res.json(await saveFinance(matchId(req.params.id), record(req.body)));
   }));
   router.patch('/:id/finance/toggle-payment', requireAdminOrTreasurer, requireDatabase, route(async (req, res) => {
-    const playerId = requireId(req.body?.playerId, 'ID cầu thủ không hợp lệ!');
+    const playerId = requireId(req.body?.playerId, 'ID cầu thủ không hợp lệ.');
     res.json(await setPaymentStatus(matchId(req.params.id), playerId, req.body?.isPaid === true));
   }));
   router.patch('/:id/finance/payments', requireAdminOrTreasurer, requireDatabase, route(async (req, res) => {

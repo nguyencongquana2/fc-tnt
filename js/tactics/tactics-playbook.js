@@ -88,7 +88,7 @@ Object.assign(window.tacticsModule, {
     const titleEl = document.getElementById('active-tactic-title-display');
     const descEl = document.getElementById('active-tactic-desc-display');
     if (titleEl) titleEl.innerText = tactic.title;
-    if (descEl) descEl.innerText = tactic.description || 'Kịch bản bài tập thực chiến FC TNT.';
+    if (descEl) descEl.innerText = tactic.description || '';
 
     this.renderPlaybookList();
     this.renderComments(tactic);
@@ -112,7 +112,7 @@ Object.assign(window.tacticsModule, {
       });
     }
 
-    window.showToast(`📋 Đã mở chiến thuật: "${tactic.title}"`);
+    window.showToast(`Đã mở chiến thuật: "${tactic.title}"`);
   },
 
   renderComments(tactic) {
@@ -126,7 +126,7 @@ Object.assign(window.tacticsModule, {
     if (comments.length === 0) {
       container.innerHTML = `
         <p style="color: var(--text-muted); font-size: max(0.8rem, var(--text-min)); text-align: center; padding: 1rem;">
-          Chưa có ý kiến góp ý nào. Hãy là người đầu tiên trao đổi về bài chiến thuật này!
+          Chưa có góp ý nào cho bài này.
         </p>
       `;
       return;
@@ -161,9 +161,9 @@ Object.assign(window.tacticsModule, {
       const tactic = window.stateManager.getTacticById(tacticId);
       this.renderComments(tactic);
       this.renderPlaybookList();
-      window.showToast('🗑️ Đã xóa ý kiến thảo luận!');
+      window.showToast('Đã xóa ý kiến thảo luận.');
     } else {
-      window.showToast(res.error || 'Không thể xóa ý kiến!', 'error');
+      window.showToast(res.error || 'Không thể xóa ý kiến.', 'error');
     }
   },
 
@@ -184,20 +184,20 @@ Object.assign(window.tacticsModule, {
 
         const titleEl = document.getElementById('active-tactic-title-display');
         const descEl = document.getElementById('active-tactic-desc-display');
-        if (titleEl) titleEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg> Bảng Sa Bàn Chiến Thuật Sân 7 &amp; Thảo Luận Thực Chiến';
-        if (descEl) descEl.innerText = 'Kéo thả vị trí 14 cầu thủ + bóng, vẽ mũi tên chạy chỗ, đường chuyền và thống nhất bài đánh trước trận.';
+        if (titleEl) titleEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg> Sa Bàn Chiến Thuật Sân 7';
+        if (descEl) descEl.innerText = 'Kéo thả 14 cầu thủ và bóng, vẽ đường chạy chỗ và đường chuyền';
       }
       this.renderPlaybookList();
-      window.showToast('🗑️ Đã xóa bài chiến thuật thành công!');
+      window.showToast('Đã xóa bài chiến thuật thành công.');
     } else {
-      window.showToast(res.error || 'Không thể xóa bài chiến thuật!', 'error');
+      window.showToast(res.error || 'Không thể xóa bài chiến thuật.', 'error');
     }
   },
 
   async handleCommentSubmit(e) {
     e.preventDefault();
     if (!this.activeTacticId) {
-      window.showToast('Vui lòng chọn hoặc lưu một bài chiến thuật trước khi bình luận!', 'warning');
+      window.showToast('Vui lòng chọn hoặc lưu một bài chiến thuật trước khi bình luận.', 'warning');
       return;
     }
 
@@ -210,16 +210,16 @@ Object.assign(window.tacticsModule, {
       input.value = '';
       const tactic = window.stateManager.getTacticById(this.activeTacticId);
       this.renderComments(tactic);
-      window.showToast('💬 Đã gửi góp ý chiến thuật thành công!');
+      window.showToast('Đã gửi góp ý chiến thuật thành công.');
     } else {
-      window.showToast(res.error || 'Không thể gửi bình luận!', 'error');
+      window.showToast(res.error || 'Không thể gửi bình luận.', 'error');
     }
   },
 
   openSaveModal() {
     const isMemberOrAdmin = window.stateManager.isAdmin || window.stateManager.isPlayerLoggedIn();
     if (!isMemberOrAdmin) {
-      window.showToast('Vui lòng đăng nhập Thành viên hoặc Quản trị viên để lưu kịch bản chiến thuật!', 'warning');
+      window.showToast('Vui lòng đăng nhập Thành viên hoặc Quản trị viên để lưu kịch bản chiến thuật.', 'warning');
       if (window.appModule && window.appModule.openPlayerLoginModal) {
         window.appModule.openPlayerLoginModal();
       }
@@ -242,7 +242,7 @@ Object.assign(window.tacticsModule, {
     const description = document.getElementById('save-tactic-desc')?.value.trim();
 
     if (!title) {
-      window.showToast('Vui lòng nhập tên bài chiến thuật!', 'error');
+      window.showToast('Vui lòng nhập tên bài chiến thuật.', 'error');
       return;
     }
 
@@ -260,9 +260,9 @@ Object.assign(window.tacticsModule, {
       this.closeSaveModal();
       window.TNT.pager.reset('playbook'); // Bài mới nằm ở đầu danh sách
       this.renderPlaybookList();
-      window.showToast(`🎉 Đã lưu bài chiến thuật "${title}" thành công!`);
+      window.showToast(`Đã lưu bài chiến thuật "${title}" thành công.`);
     } else {
-      window.showToast(res.error || 'Lỗi khi lưu chiến thuật!', 'error');
+      window.showToast(res.error || 'Lỗi khi lưu chiến thuật.', 'error');
     }
   }
 });

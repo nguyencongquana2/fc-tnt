@@ -199,6 +199,8 @@ window.appModule = {
       winRateEl.title = `${overview.wins} thắng, ${overview.draws} hòa, ${overview.losses} thua`;
     }
     if (totalGoalsEl) totalGoalsEl.innerText = `${overview.goalsFor}`;
+    const goalsDescEl = document.getElementById('dash-goals-desc');
+    if (goalsDescEl) goalsDescEl.innerText = `Thủng lưới ${overview.goalsAgainst} bàn`;
     if (totalPlayersEl) totalPlayersEl.innerText = overview.totalPlayers;
 
     // Update Dashboard Mini Spotlight (Top MVP, Top Scorer, Top Assist)
@@ -215,7 +217,7 @@ window.appModule = {
         mvpSpotlight.innerHTML = `
           <div class="spotlight-player-row">
             <div class="spotlight-avatar-box wrap-mvp">
-              <img src="${window.escapeHtml(topMVP.player.avatar)}" alt="${window.escapeHtml(topMVP.player.name)}">
+              <img src="${window.escapeHtml(window.TNTGuestJersey.avatarOf(topMVP.player))}" alt="${window.escapeHtml(topMVP.player.name)}">
               <span class="spotlight-avatar-crown"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg></span>
             </div>
             <div class="spotlight-player-info">
@@ -238,7 +240,7 @@ window.appModule = {
         scorerSpotlight.innerHTML = `
           <div class="spotlight-player-row">
             <div class="spotlight-avatar-box wrap-scorer">
-              <img src="${window.escapeHtml(topScorer.player.avatar)}" alt="${window.escapeHtml(topScorer.player.name)}">
+              <img src="${window.escapeHtml(window.TNTGuestJersey.avatarOf(topScorer.player))}" alt="${window.escapeHtml(topScorer.player.name)}">
               <span class="spotlight-avatar-crown"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg></span>
             </div>
             <div class="spotlight-player-info">
@@ -261,7 +263,7 @@ window.appModule = {
         assistSpotlight.innerHTML = `
           <div class="spotlight-player-row">
             <div class="spotlight-avatar-box wrap-assist">
-              <img src="${window.escapeHtml(topAssist.player.avatar)}" alt="${window.escapeHtml(topAssist.player.name)}">
+              <img src="${window.escapeHtml(window.TNTGuestJersey.avatarOf(topAssist.player))}" alt="${window.escapeHtml(topAssist.player.name)}">
               <span class="spotlight-avatar-crown"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>
             </div>
             <div class="spotlight-player-info">
@@ -320,7 +322,7 @@ window.appModule = {
         a.download = `FC_TNT_${teamName}_${new Date().toISOString().split('T')[0]}.json`;
         a.click();
         URL.revokeObjectURL(url);
-      }, '📁 Đã xuất file sao lưu. File có số điện thoại và tài khoản ngân hàng của anh em, hãy giữ kín!');
+      }, '📁 Đã xuất file sao lưu. File có số điện thoại và tài khoản ngân hàng của anh em, hãy giữ kín.');
       exportBtn.disabled = false;
     });
 
@@ -338,7 +340,7 @@ window.appModule = {
       await window.TNT.ui.attempt(async () => {
         const { restored, skipped } = await window.stateManager.importBackup(await file.text());
         const summary = `${restored.players} cầu thủ, ${restored.matches} trận đấu, ${restored.moments} khoảnh khắc, ${restored.tactics} chiến thuật`;
-        window.showToast(`✅ Đã khôi phục ${summary}.`);
+        window.showToast(`Đã khôi phục ${summary}.`);
         if (skipped.length > 0) {
           console.warn('[App] Các mục không khôi phục được:', skipped);
           window.showToast(`Bỏ qua ${skipped.length} mục không hợp lệ trong file.`, 'warning');
@@ -356,7 +358,7 @@ window.appModule = {
     if (editTeamBtn && teamModal) {
       editTeamBtn.addEventListener('click', () => {
         if (!window.stateManager.isAdmin) {
-          window.showToast('Chỉ Quản trị viên mới có quyền đổi thông tin đội!', 'error');
+          window.showToast('Chỉ Quản trị viên mới có quyền đổi thông tin đội.', 'error');
           return;
         }
         const info = window.stateManager.data.teamInfo;
@@ -370,18 +372,18 @@ window.appModule = {
       teamForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!window.stateManager.isAdmin) {
-          window.showToast('Chỉ Quản trị viên mới có quyền đổi thông tin đội!', 'error');
+          window.showToast('Chỉ Quản trị viên mới có quyền đổi thông tin đội.', 'error');
           return;
         }
         const name = document.getElementById('team-name-input').value.trim();
         const slogan = document.getElementById('team-slogan-input').value.trim();
         if (!name) {
-          window.showToast('Vui lòng nhập tên đội bóng!', 'error');
+          window.showToast('Vui lòng nhập tên đội bóng.', 'error');
           return;
         }
 
         const saved = await window.TNT.ui.attempt(
-          () => window.stateManager.updateTeamInfo({ name, slogan }), 'Đã lưu thông tin đội bóng!'
+          () => window.stateManager.updateTeamInfo({ name, slogan }), 'Đã lưu thông tin đội bóng.'
         );
         if (saved) document.getElementById('team-modal').classList.remove('active');
       });

@@ -8,7 +8,7 @@ window.matchesModule = window.matchesModule || {};
 Object.assign(window.matchesModule, {
   openCreateMatchModal(editId = null) {
     if (!window.stateManager || !window.stateManager.isAdmin) {
-      window.showToast('Chỉ Quản trị viên mới có quyền thêm hoặc sửa trận đấu!', 'error');
+      window.showToast('Chỉ Quản trị viên mới có quyền thêm hoặc sửa trận đấu.', 'error');
       return;
     }
     this.currentEditMatchId = editId;
@@ -80,17 +80,12 @@ Object.assign(window.matchesModule, {
   renderLineupOption(p, isChecked) {
     const esc = window.escapeHtml;
     const isGuest = window.TNTGuestJersey.isGuestPlayer(p);
-    let avatar = p.avatar;
-    if ((!avatar || avatar.includes('unsplash')) && isGuest) {
-      avatar = window.TNTGuestJersey.generateJerseyDataUri(p.jerseyColor || 'white', p.number || 'K', p.invitedBy);
-    }
-    if (!avatar) avatar = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
     const nickname = (p.nickname || '').trim();
 
     return `
       <label class="lineup-item-label ${isChecked ? 'selected-item' : ''} ${isGuest ? 'is-guest-item' : ''}" id="lineup-label-${esc(p.id)}">
         <input type="checkbox" name="selected_players" value="${esc(p.id)}" ${isChecked ? 'checked' : ''} onchange="this.closest('.lineup-item-label').classList.toggle('selected-item', this.checked)">
-        <img class="lineup-item-avatar" src="${esc(avatar)}" alt="${esc(p.name)}">
+        <img class="lineup-item-avatar" src="${esc(window.TNTGuestJersey.avatarOf(p))}" alt="${esc(p.name)}">
         <div style="overflow: hidden;">
           <div class="lineup-item-name" style="${isGuest ? 'color: var(--accent-gold);' : ''}">
             ${esc(p.name)}${nickname && nickname !== p.name ? ` (${esc(nickname)})` : ''} ${isGuest ? '<span style="font-size: max(0.62rem, var(--text-min)); background: rgba(245,158,11,0.2); padding: 1px 4px; border-radius: 3px;">Khách</span>' : ''}
@@ -122,7 +117,7 @@ Object.assign(window.matchesModule, {
 
     const opponent = document.getElementById('match-opponent')?.value.trim();
     if (!opponent) {
-      window.showToast('Vui lòng nhập tên đối thủ!', 'error');
+      window.showToast('Vui lòng nhập tên đối thủ.', 'error');
       return;
     }
 
@@ -137,7 +132,7 @@ Object.assign(window.matchesModule, {
     const selectedPlayerIds = Array.from(selectedCheckboxes).map(cb => cb.value);
 
     if (selectedPlayerIds.length === 0) {
-      window.showToast('Vui lòng chọn ít nhất một cầu thủ tham gia trận đấu!', 'error');
+      window.showToast('Vui lòng chọn ít nhất một cầu thủ tham gia trận đấu.', 'error');
       return;
     }
 
@@ -171,13 +166,13 @@ Object.assign(window.matchesModule, {
     try {
       if (editId) {
         await window.stateManager.updateMatch(editId, matchData);
-        window.showToast('Đã cập nhật thông tin trận đấu!');
+        window.showToast('Đã cập nhật thông tin trận đấu.');
       } else {
         // Giữ nguyên mã trận giữa các lần bấm lại để không tạo trùng khi mất phản hồi mạng.
         this.draftMatchId = this.draftMatchId || `m_${Date.now()}`;
         await window.stateManager.addMatch({ ...matchData, id: this.draftMatchId });
         window.TNT.pager.reset('matches');
-        window.showToast('✅ Đã lưu trận đấu! Giờ bạn có thể chấm điểm chi tiết.');
+        window.showToast('Đã lưu trận đấu. Giờ bạn có thể chấm điểm chi tiết.');
       }
       const openId = editId ? this.currentMatchId : this.draftMatchId;
       this.draftMatchId = null;
@@ -205,7 +200,7 @@ Object.assign(window.matchesModule, {
   requestEditMatch(id, e = null) {
     if (e) e.stopPropagation();
     if (!window.stateManager || !window.stateManager.isAdmin) {
-      window.showToast('🔒 Hãy đăng nhập Quản trị viên để sửa trận đấu!', 'info');
+      window.showToast('Hãy đăng nhập Quản trị viên để sửa trận đấu.', 'info');
       return;
     }
     const m = window.stateManager.getMatchById(id);
@@ -213,10 +208,10 @@ Object.assign(window.matchesModule, {
 
     this.pendingPinAction = { type: 'EDIT', matchId: id };
     this.openPinVerifyModal({
-      title: '🛡️ Xác Thực PIN Quản Trị Để Sửa Trận',
+      title: 'Nhập PIN Để Sửa Trận',
       match: m,
       desc: 'Vui lòng nhập Mã PIN Quản trị viên để mở quyền chỉnh sửa tỉ số, ngày giờ hoặc danh sách ra sân trận này.',
-      btnText: '🔓 Xác Nhận Mở Form Sửa',
+      btnText: 'Xác Nhận Mở Form Sửa',
       isDanger: false
     });
   },
@@ -224,7 +219,7 @@ Object.assign(window.matchesModule, {
   requestDeleteMatch(id, e = null) {
     if (e) e.stopPropagation();
     if (!window.stateManager || !window.stateManager.isAdmin) {
-      window.showToast('🔒 Hãy đăng nhập Quản trị viên để xóa trận đấu!', 'info');
+      window.showToast('Hãy đăng nhập Quản trị viên để xóa trận đấu.', 'info');
       return;
     }
     const m = window.stateManager.getMatchById(id);
@@ -232,26 +227,26 @@ Object.assign(window.matchesModule, {
 
     this.pendingPinAction = { type: 'DELETE', matchId: id };
     this.openPinVerifyModal({
-      title: '🚨 Xác Thực PIN Để XÓA VĨNH VIỄN Trận Đấu',
+      title: 'Nhập PIN Để Xóa Trận Đấu',
       match: m,
-      desc: 'CẢNH BÁO NGUY HIỂM: Trận đấu này và toàn bộ thống kê (điểm số, bàn thắng, kiến tạo) sẽ bị xóa vĩnh viễn khỏi hệ thống! Hãy nhập mã PIN Quản trị viên để xác nhận.',
-      btnText: '🗑️ Xác Nhận Xóa Vĩnh Viễn',
+      desc: 'Trận này cùng điểm số, bàn thắng, kiến tạo của nó sẽ bị xóa vĩnh viễn, không khôi phục được. Nhập mã PIN Quản trị viên để xác nhận.',
+      btnText: 'Xác Nhận Xóa Vĩnh Viễn',
       isDanger: true
     });
   },
 
   requestClearAllMatches() {
     if (!window.stateManager || !window.stateManager.isAdmin) {
-      window.showToast('🔒 Hãy đăng nhập Quản trị viên để thực hiện!', 'info');
+      window.showToast('Hãy đăng nhập Quản trị viên để thực hiện.', 'info');
       return;
     }
 
     this.pendingPinAction = { type: 'CLEAR_ALL' };
     this.openPinVerifyModal({
-      title: '⚠️ Xác Thực PIN Để Xóa Tất Cả Trận Đấu',
+      title: 'Nhập PIN Để Xóa Tất Cả Trận Đấu',
       match: null,
-      desc: 'NGUY HIỂM TỘT CÙNG: Toàn bộ tất cả các trận đấu trong mùa giải sẽ bị xóa trắng! Vui lòng nhập mã PIN Quản trị viên để xác nhận.',
-      btnText: '🚨 Xóa Toàn Bộ Trận Đấu',
+      desc: 'Tất cả trận đấu trong mùa giải sẽ bị xóa vĩnh viễn, không khôi phục được. Nhập mã PIN Quản trị viên để xác nhận.',
+      btnText: 'Xóa Toàn Bộ Trận Đấu',
       isDanger: true
     });
   },
@@ -333,7 +328,7 @@ Object.assign(window.matchesModule, {
 
     if (!pin) {
       if (errorEl) {
-        errorEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-x"/></svg> Vui lòng nhập mã PIN!';
+        errorEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-x"/></svg> Vui lòng nhập mã PIN.';
         errorEl.style.display = 'inline';
       }
       return;
@@ -362,7 +357,7 @@ Object.assign(window.matchesModule, {
         }
       } else {
         if (errorEl) {
-          errorEl.textContent = '' + (res?.error || 'Mã PIN không đúng!');
+          errorEl.textContent = res?.error || 'Mã PIN không đúng.';
           errorEl.style.display = 'inline';
         }
         if (input) {
@@ -374,7 +369,7 @@ Object.assign(window.matchesModule, {
       }
     } catch (err) {
       if (errorEl) {
-        errorEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-x"/></svg> Lỗi kết nối xác thực!';
+        errorEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-x"/></svg> Lỗi kết nối xác thực.';
         errorEl.style.display = 'inline';
       }
     } finally {
@@ -388,14 +383,14 @@ Object.assign(window.matchesModule, {
   async executeDeleteMatch(id) {
     const opponent = window.stateManager.getMatchById(id)?.opponent || 'trận đấu';
     const deleted = await window.TNT.ui.attempt(
-      () => window.stateManager.deleteMatch(id), `🗑️ Đã xóa vĩnh viễn trận gặp "${opponent}"!`, 'info'
+      () => window.stateManager.deleteMatch(id), `Đã xóa vĩnh viễn trận gặp "${opponent}".`, 'info'
     );
     if (deleted) this.closeDeletedMatchViews();
   },
 
   async executeClearAllMatches() {
     const deleted = await window.TNT.ui.attempt(
-      () => window.stateManager.clearAllMatches(), '🗑️ Đã xóa toàn bộ trận đấu trong mùa giải!', 'info'
+      () => window.stateManager.clearAllMatches(), 'Đã xóa toàn bộ trận đấu trong mùa giải.', 'info'
     );
     if (deleted) this.closeDeletedMatchViews();
   },

@@ -699,21 +699,6 @@ body {
   gap: 1.25rem;
 }
 
-.spotlight-title-badge {
-  display: inline-block;
-  font-size: max(0.72rem, var(--text-min));
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: var(--radius-full);
-  background: rgba(245, 158, 11, 0.15);
-  color: light-dark(#785702, #fbbf24);
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  vertical-align: middle;
-  margin-left: 0.35rem;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-}
-
 .spotlight-card {
   border-radius: var(--radius-xl);
   padding: 1.25rem 1.35rem;
@@ -1053,7 +1038,7 @@ body {
 
 
 /* ==========================================================================
-   SEO & BRANDING SITE FOOTER
+   CHÂN TRANG
    ========================================================================== */
 .site-footer {
   margin-top: 3.5rem;
@@ -1087,41 +1072,6 @@ body {
   font-weight: 800;
   color: light-dark(#0f172a, #fff);
   letter-spacing: 0.5px;
-}
-
-.site-footer-desc {
-  font-size: 0.88rem;
-  line-height: 1.6;
-  color: var(--text-dim);
-  max-width: 650px;
-  margin: 0 auto 1.25rem;
-}
-
-.site-footer-keywords {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
-}
-
-.footer-keyword-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.75rem;
-  background: light-dark(rgba(15, 23, 42, 0.03), rgba(255, 255, 255, 0.04));
-  border: 1px solid light-dark(rgba(15, 23, 42, 0.108), rgba(255, 255, 255, 0.08));
-  border-radius: 999px;
-  font-size: max(0.76rem, var(--text-min));
-  color: var(--text-muted);
-  transition: all 0.2s ease;
-}
-
-.footer-keyword-badge:hover {
-  background: rgba(16, 185, 129, 0.12);
-  border-color: rgba(16, 185, 129, 0.3);
-  color: var(--accent-emerald);
 }
 
 .site-footer-bottom {

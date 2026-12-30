@@ -27,7 +27,7 @@
           if (!file) return;
 
           if (file.size > 10 * 1024 * 1024) {
-            window.showToast('Vui lòng chọn ảnh dung lượng dưới 10MB!', 'warning');
+            window.showToast('Vui lòng chọn ảnh dung lượng dưới 10MB.', 'warning');
             myProfileAvatarFile.value = '';
             return;
           }
@@ -48,10 +48,10 @@
             const inp = document.getElementById('my-profile-avatar-input');
             if (prev) prev.src = base64;
             if (inp) inp.value = base64;
-            window.showToast('📸 Đã nạp ảnh đại diện mới! Hãy bấm "Lưu Hồ Sơ" để hoàn tất.');
+            window.showToast('Đã chọn ảnh mới. Bấm "Lưu Hồ Sơ" để hoàn tất.');
           } catch (err) {
             console.warn('[Profile] Avatar upload failed:', err.message);
-            window.showToast('Lỗi khi đọc file ảnh!', 'error');
+            window.showToast('Lỗi khi đọc file ảnh.', 'error');
           }
         });
       }
@@ -66,7 +66,7 @@
 
           const birthday = window.TNTBirthday.normalizeBirthday(document.getElementById('my-profile-birthday')?.value);
           if (birthday === null) {
-            if (errorEl) errorEl.innerText = 'Ngày sinh không hợp lệ! Nhập theo dạng ngày/tháng, ví dụ 25/12.';
+            if (errorEl) errorEl.innerText = 'Ngày sinh không hợp lệ. Nhập theo dạng ngày/tháng, ví dụ 25/12.';
             return;
           }
 
@@ -104,12 +104,12 @@
           }
 
           if (res.success) {
-            window.showToast('✅ Đã lưu cập nhật thông tin cá nhân!');
+            window.showToast('Đã lưu cập nhật thông tin cá nhân.');
             this.closeMyProfileModal();
             this.updateAuthUI();
             if (window.playersModule) window.playersModule.renderPlayers();
           } else {
-            if (errorEl) errorEl.innerText = res.error || 'Cập nhật thất bại!';
+            if (errorEl) errorEl.innerText = res.error || 'Cập nhật thất bại.';
           }
         });
       }
@@ -137,7 +137,7 @@
       box.innerHTML = `
         <div class="my-summary">
           <button type="button" class="my-summary-item my-summary-me" onclick="window.appModule.openMyProfileModal()" title="Xem và sửa hồ sơ của bạn">
-            <img src="${esc(me.avatar)}" alt="">
+            <img src="${esc(window.TNTGuestJersey.avatarOf(me))}" alt="">
             <span class="my-summary-text"><small>Chào bạn</small><strong>${esc(me.nickname || me.name)}</strong></span>
           </button>
           <button type="button" class="my-summary-item" onclick="window.TNT.funds.openHistoryModal('${esc(me.id)}')" title="Xem lịch sử nạp và trừ quỹ của bạn">
@@ -179,7 +179,7 @@
 
       // Header info
       const prev = document.getElementById('my-profile-avatar-preview');
-      if (prev) prev.src = player.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80';
+      if (prev) prev.src = window.TNTGuestJersey.avatarOf(player);
       const avatarInp = document.getElementById('my-profile-avatar-input');
       if (avatarInp) avatarInp.value = '';
 

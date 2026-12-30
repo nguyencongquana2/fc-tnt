@@ -41,10 +41,6 @@
       listContainer.innerHTML = payments.map((p, idx) => {
         const player = allPlayers.find(x => x.id === p.playerId);
         const isGuest = isGuestPlayer(player);
-        let avatar = player ? player.avatar : 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
-        if (isGuest && root.TNTGuestJersey && (!avatar || avatar.includes('unsplash'))) {
-          avatar = root.TNTGuestJersey.generateJerseyDataUri(player?.jerseyColor || 'white', player?.number || 'K', player?.invitedBy);
-        }
         const isPayer = (p.playerId === this.currentFinanceData.payerPlayerId);
 
         return `
@@ -52,7 +48,7 @@
             <td style="width: 40px; text-align: center; color: var(--text-dim); font-weight: 600;">${idx + 1}</td>
             <td>
               <div style="display: flex; align-items: center; gap: 0.6rem;">
-                <img src="${window.escapeHtml(avatar || '')}" alt="" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1.5px solid ${p.isPaid ? 'var(--accent-emerald)' : (isGuest ? 'rgba(245, 158, 11, 0.7)' : 'rgba(255,255,255,0.1)')};">
+                <img src="${window.escapeHtml(root.TNTGuestJersey.avatarOf(player))}" alt="" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1.5px solid ${p.isPaid ? 'var(--accent-emerald)' : (isGuest ? 'rgba(245, 158, 11, 0.7)' : 'rgba(255,255,255,0.1)')};">
                 <div>
                   <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
                     <strong style="color: var(--text-main); font-size: 0.95rem;">${window.escapeHtml(p.playerName)}</strong>
@@ -101,14 +97,14 @@
     // Hỗ trợ tự động trừ ví người bảo lãnh cho khách mời
     async deductFromMemberFunds() {
       if (!this.currentFinanceData || !this.currentFinanceData.payments || this.currentFinanceData.payments.length === 0) {
-        window.showToast('Không có danh sách cầu thủ để trừ tiền quỹ!', 'error');
+        window.showToast('Không có danh sách cầu thủ để trừ tiền quỹ.', 'error');
         return;
       }
 
       const fin = this.currentFinanceData;
       const splitAmount = fin.splitAmountPerPerson;
       if (!splitAmount || splitAmount <= 0) {
-        window.showToast('Số tiền chia mỗi người phải lớn hơn 0đ!', 'error');
+        window.showToast('Số tiền chia mỗi người phải lớn hơn 0đ.', 'error');
         return;
       }
 
@@ -139,9 +135,9 @@
         if (unsponsoredGuests.length > 0) {
           const guestNames = unsponsoredGuests.map(g => g.payment.playerName).join(', ');
           window.TNT.ui.alert(
-            `ℹ️ Tất cả THÀNH VIÊN và KHÁCH CÓ BẢO LÃNH đều đã nộp (hoặc ứng tiền)!\n\n` +
-            `⚠️ Còn ${unsponsoredGuests.length} KHÁCH MỜI CHƯA CÓ BẢO LÃNH:\n👉 ${guestNames}\n\n` +
-            `💡 Thu tiền mặt rồi bấm "Thu tiền mặt" ở dòng của khách.`
+            `Tất cả THÀNH VIÊN và KHÁCH CÓ BẢO LÃNH đều đã nộp (hoặc ứng tiền)!\n\n` +
+            `Còn ${unsponsoredGuests.length} KHÁCH MỜI CHƯA CÓ BẢO LÃNH:\n👉 ${guestNames}\n\n` +
+            `Thu tiền mặt rồi bấm "Thu tiền mặt" ở dòng của khách.`
           );
         } else {
           window.TNT.ui.alert('✅ Tất cả thành viên trong trận đấu này đều ĐÃ NỘP TIỀN SÂN (hoặc là người ứng tiền)!\nKhông còn ai chưa nộp để trừ ví.');
@@ -240,7 +236,7 @@
         window.stateManager.adoptMatch(result.data.match);
       });
       if (!deducted) return;
-      window.showToast(`🎉 ${message}`, 'success');
+      window.showToast(message, 'success');
     },
 
     // Sao chép báo cáo tiền sân để dán vào nhóm Zalo
@@ -271,12 +267,12 @@
         const btn = document.getElementById('btn-copy-messenger');
         if (btn) {
           const originalText = btn.innerHTML;
-          btn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg> Đã Copy!';
+          btn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg> Đã Copy.';
           setTimeout(() => { btn.innerHTML = originalText; }, 2500);
         }
       };
 
-      root.TNT.utils.copyToClipboard(text, '📋 Đã sao chép báo cáo tiền sân!')
+      root.TNT.utils.copyToClipboard(text, 'Đã sao chép báo cáo tiền sân.')
         .then(notifyCopySuccess)
         .catch(() => window.prompt('Sao chép nội dung báo cáo bên dưới:', text));
     }

@@ -9,7 +9,7 @@ import {
   addComment, createTactic, deleteComment, deleteTactic, getTactic, listTactics, toggleLike, updateTactic
 } from './tactic.service.ts';
 
-const tacticId = (value: unknown) => requireId(value, 'ID bài chiến thuật không hợp lệ!');
+const tacticId = (value: unknown) => requireId(value, 'ID bài chiến thuật không hợp lệ.');
 
 export function createTacticsRouter(): Router {
   const router = Router();
@@ -26,16 +26,16 @@ export function createTacticsRouter(): Router {
   }));
   router.delete('/:id', requireAdminOrPlayer, route(async (req, res) => {
     await deleteTactic(tacticId(req.params.id), await viewerOf(req));
-    res.json({ success: true, message: 'Đã xóa bài chiến thuật thành công!' });
+    res.json({ success: true, message: 'Đã xóa bài chiến thuật thành công.' });
   }));
 
   router.post('/:id/comments', commentRateLimiter, route(async (req, res) => {
     res.status(201).json(await addComment(tacticId(req.params.id), req.body, await viewerOf(req)));
   }));
   router.delete('/:id/comments/:commentId', requireAdminOrPlayer, route(async (req, res) => {
-    const commentId = requireId(req.params.commentId, 'ID bình luận không hợp lệ!');
+    const commentId = requireId(req.params.commentId, 'ID bình luận không hợp lệ.');
     await deleteComment(tacticId(req.params.id), commentId, await viewerOf(req));
-    res.json({ success: true, message: 'Đã xóa bình luận thành công!' });
+    res.json({ success: true, message: 'Đã xóa bình luận thành công.' });
   }));
   router.post('/:id/like', reactionRateLimiter, route(async (req, res) => {
     res.json(await toggleLike(tacticId(req.params.id), await viewerOf(req), req.body?.userId, clientIp(req)));

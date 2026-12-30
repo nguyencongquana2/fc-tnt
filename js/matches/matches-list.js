@@ -63,7 +63,7 @@ Object.assign(window.matchesModule, {
             </div>
             <div class="live-card-cta">
               <button class="btn btn-emerald btn-sm live-pulse-btn">
-                <svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> Tiếp tục trợ lý sân cỏ & ghi bàn →
+                <svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> Tiếp tục ghi trận →
               </button>
               ${window.stateManager?.isAdmin ? `
                 <button type="button" class="btn btn-secondary btn-sm live-discard-btn"
@@ -168,7 +168,7 @@ Object.assign(window.matchesModule, {
               <div class="match-bottom-details">
                 ${motmPlayer ? `
                   <div class="motm-badge-preview">
-                    ${motmPlayer.avatar ? `<img class="motm-avatar-small" src="${window.escapeHtml(motmPlayer.avatar)}" alt="${window.escapeHtml(motmName)}">` : ''}
+                    <img class="motm-avatar-small" src="${window.escapeHtml(window.TNTGuestJersey.avatarOf(motmPlayer))}" alt="${window.escapeHtml(motmName)}">
                     <span><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> MOTM: <strong>${window.escapeHtml(motmName)}</strong> (${highestRating.toFixed(1)}<svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg>)</span>
                   </div>
                 ` : escapedNote ? `

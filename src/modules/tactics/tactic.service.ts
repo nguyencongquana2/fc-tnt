@@ -12,7 +12,7 @@ import { parseDrawings, parsePieces } from './board-input.ts';
 import { TACTICS_ROOM } from './tactics-room.ts';
 
 const CATEGORIES = ['corner', 'throw_in', 'pressing_escape', 'freekick', 'defense', 'attack', 'custom'];
-const NOT_FOUND = 'Không tìm thấy bài chiến thuật!';
+const NOT_FOUND = 'Không tìm thấy bài chiến thuật.';
 
 const anonymousKey = (raw: string) => `anon_${crypto.createHash('sha256').update(raw).digest('hex').slice(0, 16)}`;
 
@@ -45,7 +45,7 @@ export const getTactic = async (id: string) => toTacticView(await findTactic(id)
 export function pickTacticFields(body: Record<string, unknown>): Partial<Tactic> {
   const fields: Partial<Tactic> = {};
   if (body.title !== undefined) fields.title = text(body.title, 200);
-  if (fields.title === '') throw badRequest('Vui lòng nhập tên bài chiến thuật!');
+  if (fields.title === '') throw badRequest('Vui lòng nhập tên bài chiến thuật.');
   if (body.category !== undefined) fields.category = CATEGORIES.includes(body.category as string) ? body.category as string : 'custom';
   if (body.description !== undefined) fields.description = text(body.description, 5000);
   if (body.formationHome !== undefined) fields.formationHome = text(body.formationHome, 40);
@@ -57,21 +57,21 @@ export function pickTacticFields(body: Record<string, unknown>): Partial<Tactic>
 
 export async function createTactic(body: Record<string, unknown>, viewer: Viewer): Promise<Tactic> {
   const fields = pickTacticFields(body);
-  if (!fields.title) throw badRequest('Vui lòng nhập tên bài chiến thuật!');
+  if (!fields.title) throw badRequest('Vui lòng nhập tên bài chiến thuật.');
   const { id, name, avatar } = await commentAuthorOf(viewer);
   const author = viewer.isAdmin
     ? { id, name: 'Đội Trưởng / BHL', role: 'admin', avatar }
     : { id, name, role: 'player', avatar };
 
   const created = await TacticModel.create({ ...fields, author, id: `tactic_${Date.now()}_${crypto.randomBytes(3).toString('hex')}` });
-  broadcastDataUpdate('tactics', `📋 Chiến thuật mới "${created.title}" vừa được thêm bởi ${author.name}!`);
+  broadcastDataUpdate('tactics', `Chiến thuật mới "${created.title}" vừa được thêm bởi ${author.name}.`);
   return toTacticView(created.toObject());
 }
 
 function assertCanManage(tactic: Tactic, viewer: Viewer): void {
   const isAuthor = Boolean(tactic.author?.id) && tactic.author!.id === viewer.player?.playerId;
   if (!viewer.isAdmin && (!isAuthor || tactic.isPreset)) {
-    throw forbidden('Bạn chỉ có quyền sửa hoặc xóa bài chiến thuật do chính mình tạo!');
+    throw forbidden('Bạn chỉ có quyền sửa hoặc xóa bài chiến thuật do chính mình tạo.');
   }
 }
 
@@ -81,7 +81,7 @@ export async function updateTactic(id: string, body: Record<string, unknown>, vi
     { id }, { $set: { ...pickTacticFields(body), updatedAt: new Date() } }, { returnDocument: 'after', runValidators: true }
   ).lean();
   if (!updated) throw notFound(NOT_FOUND);
-  broadcastDataUpdate('tactics', `✏️ Chiến thuật "${updated.title}" vừa được cập nhật!`);
+  broadcastDataUpdate('tactics', `Chiến thuật "${updated.title}" vừa được cập nhật.`);
   return toTacticView(updated);
 }
 
@@ -89,12 +89,12 @@ export async function deleteTactic(id: string, viewer: Viewer): Promise<void> {
   const tactic = await findTactic(id);
   assertCanManage(tactic, viewer);
   await TacticModel.deleteOne({ id });
-  broadcastDataUpdate('tactics', `🗑️ Bài chiến thuật "${tactic.title}" đã được xóa.`);
+  broadcastDataUpdate('tactics', `Bài chiến thuật "${tactic.title}" đã được xóa.`);
 }
 
 export async function addComment(id: string, body: unknown, viewer: Viewer): Promise<TacticComment> {
   const { isValid, errors, sanitized } = validateCommentInput(record(body));
-  if (!isValid) throw badRequest(errors[0] ?? 'Nội dung bình luận không hợp lệ!');
+  if (!isValid) throw badRequest(errors[0] ?? 'Nội dung bình luận không hợp lệ.');
 
   const author = await commentAuthorOf(viewer);
   const comment: TacticComment = {
@@ -109,20 +109,20 @@ export async function addComment(id: string, body: unknown, viewer: Viewer): Pro
   if (!tactic) throw notFound(NOT_FOUND);
 
   emitToRoom(TACTICS_ROOM, 'tactics_comment_added', { tacticId: id, comment });
-  broadcastDataUpdate('tactics', `💬 Bình luận mới về chiến thuật "${tactic.title}"!`);
+  broadcastDataUpdate('tactics', `Bình luận mới về chiến thuật "${tactic.title}".`);
   return comment;
 }
 
 export async function deleteComment(id: string, commentId: string, viewer: Viewer): Promise<void> {
   const tactic = await findTactic(id);
   const comment = tactic.comments?.find(c => c.id === commentId);
-  if (!comment) throw notFound('Không tìm thấy bình luận!');
+  if (!comment) throw notFound('Không tìm thấy bình luận.');
   const isAuthor = Boolean(comment.playerId) && comment.playerId === viewer.player?.playerId;
-  if (!viewer.isAdmin && !isAuthor) throw forbidden('Chỉ tác giả hoặc Quản trị viên mới được xóa bình luận này!');
+  if (!viewer.isAdmin && !isAuthor) throw forbidden('Chỉ tác giả hoặc Quản trị viên mới được xóa bình luận này.');
 
   await TacticModel.updateOne({ id }, { $pull: { comments: { id: commentId } } });
   emitToRoom(TACTICS_ROOM, 'tactics_comment_deleted', { tacticId: id, commentId });
-  broadcastDataUpdate('tactics', '🗑️ Một bình luận chiến thuật đã được xóa.');
+  broadcastDataUpdate('tactics', 'Một bình luận chiến thuật đã được xóa.');
 }
 
 /** Không bao giờ lưu token hay IP vào "likes": khách được nhận diện bằng mã băm. */

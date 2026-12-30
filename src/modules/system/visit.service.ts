@@ -10,7 +10,7 @@ const REPORT_DAYS = 7;
 const DEVICE_ID = /^[a-f0-9]{32}$/;
 
 export async function recordVisit(deviceId: unknown, now = Date.now()): Promise<void> {
-  if (typeof deviceId !== 'string' || !DEVICE_ID.test(deviceId)) throw badRequest('Mã thiết bị không hợp lệ!');
+  if (typeof deviceId !== 'string' || !DEVICE_ID.test(deviceId)) throw badRequest('Mã thiết bị không hợp lệ.');
   const visit = { day: todayInVietnam(now), deviceId };
   const lastAt = new Date(now);
 

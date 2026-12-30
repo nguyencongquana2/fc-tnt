@@ -1,5 +1,20 @@
+import dns from 'node:dns';
 import mongoose from 'mongoose';
 import type { ClientSession } from 'mongoose';
+
+/** Địa chỉ database trong biến môi trường, dùng chung cho máy chủ và lệnh dọn dữ liệu. */
+export function databaseUri(): string {
+  const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017/fc_ntn';
+  // Một số nhà mạng không phân giải được bản ghi SRV của MongoDB Atlas.
+  if (uri.startsWith('mongodb+srv://')) {
+    try {
+      dns.setServers(['8.8.8.8', '8.8.4.4', '1.1.1.1']);
+    } catch (err) {
+      console.warn('Không đặt được máy chủ DNS:', (err as Error).message);
+    }
+  }
+  return uri;
+}
 
 export function isDatabaseConnected(): boolean {
   return mongoose.connection.readyState === 1;

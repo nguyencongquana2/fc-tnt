@@ -1,7 +1,7 @@
 /** Tạo dữ liệu ban đầu cho database còn trống. Không ghi đè dữ liệu đã có. */
 
-import { INITIAL_MOMENTS, OFFICIAL_PLAYERS, OFFICIAL_TACTICS } from '../shared/shared-utils.ts';
-import { MomentModel, PlayerModel, TacticModel, TeamModel } from './models.ts';
+import { OFFICIAL_PLAYERS, OFFICIAL_TACTICS } from '../shared/shared-utils.ts';
+import { PlayerModel, TacticModel, TeamModel } from './models.ts';
 import { DEFAULT_TEAM } from './read-snapshot.ts';
 
 export async function seedInitialData(): Promise<void> {
@@ -15,12 +15,8 @@ export async function seedInitialData(): Promise<void> {
     console.log('🌱 Đã tạo thông tin đội bóng ban đầu');
   }
 
-  if (await MomentModel.countDocuments() === 0) {
-    await MomentModel.insertMany(INITIAL_MOMENTS);
-    console.log('🌱 Đã tạo khoảnh khắc mẫu');
+  if (await TacticModel.countDocuments() === 0) {
+    await TacticModel.insertMany(OFFICIAL_TACTICS);
+    console.log(`🌱 Đã tạo ${OFFICIAL_TACTICS.length} bài chiến thuật mẫu`);
   }
-
-  await TacticModel.bulkWrite(OFFICIAL_TACTICS.map(preset => ({
-    updateOne: { filter: { id: preset.id }, update: { $setOnInsert: preset }, upsert: true }
-  })));
 }
