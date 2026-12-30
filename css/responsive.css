@@ -766,8 +766,19 @@
   }
 
   .player-card-top {
-    gap: 0.2rem;
+    flex-wrap: wrap;
+    gap: 0 0.2rem;
     margin-bottom: 0.55rem;
+  }
+
+  /* Thẻ hẹp không đủ chỗ cho nhãn quỹ nằm giữa điểm và ảnh: đưa xuống hàng riêng */
+  .player-card-header-badge {
+    order: 1;
+    flex: 0 0 100%;
+  }
+
+  .player-card-header-badge > * {
+    margin-top: 0.45rem;
   }
 
   .player-avatar-large {
@@ -854,6 +865,12 @@
   .match-date-badge {
     font-size: var(--fs-xs);
     padding: 0.15rem 0.45rem;
+  }
+
+  /* Kết quả nằm trên, nút Tiền Sân nằm dưới để ngày giờ bên trái đủ chỗ */
+  .match-meta-right {
+    flex-direction: column-reverse;
+    align-items: flex-end;
   }
 
   .match-finance-btn {
