@@ -1,159 +1,159 @@
 /**
- * FC TNT - Poster Canvas Layout & Backdrop (js/poster/poster-draw.js)
- * Chuyên trách kết xuất đồ họa khung viền, nền gradient đa theme, header, footer và hình khối bo góc
+ * FC TNT - Nền sân và chữ của poster (js/poster/poster-draw.js)
+ * Bốn bộ màu, mặt sân làm nền cho tỉ số, hàng logo - ngày đấu và các hàm chỉnh cỡ chữ, ngắt dòng
  */
 
 (function (root) {
   'use strict';
 
+  const FONT = '"Plus Jakarta Sans", sans-serif';
+
+  // pitch: mặt sân có tỉ số. line: vạch sân. loser: số bàn của đội thua. sheet: phần thông tin bên dưới. accent: điểm của cầu thủ xuất sắc nhất.
+  const THEMES = {
+    green: { pitch: '#0b6b43', line: '#6da68e', loser: '#91bdaa', onPitch: '#ffffff', sheet: '#f7f8f4', ink: '#10211a', muted: '#52635b', accent: '#0b6b43', logo: 'tnt-logo' },
+    gold: { pitch: '#f2a900', line: '#9c6e02', loser: '#7c5803', onPitch: '#1b1505', sheet: '#1b1609', ink: '#fdf6e4', muted: '#c5b68f', accent: '#f2a900', logo: 'tnt-logo-black' },
+    red: { pitch: '#b3201c', line: '#d17977', loser: '#dd9b99', onPitch: '#ffffff', sheet: '#fbf6f3', ink: '#2a0f0d', muted: '#6f5552', accent: '#b3201c', logo: 'tnt-logo' },
+    night: { pitch: '#17301f', line: '#748379', loser: '#97a29a', onPitch: '#ffffff', sheet: '#0a1410', ink: '#eef5f0', muted: '#9db0a6', accent: '#f2a900', logo: 'tnt-logo' }
+  };
+
+  const LINE = 6;            // bề dày vạch sân
+  const CIRCLE_RADIUS = 118; // vòng tròn giữa sân
+  const HALF_CENTER = 250;   // tâm phần sân mỗi đội, tính từ mép ngoài
+  const NAME_WIDTH = 356;    // tên đội không vượt lề trái phải của poster
+  const SCORE_WIDTH = 305;   // rộng hơn nữa thì tỉ số hai chữ số chạm vòng tròn
+
   const PosterDrawMixin = {
-    drawBackground(ctx, width, height, theme) {
-      // Gradient nền chính
-      let bgGrad = ctx.createLinearGradient(0, 0, width, height);
-      if (theme === 'gold') {
-        bgGrad.addColorStop(0, '#0a0b10');
-        bgGrad.addColorStop(0.5, '#1e190d');
-        bgGrad.addColorStop(1, '#0c0a06');
-      } else if (theme === 'emerald') {
-        bgGrad.addColorStop(0, '#06120d');
-        bgGrad.addColorStop(0.5, '#0d251a');
-        bgGrad.addColorStop(1, '#040b08');
-      } else if (theme === 'fire') {
-        bgGrad.addColorStop(0, '#150608');
-        bgGrad.addColorStop(0.5, '#280c10');
-        bgGrad.addColorStop(1, '#0e0405');
-      } else {
-        // Cyber Neon Stadium
-        bgGrad.addColorStop(0, '#0a0f1d');
-        bgGrad.addColorStop(0.4, '#0f172a');
-        bgGrad.addColorStop(0.8, '#1e1b4b');
-        bgGrad.addColorStop(1, '#090d16');
+    themeColors() {
+      return THEMES[this.theme];
+    },
+
+    setFont(ctx, weight, size) {
+      ctx.font = `${weight} ${size}px ${FONT}`;
+    },
+
+    /** Tải đủ nét chữ (cả dấu tiếng Việt) trước khi vẽ, nếu không canvas sẽ dùng tạm font khác. */
+    async loadFonts(text) {
+      try {
+        await Promise.all([500, 700, 800].map(weight => document.fonts.load(`${weight} 40px ${FONT}`, text)));
+      } catch (err) {
+        console.warn('[Poster] Không tải được font, vẽ bằng font của máy:', err);
       }
-      ctx.fillStyle = bgGrad;
+    },
+
+    /** Cỡ chữ lớn nhất, không quá `size`, để `text` nằm gọn trong `maxWidth`. */
+    fitSize(ctx, text, weight, size, maxWidth) {
+      this.setFont(ctx, weight, size);
+      return Math.min(size, size * maxWidth / ctx.measureText(text).width);
+    },
+
+    /** Tên dài quá thì tách làm hai dòng ở chỗ hai nửa cân nhau nhất, thay vì thu chữ nhỏ dần. */
+    fitName(ctx, name, size, maxWidth) {
+      const oneLine = this.fitSize(ctx, name, 800, size, maxWidth);
+      const words = name.split(/\s+/);
+      if (oneLine >= size * 0.8 || words.length < 2) return { size: oneLine, lines: [name] };
+
+      const splits = words.slice(1).map((_, i) => [words.slice(0, i + 1).join(' '), words.slice(i + 1).join(' ')]);
+      return splits
+        .map(lines => ({ size: Math.min(...lines.map(line => this.fitSize(ctx, line, 800, size, maxWidth))), longest: Math.max(...lines.map(line => line.length)), lines }))
+        .sort((a, b) => b.size - a.size || a.longest - b.longest)[0];
+    },
+
+    /** Ghép các tên thành dòng, chỉ xuống dòng giữa hai tên. */
+    wrapItems(ctx, items, maxWidth) {
+      const lines = [];
+      let line = '';
+      items.forEach(item => {
+        const longer = line ? `${line}, ${item}` : item;
+        if (line && ctx.measureText(longer).width > maxWidth) {
+          lines.push(`${line},`);
+          line = item;
+        } else {
+          line = longer;
+        }
+      });
+      if (line) lines.push(line);
+      return lines;
+    },
+
+    /** Mặt sân: các dải cỏ, vạch giữa sân và đường biên ngang ngăn với phần thông tin. */
+    drawPitch(ctx, width, height, colors) {
+      ctx.fillStyle = colors.pitch;
       ctx.fillRect(0, 0, width, height);
 
-      // Vẽ họa tiết sân bóng & ánh đèn pha Neon Glow
-      ctx.save();
-      
-      // Đèn pha đỉnh
-      const topGlow = ctx.createRadialGradient(width / 2, 0, 50, width / 2, 0, width * 0.7);
-      if (theme === 'gold') {
-        topGlow.addColorStop(0, 'rgba(245, 158, 11, 0.28)');
-      } else if (theme === 'emerald') {
-        topGlow.addColorStop(0, 'rgba(16, 185, 129, 0.3)');
-      } else if (theme === 'fire') {
-        topGlow.addColorStop(0, 'rgba(244, 63, 94, 0.3)');
-      } else {
-        topGlow.addColorStop(0, 'rgba(6, 182, 212, 0.25)');
-      }
-      topGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = topGlow;
-      ctx.fillRect(0, 0, width, height * 0.6);
+      const band = width / 8;
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+      for (let i = 0; i < 8; i += 2) ctx.fillRect(i * band, 0, band, height);
 
-      // Đường line sân bóng mờ nghệ thuật
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.035)';
-      ctx.lineWidth = 2;
-      // Vòng tròn trung tâm
-      ctx.beginPath();
-      ctx.arc(width / 2, height / 2, width * 0.32, 0, Math.PI * 2);
-      ctx.stroke();
-      // Vạch giữa sân
-      ctx.beginPath();
-      ctx.moveTo(0, height / 2);
-      ctx.lineTo(width, height / 2);
-      ctx.stroke();
-
-      // Họa tiết góc khung viền thể thao
-      const borderPadding = 30;
-      const cornerSize = 40;
-      ctx.strokeStyle = theme === 'gold' ? 'rgba(245, 158, 11, 0.35)' : 'rgba(16, 185, 129, 0.35)';
-      ctx.lineWidth = 3;
-
-      // Top Left
-      ctx.beginPath();
-      ctx.moveTo(borderPadding, borderPadding + cornerSize);
-      ctx.lineTo(borderPadding, borderPadding);
-      ctx.lineTo(borderPadding + cornerSize, borderPadding);
-      ctx.stroke();
-
-      // Top Right
-      ctx.beginPath();
-      ctx.moveTo(width - borderPadding - cornerSize, borderPadding);
-      ctx.lineTo(width - borderPadding, borderPadding);
-      ctx.lineTo(width - borderPadding, borderPadding + cornerSize);
-      ctx.stroke();
-
-      // Bottom Left
-      ctx.beginPath();
-      ctx.moveTo(borderPadding, height - borderPadding - cornerSize);
-      ctx.lineTo(borderPadding, height - borderPadding);
-      ctx.lineTo(borderPadding + cornerSize, height - borderPadding);
-      ctx.stroke();
-
-      // Bottom Right
-      ctx.beginPath();
-      ctx.moveTo(width - borderPadding - cornerSize, height - borderPadding);
-      ctx.lineTo(width - borderPadding, height - borderPadding);
-      ctx.lineTo(width - borderPadding, height - borderPadding - cornerSize);
-      ctx.stroke();
-
-      ctx.restore();
+      ctx.fillStyle = colors.line;
+      ctx.fillRect((width - LINE) / 2, 0, LINE, height - LINE * 4);
+      ctx.fillRect(0, height - LINE * 4, width, LINE);
     },
 
-    drawHeader(ctx, width, y, match, teamInfo) {
-      ctx.save();
+    drawCenterCircle(ctx, x, y, colors) {
+      ctx.strokeStyle = colors.line;
+      ctx.fillStyle = colors.line;
+      ctx.lineWidth = LINE;
+      ctx.beginPath();
+      ctx.arc(x, y, CIRCLE_RADIUS, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x, y, LINE * 2, 0, Math.PI * 2);
+      ctx.fill();
+    },
+
+    /** Logo bên trái, ngày giờ và sân bên phải. Trả về mép dưới của hàng. */
+    drawHeader(ctx, width, y, match, logo, colors) {
+      const { left, right } = this.sheet;
+      const logoHeight = 70;
+      if (logo) ctx.drawImage(logo, left, y, logoHeight * logo.naturalWidth / logo.naturalHeight, logoHeight);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = colors.onPitch;
+      const maxWidth = width / 2 - (width - right) - 40;
+      const when = [window.formatDay(match.date), match.time].filter(Boolean).join(', ');
+      [[when, 700, y + 27], [match.venue || '', 500, y + 69]].forEach(([text, weight, baseline]) => {
+        if (!text) return;
+        this.setFont(ctx, weight, this.fitSize(ctx, text, weight, 32, maxWidth));
+        ctx.fillText(text, right, baseline);
+      });
+      return y + logoHeight;
+    },
+
+    /** Tỉ số: mỗi đội một nửa sân, tên ở trên, số bàn ở dưới. Đội thua mờ hơn, hòa thì hai bên như nhau. */
+    drawScore(ctx, width, top, bottom, match, teamName, colors) {
+      const teams = [
+        { name: teamName, score: Number(match.homeScore) || 0, x: HALF_CENTER },
+        { name: match.opponent || 'Đối thủ', score: Number(match.awayScore) || 0, x: width - HALF_CENTER }
+      ];
+      const best = Math.max(...teams.map(team => team.score));
+
+      const names = teams.map(team => this.fitName(ctx, team.name, 48, NAME_WIDTH));
+      const nameSize = Math.min(...names.map(name => name.size));
+      const lineHeight = nameSize * 1.2;
+      const nameHeight = lineHeight * Math.max(...names.map(name => name.lines.length));
+      const gap = 38;
+
+      // Chữ số cao khoảng 0,71 cỡ chữ
+      const byWidth = Math.min(...teams.map(team => this.fitSize(ctx, String(team.score), 800, 620, SCORE_WIDTH)));
+      const scoreSize = Math.min(byWidth, (bottom - top - nameHeight - gap) / 0.71);
+      const scoreHeight = scoreSize * 0.71;
+      const start = top + (bottom - top - nameHeight - gap - scoreHeight) / 2;
+      const nameBaseline = start + nameHeight - nameSize * 0.25;
+      const scoreBaseline = start + nameHeight + gap + scoreHeight;
+
+      this.drawCenterCircle(ctx, width / 2, scoreBaseline - scoreHeight / 2, colors);
+
       ctx.textAlign = 'center';
+      teams.forEach((team, i) => {
+        ctx.fillStyle = colors.onPitch;
+        this.setFont(ctx, 800, nameSize);
+        const { lines } = names[i];
+        lines.forEach((line, row) => ctx.fillText(line, team.x, nameBaseline - (lines.length - 1 - row) * lineHeight));
 
-      // Badge nhỏ trên đỉnh
-      const tagText = 'TỈ SỐ TRẬN ĐẤU';
-      ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
-      ctx.letterSpacing = '3px';
-      ctx.fillStyle = '#f59e0b';
-      ctx.fillText(tagText, width / 2, y);
-
-      // Ngày đấu & Địa điểm
-      ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
-      ctx.letterSpacing = '1px';
-      ctx.fillStyle = '#94a3b8';
-      const venueText = match.venue ? ` • 📍 ${match.venue}` : '';
-      ctx.fillText(`📅 ${window.formatDay(match.date)} ${match.time ? `(${match.time})` : ''}${venueText}`, width / 2, y + 36);
-
-      ctx.restore();
-    },
-
-    drawFooter(ctx, width, height, teamInfo) {
-      ctx.save();
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'bottom';
-
-      const footerY = height - 40;
-
-      if (this.options && this.options.showSlogan && teamInfo.slogan) {
-        ctx.font = 'italic 500 17px "Plus Jakarta Sans", sans-serif';
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
-        ctx.fillText(`"${teamInfo.slogan}"`, width / 2, footerY - 26);
-      }
-
-      ctx.font = '800 14px "Plus Jakarta Sans", sans-serif';
-      ctx.letterSpacing = '2px';
-      ctx.fillStyle = '#10b981';
-      ctx.fillText('FC-TNT.ONRENDER.COM', width / 2, footerY);
-
-      ctx.restore();
-    },
-
-    roundRect(ctx, x, y, width, height, radius) {
-      ctx.beginPath();
-      ctx.moveTo(x + radius, y);
-      ctx.lineTo(x + width - radius, y);
-      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
-      ctx.lineTo(x + width, y + height - radius);
-      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
-      ctx.lineTo(x + radius, y + height);
-      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
-      ctx.lineTo(x, y + radius);
-      ctx.quadraticCurveTo(x, y, x + radius, y);
-      ctx.closePath();
+        ctx.fillStyle = team.score === best ? colors.onPitch : colors.loser;
+        this.setFont(ctx, 800, scoreSize);
+        ctx.fillText(String(team.score), team.x, scoreBaseline);
+      });
     }
   };
 

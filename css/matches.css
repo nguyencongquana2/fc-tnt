@@ -1042,7 +1042,6 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
   padding: 1.5rem;
-  box-shadow: var(--shadow-md);
   /* Dùng chung hàng lưới với các thẻ cùng hàng: tiêu đề xuống dòng ở thẻ này thì đường kẻ các thẻ vẫn thẳng nhau */
   display: grid;
   grid-row: span 2;
@@ -1057,39 +1056,6 @@
   transform: translateY(-3px);
 }
 
-/* 1. MVP / Rating Theme - Royal Gold */
-.award-category-card.card-mvp {
-  background: linear-gradient(180deg, rgba(245, 158, 11, 0.1) 0%, light-dark(rgba(247, 248, 251, 0.75), rgba(15, 23, 42, 0.75)) 30%, var(--bg-card) 100%);
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  box-shadow: 0 4px 20px light-dark(rgba(15, 23, 42, 0.112), rgba(0, 0, 0, 0.4)); 
-}
-.award-category-card.card-mvp:hover {
-  border-color: rgba(245, 158, 11, 0.6);
-  box-shadow: 0 8px 30px light-dark(rgba(245, 158, 11, 0.132), rgba(245, 158, 11, 0.22));
-}
-
-/* 2. Top Scorer / Chiếc Giày Vàng Theme - Crimson Red / Fiery Orange */
-.award-category-card.card-scorer {
-  background: linear-gradient(180deg, rgba(239, 68, 68, 0.12) 0%, light-dark(rgba(247, 248, 251, 0.75), rgba(15, 23, 42, 0.75)) 30%, var(--bg-card) 100%);
-  border: 1px solid rgba(239, 68, 68, 0.35);
-  box-shadow: 0 4px 20px light-dark(rgba(15, 23, 42, 0.112), rgba(0, 0, 0, 0.4)); 
-}
-.award-category-card.card-scorer:hover {
-  border-color: rgba(239, 68, 68, 0.6);
-  box-shadow: 0 8px 30px light-dark(rgba(239, 68, 68, 0.132), rgba(239, 68, 68, 0.22));
-}
-
-/* 3. Top Assist / Nhạc Trưởng Theme - Electric Cyan / Emerald */
-.award-category-card.card-assist {
-  background: linear-gradient(180deg, rgba(6, 182, 212, 0.12) 0%, light-dark(rgba(247, 248, 251, 0.75), rgba(15, 23, 42, 0.75)) 30%, var(--bg-card) 100%);
-  border: 1px solid rgba(6, 182, 212, 0.35);
-  box-shadow: 0 4px 20px light-dark(rgba(15, 23, 42, 0.112), rgba(0, 0, 0, 0.4)); 
-}
-.award-category-card.card-assist:hover {
-  border-color: rgba(6, 182, 212, 0.6);
-  box-shadow: 0 8px 30px light-dark(rgba(6, 182, 212, 0.132), rgba(6, 182, 212, 0.22));
-}
-
 .award-card-header {
   display: flex;
   align-items: center;
@@ -1097,16 +1063,6 @@
   padding-bottom: 1.25rem;
   border-bottom: 1px solid var(--border-subtle);
   margin-bottom: 1.5rem;
-}
-
-.award-card-header.header-mvp {
-  border-bottom-color: rgba(245, 158, 11, 0.2);
-}
-.award-card-header.header-scorer {
-  border-bottom-color: rgba(239, 68, 68, 0.2);
-}
-.award-card-header.header-assist {
-  border-bottom-color: rgba(6, 182, 212, 0.2);
 }
 
 /* Header Tag Pills */
@@ -1661,18 +1617,6 @@
 }
 
 /* Substitute Bench Cards (Official vs Guest) */
-.sub-player-card.is-official {
-  background: linear-gradient(145deg, rgba(16, 185, 129, 0.1), light-dark(rgba(247, 248, 251, 0.85), rgba(15, 23, 42, 0.85)));
-  border: 1px solid rgba(16, 185, 129, 0.4);
-  box-shadow: 0 2px 8px light-dark(rgba(15, 23, 42, 0.098), rgba(0, 0, 0, 0.35));
-}
-
-.sub-player-card.is-official:hover {
-  background: linear-gradient(145deg, rgba(16, 185, 129, 0.18), light-dark(rgba(247, 248, 251, 0.95), rgba(15, 23, 42, 0.95)));
-  border-color: #10b981;
-  box-shadow: 0 4px 12px light-dark(rgba(15, 23, 42, 0.168), rgba(0, 0, 0, 0.6)); 
-}
-
 .sub-player-card.is-official .sub-avatar {
   border: 2px solid #10b981;
 }
@@ -1702,17 +1646,6 @@
   line-height: 1;
 }
 
-/* Official FIFA Card Distinction */
-.player-fifa-card:not(.is-guest) {
-  border-color: rgba(16, 185, 129, 0.3);
-  background: linear-gradient(145deg, light-dark(#f4f7fa, #132435), light-dark(#f8fafc, #0c1622));
-}
-
-.player-fifa-card:not(.is-guest):hover {
-  border-color: rgba(16, 185, 129, 0.7);
-  box-shadow: 0 8px 24px light-dark(rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.25));
-}
-
 .player-fifa-card:not(.is-guest) .player-avatar-large {
   border: 2.5px solid var(--accent-emerald);
 }
@@ -1740,21 +1673,20 @@
 }
 
 .player-fifa-card {
-  background: linear-gradient(145deg, light-dark(#f4f7fa, #162032), light-dark(#f8fafc, #0d1522));
+  background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
   padding: 1.25rem;
   position: relative;
   overflow: hidden;
   box-shadow: var(--shadow-sm);
-  transition: all var(--transition-smooth);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
   cursor: pointer;
 }
 
 .player-fifa-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(16, 185, 129, 0.4);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+  border-color: light-dark(rgba(15, 23, 42, 0.27), rgba(255, 255, 255, 0.2));
 }
 
 .player-card-bg-number {
@@ -2046,37 +1978,6 @@
 .match-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-}
-
-/* Viền và nền nhạt theo kết quả trận (nhãn THẮNG/HÒA/THUA đã nói rõ kết quả) */
-.match-card.match-win {
-  border-color: rgba(16, 185, 129, 0.25);
-  background: linear-gradient(90deg, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.02) 28%, var(--bg-card) 65%);
-}
-
-.match-card.match-win:hover {
-  border-color: rgba(16, 185, 129, 0.5);
-  box-shadow: 0 8px 24px -4px light-dark(rgba(16, 185, 129, 0.12), rgba(16, 185, 129, 0.2)), var(--shadow-md);
-}
-
-.match-card.match-loss {
-  border-color: rgba(244, 63, 94, 0.22);
-  background: linear-gradient(90deg, rgba(244, 63, 94, 0.08) 0%, rgba(244, 63, 94, 0.02) 28%, var(--bg-card) 65%);
-}
-
-.match-card.match-loss:hover {
-  border-color: rgba(244, 63, 94, 0.45);
-  box-shadow: 0 8px 24px -4px light-dark(rgba(244, 63, 94, 0.096), rgba(244, 63, 94, 0.16)), var(--shadow-md);
-}
-
-.match-card.match-draw {
-  border-color: rgba(245, 158, 11, 0.22);
-  background: linear-gradient(90deg, rgba(245, 158, 11, 0.08) 0%, rgba(245, 158, 11, 0.02) 28%, var(--bg-card) 65%);
-}
-
-.match-card.match-draw:hover {
-  border-color: rgba(245, 158, 11, 0.45);
-  box-shadow: 0 8px 24px -4px light-dark(rgba(245, 158, 11, 0.096), rgba(245, 158, 11, 0.16)), var(--shadow-md);
 }
 
 .match-card-top-bar {
@@ -2836,51 +2737,11 @@
 }
 
 
-/* ==========================================================================
-   TACTICAL SOFASCORE PITCH RADAR SCAN
-   ========================================================================== */
 .sofascore-pitch-container,
 .pitch-container,
 .sofascore-pitch {
   position: relative !important;
   overflow: hidden !important;
-}
-
-.tactical-pitch-radar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 80px;
-  pointer-events: none;
-  z-index: 8;
-  animation: pitchRadarSweepVertical 5s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
-}
-
-.radar-scan-beam {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, transparent 0%, rgba(6, 182, 212, 0.7) 15%, #10b981 50%, rgba(6, 182, 212, 0.7) 85%, transparent 100%);
-  box-shadow: 0 0 14px 3px light-dark(rgba(16, 185, 129, 0.6), #10b981), 0 0 35px 8px light-dark(rgba(6, 182, 212, 0.36), rgba(6, 182, 212, 0.6));
-}
-
-.radar-scan-trail {
-  position: absolute;
-  top: 0;
-  bottom: 3px;
-  left: 0;
-  right: 0;
-  background: linear-gradient(180deg, transparent 0%, rgba(16, 185, 129, 0.02) 40%, rgba(16, 185, 129, 0.18) 100%);
-}
-
-@keyframes pitchRadarSweepVertical {
-  0% { top: -20px; opacity: 0.2; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { top: calc(100% - 70px); opacity: 0.2; }
 }
 
 .pitch-formation-grid,
@@ -2890,26 +2751,6 @@
   z-index: 10;
 }
 
-
-/* ==========================================================================
-   PERFORMANCE RATING AURA (FOR SOFASCORE PITCH NODES >= 8.0)
-   ========================================================================== */
-.sofascore-player-node.rating-high-aura .sofascore-avatar-img {
-  box-shadow: 0 0 16px 3px light-dark(rgba(16, 185, 129, 0.6), #10b981), 0 0 30px 6px light-dark(rgba(16, 185, 129, 0.27), rgba(16, 185, 129, 0.45));
-  border-color: #34d399 !important;
-  animation: ratingAuraBreathing 2.2s ease-in-out infinite alternate;
-}
-
-@keyframes ratingAuraBreathing {
-  0% {
-    box-shadow: 0 0 10px 2px light-dark(rgba(16, 185, 129, 0.6), #10b981), 0 0 20px 4px light-dark(rgba(16, 185, 129, 0.18), rgba(16, 185, 129, 0.3));
-    transform: scale(1);
-  }
-  100% {
-    box-shadow: 0 0 22px 5px light-dark(rgba(52, 211, 153, 0.6), #34d399), 0 0 40px 10px light-dark(rgba(6, 182, 212, 0.3), rgba(6, 182, 212, 0.5));
-    transform: scale(1.04);
-  }
-}
 
 .sofascore-player-node .sofa-motm-star {
   display: inline-block;

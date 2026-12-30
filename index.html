@@ -501,7 +501,7 @@ Thua cùng uống</p>
       </div>
 
       <div class="stat-cards-grid spotlight-cards-grid" style="margin-bottom: 2.5rem;">
-        <div class="stat-card spotlight-card spotlight-mvp" role="button" tabindex="0" onclick="window.appModule.switchTab('awards')" title="Xem chi tiết Bảng Trao Thưởng MVP">
+        <div class="stat-card spotlight-card" role="button" tabindex="0" onclick="window.appModule.switchTab('awards')" title="Xem chi tiết Bảng Trao Thưởng MVP">
           <div class="stat-card-header">
             <div class="spotlight-title-wrap">
               <span class="spotlight-icon-badge mvp"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg></span>
@@ -512,7 +512,7 @@ Thua cùng uống</p>
           <div id="dash-mvp-spotlight" class="spotlight-content">Đang cập nhật...</div>
         </div>
 
-        <div class="stat-card spotlight-card spotlight-scorer" role="button" tabindex="0" onclick="window.appModule.switchTab('awards')" title="Xem chi tiết Bảng Vua Phá Lưới">
+        <div class="stat-card spotlight-card" role="button" tabindex="0" onclick="window.appModule.switchTab('awards')" title="Xem chi tiết Bảng Vua Phá Lưới">
           <div class="stat-card-header">
             <div class="spotlight-title-wrap">
               <span class="spotlight-icon-badge scorer"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg></span>
@@ -523,7 +523,7 @@ Thua cùng uống</p>
           <div id="dash-scorer-spotlight" class="spotlight-content">Đang cập nhật...</div>
         </div>
 
-        <div class="stat-card spotlight-card spotlight-assist" role="button" tabindex="0" onclick="window.appModule.switchTab('awards')" title="Xem chi tiết Bảng Vua Kiến Tạo">
+        <div class="stat-card spotlight-card" role="button" tabindex="0" onclick="window.appModule.switchTab('awards')" title="Xem chi tiết Bảng Vua Kiến Tạo">
           <div class="stat-card-header">
             <div class="spotlight-title-wrap">
               <span class="spotlight-icon-badge assist"><svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg></span>
@@ -577,7 +577,7 @@ Thua cùng uống</p>
 
       <div class="awards-grid">
         <div class="award-category-card card-mvp">
-          <div class="award-card-header header-mvp">
+          <div class="award-card-header">
             <div class="award-badge-title">
               <div class="award-icon-box mvp"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg></div>
               <div>
@@ -591,7 +591,7 @@ Thua cùng uống</p>
         </div>
 
         <div class="award-category-card card-scorer">
-          <div class="award-card-header header-scorer">
+          <div class="award-card-header">
             <div class="award-badge-title">
               <div class="award-icon-box scorer"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg></div>
               <div>
@@ -605,7 +605,7 @@ Thua cùng uống</p>
         </div>
 
         <div class="award-category-card card-assist">
-          <div class="award-card-header header-assist">
+          <div class="award-card-header">
             <div class="award-badge-title">
               <div class="award-icon-box assist"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></div>
               <div>
@@ -2103,19 +2103,19 @@ Thua cùng uống</p>
 
           <!-- Theme Selection -->
           <div class="poster-control-group">
-            <div class="poster-control-label"><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg> Phong Cách Đồ Họa</div>
+            <div class="poster-control-label"><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg> Màu Nền</div>
             <div class="poster-theme-grid">
-              <button type="button" class="poster-theme-btn active" data-theme="cyber">
-                <svg class="icon" aria-hidden="true"><use href="#i-moon-stars"/></svg> Neon
+              <button type="button" class="poster-theme-btn active" data-theme="green">
+                <span class="poster-theme-swatch swatch-green" aria-hidden="true"></span> Xanh Lá
               </button>
               <button type="button" class="poster-theme-btn" data-theme="gold">
-                <svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg> Vàng
+                <span class="poster-theme-swatch swatch-gold" aria-hidden="true"></span> Vàng
               </button>
-              <button type="button" class="poster-theme-btn" data-theme="emerald">
-                <svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg> Xanh Lá
+              <button type="button" class="poster-theme-btn" data-theme="red">
+                <span class="poster-theme-swatch swatch-red" aria-hidden="true"></span> Đỏ
               </button>
-              <button type="button" class="poster-theme-btn" data-theme="fire">
-                <svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg> Đỏ
+              <button type="button" class="poster-theme-btn" data-theme="night">
+                <span class="poster-theme-swatch swatch-night" aria-hidden="true"></span> Tối
               </button>
             </div>
           </div>

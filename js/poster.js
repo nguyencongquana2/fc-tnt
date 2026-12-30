@@ -2,8 +2,8 @@
  * FC TNT - Poster Module Facade & Coordinator (js/poster.js)
  * Bộ điều phối trung tâm (Facade Pattern) hợp nhất các sub-module từ thư mục js/poster/:
  * - js/poster/poster-core.js: Quản lý trạng thái, modal, controls tỉ lệ/giao diện & điều phối render
- * - js/poster/poster-draw.js: Engine vẽ Canvas layout (background, header, footer, roundRect)
- * - js/poster/poster-elements.js: Engine vẽ các khối nội dung (scoreboard, MOTM, events, lineup)
+ * - js/poster/poster-draw.js: Bộ màu, mặt sân, tỉ số, chỉnh cỡ chữ
+ * - js/poster/poster-elements.js: Phần thông tin (cầu thủ xuất sắc, ghi bàn, kiến tạo, đội hình, dòng cuối)
  * - js/poster/poster-export.js: Xuất file ảnh HD, sao chép ảnh vào Clipboard & Web Share API
  *
  * Đăng ký qua Service Locator: window.TNT.poster & tương thích ngược window.posterModule

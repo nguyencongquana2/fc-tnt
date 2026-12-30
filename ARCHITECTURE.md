@@ -31,10 +31,10 @@ FC-TNT/
 │   ├── moments.css       # Bảng tin khoảnh khắc, photo grid Facebook & lightbox
 │   ├── finance.css       # Modal tiền sân & danh sách chia tiền
 │   ├── funds.css         # Sổ quỹ đội bóng, modal nạp quỹ linh hoạt & bảng số dư ví
-│   ├── weather.css       # Thời tiết: thẻ 7 ngày, chi tiết giờ đá & hiệu ứng mưa nắng
+│   ├── weather.css       # Thời tiết: thẻ 7 ngày, chi tiết giờ đá & hiệu ứng mưa, sấm chớp
 │   ├── assistant.css     # Robot nổi & khung trò chuyện của Trợ lý FC TNT
 │   ├── tactics.css       # Bảng sa bàn sân 7, quân cờ kéo thả, thanh công cụ vẽ & playbook
-│   ├── effects.css       # Hiệu ứng 3D tilt & crown shine
+│   ├── effects.css       # Cửa sổ xuất poster, vương miện & bục hạng nhất, gợn sóng khi bấm nút
 │   ├── responsive.css    # Tối ưu hóa hiển thị responsive mobile & tablet
 │   ├── ux.css            # Thanh tab dưới đáy, hộp thoại & menu "⋯" dùng chung, chữ không bị cắt
 │   ├── accessibility.css # Lớp truy cập nạp cuối: focus bàn phím, giảm chuyển động, chữ số thẳng cột
@@ -100,9 +100,9 @@ FC-TNT/
 │   ├── awards.js         # Bảng vinh danh & danh hiệu
 │   ├── poster.js         # [Facade] Bộ điều phối trung tâm tạo poster ảnh (~45 dòng)
 │   ├── poster/           # [Mô-đun hoá] Phân tách nghiệp vụ kết xuất đồ họa Canvas & xuất file
-│   │   ├── poster-core.js     # Quản lý modal, điều khiển controls (1:1 / 9:16, 4 themes) & render
-│   │   ├── poster-draw.js     # Engine vẽ Canvas layout (nền gradient 4 theme, header, footer, bo góc)
-│   │   ├── poster-elements.js # Engine vẽ nội dung (scoreboard hoàng gia, thẻ MOTM, bàn thắng, đội hình)
+│   │   ├── poster-core.js     # Quản lý modal, lựa chọn (1:1 / 9:16, 4 bộ màu) & điều phối vẽ
+│   │   ├── poster-draw.js     # Bộ màu, mặt sân, tỉ số, chỉnh cỡ chữ & ngắt dòng
+│   │   ├── poster-elements.js # Phần thông tin: cầu thủ xuất sắc, ghi bàn, kiến tạo, đội hình
 │   │   └── poster-export.js   # Xuất ảnh PNG HD, sao chép ảnh vào Clipboard & Web Share API
 │   ├── moments.js        # [Facade] Bộ điều phối trung tâm module khoảnh khắc (~90 dòng)
 │   ├── moments/          # [Mô-đun hoá] Phân tách nghiệp vụ khoảnh khắc chi tiết
@@ -125,7 +125,7 @@ FC-TNT/
 │   ├── navigation.js     # Nút Back và phím Esc: đóng cửa sổ đang mở, hoặc về tab trước
 │   ├── mobile-nav.js     # Điện thoại: nút "Thêm" của thanh tab dưới đáy, ẩn nút trợ lý khi cuộn xuống
 │   ├── visits.js         # Lượt truy cập: báo mỗi lần mở web, cửa sổ xem số của Quản trị viên
-│   ├── effects.js        # Hiệu ứng âm thanh & pháo hoa confetti
+│   ├── effects.js        # Số chạy tăng dần, mưa ở khung thời tiết, biểu tượng bay khi thả cảm xúc
 ├── models/               # Mongoose Schemas (MongoDB)
 │   ├── Player.js         # Hồ sơ cầu thủ & số dư quỹ (fundBalance)
 │   ├── FundTransaction.js # Lịch sử biến động số dư ví thành viên (Top-up, Match deduct, Adjust)
@@ -258,9 +258,9 @@ Chứa toàn bộ logic giao diện, nghiệp vụ và tương tác dữ liệu:
   - `funds/funds-adjust.js`: Xác thực mã PIN Thủ Quỹ, điều chỉnh số dư ví cá nhân thủ công kèm lý do và chức năng sao chép báo cáo chi tiết gửi Zalo 1 chạm.
 - `awards.js`: Bảng vinh danh cá nhân (Top ghi bàn, Vua kiến tạo, Cầu thủ xuất sắc nhất MOTM, Găng tay vàng). Chọn kỳ tổng kết theo tháng, năm hoặc tất cả; kỳ đang xem lưu ở `localStorage` (`fc_tnt_awards_period`).
 - `poster.js` & `poster/`: [Mô-đun hoá] Bộ tạo poster ảnh thi đấu Full HD, điều phối qua Facade trung tâm (~45 dòng) và phân tách thành 4 submodule chuyên biệt:
-  - `poster/poster-core.js`: Quản lý trạng thái poster, mở/đóng Modal (#poster-generator-modal), tiền tải avatar và điều phối luồng vẽ theo 2 tỉ lệ (1:1 / 9:16).
-  - `poster/poster-draw.js`: Engine vẽ Canvas layout gồm nền gradient đa theme, ánh sáng Neon Stadium, header, footer và khối bo góc.
-  - `poster/poster-elements.js`: Engine vẽ các khối nội dung: bảng điểm scoreboard hoàng gia, thẻ MVP MOTM, danh sách ghi bàn/kiến tạo và đội hình ra sân.
+  - `poster/poster-core.js`: Quản lý trạng thái poster, mở/đóng Modal (#poster-generator-modal), tải trước ảnh và font rồi mới vẽ theo 2 tỉ lệ (1:1 / 9:16).
+  - `poster/poster-draw.js`: Bốn bộ màu `THEMES` (ô màu trên nút chọn nằm ở `.swatch-*` trong `effects.css`, đổi thì đổi cả hai), mặt sân có tỉ số lớn: mỗi đội một nửa sân, đội thua mờ hơn.
+  - `poster/poster-elements.js`: Phần thông tin dưới mặt sân. Mỗi khối trả về chiều cao trước rồi mới vẽ; phần còn lại của ảnh dành cho mặt sân nên không có khoảng trống, nhiều người ghi bàn quá thì chữ tự nhỏ lại.
   - `poster/poster-export.js`: Chức năng xuất ảnh PNG HD, 1-chạm sao chép ảnh vào Clipboard để dán trực tiếp vào Zalo/Facebook và gọi Web Share API trên di động.
 - `moments.js` & `moments/`: [Mô-đun hoá] Bảng tin khoảnh khắc & kỷ niệm đội bóng, điều phối qua Facade trung tâm (~90 dòng) và phân tách thành 5 submodule chuyên biệt:
   - `moments/moments-feed.js`: Hiển thị bảng tin & thả cảm xúc reactions (❤️, 🍺, ⚽, 🔥). Bài một ảnh: khung theo tỉ lệ ảnh (4:5 đến 1.91:1), ảnh vượt khung thu vừa và nền mờ lấp chỗ trống, không cắt. Bài nhiều ảnh: chọn bố cục lưới theo tỉ lệ ảnh đầu. Video Shorts/Reels/TikTok dùng khung 9:16.
@@ -278,7 +278,7 @@ Chứa toàn bộ logic giao diện, nghiệp vụ và tương tác dữ liệu:
 - `navigation.js`: Giữ lịch sử trình duyệt khớp với tab và số cửa sổ đang mở. Nút Back đóng cửa sổ trên cùng trước, hết cửa sổ mới về tab trước. Phím Esc cũng đóng cửa sổ trên cùng theo cùng cách (bấm nút đóng của cửa sổ đó), nên module không tự bắt Esc nữa; hộp thoại xác nhận và menu "⋯" xử lý Esc trước để không đóng lan xuống cửa sổ bên dưới.
 - `mobile-nav.js`: Trên điện thoại (≤ 768px) thanh tab nằm dưới đáy với 4 tab chính và nút "Thêm" mở các tab phụ (đánh dấu `.tab-btn-more`: Giải Thưởng, Sa Bàn, Thời Tiết); đang ở tab phụ thì nút "Thêm" sáng lên. Cuộn xuống thì ẩn nút trợ lý cho khỏi che nội dung.
 - `visits.js`: Đếm lượt truy cập. Mỗi máy có một mã ngẫu nhiên trong `localStorage`; mở lại sau 30 phút là lượt mới, máy đang đăng nhập Quản trị viên không tính. Cả đội dùng chung Mã đội nên chỉ có số lượt và số máy, không có tên.
-- `effects.js`: Hiệu ứng âm thanh và pháo hoa ăn mừng (confetti).
+- `effects.js`: Số thống kê chạy tăng dần khi mở tab, mưa và sấm chớp ở khung thời tiết (trời quang thì không vẽ gì), biểu tượng bay khi thả cảm xúc, gợn sóng khi bấm nút.
 
 ### `css/` (Giao Diện & Hệ Thống Định Kiểu Phân Tầng)
 Toàn bộ stylesheet được mô-đun hóa chuyên biệt theo từng miền giao diện:
@@ -290,9 +290,9 @@ Toàn bộ stylesheet được mô-đun hóa chuyên biệt theo từng miền g
 - `live.css`: Giao diện Trợ lý sân cỏ Live Match, đồng hồ bấm giờ, ma trận nút bấm sự kiện và bảng điểm danh đội hình.
 - `moments.css`: Bảng tin khoảnh khắc, lưới ảnh Facebook, biểu cảm cảm xúc, bình luận và lightbox xem ảnh Full HD.
 - `finance.css`: Modal tiền sân và danh sách chia tiền.
-- `weather.css`: Thẻ dự báo 7 ngày và hiệu ứng hạt mưa/nắng/sấm chớp động.
+- `weather.css`: Thẻ dự báo 7 ngày, chi tiết khung giờ đá và hiệu ứng mưa, sấm chớp.
 - `assistant.css`: Robot và khung trò chuyện của Trợ lý; z-index nằm dưới mọi `.modal-overlay`.
-- `effects.css`: Hiệu ứng 3D tilt, vương miện MOTM và poster canvas.
+- `effects.css`: Cửa sổ xuất poster, vương miện và bục hạng nhất, gợn sóng khi bấm nút.
 - `responsive.css`: Tối ưu hóa toàn diện giao diện trên thiết bị di động và tablet (media queries, bottom nav bar, mobile touch).
 - `ux.css`: Nạp sau `responsive.css`: thanh tab dưới đáy trên điện thoại (bỏ `backdrop-filter` của thanh menu vì nó làm phần tử `fixed` bên trong không xuống được đáy), nút trợ lý nhỏ lại, hộp thoại `TNT.ui.confirm`, menu `.tnt-menu`, chữ trên thẻ trận được xuống 2 dòng thay vì bị cắt, kết quả trận ghi bằng chữ, nút thao tác Sổ quỹ có chữ trên máy tính.
 - `accessibility.css`: Lớp truy cập nạp sau cùng: viền `:focus-visible`, tôn trọng `prefers-reduced-motion`, màu vùng chọn chữ, `caret-color` và `tabular-nums` cho tỉ số, điểm, số tiền.
@@ -312,7 +312,7 @@ Toàn bộ stylesheet được mô-đun hóa chuyên biệt theo từng miền g
 - `tacticsPieces.js`: Nguồn sự thật duy nhất (SSOT) cho 15 quân cờ sân 7 và bóng mặc định, dùng chung giữa `src/modules/tactics/` và `js/tactics/tactics-pieces.js`.
 - `officialAliases.js`: Bảng biệt danh phủi. Có tên thật nên chỉ máy chủ nạp; trình duyệt nhận qua `/api/data` sau khi đăng nhập.
 - `playerAliases.js`: Thuật toán chuẩn hóa tên cầu thủ (`getPlayerAliases`). Phục vụ phân tích giọng nói (Voice-to-Event) ở frontend và NLP rating trận đấu của Gemini AI ở backend.
-- `forecast.js`: Biến dữ liệu Open-Meteo thành dự báo 7 ngày và điểm nên đá của 2 khung giờ. Open-Meteo ghi mưa từ 20h đến 21h ở mốc 21h, nên giờ `H` phải đọc ở mốc `H + 1`.
+- `forecast.js`: Biến dữ liệu Open-Meteo thành dự báo 7 ngày và điểm nên đá của 2 khung giờ. Open-Meteo ghi mưa từ 20h đến 21h ở mốc 21h, nên giờ `H` phải đọc ở mốc `H + 1`. Trời quang mà đã tối (`is_day` của Open-Meteo) thì icon là `clear-night`, mặt trăng.
 - `matchRating.js`: Bộ chấm điểm theo luật (`analyzeMatchWithNLP`), đếm bàn thắng và kiến tạo từ sự kiện Live (`countEventStats`), quy tắc số liệu cuối cùng (`reconcileStats`): AI không được làm mất bàn thắng, kiến tạo đã lưu. Máy chủ dùng khi không có Gemini, trình duyệt dùng khi mất kết nối. Kết quả ghi rõ `source` là bộ luật hay Gemini, kèm `notice` khi Gemini lỗi phải dùng bộ luật; cầu thủ không được nhắc tới thì nhận xét để trống.
 - `playerStats.js`: `computePlayerStats`, `rankPlayerStats`, cùng `filterMatchesByPeriod` / `listMatchPeriods` để tổng kết theo kỳ (`all`, `YYYY`, `YYYY-MM`). Trang Vinh danh, hồ sơ cầu thủ và Trợ lý dùng chung nên luôn ra cùng con số.
 - `privateFields.js`: Danh sách trường cầu thủ chỉ dành cho người đã đăng nhập.

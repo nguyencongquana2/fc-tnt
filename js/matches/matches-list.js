@@ -96,7 +96,6 @@ Object.assign(window.matchesModule, {
       try {
         const resultClass = m.result === 'WIN' ? 'result-win' : m.result === 'DRAW' ? 'result-draw' : 'result-loss';
         const resultText = m.result === 'WIN' ? 'THẮNG' : m.result === 'DRAW' ? 'HÒA' : 'THUA';
-        const cardResultClass = m.result === 'WIN' ? 'match-win' : m.result === 'DRAW' ? 'match-draw' : 'match-loss';
 
         // Tìm MOTM (Cầu thủ có điểm cao nhất >= 7.0)
         let motm = null;
@@ -127,7 +126,7 @@ Object.assign(window.matchesModule, {
         const financeTotalCount = (m.finance && m.finance.payments) ? m.finance.payments.length : 0;
 
         return `
-          <div class="match-card ${cardResultClass}" onclick="window.matchesModule.openMatchDetailModal('${escapedId}')">
+          <div class="match-card" onclick="window.matchesModule.openMatchDetailModal('${escapedId}')">
             <div class="match-card-top-bar">
               <div class="match-meta-left">
                 <span class="match-date-badge"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${escapedDate} ${escapedTime ? `• ${escapedTime}` : ''}</span>
