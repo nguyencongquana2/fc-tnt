@@ -34,7 +34,7 @@
       const payments = this.currentFinanceData.payments;
 
       if (payments.length === 0) {
-        listContainer.innerHTML = `<tr><td colspan="4" style="text-align:center; padding: 1.5rem; color: var(--text-dim);">Chưa có cầu thủ nào được chọn tham gia chia tiền.</td></tr>`;
+        listContainer.innerHTML = `<tr><td class="fin-empty" colspan="4">Chưa có cầu thủ nào được chọn tham gia chia tiền.</td></tr>`;
         return;
       }
 
@@ -45,29 +45,29 @@
 
         return `
           <tr class="fin-payment-row ${p.isPaid ? 'paid' : 'unpaid'}">
-            <td style="width: 40px; text-align: center; color: var(--text-dim); font-weight: 600;">${idx + 1}</td>
+            <td class="text-center text-dim fin-col-index fin-cell-index">${idx + 1}</td>
             <td>
-              <div style="display: flex; align-items: center; gap: 0.6rem;">
-                <img src="${window.escapeHtml(root.TNTGuestJersey.avatarOf(player))}" alt="" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1.5px solid ${p.isPaid ? 'var(--accent-emerald)' : (isGuest ? 'rgba(245, 158, 11, 0.7)' : 'rgba(255,255,255,0.1)')};">
+              <div class="fin-player">
+                <img src="${window.escapeHtml(root.TNTGuestJersey.avatarOf(player))}" alt="" class="fin-avatar${p.isPaid ? ' is-paid' : (isGuest ? ' is-guest' : '')}">
                 <div>
-                  <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
-                    <strong style="color: var(--text-main); font-size: 0.95rem;">${window.escapeHtml(p.playerName)}</strong>
-                    ${isPayer ? '<span class="badge" style="background: rgba(245, 158, 11, 0.2); color: var(--accent-gold); font-size: max(0.7rem, var(--text-min)); padding: 2px 6px; border-radius: 4px;">Người ứng tiền</span>' : ''}
-                    ${isGuest ? `<span class="badge" style="background: rgba(245, 158, 11, 0.15); color: var(--accent-gold); border: 1px solid rgba(245, 158, 11, 0.35); font-size: max(0.68rem, var(--text-min)); padding: 1px 5px; border-radius: 4px;" title="${p.isPaid ? 'Cầu thủ Khách (Đã nộp)' : (player && player.invitedBy ? 'Cầu thủ Khách có bảo lãnh: Sẽ trừ vào ví người bảo lãnh khi trừ quỹ' : 'Cầu thủ Khách chưa có người bảo lãnh: thu tiền mặt')}"><svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> Khách${player && player.invitedBy ? ` (${window.escapeHtml(player.invitedBy)})` : ''}</span>` : ''}
+                  <div class="fin-player-name-row">
+                    <strong class="fin-player-name">${window.escapeHtml(p.playerName)}</strong>
+                    ${isPayer ? '<span class="badge fin-guest-badge">Người ứng tiền</span>' : ''}
+                    ${isGuest ? `<span class="badge fin-sponsor-badge" title="${p.isPaid ? 'Cầu thủ Khách (Đã nộp)' : (player && player.invitedBy ? 'Cầu thủ Khách có bảo lãnh: Sẽ trừ vào ví người bảo lãnh khi trừ quỹ' : 'Cầu thủ Khách chưa có người bảo lãnh: thu tiền mặt')}"><svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> Khách${player && player.invitedBy ? ` (${window.escapeHtml(player.invitedBy)})` : ''}</span>` : ''}
                   </div>
-                  ${p.note ? `<div style="font-size: max(0.72rem, var(--text-min)); color: var(--text-dim); margin-top: 1px;">${window.escapeHtml(p.note)}</div>` : ''}
+                  ${p.note ? `<div class="caption-dim fin-player-sub">${window.escapeHtml(p.note)}</div>` : ''}
                 </div>
               </div>
             </td>
-            <td style="font-weight: 700; color: var(--accent-gold);">${formatMoney(p.amount)}</td>
-            <td style="text-align: right;">${this.paymentStatusHTML(p, isPayer, canManage && isGuest && !sponsorOf(player, allPlayers))}</td>
+            <td class="fw-bold text-gold">${formatMoney(p.amount)}</td>
+            <td class="text-right">${this.paymentStatusHTML(p, isPayer, canManage && isGuest && !sponsorOf(player, allPlayers))}</td>
           </tr>
         `;
       }).join('');
     },
 
     paymentStatusHTML(payment, isPayer, canCollectCash) {
-      if (isPayer) return `<span class="fin-toggle-paid-btn btn-paid" style="cursor: default;">${PAID_DOT} ĐÃ ỨNG</span>`;
+      if (isPayer) return `<span class="fin-toggle-paid-btn btn-paid cursor-default">${PAID_DOT} ĐÃ ỨNG</span>`;
       if (canCollectCash) {
         return `
           <button type="button" class="fin-toggle-paid-btn ${payment.isPaid ? 'btn-paid' : 'btn-unpaid'}"
@@ -77,8 +77,8 @@
           </button>`;
       }
       return payment.isPaid
-        ? `<span class="fin-toggle-paid-btn btn-paid" style="cursor: default;">${PAID_DOT} ĐÃ TRỪ</span>`
-        : `<span class="fin-toggle-paid-btn btn-unpaid" style="cursor: default;">${UNPAID_DOT} CHƯA TRỪ</span>`;
+        ? `<span class="fin-toggle-paid-btn btn-paid cursor-default">${PAID_DOT} ĐÃ TRỪ</span>`
+        : `<span class="fin-toggle-paid-btn btn-unpaid cursor-default">${UNPAID_DOT} CHƯA TRỪ</span>`;
     },
 
     // Khách không có người bảo lãnh thì không có ví để trừ: ghi nhận khi đã thu tiền mặt

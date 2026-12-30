@@ -52,9 +52,9 @@ Object.assign(window.momentsModule, {
     if (moments.length === 0) {
       container.innerHTML = `
         <div class="empty-feed-card">
-          <div style="font-size: 3.5rem; margin-bottom: 0.75rem;"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></div>
-          <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-strong); margin-bottom: 0.5rem;">Chưa có khoảnh khắc nào trong mục này</h3>
-          <p style="color: var(--text-muted); font-size: 0.9rem; max-width: 420px; margin: 0 auto 1.25rem;">
+          <div class="moments-empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></div>
+          <h3 class="fw-bold text-strong moments-empty-title">Chưa có khoảnh khắc nào trong mục này</h3>
+          <p class="text-muted moments-empty-text">
             Đăng ảnh, video liên hoan, du đấu hay sinh nhật để cả đội cùng xem.
           </p>
           <button class="btn btn-primary" onclick="window.momentsModule.openCreateMomentModal()">
@@ -258,7 +258,7 @@ Object.assign(window.momentsModule, {
   renderLoadMoreHtml() {
     if (!window.stateManager.hasMoreMoments()) return '';
     return `
-      <div style="text-align: center; padding: 0.5rem 0 1.5rem;">
+      <div class="text-center moments-more">
         <button type="button" class="btn btn-secondary" onclick="window.momentsModule.loadMore(this)"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg> Xem thêm kỷ niệm cũ hơn</button>
       </div>
     `;

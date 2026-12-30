@@ -5,7 +5,7 @@
 
 html:not(.is-locked) .landing,
 html.is-locked :is(.navbar, .main-wrapper, .assistant) {
-  display: none !important;
+  display: none;
 }
 
 /* Đã có hình sân riêng nên bỏ vạch sân ở nền */
@@ -46,7 +46,7 @@ html.is-locked .pitch-bg-lines {
 .landing-slogan {
   margin-top: 1.75rem;
   white-space: pre-line; /* js/landing.js ngắt dòng ở dấu gạch và dấu phẩy */
-  font-size: 2.35rem;
+  font-size: var(--fs-6xl);
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -60,7 +60,7 @@ html.is-locked .pitch-bg-lines {
   padding-left: 0.85rem;
   border-left: 3px solid var(--accent-gold);
   color: var(--text-amber);
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
 }
 
 .landing-action {
@@ -69,13 +69,13 @@ html.is-locked .pitch-bg-lines {
 
 .landing-action p {
   margin-top: 0.85rem;
-  font-size: 0.92rem;
+  font-size: var(--fs-md);
   color: var(--text-muted);
 }
 
 .landing-login {
   padding: 0.95rem 2.25rem;
-  font-size: 1.05rem;
+  font-size: var(--fs-lg);
   font-weight: 700;
 }
 
@@ -98,7 +98,7 @@ html.is-locked .pitch-bg-lines {
 
 .landing-stats dd {
   font-family: var(--font-display);
-  font-size: 2rem;
+  font-size: var(--fs-5xl);
   font-weight: 800;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
@@ -107,7 +107,7 @@ html.is-locked .pitch-bg-lines {
 
 .landing-stats dt {
   margin-top: 0.2rem;
-  font-size: 0.85rem;
+  font-size: var(--fs-base);
   color: var(--text-muted);
 }
 
@@ -164,7 +164,8 @@ html.is-locked .pitch-bg-lines {
 /* Gỡ mức thu nhỏ của body (--page-zoom, css/base.css): trang này thoáng, không cần thu */
 @media (min-width: 1024px) {
   .landing {
-    --text-min: 12px;
+    --fs-xs: 12px;
+    --fs-sm: 0.8rem;
     zoom: calc(1 / var(--page-zoom, 1));
   }
 }
@@ -186,7 +187,7 @@ html.is-locked .pitch-bg-lines {
 
   .landing-slogan {
     margin-top: 1.35rem;
-    font-size: 1.75rem;
+    font-size: var(--fs-4xl);
   }
 
   .landing-action {
@@ -205,7 +206,7 @@ html.is-locked .pitch-bg-lines {
   }
 
   .landing-stats dd {
-    font-size: 1.6rem;
+    font-size: var(--fs-4xl);
   }
 }
 

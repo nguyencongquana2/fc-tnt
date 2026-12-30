@@ -127,7 +127,7 @@
 }
 
 .assistant-heading h2 {
-  font-size: 1.02rem;
+  font-size: var(--fs-lg);
   font-weight: 700;
   line-height: 1.35;
 }
@@ -136,7 +136,7 @@
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.85rem;
+  font-size: var(--fs-base);
   color: var(--text-muted);
 }
 
@@ -210,7 +210,7 @@
   max-width: 100%;
   padding: 0.8rem 1rem;
   background: light-dark(#f3f5f9, #1e2635);
-  font-size: 0.93rem;
+  font-size: var(--fs-md);
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -227,7 +227,7 @@
 
 .assistant-model {
   margin-top: 0.35rem;
-  font-size: max(0.75rem, var(--text-min));
+  font-size: var(--fs-xs);
   color: var(--text-muted);
 }
 
@@ -246,7 +246,7 @@
   border: 1px solid var(--line);
   background: light-dark(#f9fbfc, #0c111a);
   color: var(--text-main);
-  font: 700 0.97rem/1.3 var(--font-main);
+  font: 700 var(--fs-md)/1.3 var(--font-main);
   text-align: left;
   cursor: pointer;
   transition: border-color var(--transition-fast), background var(--transition-fast);
@@ -274,7 +274,7 @@
   border: 1px solid var(--line);
   background: none;
   color: light-dark(#334155, #cbd5e1);
-  font: 600 0.83rem/1.35 var(--font-main);
+  font: 600 var(--fs-sm)/1.35 var(--font-main);
   text-align: left;
   cursor: pointer;
   transition: border-color var(--transition-fast), color var(--transition-fast);
@@ -314,7 +314,7 @@
 
 /* Lịch sử */
 .assistant-history-title {
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   font-weight: 700;
 }
 
@@ -339,7 +339,7 @@
   border: 0;
   background: none;
   color: var(--text-main);
-  font: 600 0.9rem/1.4 var(--font-main);
+  font: 600 var(--fs-base)/1.4 var(--font-main);
   text-align: left;
   cursor: pointer;
 }
@@ -357,7 +357,7 @@
 
 .assistant-history-open small,
 .assistant-empty {
-  font-size: max(0.78rem, var(--text-min));
+  font-size: var(--fs-sm);
   font-weight: 500;
   color: var(--text-muted);
 }
@@ -387,7 +387,7 @@
   border-radius: 0;
   background: light-dark(#f4f6fa, #1a2130);
   color: light-dark(#0f172a, #fff);
-  font: 500 1rem var(--font-main); /* Từ 16px để iPhone không tự phóng to trang */
+  font: 500 var(--fs-lg) var(--font-main); /* Từ 16px để iPhone không tự phóng to trang */
 }
 
 .assistant-input::placeholder {
@@ -417,14 +417,15 @@
 
 .assistant-note {
   margin-top: 0.55rem;
-  font-size: max(0.75rem, var(--text-min));
+  font-size: var(--fs-xs);
   color: var(--text-muted);
 }
 
 /* Bù lại mức thu nhỏ của trang trên máy tính (--page-zoom, base.css) để chữ dễ đọc và khung vừa đúng màn hình */
 @media (min-width: 1024px) {
   body:not(.no-scroll) .assistant {
-    --text-min: 12px;
+    --fs-xs: 12px;
+    --fs-sm: 0.8rem;
     zoom: calc(1 / var(--page-zoom, 1));
   }
 }

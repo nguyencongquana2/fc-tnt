@@ -540,7 +540,7 @@
           badge.style.color = '';
           badge.style.fontWeight = '';
           const name = window.escapeHtml(currentPlayer.nickname || currentPlayer.name);
-          badge.innerHTML = '<img src="' + window.escapeHtml(window.TNTGuestJersey.avatarOf(currentPlayer)) + '" alt="" style="width: 20px; height: 20px; border-radius: 50%; object-fit: cover; border: 1px solid #10b981;"> <span>' + name + '</span>';
+          badge.innerHTML = '<img class="nav-avatar" src="' + window.escapeHtml(window.TNTGuestJersey.avatarOf(currentPlayer)) + '" alt=""> <span>' + name + '</span>';
           badge.onclick = () => this.openMyProfileModal();
           badge.setAttribute('role', 'button');
           badge.tabIndex = 0;

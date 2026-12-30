@@ -45,16 +45,16 @@
 
       if (contextPill) {
         contextPill.innerHTML = `
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+          <div class="split-row">
             <div>
-              <span style="font-weight: 800; color: var(--text-strong); font-size: 1.05rem;">
-                ${window.escapeHtml(teamInfo?.name || 'FC TNT')} <span style="color: var(--accent-emerald);">${m.homeScore}</span> - <span style="color: var(--text-red);">${m.awayScore}</span> ${window.escapeHtml(m.opponent)}
+              <span class="fw-heavy text-strong reviews-head-title">
+                ${window.escapeHtml(teamInfo?.name || 'FC TNT')} <span class="text-emerald">${m.homeScore}</span> - <span class="text-red">${m.awayScore}</span> ${window.escapeHtml(m.opponent)}
               </span>
-              <span style="font-size: max(0.8rem, var(--text-min)); color: var(--text-dim); margin-left: 0.5rem;">
+              <span class="ai-match-meta">
                 <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${window.escapeHtml(window.formatDay(m.date))} • Sơ đồ 3-1-2 • ${startersCount} đá chính • ${subsCount} dự bị
               </span>
             </div>
-            <div style="font-size: max(0.78rem, var(--text-min)); background: var(--tint-strong); padding: 0.2rem 0.6rem; border-radius: 999px; color: var(--accent-gold);">
+            <div class="text-gold fs-sm ai-match-chip">
               ${m.result === 'WIN' ? '<svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg> Thắng' : m.result === 'LOSS' ? '<svg class="icon" aria-hidden="true"><use href="#i-heart-broken"/></svg> Thua' : '<svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> Hòa'}
             </div>
           </div>
@@ -269,13 +269,13 @@ Cuối trận đối thủ ép sân và gỡ hòa.`;
             motmBox.innerHTML = `
               <div class="ai-motm-card">
                 <div class="ai-motm-crown"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> ĐIỂM CAO NHẤT TRẬN</div>
-                <div style="display: flex; align-items: center; gap: 0.75rem; margin-top: 0.35rem;">
-                  <img src="${escapeHtml(root.TNTGuestJersey.avatarOf(motmPlayer))}" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--accent-gold); object-fit: cover;">
+                <div class="ai-motm">
+                  <img class="ai-motm-avatar" src="${escapeHtml(root.TNTGuestJersey.avatarOf(motmPlayer))}">
                   <div>
-                    <div style="font-weight: 800; font-size: 1.05rem; color: var(--text-strong);">${escapeHtml(motmPlayer.name)} #${motmPlayer.number}</div>
-                    <div style="font-size: max(0.78rem, var(--text-min)); color: var(--accent-gold);">${motmPlayer.position}${motmRating.note ? ` • ${escapeHtml(motmRating.note)}` : ''}</div>
+                    <div class="fw-heavy text-strong reviews-head-title">${escapeHtml(motmPlayer.name)} #${motmPlayer.number}</div>
+                    <div class="text-gold fs-sm">${motmPlayer.position}${motmRating.note ? ` • ${escapeHtml(motmRating.note)}` : ''}</div>
                   </div>
-                  <div style="margin-left: auto; font-family: var(--font-display); font-size: 1.6rem; font-weight: 900; color: var(--accent-gold);">
+                  <div class="text-gold ai-motm-rating">
                     ${Number(motmRating.rating).toFixed(1)} <svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg>
                   </div>
                 </div>
@@ -301,24 +301,24 @@ Cuối trận đối thủ ép sân và gỡ hòa.`;
           const ratingClass = typeof this.getRatingClass === 'function' ? this.getRatingClass(r.rating) : '';
           return `
             <div class="ai-player-row">
-              <div style="display: flex; align-items: center; gap: 0.5rem; flex: 1.2; min-width: 150px;">
-                <img src="${escapeHtml(root.TNTGuestJersey.avatarOf(p))}" style="width: 34px; height: 34px; border-radius: 50%; object-fit: cover;">
+              <div class="inline-actions ai-row-player">
+                <img class="ai-row-avatar" src="${escapeHtml(root.TNTGuestJersey.avatarOf(p))}">
                 <div>
-                  <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-strong);">${escapeHtml(p.name)} #${p.number}</div>
-                  <div style="display: flex; align-items: center; gap: 0.35rem; margin-top: 0.1rem;">
-                    <span style="font-size: max(0.7rem, var(--text-min)); color: var(--text-dim);">${p.position}</span>
+                  <div class="fw-bold text-strong fs-md">${escapeHtml(p.name)} #${p.number}</div>
+                  <div class="ai-row-meta">
+                    <span class="caption-dim">${p.position}</span>
                     ${r.tag ? `<span class="ai-role-tag-pill">${escapeHtml(r.tag)}</span>` : ''}
                   </div>
                 </div>
               </div>
 
-              <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <div class="inline-actions">
                 ${r.goals > 0 ? `<span class="ai-stat-badge stat-badge-goal"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> ${r.goals}</span>` : ''}
                 ${r.assists > 0 ? `<span class="ai-stat-badge stat-badge-assist"><svg class="icon" aria-hidden="true"><use href="#i-shoe"/></svg> ${r.assists}</span>` : ''}
-                ${r.yellowCards > 0 ? `<span class="ai-stat-badge stat-badge-card" style="background: rgba(245,158,11,0.2); color: var(--text-amber);"><svg class="icon icon-fill tone-yellow" aria-hidden="true"><use href="#i-rectangle-vertical-f"/></svg> ${r.yellowCards}</span>` : ''}
-                ${r.redCards > 0 ? `<span class="ai-stat-badge stat-badge-card" style="background: rgba(239,68,68,0.2); color: var(--text-red);"><svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-rectangle-vertical-f"/></svg> ${r.redCards}</span>` : ''}
+                ${r.yellowCards > 0 ? `<span class="ai-stat-badge stat-badge-card tag-yellow-card"><svg class="icon icon-fill tone-yellow" aria-hidden="true"><use href="#i-rectangle-vertical-f"/></svg> ${r.yellowCards}</span>` : ''}
+                ${r.redCards > 0 ? `<span class="ai-stat-badge stat-badge-card tag-red-card"><svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-rectangle-vertical-f"/></svg> ${r.redCards}</span>` : ''}
                 
-                <span class="sofa-rating-box ${ratingClass}" style="min-width: 38px; text-align: center; font-size: 0.88rem; font-weight: 900; padding: 0.2rem 0.45rem;">
+                <span class="sofa-rating-box ${ratingClass} text-center ai-row-rating">
                   ${Number(r.rating).toFixed(1)}
                 </span>
               </div>

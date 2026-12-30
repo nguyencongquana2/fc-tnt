@@ -184,27 +184,27 @@
 
       const activeParticipantIds = new Set(fin.payments.map(p => p.playerId));
 
-      let roleBadgeHTML = `<span class="auth-role-badge viewer" style="font-size: max(0.75rem, var(--text-min)); padding: 0.25rem 0.6rem;"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg> Chế độ Thành Viên</span>`;
+      let roleBadgeHTML = `<span class="auth-role-badge viewer fin-role"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg> Chế độ Thành Viên</span>`;
       if (isAdmin && isTreasurer) {
-        roleBadgeHTML = `<span class="auth-role-badge admin" style="font-size: max(0.75rem, var(--text-min)); padding: 0.25rem 0.6rem; background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(16, 185, 129, 0.25)); border-color: rgba(245, 158, 11, 0.5);"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> Quản Trị & <svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Thủ Quỹ</span>`;
+        roleBadgeHTML = `<span class="auth-role-badge admin fin-role fin-role-both"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> Quản Trị & <svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Thủ Quỹ</span>`;
       } else if (isAdmin) {
-        roleBadgeHTML = `<span class="auth-role-badge admin" style="font-size: max(0.75rem, var(--text-min)); padding: 0.25rem 0.6rem;"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> Quyền Quản Trị</span>`;
+        roleBadgeHTML = `<span class="auth-role-badge admin fin-role"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> Quyền Quản Trị</span>`;
       } else if (isTreasurer) {
-        roleBadgeHTML = `<span class="auth-role-badge admin" style="font-size: max(0.75rem, var(--text-min)); padding: 0.25rem 0.6rem; background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.5); color: var(--accent-emerald);"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Quyền Thủ Quỹ</span>`;
+        roleBadgeHTML = `<span class="auth-role-badge admin fin-role fin-role-admin"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Quyền Thủ Quỹ</span>`;
       }
 
       modalBody.innerHTML = `
         <!-- Match Info Header -->
-        <div style="background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div class="fin-head">
           <div>
-            <div style="font-size: max(0.8rem, var(--text-min)); text-transform: uppercase; color: var(--accent-gold); font-weight: 700; letter-spacing: 0.5px;"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> TRẬN ĐẤU</div>
-            <h3 style="margin: 0.2rem 0; color: var(--text-strong); font-size: 1.2rem;">FC TNT vs ${window.escapeHtml(match.opponent)}</h3>
-            <div style="color: var(--text-dim); font-size: 0.85rem;"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${window.escapeHtml(window.formatDay(match.date))} (${window.escapeHtml(match.time || '19:30')}) - <svg class="icon" aria-hidden="true"><use href="#i-building-stadium"/></svg> ${window.escapeHtml(match.venue || 'Sân bóng')}</div>
+            <div class="fin-head-label"><svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg> TRẬN ĐẤU</div>
+            <h3 class="fin-head-title">FC TNT vs ${window.escapeHtml(match.opponent)}</h3>
+            <div class="note-dim"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> ${window.escapeHtml(window.formatDay(match.date))} (${window.escapeHtml(match.time || '19:30')}) - <svg class="icon" aria-hidden="true"><use href="#i-building-stadium"/></svg> ${window.escapeHtml(match.venue || 'Sân bóng')}</div>
           </div>
 
-          <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+          <div class="action-row-center">
             ${roleBadgeHTML}
-            <button class="btn btn-gold btn-sm" onclick="window.financeModule.copyMessengerReport()" id="btn-copy-messenger" style="font-weight: 700; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);">
+            <button class="btn btn-gold btn-sm fw-bold fin-copy-btn" onclick="window.financeModule.copyMessengerReport()" id="btn-copy-messenger">
               <svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg> Copy Báo Cáo Zalo
             </button>
           </div>
@@ -229,15 +229,15 @@
                     <input type="number" id="fin-water-fee" value="${fin.waterFee}" step="5000" oninput="window.financeModule.recalculateAndRefresh()" class="form-control">
                   </div>
 
-                  <div class="form-group" style="grid-column: span 2;">
+                  <div class="form-group span-2">
                     <label for="fin-other-fee">Chi phí khác (nếu có):</label>
                     <input type="number" id="fin-other-fee" value="${fin.otherFee || 0}" step="5000" oninput="window.financeModule.recalculateAndRefresh()" class="form-control">
                   </div>
                 </div>
 
-                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--border-color);">
-                  <h4 class="fin-section-title" style="margin-bottom: 0.75rem;"><svg class="icon" aria-hidden="true"><use href="#i-credit-card"/></svg> 2. Người Ứng Tiền Sân</h4>
-                  <div class="form-group" style="margin-bottom: 0;">
+                <div class="fin-payer">
+                  <h4 class="fin-section-title fin-payer-title"><svg class="icon" aria-hidden="true"><use href="#i-credit-card"/></svg> 2. Người Ứng Tiền Sân</h4>
+                  <div class="form-group mb-0">
                     <label for="fin-payer-select">Ai đã trả tiền sân trước (không bị trừ quỹ trận này):</label>
                     <select id="fin-payer-select" class="form-control" onchange="window.financeModule.recalculateAndRefresh()">
                       <option value="" ${fin.payerPlayerId ? '' : 'selected'}>Không có, lấy thẳng từ quỹ</option>
@@ -249,41 +249,41 @@
                 </div>
               ` : `
                 <h4 class="fin-section-title"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Chi Phí Trận</h4>
-                <div style="background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 10px; padding: 0.9rem 1rem;">
-                  <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
-                    <span style="color: var(--text-dim); font-size: 0.85rem;">Tiền sân:</span>
-                    <strong style="color: var(--text-strong);">${formatMoney(fin.pitchFee)}</strong>
+                <div class="fin-bill">
+                  <div class="fin-bill-row">
+                    <span class="note-dim">Tiền sân:</span>
+                    <strong class="text-strong">${formatMoney(fin.pitchFee)}</strong>
                   </div>
-                  <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
-                    <span style="color: var(--text-dim); font-size: 0.85rem;">Nước & đá:</span>
-                    <strong style="color: var(--text-strong);">${formatMoney(fin.waterFee)}</strong>
+                  <div class="fin-bill-row">
+                    <span class="note-dim">Nước & đá:</span>
+                    <strong class="text-strong">${formatMoney(fin.waterFee)}</strong>
                   </div>
                   ${fin.otherFee ? `
-                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
-                      <span style="color: var(--text-dim); font-size: 0.85rem;">Chi phí khác:</span>
-                      <strong style="color: var(--text-strong);">${formatMoney(fin.otherFee)}</strong>
+                    <div class="fin-bill-row">
+                      <span class="note-dim">Chi phí khác:</span>
+                      <strong class="text-strong">${formatMoney(fin.otherFee)}</strong>
                     </div>
                   ` : ''}
                   ${fin.payerName ? `
-                    <div style="display: flex; justify-content: space-between;">
-                      <span style="color: var(--text-dim); font-size: 0.85rem;">Người ứng tiền sân:</span>
-                      <strong style="color: var(--accent-gold);">${window.escapeHtml(fin.payerName)}</strong>
+                    <div class="fin-bill-total">
+                      <span class="note-dim">Người ứng tiền sân:</span>
+                      <strong class="text-gold">${window.escapeHtml(fin.payerName)}</strong>
                     </div>
                   ` : ''}
                 </div>
               `}
 
               <!-- Tổng kết chia tiền -->
-              <div style="margin-top: 1.25rem; background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 12px; padding: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; text-align: center;">
+              <div class="fin-summary">
                 <div>
-                  <div style="font-size: max(0.8rem, var(--text-min)); color: var(--text-dim);">Tổng chi</div>
-                  <strong id="fin-display-total" style="color: var(--text-strong); font-size: 1.1rem;">0đ</strong>
+                  <div class="fin-summary-label">Tổng chi</div>
+                  <strong class="text-strong fin-summary-value" id="fin-display-total">0đ</strong>
                 </div>
                 <div>
-                  <div style="font-size: max(0.8rem, var(--text-min)); color: var(--text-dim);">Mỗi người</div>
-                  <strong id="fin-display-split" style="color: var(--accent-gold); font-size: 1.1rem;">0đ</strong>
+                  <div class="fin-summary-label">Mỗi người</div>
+                  <strong class="text-gold fin-summary-value" id="fin-display-split">0đ</strong>
                 </div>
-                <div style="grid-column: span 2; font-size: max(0.75rem, var(--text-min)); color: var(--text-dim);">Chia đều cho người ra sân, làm tròn lên hàng nghìn</div>
+                <div class="caption-dim span-2">Chia đều cho người ra sân, làm tròn lên hàng nghìn</div>
               </div>
 
             </div>
@@ -294,28 +294,28 @@
             <div class="fin-card">
               
               <!-- Tiến độ thu tiền -->
-              <div style="margin-bottom: 1.25rem; background: var(--bg-panel); padding: 1rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                  <span style="font-weight: 700; font-size: 0.9rem; color: var(--text-main);">Đã Trừ Quỹ</span>
-                  <span id="fin-paid-count-text" style="font-weight: 800; color: var(--accent-emerald);">0/0 người</span>
+              <div class="fin-progress-box">
+                <div class="label-split mb-xs">
+                  <span class="fin-progress-title">Đã Trừ Quỹ</span>
+                  <span class="text-emerald fw-heavy" id="fin-paid-count-text">0/0 người</span>
                 </div>
 
                 <div class="fin-progress-track">
-                  <div id="fin-progress-bar-fill" class="fin-progress-fill" style="width: 0%;"></div>
+                  <div id="fin-progress-bar-fill" class="fin-progress-fill"></div>
                 </div>
 
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; font-size: 0.85rem;">
-                  <span id="fin-collected-amount-text" style="color: var(--text-dim);">Đã trừ: 0đ</span>
-                  <span id="fin-progress-percent" style="font-weight: 700; color: var(--accent-cyan);">0%</span>
+                <div class="label-split fs-md fin-progress-foot">
+                  <span class="text-dim" id="fin-collected-amount-text">Đã trừ: 0đ</span>
+                  <span class="fw-bold text-cyan" id="fin-progress-percent">0%</span>
                 </div>
               </div>
 
               <!-- Header danh sách chia tiền -->
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
-                <h4 class="fin-section-title" style="margin: 0;"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> 3. Danh Sách Chia Tiền (<span id="fin-display-count">${fin.payments.length}</span>)</h4>
+              <div class="split-row mb-sm">
+                <h4 class="fin-section-title m-0"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> 3. Danh Sách Chia Tiền (<span id="fin-display-count">${fin.payments.length}</span>)</h4>
                 
                 ${canManageFinance ? `
-                  <button type="button" class="btn btn-gold btn-sm" onclick="window.financeModule.deductFromMemberFunds()" id="btn-deduct-fund" title="Trừ phần tiền sân của từng người vào ví quỹ" style="font-weight: 700;">
+                  <button type="button" class="btn btn-gold btn-sm fw-bold" onclick="window.financeModule.deductFromMemberFunds()" id="btn-deduct-fund" title="Trừ phần tiền sân của từng người vào ví quỹ">
                     <svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Trừ Quỹ
                   </button>
                 ` : ''}
@@ -323,20 +323,20 @@
 
               ${canManageFinance ? `
                 <!-- Accordion chọn danh sách cầu thủ tham gia -->
-                <details style="background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.6rem 0.8rem; margin-bottom: 1rem; font-size: 0.85rem;">
-                  <summary style="cursor: pointer; font-weight: 600; color: var(--accent-cyan);">
+                <details class="fin-picker">
+                  <summary class="fin-picker-summary">
                     <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg> Tùy chỉnh danh sách người chia (Bấm để thêm/bớt cầu thủ)
                   </summary>
-                  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.4rem; margin-top: 0.75rem; max-height: 140px; overflow-y: auto; padding-right: 4px;">
+                  <div class="fin-picker-grid">
                     ${allPlayers.map(p => {
                       const isGuestCheck = (root.TNTGuestJersey && typeof root.TNTGuestJersey.isGuestPlayer === 'function')
                         ? root.TNTGuestJersey.isGuestPlayer
                         : (pl => Boolean(pl && (pl.isGuest || pl.invitedBy)));
                       const isGuest = isGuestCheck(p);
                       return `
-                      <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; background: var(--bg-inset); padding: 4px 6px; border-radius: 4px;" title="${isGuest ? 'Cầu thủ Khách / Viện binh' : 'Thành viên chính thức'}">
+                      <label class="fin-picker-item" title="${isGuest ? 'Cầu thủ Khách / Viện binh' : 'Thành viên chính thức'}">
                         <input type="checkbox" class="fin-participant-checkbox" value="${p.id}" ${activeParticipantIds.has(p.id) ? 'checked' : ''} onchange="window.financeModule.recalculateAndRefresh()">
-                        <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${isGuest ? '<svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> ' : ''}${window.escapeHtml(p.name)}</span>
+                        <span class="ellipsis">${isGuest ? '<svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> ' : ''}${window.escapeHtml(p.name)}</span>
                       </label>
                     `;
                     }).join('')}
@@ -349,10 +349,10 @@
                 <table class="fin-table">
                   <thead>
                     <tr>
-                      <th style="width: 40px; text-align: center;">#</th>
+                      <th class="text-center fin-col-index">#</th>
                       <th>Cầu Thủ</th>
                       <th>Số Tiền</th>
-                      <th style="text-align: right;">Trạng Thái</th>
+                      <th class="text-right">Trạng Thái</th>
                     </tr>
                   </thead>
                   <tbody id="fin-checklist-tbody">
@@ -366,8 +366,8 @@
         </div>
 
         <!-- Action Footer -->
-        <div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid var(--border-color); flex-wrap: wrap; gap: 0.75rem;">
-          <div style="color: var(--text-dim); font-size: 0.85rem;">
+        <div class="fin-footer">
+          <div class="note-dim">
             ${canManageFinance ? `
               <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> <em>Nhập chi phí, chọn người ra sân rồi bấm Trừ Quỹ. Trừ nhầm thì hoàn tác trong Lịch sử quỹ.</em>
             ` : `
@@ -375,7 +375,7 @@
             `}
           </div>
 
-          <div style="display: flex; gap: 0.75rem;">
+          <div class="fin-footer-actions">
             <button type="button" class="btn btn-secondary" onclick="window.financeModule.closeFinanceModal()">Đóng</button>
             ${canManageFinance ? `
               <button type="button" class="btn btn-primary" onclick="window.financeModule.saveCurrentFinance(true)"><svg class="icon" aria-hidden="true"><use href="#i-device-floppy"/></svg> Lưu Cấu Hình</button>

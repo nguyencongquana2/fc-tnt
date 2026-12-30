@@ -81,12 +81,12 @@
           ? 'Chưa có cầu thủ khách mời nào. Bấm "+ Thêm Khách / Viện Binh" khi có bạn bè đi đá cùng.'
           : 'Chưa có cầu thủ nào trong danh sách.';
         container.innerHTML = `
-          <div style="grid-column: 1/-1; text-align: center; padding: 3rem; background: var(--bg-card); border-radius: var(--radius-xl);">
-            <div style="font-size: 3rem; margin-bottom: 1rem;">${this.currentFilter === 'guest' ? '<svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg>' : '<svg class="icon" aria-hidden="true"><use href="#i-run"/></svg>'}</div>
+          <div class="text-center players-empty">
+            <div class="players-empty-icon">${this.currentFilter === 'guest' ? '<svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg>' : '<svg class="icon" aria-hidden="true"><use href="#i-run"/></svg>'}</div>
             <h3>${this.currentFilter === 'guest' ? 'Không có viện binh nào' : 'Chưa có cầu thủ nào trong đội'}</h3>
-            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">${emptyMsg}</p>
+            <p class="text-muted players-empty-text">${emptyMsg}</p>
             ${isAdmin && this.currentFilter === 'guest' ? `
-              <button class="btn btn-secondary" onclick="window.matchesModule ? window.matchesModule.openQuickAddGuestModal('players') : null" style="color: var(--accent-gold); border-color: rgba(245, 158, 11, 0.4);">
+              <button class="btn btn-secondary players-empty-btn" onclick="window.matchesModule ? window.matchesModule.openQuickAddGuestModal('players') : null">
                 <svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> + Thêm Khách / Viện Binh
               </button>
             ` : (isAdmin ? `
@@ -144,14 +144,14 @@
               </div>
 
               ${canEditAvatar ? `
-                <div style="position: relative; cursor: pointer;" onclick="window.playersModule.quickUploadAvatar('${p.id}', event)" title="Bấm để tải ảnh đại diện từ điện thoại/máy tính">
+                <div class="avatar-edit" onclick="window.playersModule.quickUploadAvatar('${p.id}', event)" title="Bấm để tải ảnh đại diện từ điện thoại/máy tính">
                   <img class="player-avatar-large" src="${escapeHtml(avatarSrc)}" alt="${primaryDisplayName}" data-jersey="${escapeHtml(jerseySrc)}" onerror="this.onerror = null; this.src = this.dataset.jersey">
-                  <div style="position: absolute; bottom: -2px; right: -2px; background: var(--accent-emerald); color: var(--on-accent); font-size: max(0.65rem, var(--text-min)); border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border: 2px solid #111; box-shadow: 0 2px 4px rgba(0,0,0,0.6);">
+                  <div class="player-avatar-badge">
                     <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
                   </div>
                 </div>
               ` : `
-                <div style="position: relative;">
+                <div class="relative">
                   <img class="player-avatar-large" src="${escapeHtml(avatarSrc)}" alt="${primaryDisplayName}" data-jersey="${escapeHtml(jerseySrc)}" onerror="this.onerror = null; this.src = this.dataset.jersey">
                 </div>
               `}
@@ -162,7 +162,7 @@
               ${secondaryRealName ? `<div class="player-card-realname-sub" title="Họ và tên: ${secondaryRealName}">${secondaryRealName}</div>` : ''}
               ${isGuest && p.invitedBy ? `<div class="player-guest-sponsor">Bảo lãnh: ${escapeHtml(p.invitedBy)}</div>` : ''}
               ${isGuest && p.note && !p.note.startsWith('Khách của') && p.note !== 'Khách mời' ? `
-                <div style="font-size: max(0.68rem, var(--text-min)); color: var(--text-sky); max-width: 140px; margin: 3px auto 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600;" title="Nhận diện: ${escapeHtml(p.note)}">
+                <div class="text-sky ellipsis player-guest-note" title="Nhận diện: ${escapeHtml(p.note)}">
                   <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg> ${escapeHtml(p.note)}
                 </div>
               ` : ''}
@@ -176,11 +176,11 @@
               </div>
               <div class="mini-stat-item">
                 <div class="mini-stat-label">Bàn</div>
-                <div class="mini-stat-val" style="color: var(--accent-ruby);">${stats.totalGoals}</div>
+                <div class="mini-stat-val text-ruby">${stats.totalGoals}</div>
               </div>
               <div class="mini-stat-item">
                 <div class="mini-stat-label">Kiến tạo</div>
-                <div class="mini-stat-val" style="color: var(--accent-cyan);">${stats.totalAssists}</div>
+                <div class="mini-stat-val text-cyan">${stats.totalAssists}</div>
               </div>
             </div>
 
@@ -216,7 +216,7 @@
               </div>
             ` : (canEditAvatar ? `
               <div class="player-card-footer" onclick="event.stopPropagation()">
-                <button class="btn btn-secondary btn-sm player-footer-btn-photo" onclick="window.playersModule.quickUploadAvatar('${p.id}', event)" title="Tải ảnh đại diện mới của bạn" style="color: var(--accent-emerald);">
+                <button class="btn btn-secondary btn-sm player-footer-btn-photo text-emerald" onclick="window.playersModule.quickUploadAvatar('${p.id}', event)" title="Tải ảnh đại diện mới của bạn">
                   <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> <span class="btn-label">Đổi Ảnh</span>
                 </button>
                 <button class="btn btn-secondary btn-sm player-footer-btn-view" onclick="window.playersModule.viewPlayerProfile('${p.id}')">
@@ -225,7 +225,7 @@
               </div>
             ` : `
               <div class="player-card-footer" onclick="event.stopPropagation()">
-                <button class="btn btn-secondary btn-sm player-footer-btn-view" style="width: 100%;" onclick="window.playersModule.viewPlayerProfile('${p.id}')">
+                <button class="btn btn-secondary btn-sm player-footer-btn-view w-full" onclick="window.playersModule.viewPlayerProfile('${p.id}')">
                   <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg> Xem Chi Tiết
                 </button>
               </div>

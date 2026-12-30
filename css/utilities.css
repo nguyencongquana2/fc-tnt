@@ -1,0 +1,244 @@
+/**
+ * FC TNT - Class dùng chung
+ * Mỗi class làm một việc nhỏ, thay cho style viết thẳng trong HTML. Nạp sau các file khác để ghi đè được.
+ */
+
+/* Chữ */
+.text-center {
+  text-align: center;
+}
+.text-right {
+  text-align: right;
+}
+.text-left {
+  text-align: left;
+}
+.text-strong {
+  color: var(--text-strong);
+}
+.text-dim {
+  color: var(--text-dim);
+}
+.text-muted {
+  color: var(--text-muted);
+}
+.text-gold {
+  color: var(--accent-gold);
+}
+.text-emerald {
+  color: var(--accent-emerald);
+}
+.text-ruby,
+.mini-stat-val.text-ruby {
+  color: var(--accent-ruby);
+}
+.text-cyan,
+.mini-stat-val.text-cyan {
+  color: var(--accent-cyan);
+}
+.text-sky {
+  color: var(--text-sky);
+}
+.text-amber {
+  color: var(--text-amber);
+}
+.text-debt {
+  color: #ef4444;
+}
+.text-red {
+  color: var(--text-red);
+}
+.fw-bold {
+  font-weight: 700;
+}
+.fw-heavy {
+  font-weight: 800;
+}
+.fs-sm {
+  font-size: var(--fs-sm);
+}
+.fs-md {
+  font-size: var(--fs-base);
+}
+.caption-dim {
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+}
+.note-dim {
+  font-size: var(--fs-base);
+  color: var(--text-dim);
+}
+.stat-caption {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Khoảng cách và kích thước */
+.overflow-hidden {
+  overflow: hidden;
+}
+.min-w-0 {
+  min-width: 0;
+}
+.w-full {
+  width: 100%;
+}
+.flex-1 {
+  flex: 1;
+}
+.flex-2 {
+  flex: 2;
+}
+.span-2 {
+  grid-column: span 2;
+}
+.relative {
+  position: relative;
+}
+.clickable {
+  cursor: pointer;
+}
+.cursor-default {
+  cursor: default;
+}
+.m-0 {
+  margin: 0;
+}
+.mb-0 {
+  margin-bottom: 0;
+}
+.mb-xs {
+  margin-bottom: 0.5rem;
+}
+.mb-sm {
+  margin-bottom: 0.75rem;
+}
+.mb-md {
+  margin-bottom: 1rem;
+}
+.mt-md {
+  margin-top: 1rem;
+}
+.avatar-edit {
+  position: relative;
+  cursor: pointer;
+}
+.empty-icon {
+  font-size: var(--fs-6xl);
+  margin-bottom: 0.5rem;
+}
+
+/* Xếp hàng ngang */
+.row-sm {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.media-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.inline-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.action-row-center {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.split-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.label-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+/* Nút nhỏ */
+.btn-xs {
+  font-size: var(--fs-xs);
+  padding: 0.25rem 0.6rem;
+}
+.btn-2xs {
+  font-size: var(--fs-xs);
+  padding: 0.2rem 0.5rem;
+}
+.btn-tint-gold {
+  color: var(--accent-gold);
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.4);
+}
+.btn-tint-gold:hover {
+  background: rgba(245, 158, 11, 0.2);
+}
+.btn-tint-emerald {
+  color: var(--accent-emerald);
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.4);
+}
+.btn-tint-emerald:hover {
+  background: rgba(16, 185, 129, 0.2);
+}
+
+/* Cửa sổ */
+.modal-footer-end {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.modal-footer-roomy {
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+.modal-body-lg {
+  padding: 1.5rem;
+}
+.modal-w-440 {
+  max-width: 440px;
+}
+.modal-w-480 {
+  max-width: 480px;
+}
+.modal-w-500 {
+  max-width: 500px;
+}
+.modal-w-520 {
+  max-width: 520px;
+}
+.modal-w-600 {
+  max-width: 600px;
+}
+.modal-w-620 {
+  max-width: 620px;
+}
+.modal-w-680 {
+  max-width: 680px;
+}
