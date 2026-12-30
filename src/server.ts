@@ -1,26 +1,16 @@
 /** Điểm khởi động: nạp cấu hình, mở cổng và kết nối MongoDB. */
 
 import 'dotenv/config';
-import dns from 'node:dns';
 import http from 'node:http';
 import mongoose from 'mongoose';
 import { createApp } from './app.ts';
-import { watchConnection } from './db/connection.ts';
+import { databaseUri, watchConnection } from './db/connection.ts';
 import { seedInitialData } from './db/seed.ts';
 import { attachRealtime } from './realtime-server.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/fc_ntn';
+const MONGODB_URI = databaseUri();
 const RETRY_MS = 15_000;
-
-// Một số nhà mạng không phân giải được bản ghi SRV của MongoDB Atlas.
-if (MONGODB_URI.startsWith('mongodb+srv://')) {
-  try {
-    dns.setServers(['8.8.8.8', '8.8.4.4', '1.1.1.1']);
-  } catch (err) {
-    console.warn('Không đặt được máy chủ DNS:', (err as Error).message);
-  }
-}
 
 /** Mongoose chỉ tự kết nối lại sau khi đã kết nối thành công lần đầu, nên lần đầu phải tự thử lại. */
 async function connectDatabase(): Promise<void> {

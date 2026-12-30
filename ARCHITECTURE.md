@@ -152,11 +152,12 @@ FC-TNT/
 │   │   ├── weather/      # Lấy dự báo Open-Meteo, giữ bản gần nhất khi bị từ chối
 │   │   ├── assistant/    # Trợ lý FC TNT: understand (hiểu câu hỏi) -> *-answers (lấy số liệu thật, trả lời)
 │   │   └── upload/       # Chữ ký tải ảnh/video lên Cloudinary
-│   ├── db/               # models.ts (kiểu cho models/), connection (withTransaction), seed, read-snapshot
+│   ├── db/               # models.ts (kiểu cho models/), connection (databaseUri, withTransaction), seed, read-snapshot;
+│   │                     #   clean-fake-data (lệnh dọn dữ liệu mẫu bịa của bản cũ, phần xử lý ở fake-data)
 │   ├── middlewares/      # rate-limiter, security-headers, require-database (503 khi mất DB), error-handler
 │   ├── shared/           # types, validate, errors, realtime, gemini, llm (Gemini/mô hình tự cài), cors, client-ip, shared-utils (nạp utils/)
 │   └── web/static.ts     # Phục vụ dist/ ở production hoặc mã nguồn khi phát triển (danh sách thư mục cho phép)
-├── tests/                # node:test: access, assistant, avatar, funds, payments, social, system (helpers.ts dựng MongoDB trong bộ nhớ)
+├── tests/                # node:test: access, assistant, avatar, fake-data, funds, payments, social, system (helpers.ts dựng MongoDB trong bộ nhớ)
 ├── utils/                # [DRY - Shared Logic] Mô-đun dùng chung giữa Backend & Frontend (UMD)
 │   ├── officialPlayers.js # Nguồn sự thật duy nhất (SSOT) cho 15 cầu thủ mặc định ban đầu
 │   ├── guestJersey.js    # Nhận diện khách mời (SSOT), chọn ảnh đại diện để hiển thị (avatarOf), sinh Áo Đấu SVG
