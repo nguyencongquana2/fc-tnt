@@ -75,10 +75,6 @@
     flex-shrink: 0 !important;
   }
 
-  .brand-subtitle {
-    display: none !important;
-  }
-
   /* Row 1: Right Auth Actions */
   .nav-actions {
     order: 2 !important;
@@ -361,11 +357,6 @@
     border-radius: var(--radius-lg);
   }
 
-  .pitch-player-node .sofascore-player-avatar {
-    width: 34px;
-    height: 34px;
-  }
-
   .sofa-rating-box {
     font-size: max(0.68rem, var(--text-min));
     padding: 0.05rem 0.25rem;
@@ -536,11 +527,6 @@
     white-space: nowrap;
   }
 
-  .player-card-footer .player-footer-btn-del {
-    flex: 0 0 32px !important;
-    padding: 0.35rem 0;
-  }
-
   /* Modals on Mobile */
   .modal-overlay {
     padding: 0.5rem;
@@ -698,19 +684,6 @@
     min-width: 0;
   }
 
-  .team-box.away-team {
-    flex-direction: row-reverse;
-    text-align: right;
-  }
-
-  .team-icon-box {
-    width: 28px;
-    height: 28px;
-    font-size: 0.95rem;
-    flex-shrink: 0;
-    border-radius: var(--radius-sm);
-  }
-
   .team-title {
     font-size: 0.84rem;
     font-weight: 700;
@@ -763,15 +736,6 @@
     gap: 0.3rem;
     min-width: 0;
     flex: 1;
-  }
-
-  .match-motm-pill {
-    font-size: max(0.7rem, var(--text-min));
-    padding: 0.2rem 0.45rem;
-    white-space: nowrap;
-    max-width: 140px;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .match-note-text {
@@ -827,10 +791,6 @@
     min-height: 32px;
   }
 
-  .player-card-footer .player-footer-btn-del {
-    flex: 0 0 28px !important;
-  }
-
   .stat-card-value {
     font-size: 1.3rem;
   }
@@ -871,12 +831,6 @@
     padding: 0.75rem 0.65rem;
   }
 
-  .team-icon-box {
-    width: 26px;
-    height: 26px;
-    font-size: 0.9rem;
-  }
-
   .team-title {
     font-size: max(0.8rem, var(--text-min));
   }
@@ -909,11 +863,6 @@
   .match-result-badge {
     font-size: max(0.68rem, var(--text-min));
     padding: 0.2rem 0.45rem;
-  }
-
-  .match-motm-pill {
-    max-width: 110px;
-    font-size: max(0.68rem, var(--text-min));
   }
 
   .match-note-text {

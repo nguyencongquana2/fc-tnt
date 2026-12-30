@@ -55,21 +55,14 @@
   --bg-card-hover: light-dark(#ffffff, rgba(30, 42, 66, 0.9));
   --bg-input: light-dark(#ffffff, #0e1522);
   --border-subtle: light-dark(rgba(15, 23, 42, 0.12), rgba(255, 255, 255, 0.08));
-  --border-glow: light-dark(rgba(4, 120, 87, 0.3), rgba(16, 185, 129, 0.3));
-  --border-gold: light-dark(rgba(180, 83, 9, 0.4), rgba(245, 158, 11, 0.4));
   --accent-emerald: light-dark(#03694c, #10b981);
   --accent-emerald-glow: light-dark(rgba(4, 120, 87, 0.2), rgba(16, 185, 129, 0.4));
   --accent-cyan: light-dark(#0e7490, #06b6d4);
   --accent-gold: light-dark(#a14a07, #f59e0b);
-  --accent-gold-glow: light-dark(rgba(180, 83, 9, 0.2), rgba(245, 158, 11, 0.35));
   --accent-silver: light-dark(#526077, #cbd5e1);
   --accent-bronze: light-dark(#92400e, #d97706);
   --accent-ruby: light-dark(#be123c, #f43f5e);
   --accent-purple: light-dark(#6d28d9, #8b5cf6);
-  --pos-fw: light-dark(#b91c1c, #ef4444);
-  --pos-mf: light-dark(#03694c, #10b981);
-  --pos-df: light-dark(#1d4ed8, #3b82f6);
-  --pos-gk: light-dark(#a14a07, #f59e0b);
   --text-main: light-dark(#0f172a, #f8fafc);
   --text-muted: light-dark(#475569, #94a3b8);
   /* ≥ 4.5:1 trên mọi nền thẻ (#0a0f18 → #1e293b) */
@@ -236,14 +229,6 @@ body {
   display: block;
 }
 
-.brand-subtitle {
-  font-size: max(0.72rem, var(--text-min));
-  color: var(--accent-emerald);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
 /* Nav Tabs */
 .nav-tabs {
   display: flex;
@@ -292,9 +277,6 @@ body {
 @media (max-width: 1366px) and (min-width: 769px) {
   .nav-container {
     gap: 0.5rem;
-  }
-  .brand-subtitle {
-    display: none;
   }
   .nav-tabs {
     padding: 0.25rem 0.35rem;

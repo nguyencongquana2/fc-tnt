@@ -37,8 +37,7 @@ FC-TNT/
 │   ├── effects.css       # Cửa sổ xuất poster, vương miện & bục hạng nhất, gợn sóng khi bấm nút
 │   ├── responsive.css    # Bố cục trên điện thoại & máy tính bảng
 │   ├── ux.css            # Thanh tab dưới đáy, hộp thoại & menu "⋯" dùng chung, chữ không bị cắt
-│   ├── accessibility.css # Lớp truy cập nạp cuối: focus bàn phím, giảm chuyển động, chữ số thẳng cột
-│   └── style.css         # Danh sách @import mọi stylesheet; index.html không dùng file này
+│   └── accessibility.css # Lớp truy cập nạp cuối: focus bàn phím, giảm chuyển động, chữ số thẳng cột
 ├── js/                   # Module logic phía Client (SPA)
 │   ├── main.js           # Điểm vào: danh sách DUY NHẤT các module và thứ tự nạp (Vite đọc file này)
 │   ├── core.js           # [Decoupling] Service Locator & Event Bus trung tâm (window.TNT)
@@ -296,7 +295,6 @@ Mỗi nhóm giao diện một file:
 - `responsive.css`: Bố cục trên điện thoại và máy tính bảng, thanh điều hướng dưới, vùng chạm.
 - `ux.css`: Nạp sau `responsive.css`: thanh tab dưới đáy trên điện thoại (bỏ `backdrop-filter` của thanh menu vì nó làm phần tử `fixed` bên trong không xuống được đáy), nút trợ lý nhỏ lại, hộp thoại `TNT.ui.confirm`, menu `.tnt-menu`, chữ trên thẻ trận được xuống 2 dòng thay vì bị cắt, kết quả trận ghi bằng chữ, nút thao tác Sổ quỹ có chữ trên máy tính.
 - `accessibility.css`: Lớp truy cập nạp sau cùng: viền `:focus-visible`, tôn trọng `prefers-reduced-motion`, màu vùng chọn chữ, `caret-color` và `tabular-nums` cho tỉ số, điểm, số tiền.
-- `style.css`: Danh sách `@import` mọi stylesheet. `index.html` nạp từng file riêng, không dùng file này.
 
 ### `assets/` (Tài Nguyên Đồ Họa)
 Được phân cấp rõ ràng:

@@ -522,14 +522,6 @@
   gap: 0.5rem;
 }
 
-.live-section-subtitle {
-  font-size: max(0.78rem, var(--text-min));
-  font-weight: 800;
-  color: var(--text-dim);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
 .live-action-category {
   margin-bottom: 0.85rem;
 }
