@@ -325,7 +325,7 @@ Mỗi nhóm giao diện một file:
 - `playerAliases.js`: Các cách gọi tên một cầu thủ (`getPlayerAliases`): họ tên, biệt danh, số áo. Dùng khi ghi sự kiện bằng giọng nói và khi chấm điểm trận.
 - `forecast.js`: Biến dữ liệu Open-Meteo thành dự báo 7 ngày và điểm nên đá của 2 khung giờ. Open-Meteo ghi mưa từ 20h đến 21h ở mốc 21h, nên giờ `H` phải đọc ở mốc `H + 1`. Trời quang mà đã tối (`is_day` của Open-Meteo) thì icon là `clear-night`, mặt trăng.
 - `matchRating.js`: Bộ chấm điểm theo luật (`analyzeMatchWithNLP`), đếm bàn thắng và kiến tạo từ sự kiện Live (`countEventStats`), quy tắc số liệu cuối cùng (`reconcileStats`): AI không được làm mất bàn thắng, kiến tạo đã lưu. Máy chủ dùng khi không có Gemini, trình duyệt dùng khi mất kết nối. Kết quả ghi rõ `source` là bộ luật hay Gemini, kèm `notice` khi Gemini lỗi phải dùng bộ luật; cầu thủ không được nhắc tới thì nhận xét để trống.
-- `playerStats.js`: `computePlayerStats`, `rankPlayerStats`, cùng `filterMatchesByPeriod` / `listMatchPeriods` để tổng kết theo kỳ (`all`, `YYYY`, `YYYY-MM`). Trang Vinh danh, hồ sơ cầu thủ và Trợ lý dùng chung nên luôn ra cùng con số.
+- `playerStats.js`: `motmPlayerIds` (cầu thủ xuất sắc nhất trận: điểm cao nhất, từ 7 trở lên, bằng điểm thì tính tất cả), `computePlayerStats`, `rankPlayerStats`, cùng `filterMatchesByPeriod` / `listMatchPeriods` để tổng kết theo kỳ (`all`, `YYYY`, `YYYY-MM`). Trang Vinh danh, hồ sơ cầu thủ và Trợ lý dùng chung nên luôn ra cùng con số.
 - `privateFields.js`: Danh sách trường cầu thủ chỉ dành cho người đã đăng nhập.
 - `validators.js`: Bộ kiểm chuẩn dữ liệu đầu vào (URL Scheme an toàn chống javascript:/vbscript:/data:, Avatar 2.5MB, Comment, Reactions) dùng chung UMD.
 

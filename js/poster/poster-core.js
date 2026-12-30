@@ -121,11 +121,12 @@
       return await this.preloadImage(avatarOf(player)) || this.preloadImage(avatarOf({ ...player, avatar: '' }));
     },
 
-    /** Số liệu cả đội trong trận; người điểm cao nhất là cầu thủ xuất sắc nhất. */
+    /** Số liệu cả đội trong trận và các cầu thủ xuất sắc nhất (bằng điểm thì có nhiều người). */
     readMatchPlayers(match) {
       const players = (match.playerStats || []).map(ps => {
         const player = window.stateManager.getPlayerById(ps.playerId);
         return {
+          id: ps.playerId,
           player,
           name: player?.name || 'Cầu thủ',
           rating: Number(ps.rating) || 0,
@@ -133,8 +134,8 @@
           assists: Number(ps.assists) || 0
         };
       });
-      const motm = players.reduce((best, p) => (p.rating > (best?.rating || 0) ? p : best), null);
-      return { players, motm };
+      const motmIds = root.TNTPlayerStats.motmPlayerIds(match);
+      return { players, motm: players.filter(p => motmIds.includes(p.id)) };
     },
 
     async renderPoster() {
@@ -150,9 +151,9 @@
       const isStory = this.aspectRatio === '9:16';
 
       const letters = [teamName, teamInfo.slogan, match.opponent, match.venue, ...players.map(p => p.name)].join('');
-      const [logo, motmImg] = await Promise.all([
+      const [logo, motmImages] = await Promise.all([
         this.preloadImage(`/assets/images/${colors.logo}.webp`),
-        motm && this.loadPlayerImage(motm.player),
+        Promise.all(motm.slice(0, 2).map(p => this.loadPlayerImage(p.player))),
         this.loadFonts(`${letters}Xuất sắc nhất trận điểm bàn Ghi Kiến tạo Đội hình 0123456789`)
       ]);
       if (turn !== this.renderTurn) return; // người dùng đã đổi lựa chọn trong lúc tải ảnh
@@ -167,7 +168,7 @@
       const headerY = isStory ? 130 : 56;
       const bottomSpace = isStory ? 150 : 52;
       const minPitch = isStory ? 760 : 510;
-      const content = { players, motm, motmImg, slogan: teamInfo.slogan, isStory };
+      const content = { players, motm, motmImages, slogan: teamInfo.slogan, isStory };
       const sheet = this.layoutSheet(ctx, content, colors, isStory ? 1.2 : 1, height - bottomSpace - minPitch);
       const pitchHeight = height - bottomSpace - sheet.height;
 

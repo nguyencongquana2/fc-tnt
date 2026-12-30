@@ -51,7 +51,7 @@
     };
   }
 
-  /** Cầu thủ xuất sắc nhất = điểm cao nhất, giống cách thẻ trận đấu chọn MOTM. */
+  /** Người điểm cao nhất trong bảng vừa chấm. Danh hiệu MOTM của trận đã lưu xét ở motmPlayerIds (utils/playerStats.js). */
   function bestRatedPlayerId(ratings) {
     let best = null;
     ratings.forEach(r => { if (!best || Number(r.rating) > Number(best.rating)) best = r; });

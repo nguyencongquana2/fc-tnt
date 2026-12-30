@@ -1,4 +1,4 @@
-/** Tổng kết Vinh danh theo kỳ: lọc trận theo tháng / năm và liệt kê các kỳ có dữ liệu. */
+/** Tổng kết Vinh danh theo kỳ (lọc trận theo tháng / năm, liệt kê các kỳ có dữ liệu) và cách chọn cầu thủ xuất sắc nhất trận. */
 
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -6,10 +6,11 @@ import { describe, test } from 'node:test';
 
 const require = createRequire(import.meta.url);
 
-type PeriodMatch = { id: string; date: string; playerStats?: { playerId: string; rating: number; goals?: number }[] };
+type PeriodMatch = { id: string; date: string; playerStats?: { playerId: string; rating?: number; goals?: number }[] };
 
-const { computePlayerStats, filterMatchesByPeriod, listMatchPeriods } = require('../utils/playerStats.js') as {
-  computePlayerStats(players: { id: string }[], matches: PeriodMatch[]): { player: { id: string }; matchesPlayed: number; totalGoals: number }[];
+const { motmPlayerIds, computePlayerStats, filterMatchesByPeriod, listMatchPeriods } = require('../utils/playerStats.js') as {
+  motmPlayerIds(match: PeriodMatch): string[];
+  computePlayerStats(players: { id: string }[], matches: PeriodMatch[]): { player: { id: string }; matchesPlayed: number; totalGoals: number; motmCount: number }[];
   filterMatchesByPeriod(matches: PeriodMatch[], period?: string): PeriodMatch[];
   listMatchPeriods(matches: PeriodMatch[]): Record<'months' | 'years', { key: string; count: number }[]>;
 };
@@ -48,5 +49,28 @@ describe('tổng kết theo kỳ', () => {
     const [entry] = computePlayerStats([{ id: 'p_1' }], filterMatchesByPeriod(matches, '2026-12'));
     assert.equal(entry.matchesPlayed, 2);
     assert.equal(entry.totalGoals, 7);
+  });
+});
+
+describe('cầu thủ xuất sắc nhất trận', () => {
+  const rated = (...ratings: (number | undefined)[]): PeriodMatch =>
+    ({ id: 'm', date: '2026-12-03', playerStats: ratings.map((rating, i) => ({ playerId: `p_${i + 1}`, rating })) });
+
+  test('là người điểm cao nhất, từ 7 trở lên', () => {
+    assert.deepEqual(motmPlayerIds(rated(6.5, 8.2, 7.9)), ['p_2']);
+    assert.deepEqual(motmPlayerIds(rated(7, 6)), ['p_1']);
+    assert.deepEqual(motmPlayerIds(rated(6.9, 6.5)), []);
+  });
+
+  test('bằng điểm thì tính tất cả, và hồ sơ của từng người đều được cộng', () => {
+    const match = rated(8, 7.5, 8);
+    assert.deepEqual(motmPlayerIds(match), ['p_1', 'p_3']);
+    const stats = computePlayerStats([{ id: 'p_1' }, { id: 'p_2' }, { id: 'p_3' }], [match]);
+    assert.deepEqual(stats.map(s => s.motmCount), [1, 0, 1]);
+  });
+
+  test('trận chưa chấm điểm thì không có ai', () => {
+    assert.deepEqual(motmPlayerIds({ id: 'm', date: '2026-12-20' }), []);
+    assert.deepEqual(motmPlayerIds(rated(undefined, undefined)), []);
   });
 });

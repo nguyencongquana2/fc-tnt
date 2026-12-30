@@ -97,20 +97,10 @@ Object.assign(window.matchesModule, {
         const resultClass = m.result === 'WIN' ? 'result-win' : m.result === 'DRAW' ? 'result-draw' : 'result-loss';
         const resultText = m.result === 'WIN' ? 'THẮNG' : m.result === 'DRAW' ? 'HÒA' : 'THUA';
 
-        // Tìm MOTM (Cầu thủ có điểm cao nhất >= 7.0)
-        let motm = null;
-        let highestRating = -1;
-        if (m.playerStats && m.playerStats.length > 0) {
-          m.playerStats.forEach(ps => {
-            const r = Number(ps.rating) || 0;
-            if (r > highestRating) {
-              highestRating = r;
-              motm = ps;
-            }
-          });
-        }
-        const motmPlayer = (motm && highestRating >= 7.0 && window.stateManager) ? window.stateManager.getPlayerById(motm.playerId) : null;
-        const motmName = motmPlayer ? ((motmPlayer.nickname && motmPlayer.nickname.trim()) ? motmPlayer.nickname.trim() : motmPlayer.name) : '';
+        const motmIds = window.TNTPlayerStats.motmPlayerIds(m);
+        const motmPlayers = motmIds.map(id => window.stateManager?.getPlayerById(id)).filter(Boolean);
+        const motmNames = motmPlayers.map(p => p.nickname?.trim() || p.name).join(', ');
+        const motmRating = Number(m.playerStats?.find(ps => ps.playerId === motmIds[0])?.rating);
 
         const totalGoals = (m.playerStats || []).reduce((sum, ps) => sum + (ps.goals || 0), 0);
         const totalAssists = (m.playerStats || []).reduce((sum, ps) => sum + (ps.assists || 0), 0);
@@ -165,10 +155,10 @@ Object.assign(window.matchesModule, {
               </div>
 
               <div class="match-bottom-details">
-                ${motmPlayer ? `
+                ${motmPlayers.length ? `
                   <div class="motm-badge-preview">
-                    <img class="motm-avatar-small" src="${window.escapeHtml(window.TNTGuestJersey.avatarOf(motmPlayer))}" alt="${window.escapeHtml(motmName)}">
-                    <span><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> MOTM: <strong>${window.escapeHtml(motmName)}</strong> (${highestRating.toFixed(1)}<svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg>)</span>
+                    <img class="motm-avatar-small" src="${window.escapeHtml(window.TNTGuestJersey.avatarOf(motmPlayers[0]))}" alt="${window.escapeHtml(motmNames)}">
+                    <span><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> MOTM: <strong>${window.escapeHtml(motmNames)}</strong> <span class="nowrap">(${motmRating.toFixed(1)}<svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg>)</span></span>
                   </div>
                 ` : escapedNote ? `
                   <div class="text-dim fs-sm match-card-meta">
