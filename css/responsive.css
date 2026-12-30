@@ -71,7 +71,7 @@
   .team-box .brand-icon-box {
     width: 34px;
     height: 34px;
-    font-size: 1.15rem;
+    font-size: var(--fs-xl);
     border-radius: var(--radius-sm);
     flex-shrink: 0;
   }
@@ -92,14 +92,14 @@
 
   .auth-role-badge {
     padding: 0.25rem 0.45rem;
-    font-size: max(0.72rem, var(--text-min));
+    font-size: var(--fs-xs);
     gap: 0.2rem;
     white-space: nowrap;
   }
 
   .nav-actions .btn-sm {
     padding: 0.32rem 0.6rem;
-    font-size: max(0.75rem, var(--text-min));
+    font-size: var(--fs-xs);
     white-space: nowrap;
   }
 
@@ -135,7 +135,7 @@
     justify-content: center;
     gap: 0.35rem;
     padding: 0.42rem 0.75rem;
-    font-size: max(0.76rem, var(--text-min));
+    font-size: var(--fs-xs);
     font-weight: 700;
     color: var(--text-muted);
     background: transparent;
@@ -149,7 +149,7 @@
 
   .tab-btn span {
     display: inline;
-    font-size: max(0.76rem, var(--text-min));
+    font-size: var(--fs-xs);
     white-space: nowrap;
   }
 
@@ -197,15 +197,15 @@
   }
 
   .stat-card-value {
-    font-size: 1.45rem;
+    font-size: var(--fs-3xl);
   }
 
   .stat-card-label {
-    font-size: max(0.72rem, var(--text-min));
+    font-size: var(--fs-xs);
   }
 
   .stat-card-desc {
-    font-size: max(0.7rem, var(--text-min));
+    font-size: var(--fs-xs);
   }
 
   /* Spotlight Cards - 1 Column Stack List on Mobile (Sofascore Style) */
@@ -239,18 +239,18 @@
   .spotlight-icon-badge {
     width: 26px;
     height: 26px;
-    font-size: 0.85rem;
+    font-size: var(--fs-base);
     flex-shrink: 0;
   }
 
   .spotlight-card .stat-card-label {
-    font-size: max(0.78rem, var(--text-min));
+    font-size: var(--fs-sm);
     font-weight: 800;
     letter-spacing: 0;
   }
 
   .spotlight-card .award-tag-pill {
-    font-size: max(0.7rem, var(--text-min));
+    font-size: var(--fs-xs);
     padding: 2.5px 8px;
     flex-shrink: 0;
     white-space: nowrap;
@@ -282,7 +282,7 @@
   .spotlight-avatar-crown {
     top: -7px;
     right: -4px;
-    font-size: 0.85rem;
+    font-size: var(--fs-base);
   }
 
   .spotlight-player-info {
@@ -291,7 +291,7 @@
   }
 
   .spotlight-player-name {
-    font-size: 0.95rem;
+    font-size: var(--fs-md);
     font-weight: 800;
     white-space: nowrap;
     overflow: hidden;
@@ -301,7 +301,7 @@
   }
 
   .spotlight-player-sub {
-    font-size: max(0.75rem, var(--text-min));
+    font-size: var(--fs-xs);
     color: var(--text-dim);
     margin-top: 2px;
     white-space: nowrap;
@@ -318,13 +318,13 @@
   }
 
   .spotlight-stat-pill .stat-val {
-    font-size: 1.25rem;
+    font-size: var(--fs-2xl);
     font-weight: 900;
     line-height: 1.1;
   }
 
   .spotlight-stat-pill .stat-icon {
-    font-size: max(0.72rem, var(--text-min));
+    font-size: var(--fs-xs);
     font-weight: 700;
   }
 
@@ -335,11 +335,11 @@
   }
 
   .section-title {
-    font-size: 1.22rem;
+    font-size: var(--fs-xl);
   }
 
   .spotlight-section-header .section-title {
-    font-size: 1.16rem;
+    font-size: var(--fs-xl);
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -347,7 +347,7 @@
   }
 
   .section-subtitle {
-    font-size: max(0.8rem, var(--text-min));
+    font-size: var(--fs-sm);
   }
 
   /* Sofascore Pitch on Mobile */
@@ -359,18 +359,18 @@
   }
 
   .sofa-rating-box {
-    font-size: max(0.68rem, var(--text-min));
+    font-size: var(--fs-xs);
     padding: 0.05rem 0.25rem;
   }
 
   .sofa-motm-star {
     width: 15px;
     height: 15px;
-    font-size: max(0.55rem, var(--text-min));
+    font-size: var(--fs-xs);
   }
 
   .sofascore-player-name {
-    font-size: max(0.68rem, var(--text-min));
+    font-size: var(--fs-xs);
     max-width: 90px;
   }
 
@@ -386,7 +386,7 @@
   }
 
   .sub-name {
-    font-size: max(0.72rem, var(--text-min));
+    font-size: var(--fs-xs);
     max-width: 75px;
   }
 
@@ -418,7 +418,7 @@
 
   .moment-category-pill {
     padding: 0.4rem 0.8rem;
-    font-size: max(0.78rem, var(--text-min));
+    font-size: var(--fs-sm);
     flex-shrink: 0;
   }
 
@@ -432,7 +432,7 @@
     align-self: flex-start;
     width: fit-content;
     max-width: 100%;
-    font-size: max(0.75rem, var(--text-min));
+    font-size: var(--fs-xs);
     padding: 0.4rem 0.75rem;
     word-break: break-word;
   }
@@ -485,12 +485,12 @@
 
   .player-fund-pill {
     padding: 0.2rem 0.45rem;
-    font-size: max(0.68rem, var(--text-min));
+    font-size: var(--fs-xs);
     gap: 0.2rem;
   }
 
   .player-fund-pill .fund-pill-icon {
-    font-size: max(0.68rem, var(--text-min));
+    font-size: var(--fs-xs);
   }
 
   .player-avatar-large {
@@ -499,7 +499,7 @@
   }
 
   .player-overall-num {
-    font-size: 1.45rem;
+    font-size: var(--fs-3xl);
   }
 
   .player-card-bg-number {
@@ -523,7 +523,7 @@
     flex: 1;
     min-width: 0;
     padding: 0.35rem 0.25rem;
-    font-size: max(0.72rem, var(--text-min));
+    font-size: var(--fs-xs);
     min-height: 34px;
     white-space: nowrap;
   }
@@ -552,7 +552,7 @@
   }
 
   .modal-title {
-    font-size: 1.1rem;
+    font-size: var(--fs-xl);
   }
 
   .modal-body {
@@ -629,7 +629,7 @@
 
   .match-date-badge {
     white-space: nowrap;
-    font-size: max(0.75rem, var(--text-min));
+    font-size: var(--fs-xs);
     padding: 0.2rem 0.5rem;
     line-height: 1.25;
     border-radius: var(--radius-sm);
@@ -637,7 +637,7 @@
   }
 
   .match-venue {
-    font-size: max(0.75rem, var(--text-min));
+    font-size: var(--fs-xs);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -652,14 +652,14 @@
   }
 
   .match-finance-btn {
-    font-size: max(0.7rem, var(--text-min));
+    font-size: var(--fs-xs);
     padding: 0.25rem 0.5rem;
     white-space: nowrap;
     line-height: 1.2;
   }
 
   .match-result-badge {
-    font-size: max(0.7rem, var(--text-min));
+    font-size: var(--fs-xs);
     padding: 0.25rem 0.55rem;
     letter-spacing: 0.5px;
     white-space: nowrap;
@@ -686,7 +686,7 @@
   }
 
   .team-title {
-    font-size: 0.84rem;
+    font-size: var(--fs-base);
     font-weight: 700;
     white-space: nowrap;
     overflow: hidden;
@@ -709,7 +709,7 @@
   }
 
   .score-num {
-    font-size: 1.35rem;
+    font-size: var(--fs-2xl);
     font-weight: 800;
     min-width: 18px;
     text-align: center;
@@ -717,7 +717,7 @@
   }
 
   .score-divider {
-    font-size: 0.95rem;
+    font-size: var(--fs-md);
     color: var(--text-muted);
   }
 
@@ -740,7 +740,7 @@
   }
 
   .match-note-text {
-    font-size: max(0.7rem, var(--text-min));
+    font-size: var(--fs-xs);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -748,7 +748,7 @@
   }
 
   .match-view-detail-btn {
-    font-size: max(0.72rem, var(--text-min));
+    font-size: var(--fs-xs);
     padding: 0.3rem 0.6rem;
     white-space: nowrap;
     flex-shrink: 0;
@@ -777,7 +777,7 @@
 
   .player-fund-pill {
     padding: 0.16rem 0.38rem;
-    font-size: max(0.65rem, var(--text-min));
+    font-size: var(--fs-xs);
     gap: 0.15rem;
   }
 
@@ -788,12 +788,12 @@
 
   .player-card-footer .btn {
     padding: 0.32rem 0.15rem;
-    font-size: max(0.7rem, var(--text-min));
+    font-size: var(--fs-xs);
     min-height: 32px;
   }
 
   .stat-card-value {
-    font-size: 1.3rem;
+    font-size: var(--fs-2xl);
   }
 
   /* Spotlight Cards Fine-tuning for narrow phones (360px - 414px) */
@@ -802,20 +802,20 @@
   }
 
   .spotlight-card .stat-card-label {
-    font-size: max(0.74rem, var(--text-min));
+    font-size: var(--fs-xs);
   }
 
   .spotlight-card .award-tag-pill {
-    font-size: max(0.65rem, var(--text-min));
+    font-size: var(--fs-xs);
     padding: 2px 7px;
   }
 
   .spotlight-player-name {
-    font-size: 0.92rem;
+    font-size: var(--fs-md);
   }
 
   .spotlight-player-sub {
-    font-size: max(0.72rem, var(--text-min));
+    font-size: var(--fs-xs);
   }
 
   .spotlight-stat-pill {
@@ -824,7 +824,7 @@
   }
 
   .spotlight-stat-pill .stat-val {
-    font-size: 1.15rem;
+    font-size: var(--fs-xl);
   }
 
   /* Điện thoại nhỏ (360px - 414px) */
@@ -833,11 +833,11 @@
   }
 
   .team-title {
-    font-size: max(0.8rem, var(--text-min));
+    font-size: var(--fs-sm);
   }
 
   .score-num {
-    font-size: 1.25rem;
+    font-size: var(--fs-2xl);
     min-width: 16px;
   }
 
@@ -848,32 +848,32 @@
 
   .match-venue {
     max-width: 125px;
-    font-size: max(0.72rem, var(--text-min));
+    font-size: var(--fs-xs);
   }
 
   .match-date-badge {
-    font-size: max(0.72rem, var(--text-min));
+    font-size: var(--fs-xs);
     padding: 0.15rem 0.45rem;
   }
 
   .match-finance-btn {
-    font-size: max(0.68rem, var(--text-min));
+    font-size: var(--fs-xs);
     padding: 0.2rem 0.4rem;
   }
 
   .match-result-badge {
-    font-size: max(0.68rem, var(--text-min));
+    font-size: var(--fs-xs);
     padding: 0.2rem 0.45rem;
   }
 
   .match-note-text {
     max-width: 110px;
-    font-size: max(0.68rem, var(--text-min));
+    font-size: var(--fs-xs);
   }
 
   .match-view-detail-btn {
     padding: 0.28rem 0.5rem;
-    font-size: max(0.68rem, var(--text-min));
+    font-size: var(--fs-xs);
   }
 }
 

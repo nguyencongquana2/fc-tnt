@@ -243,7 +243,7 @@
             <p class="profile-position">
               #${player.number} ${secondaryRealName ? `• Họ tên: "${secondaryRealName}"` : ''}
               ${isGuest 
-                ? `<span class="text-gold fw-bold profile-tag profile-tag-guest"><svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> KHÁCH MỜI</span>` 
+                ? `<span class="text-gold fw-bold profile-tag profile-tag-guest"><svg class="icon" aria-hidden="true"><use href="#i-heart-handshake"/></svg> KHÁCH MỜI</span>`
                 : `<span class="text-emerald fw-bold profile-tag profile-tag-official"><svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg> THÀNH VIÊN CHÍNH THỨC</span>`
               }
             </p>

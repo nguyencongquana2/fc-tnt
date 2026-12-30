@@ -41,7 +41,7 @@
 
 .fin-card {
   background: light-dark(rgba(247, 248, 251, 0.6), rgba(15, 23, 42, 0.6));
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 1.15rem;
   height: 100%;
@@ -54,7 +54,7 @@
 
 .fin-section-title {
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   font-weight: 700;
   color: light-dark(#0f172a, #fff);
   margin-bottom: 0.75rem;
@@ -123,12 +123,12 @@
   background: light-dark(rgba(242, 245, 249, 0.85), rgba(30, 41, 59, 0.85));
   backdrop-filter: blur(8px);
   color: var(--text-dim);
-  font-size: max(0.78rem, var(--text-min));
+  font-size: var(--fs-sm);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   padding: 0.55rem 0.75rem;
   font-weight: 700;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-subtle);
   position: sticky;
   top: 0;
   z-index: 2;
@@ -137,7 +137,7 @@
 .fin-table td {
   padding: 0.55rem 0.75rem;
   border-bottom: 1px solid light-dark(rgba(15, 23, 42, 0.054), rgba(255, 255, 255, 0.04));
-  font-size: 0.88rem;
+  font-size: var(--fs-base);
   vertical-align: middle;
 }
 
@@ -157,7 +157,7 @@
   border: none;
   cursor: pointer;
   font-family: inherit;
-  font-size: max(0.75rem, var(--text-min));
+  font-size: var(--fs-xs);
   font-weight: 800;
   padding: 0.35rem 0.75rem;
   border-radius: 20px;
@@ -204,7 +204,7 @@ span.fin-toggle-paid-btn:hover {
 }
 
 .fin-role {
-  font-size: var(--text-min);
+  font-size: var(--fs-xs);
   padding: 0.25rem 0.6rem;
 }
 
@@ -221,7 +221,7 @@ span.fin-toggle-paid-btn:hover {
 
 .fin-head {
   background: var(--bg-panel);
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 1rem 1.25rem;
   margin-bottom: 1.5rem;
@@ -233,7 +233,7 @@ span.fin-toggle-paid-btn:hover {
 }
 
 .fin-head-label {
-  font-size: max(0.8rem, var(--text-min));
+  font-size: var(--fs-sm);
   text-transform: uppercase;
   color: var(--accent-gold);
   font-weight: 700;
@@ -243,7 +243,7 @@ span.fin-toggle-paid-btn:hover {
 .fin-head-title {
   margin: 0.2rem 0;
   color: var(--text-strong);
-  font-size: 1.2rem;
+  font-size: var(--fs-xl);
 }
 
 .fin-copy-btn {
@@ -256,7 +256,7 @@ span.fin-toggle-paid-btn:hover {
 .fin-payer {
   margin-top: 1rem;
   padding-top: 1rem;
-  border-top: 1px dashed var(--border-color);
+  border-top: 1px dashed var(--border-subtle);
 }
 
 .fin-payer-title {
@@ -265,7 +265,7 @@ span.fin-toggle-paid-btn:hover {
 
 .fin-bill {
   background: var(--bg-panel);
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-subtle);
   border-radius: 10px;
   padding: 0.9rem 1rem;
 }
@@ -284,7 +284,7 @@ span.fin-toggle-paid-btn:hover {
 .fin-summary {
   margin-top: 1.25rem;
   background: var(--bg-panel);
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 1rem;
   display: grid;
@@ -294,12 +294,12 @@ span.fin-toggle-paid-btn:hover {
 }
 
 .fin-summary-label {
-  font-size: max(0.8rem, var(--text-min));
+  font-size: var(--fs-sm);
   color: var(--text-dim);
 }
 
 .fin-summary-value {
-  font-size: 1.1rem;
+  font-size: var(--fs-xl);
 }
 
 .fin-progress-box {
@@ -307,12 +307,12 @@ span.fin-toggle-paid-btn:hover {
   background: var(--bg-panel);
   padding: 1rem;
   border-radius: 10px;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-subtle);
 }
 
 .fin-progress-title {
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: var(--fs-base);
   color: var(--text-main);
 }
 
@@ -333,7 +333,7 @@ span.fin-toggle-paid-btn:hover {
   border-radius: 8px;
   padding: 0.6rem 0.8rem;
   margin-bottom: 1rem;
-  font-size: 0.85rem;
+  font-size: var(--fs-base);
 }
 
 .fin-picker-summary {
@@ -372,7 +372,7 @@ span.fin-toggle-paid-btn:hover {
   justify-content: space-between;
   align-items: center;
   padding-top: 1rem;
-  border-top: 1px solid var(--border-color);
+  border-top: 1px solid var(--border-subtle);
   flex-wrap: wrap;
   gap: 0.75rem;
 }
@@ -423,13 +423,13 @@ span.fin-toggle-paid-btn:hover {
 
 .fin-player-name {
   color: var(--text-main);
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
 }
 
 .fin-guest-badge {
   background: rgba(245, 158, 11, 0.2);
   color: var(--accent-gold);
-  font-size: var(--text-min);
+  font-size: var(--fs-xs);
   padding: 2px 6px;
   border-radius: 4px;
 }
@@ -438,7 +438,7 @@ span.fin-toggle-paid-btn:hover {
   background: rgba(245, 158, 11, 0.15);
   color: var(--accent-gold);
   border: 1px solid rgba(245, 158, 11, 0.35);
-  font-size: var(--text-min);
+  font-size: var(--fs-xs);
   padding: 1px 5px;
   border-radius: 4px;
 }

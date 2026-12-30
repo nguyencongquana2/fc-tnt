@@ -1,0 +1,129 @@
+/**
+ * FC TNT - Form trận đấu và khách mời
+ * Cửa sổ thêm, sửa trận và cửa sổ thêm khách đá cùng
+ */
+
+/* ==========================================================================
+   FORM TRẬN ĐẤU
+   ========================================================================== */
+.match-form-inline-label {
+  margin-bottom: 0;
+  color: var(--text-strong);
+}
+
+.match-form-quick-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.match-form-guest-btn {
+  font-size: var(--fs-xs);
+  padding: 0.2rem 0.55rem;
+  font-weight: 700;
+}
+
+.match-form-danger-zone {
+  margin-top: 1.25rem;
+  padding: 0.85rem 1.1rem;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px dashed rgba(239, 68, 68, 0.4);
+  border-radius: var(--radius-md);
+}
+
+.danger-zone-title {
+  font-weight: 700;
+  color: var(--text-red);
+  font-size: var(--fs-base);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.danger-zone-text {
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+  margin-top: 0.15rem;
+}
+
+.danger-zone-btn {
+  font-size: var(--fs-sm);
+  padding: 0.35rem 0.75rem;
+}
+
+/* ==========================================================================
+   KHÁCH MỜI
+   ========================================================================== */
+.guest-modal {
+  z-index: 10050;
+}
+
+.modal-body.guest-modal-body {
+  padding: 1.25rem;
+}
+
+.guest-modal-desc {
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+  margin-bottom: 1.1rem;
+  line-height: 1.45;
+}
+
+.guest-field {
+  margin-bottom: 0.9rem;
+}
+
+.guest-fields-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.guest-fields-row-wide {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.guest-preview {
+  background: var(--bg-panel);
+  border: 1px dashed var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.guest-preview-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.guest-preview-name {
+  font-weight: 800;
+  font-size: var(--fs-md);
+  color: var(--text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.guest-preview-sub {
+  font-size: var(--fs-xs);
+  color: var(--accent-emerald);
+  margin-top: 2px;
+}
+
+.modal-footer.guest-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.85rem 1.25rem;
+}

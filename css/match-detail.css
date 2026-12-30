@@ -1,6 +1,6 @@
 /**
  * FC TNT - Cửa sổ của trận đấu
- * Chi tiết trận, thẻ sửa nhanh trên sân, chấm điểm, form trận, khách mời
+ * Chi tiết trận, thẻ sửa nhanh trên sân, chấm điểm, chọn người ra sân
  */
 
 /* ==========================================================================
@@ -22,20 +22,20 @@
 .ai-notes-label {
   font-weight: 700;
   color: var(--text-strong);
-  font-size: 0.9rem;
+  font-size: var(--fs-base);
   display: flex;
   align-items: center;
   gap: 0.4rem;
 }
 
 .ai-notes-hint {
-  font-size: max(0.78rem, var(--text-min));
+  font-size: var(--fs-sm);
   color: var(--text-dim);
   margin-top: 0.35rem;
 }
 
 .ai-key-summary {
-  font-size: max(0.8rem, var(--text-min));
+  font-size: var(--fs-sm);
   color: var(--accent-cyan);
   cursor: pointer;
   user-select: none;
@@ -49,11 +49,11 @@
 }
 
 .ai-key-input {
-  font-size: max(0.8rem, var(--text-min));
+  font-size: var(--fs-sm);
 }
 
 .ai-key-hint {
-  font-size: var(--text-min);
+  font-size: var(--fs-xs);
   color: var(--text-dim);
   margin-top: 0.25rem;
 }
@@ -69,31 +69,31 @@
 }
 
 .ai-loading-icon {
-  font-size: 2.5rem;
+  font-size: var(--fs-6xl);
 }
 
 .ai-loading-title {
   color: var(--text-strong);
   margin-top: 1rem;
-  font-size: 1.15rem;
+  font-size: var(--fs-xl);
 }
 
 .ai-loading-text {
   color: var(--text-muted);
-  font-size: 0.85rem;
+  font-size: var(--fs-base);
   max-width: 400px;
   margin: 0.3rem auto 0;
 }
 
 .ai-result-headline {
   color: var(--text-strong);
-  font-size: 1.1rem;
+  font-size: var(--fs-xl);
   margin: 0.3rem 0;
 }
 
 .ai-result-summary {
   color: var(--text-main);
-  font-size: 0.88rem;
+  font-size: var(--fs-base);
   line-height: 1.45;
   margin: 0;
 }
@@ -116,138 +116,13 @@
 .ai-result-list-title {
   font-weight: 700;
   color: var(--text-strong);
-  font-size: 0.85rem;
+  font-size: var(--fs-base);
 }
 
 .ai-source-label {
-  font-size: var(--text-min);
+  font-size: var(--fs-xs);
   color: var(--accent-emerald);
   font-weight: 600;
-}
-
-/* ==========================================================================
-   FORM TRẬN ĐẤU
-   ========================================================================== */
-.match-form-inline-label {
-  margin-bottom: 0;
-  color: var(--text-strong);
-}
-
-.match-form-quick-actions {
-  display: flex;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-}
-
-.match-form-guest-btn {
-  font-size: var(--text-min);
-  padding: 0.2rem 0.55rem;
-  font-weight: 700;
-}
-
-.match-form-danger-zone {
-  margin-top: 1.25rem;
-  padding: 0.85rem 1.1rem;
-  background: rgba(239, 68, 68, 0.08);
-  border: 1px dashed rgba(239, 68, 68, 0.4);
-  border-radius: var(--radius-md);
-}
-
-.danger-zone-title {
-  font-weight: 700;
-  color: var(--text-red);
-  font-size: 0.85rem;
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.danger-zone-text {
-  font-size: var(--text-min);
-  color: var(--text-dim);
-  margin-top: 0.15rem;
-}
-
-.danger-zone-btn {
-  font-size: max(0.78rem, var(--text-min));
-  padding: 0.35rem 0.75rem;
-}
-
-/* ==========================================================================
-   KHÁCH MỜI
-   ========================================================================== */
-.guest-modal {
-  z-index: 10050;
-}
-
-.modal-body.guest-modal-body {
-  padding: 1.25rem;
-}
-
-.guest-modal-desc {
-  font-size: max(0.8rem, var(--text-min));
-  color: var(--text-dim);
-  margin-bottom: 1.1rem;
-  line-height: 1.45;
-}
-
-.guest-field {
-  margin-bottom: 0.9rem;
-}
-
-.guest-fields-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  margin-bottom: 0.9rem;
-}
-
-.guest-fields-row-wide {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 0.75rem;
-  margin-bottom: 0.9rem;
-}
-
-.guest-preview {
-  background: var(--bg-panel);
-  border: 1px dashed var(--border-subtle);
-  border-radius: 10px;
-  padding: 0.75rem 1rem;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.guest-preview-avatar {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-}
-
-.guest-preview-name {
-  font-weight: 800;
-  font-size: 0.92rem;
-  color: var(--text-strong);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.guest-preview-sub {
-  font-size: var(--text-min);
-  color: var(--accent-emerald);
-  margin-top: 2px;
-}
-
-.modal-footer.guest-modal-footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  padding: 0.85rem 1.25rem;
 }
 
 /* ==========================================================================
@@ -270,11 +145,11 @@
 }
 
 .quick-edit-name {
-  font-size: 1rem;
+  font-size: var(--fs-lg);
 }
 
 .quick-edit-sub {
-  font-size: var(--text-min);
+  font-size: var(--fs-xs);
   font-weight: 600;
 }
 
@@ -293,12 +168,12 @@
 
 .quick-edit-stat {
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: var(--fs-3xl);
   font-weight: 900;
 }
 
 .quick-edit-comment {
-  font-size: max(0.82rem, var(--text-min));
+  font-size: var(--fs-sm);
   color: var(--text-main);
   font-style: italic;
   background: var(--tint);
@@ -309,7 +184,7 @@
 
 .quick-edit-hint {
   text-align: center;
-  font-size: max(0.78rem, var(--text-min));
+  font-size: var(--fs-sm);
   color: var(--text-dim);
   padding-top: 0.4rem;
   border-top: 1px dashed var(--border-subtle);
@@ -330,12 +205,12 @@
 }
 
 .quick-edit-label {
-  font-size: max(0.8rem, var(--text-min));
+  font-size: var(--fs-sm);
 }
 
 .quick-edit-rating {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: var(--fs-2xl);
   font-weight: 900;
 }
 
@@ -348,7 +223,7 @@
 }
 
 .quick-edit-note-input {
-  font-size: max(0.82rem, var(--text-min));
+  font-size: var(--fs-sm);
   padding: 0.5rem 0.75rem;
 }
 
@@ -363,7 +238,7 @@
    ========================================================================== */
 .btn.btn-match {
   padding: 0.25rem 0.55rem;
-  font-size: max(0.78rem, var(--text-min));
+  font-size: var(--fs-sm);
 }
 
 .match-detail-empty {
@@ -381,7 +256,7 @@
 
 .pitch-head-title {
   font-family: var(--font-display);
-  font-size: 0.85rem;
+  font-size: var(--fs-base);
   letter-spacing: 0.5px;
 }
 
@@ -405,17 +280,17 @@
 }
 
 .bench-hint {
-  font-size: var(--text-min);
+  font-size: var(--fs-xs);
   text-transform: none;
   font-weight: normal;
 }
 
 .bench-rating {
-  font-size: var(--text-min);
+  font-size: var(--fs-xs);
 }
 
 .bench-stat {
-  font-size: var(--text-min);
+  font-size: var(--fs-xs);
 }
 
 .bench-stat-first {
@@ -428,11 +303,11 @@
 }
 
 .reviews-head-icon {
-  font-size: 1.35rem;
+  font-size: var(--fs-2xl);
 }
 
 .reviews-head-title {
-  font-size: 1.05rem;
+  font-size: var(--fs-lg);
 }
 
 .reviews-toggle {
@@ -451,7 +326,7 @@
 
 .sofa-rating-box.review-rating {
   display: inline-block;
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   font-weight: 900;
   padding: 0.2rem 0.55rem;
   min-width: 40px;
@@ -466,7 +341,7 @@
    KẾT QUẢ CHẤM ĐIỂM
    ========================================================================== */
 .ai-match-meta {
-  font-size: max(0.8rem, var(--text-min));
+  font-size: var(--fs-sm);
   color: var(--text-dim);
   margin-left: 0.5rem;
 }
@@ -495,7 +370,7 @@
 .ai-motm-rating {
   margin-left: auto;
   font-family: var(--font-display);
-  font-size: 1.6rem;
+  font-size: var(--fs-4xl);
   font-weight: 900;
 }
 
@@ -520,7 +395,7 @@
 
 .sofa-rating-box.ai-row-rating {
   min-width: 38px;
-  font-size: 0.88rem;
+  font-size: var(--fs-base);
   font-weight: 900;
   padding: 0.2rem 0.45rem;
 }
@@ -529,7 +404,7 @@
    DANH SÁCH RA SÂN VÀ XÁC NHẬN PIN
    ========================================================================== */
 .lineup-guest-tag {
-  font-size: var(--text-min);
+  font-size: var(--fs-xs);
   background: rgba(245, 158, 11, 0.2);
   padding: 1px 4px;
   border-radius: 3px;
@@ -540,11 +415,11 @@
 }
 
 .pin-match-name {
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
 }
 
 .pin-match-score {
-  font-size: 0.85rem;
+  font-size: var(--fs-base);
   font-weight: 800;
   color: var(--accent-emerald);
   background: var(--bg-inset);
@@ -564,7 +439,7 @@
 }
 
 .matches-empty-text {
-  font-size: 1.1rem;
+  font-size: var(--fs-xl);
   margin-bottom: 1rem;
 }
 
@@ -590,12 +465,12 @@
 }
 
 .empty-slot-plus {
-  font-size: 1.2rem;
+  font-size: var(--fs-xl);
   opacity: 0.6;
 }
 
 .empty-slot-label {
-  font-size: var(--text-min);
+  font-size: var(--fs-xs);
   color: rgba(255, 255, 255, 0.7);
   font-weight: 700;
   position: absolute;
@@ -604,7 +479,7 @@
 }
 
 .pitch-player-pos {
-  font-size: var(--text-min);
+  font-size: var(--fs-xs);
   color: rgba(255, 255, 255, 0.85);
   text-shadow: 0 1px 2px #000;
   font-weight: 700;

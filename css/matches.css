@@ -63,12 +63,6 @@
   border-color: rgba(16, 185, 129, 0.5);
 }
 
-@keyframes pulseLiveDot {
-  0% { transform: scale(0.9); opacity: 0.7; box-shadow: 0 0 4px light-dark(rgba(239, 68, 68, 0.6), #ef4444); }
-  50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 14px light-dark(rgba(239, 68, 68, 0.6), #ef4444); }
-  100% { transform: scale(0.9); opacity: 0.7; box-shadow: 0 0 4px light-dark(rgba(239, 68, 68, 0.6), #ef4444); }
-}
-
 .pin-verify-match-card {
   background: light-dark(rgba(15, 23, 42, 0.038), rgba(255, 255, 255, 0.05));
   border: 1px solid var(--border-subtle);
@@ -94,7 +88,7 @@
 .lineup-item-name {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: max(0.82rem, var(--text-min));
+  font-size: var(--fs-sm);
   color: light-dark(#0f172a, #fff);
   line-height: 1.25;
 }
@@ -117,7 +111,7 @@
 
 .match-detail-header-teams {
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: var(--fs-lg);
   color: light-dark(#0f172a, #fff);
   display: flex;
   align-items: center;
@@ -133,7 +127,7 @@
 }
 
 .match-detail-header-sub {
-  font-size: max(0.78rem, var(--text-min));
+  font-size: var(--fs-sm);
   color: var(--text-dim);
   display: flex;
   align-items: center;
@@ -285,7 +279,7 @@
 .sofascore-player-node.drag-over {
   background: rgba(16, 185, 129, 0.35);
   border: 2px dashed #10b981;
-  box-shadow: 0 0 0 3px var(--accent-emerald-glow); 
+  box-shadow: 0 0 0 3px var(--accent-emerald-glow);
   transform: scale(1.22);
   z-index: 50;
 }
@@ -338,7 +332,7 @@
   border-radius: 12px;
   padding: 1px 4px;
   font-family: var(--font-display);
-  font-size: max(0.72rem, var(--text-min));
+  font-size: var(--fs-xs);
   font-weight: 800;
   min-width: 18px;
   height: 18px;
@@ -354,12 +348,12 @@
 }
 
 .sofa-event-badge .sofa-icon-img {
-  font-size: max(0.65rem, var(--text-min));
+  font-size: var(--fs-xs);
   line-height: 1;
 }
 
 .sofa-badge-count {
-  font-size: max(0.72rem, var(--text-min));
+  font-size: var(--fs-xs);
   font-weight: 900;
   color: light-dark(#0f172a, #fff);
   line-height: 1;
@@ -417,14 +411,14 @@
   align-items: center;
   justify-content: center;
   box-shadow: 0 2px 5px light-dark(rgba(15, 23, 42, 0.196), rgba(0, 0, 0, 0.7));
-  font-size: max(0.65rem, var(--text-min));
+  font-size: var(--fs-xs);
   color: #fff;
 }
 
 .sofa-rating-box {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: max(0.76rem, var(--text-min));
+  font-size: var(--fs-xs);
   padding: 0.1rem 0.35rem;
   border-radius: 3px;
   color: light-dark(#0f172a, #ffffff);
@@ -459,7 +453,7 @@
 
 .sofascore-player-name {
   font-family: var(--font-display);
-  font-size: max(0.76rem, var(--text-min));
+  font-size: var(--fs-xs);
   font-weight: 800;
   color: light-dark(#0f172a, #ffffff);
   text-shadow: 0 1px 4px light-dark(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.95)), 0 0 3px light-dark(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.95));
@@ -494,7 +488,7 @@
 
 .substitutes-bench-header {
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   font-weight: 800;
   color: var(--text-muted);
   text-transform: uppercase;
@@ -568,7 +562,7 @@
   bottom: -3px;
   right: -5px;
   font-family: var(--font-display);
-  font-size: max(0.65rem, var(--text-min));
+  font-size: var(--fs-xs);
   font-weight: 800;
   padding: 0.02rem 0.3rem;
   border-radius: var(--radius-sm);
@@ -577,7 +571,7 @@
 
 .sub-name {
   font-family: var(--font-display);
-  font-size: max(0.78rem, var(--text-min));
+  font-size: var(--fs-sm);
   font-weight: 700;
   color: light-dark(#0f172a, #fff);
   max-width: 95px;
@@ -587,7 +581,7 @@
 }
 
 .sub-pos {
-  font-size: max(0.68rem, var(--text-min));
+  font-size: var(--fs-xs);
   color: var(--text-dim);
 }
 
@@ -677,7 +671,7 @@
 
 .modal-title {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: var(--fs-2xl);
   font-weight: 800;
   color: light-dark(#0f172a, #fff);
   display: flex;
@@ -690,7 +684,7 @@
   background: transparent;
   border: none;
   color: var(--text-muted);
-  font-size: 1.5rem;
+  font-size: var(--fs-3xl);
   cursor: pointer;
   width: 36px;
   height: 36px;
@@ -748,7 +742,7 @@
 
 .form-label {
   display: block;
-  font-size: max(0.82rem, var(--text-min));
+  font-size: var(--fs-sm);
   font-weight: 700;
   margin-bottom: 0.35rem;
   color: var(--text-muted);
@@ -764,7 +758,7 @@
   padding: 0.65rem 0.85rem;
   color: light-dark(#0f172a, #fff);
   font-family: var(--font-main);
-  font-size: 0.92rem;
+  font-size: var(--fs-md);
   outline: none;
 }
 
@@ -791,7 +785,7 @@
 }
 
 .stat-stepper-label {
-  font-size: max(0.78rem, var(--text-min));
+  font-size: var(--fs-sm);
   font-weight: 700;
   color: var(--text-muted);
   margin-right: 0.25rem;
@@ -818,7 +812,7 @@
 .stat-stepper-value {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   min-width: 20px;
   text-align: center;
 }
@@ -872,7 +866,7 @@
   background: light-dark(rgba(247, 248, 251, 0.6), rgba(15, 23, 42, 0.6));
   color: var(--text-main);
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: var(--fs-base);
   font-weight: 700;
   cursor: pointer;
   transition: border-color var(--transition-fast), background var(--transition-fast);
@@ -890,7 +884,7 @@
 
 .awards-period-count {
   color: var(--text-dim);
-  font-size: max(0.78rem, var(--text-min));
+  font-size: var(--fs-sm);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -929,7 +923,7 @@
   padding: 0.55rem 0.7rem;
   border-radius: var(--radius-sm);
   color: var(--text-muted);
-  font-size: 0.85rem;
+  font-size: var(--fs-base);
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -1010,7 +1004,7 @@
 /* Header Tag Pills */
 .award-tag-pill {
   font-family: var(--font-display);
-  font-size: max(0.72rem, var(--text-min));
+  font-size: var(--fs-xs);
   font-weight: 800;
   padding: 3px 9px;
   border-radius: 999px;
@@ -1047,7 +1041,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
+  font-size: var(--fs-3xl);
 }
 
 .award-icon-box.mvp {
@@ -1064,13 +1058,13 @@
 
 .award-card-header h2 {
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: var(--fs-xl);
   font-weight: 800;
   color: light-dark(#0f172a, #fff);
 }
 
 .award-card-header p {
-  font-size: max(0.8rem, var(--text-min));
+  font-size: var(--fs-sm);
   color: var(--text-muted);
 }
 
@@ -1146,7 +1140,7 @@
 .podium-crown {
   position: absolute;
   top: -14px;
-  font-size: 1.3rem;
+  font-size: var(--fs-2xl);
   animation: crownBounce 2s infinite ease-in-out;
 }
 
@@ -1171,7 +1165,7 @@
   border-radius: 50%;
   color: light-dark(#0f172a, #fff);
   font-weight: 800;
-  font-size: max(0.75rem, var(--text-min));
+  font-size: var(--fs-xs);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1198,7 +1192,7 @@
 
 .podium-player-name {
   font-family: var(--font-display);
-  font-size: 0.88rem;
+  font-size: var(--fs-base);
   font-weight: 700;
   color: light-dark(#0f172a, #fff);
   max-width: 105px;
@@ -1224,7 +1218,7 @@
 /* Podium Player Stat Badges */
 .podium-player-stat {
   font-family: var(--font-display);
-  font-size: max(0.82rem, var(--text-min));
+  font-size: var(--fs-sm);
   font-weight: 800;
   margin-top: 0.25rem;
   display: inline-flex;
@@ -1237,7 +1231,7 @@
 }
 
 .podium-player-stat.stat-pill-hero {
-  font-size: 0.92rem;
+  font-size: var(--fs-md);
   padding: 3px 9px;
   box-shadow: 0 2px 8px light-dark(rgba(15, 23, 42, 0.084), rgba(0, 0, 0, 0.3));
 }
@@ -1266,7 +1260,7 @@
   justify-content: center;
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: 1.25rem;
+  font-size: var(--fs-2xl);
   color: light-dark(rgba(15, 23, 42, 0.85), rgba(255, 255, 255, 0.85));
 }
 
@@ -1345,7 +1339,7 @@
 .row-stat-badge {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.86rem;
+  font-size: var(--fs-base);
   padding: 3px 8px;
   border-radius: 6px;
   display: inline-flex;
@@ -1380,7 +1374,7 @@
 .rank-num {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.9rem;
+  font-size: var(--fs-base);
   color: var(--text-dim);
   width: 20px;
   text-align: center;
@@ -1394,20 +1388,20 @@
 }
 
 .row-info h3 {
-  font-size: 0.88rem;
+  font-size: var(--fs-base);
   font-weight: 600;
   color: var(--text-main);
 }
 
 .row-info span {
-  font-size: max(0.75rem, var(--text-min));
+  font-size: var(--fs-xs);
   color: var(--text-dim);
 }
 
 .row-stat-value {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: var(--fs-lg);
 }
 
 /* Players Category Filter Bar */
@@ -1436,7 +1430,7 @@
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-muted);
-  font-size: max(0.82rem, var(--text-min));
+  font-size: var(--fs-sm);
   font-weight: 700;
   cursor: pointer;
   transition: all var(--transition-fast);
@@ -1477,14 +1471,14 @@
   background: rgba(245, 158, 11, 0.15);
   border: 1px solid rgba(245, 158, 11, 0.4);
   color: light-dark(#785702, #fbbf24);
-  font-size: max(0.72rem, var(--text-min));
+  font-size: var(--fs-xs);
   font-weight: 800;
   letter-spacing: 0.3px;
   white-space: nowrap;
 }
 
 .player-guest-sponsor {
-  font-size: max(0.72rem, var(--text-min));
+  font-size: var(--fs-xs);
   color: var(--accent-gold);
   margin-top: 0.15rem;
   font-weight: 600;
@@ -1493,19 +1487,19 @@
 /* Official Squad Member Avatar on Pitch (Vibrant & Prestigious Dual-Ring) */
 .sofascore-player-node:not(.is-guest) .sofascore-avatar-box {
   border: 2.5px solid #10b981;
-  box-shadow: 0 0 0 1.5px light-dark(rgba(255, 255, 255, 0.54), rgba(255, 255, 255, 0.9)), 0 4px 12px light-dark(rgba(15, 23, 42, 0.238), rgba(0, 0, 0, 0.85)); 
+  box-shadow: 0 0 0 1.5px light-dark(rgba(255, 255, 255, 0.54), rgba(255, 255, 255, 0.9)), 0 4px 12px light-dark(rgba(15, 23, 42, 0.238), rgba(0, 0, 0, 0.85));
 }
 
 .sofascore-player-node:not(.is-guest):hover .sofascore-avatar-box {
   border-color: #34d399;
-  box-shadow: 0 0 0 2px light-dark(rgba(255, 255, 255, 0.6), #ffffff), 0 4px 16px light-dark(rgba(15, 23, 42, 0.252), rgba(0, 0, 0, 0.9)); 
+  box-shadow: 0 0 0 2px light-dark(rgba(255, 255, 255, 0.6), #ffffff), 0 4px 16px light-dark(rgba(15, 23, 42, 0.252), rgba(0, 0, 0, 0.9));
 }
 
 .sofa-official-star-icon {
   position: absolute;
   top: -4px;
   right: -4px;
-  font-size: max(0.65rem, var(--text-min));
+  font-size: var(--fs-xs);
   background: linear-gradient(135deg, #10b981, #047857);
   border: 1.5px solid #ffffff;
   border-radius: 50%;
@@ -1515,7 +1509,7 @@
   align-items: center;
   justify-content: center;
   z-index: 6;
-  box-shadow: 0 2px 6px light-dark(rgba(15, 23, 42, 0.196), rgba(0, 0, 0, 0.7)); 
+  box-shadow: 0 2px 6px light-dark(rgba(15, 23, 42, 0.196), rgba(0, 0, 0, 0.7));
 }
 
 /* Sofascore Pitch Guest Indicator (Clean & Secondary) */
@@ -1529,7 +1523,7 @@
   position: absolute;
   top: -3px;
   right: -3px;
-  font-size: max(0.62rem, var(--text-min));
+  font-size: var(--fs-xs);
   background: light-dark(rgba(247, 248, 251, 0.92), rgba(15, 23, 42, 0.92));
   border: 1px solid rgba(245, 158, 11, 0.55);
   border-radius: 50%;
@@ -1543,7 +1537,7 @@
 
 .pitch-guest-tag {
   color: light-dark(rgba(143, 92, 6, 0.85), rgba(245, 158, 11, 0.85));
-  font-size: max(0.62rem, var(--text-min));
+  font-size: var(--fs-xs);
   font-weight: 600;
 }
 
@@ -1565,7 +1559,7 @@
   position: absolute;
   top: 4px;
   right: 4px;
-  font-size: max(0.65rem, var(--text-min));
+  font-size: var(--fs-xs);
   line-height: 1;
 }
 
@@ -1573,7 +1567,7 @@
   position: absolute;
   top: 4px;
   right: 4px;
-  font-size: max(0.65rem, var(--text-min));
+  font-size: var(--fs-xs);
   line-height: 1;
 }
 
@@ -1641,7 +1635,7 @@
   gap: 0.28rem;
   padding: 0.22rem 0.65rem;
   border-radius: 9999px;
-  font-size: max(0.75rem, var(--text-min));
+  font-size: var(--fs-xs);
   font-weight: 800;
   letter-spacing: 0.3px;
   white-space: nowrap;
@@ -1677,7 +1671,7 @@
 }
 
 .player-fund-pill .fund-pill-icon {
-  font-size: max(0.78rem, var(--text-min));
+  font-size: var(--fs-sm);
   line-height: 1;
 }
 
@@ -1695,14 +1689,14 @@
 
 .player-overall-num {
   font-family: var(--font-display);
-  font-size: 1.8rem;
+  font-size: var(--fs-4xl);
   font-weight: 900;
   line-height: 1;
 }
 
 .pos-tag {
   font-family: var(--font-display);
-  font-size: max(0.75rem, var(--text-min));
+  font-size: var(--fs-xs);
   font-weight: 800;
   padding: 0.15rem 0.5rem;
   border-radius: var(--radius-sm);
@@ -1754,7 +1748,7 @@
 .player-jersey-name {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: 1.25rem;
+  font-size: var(--fs-xl);
   color: light-dark(#0f172a, #fff);
   text-transform: uppercase;
   letter-spacing: 1.2px;
@@ -1766,7 +1760,7 @@
 }
 
 .player-card-realname-sub {
-  font-size: max(0.78rem, var(--text-min));
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: light-dark(#475569, #94a3b8);
   margin-top: 0.15rem;
@@ -1780,7 +1774,7 @@
 .player-jersey-number {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: 2.6rem;
+  font-size: var(--fs-6xl);
   line-height: 1;
   margin-top: 0.2rem;
   color: light-dark(#785702, #fbbf24);
@@ -1800,7 +1794,7 @@
 }
 
 .mini-stat-item .mini-stat-label {
-  font-size: max(0.7rem, var(--text-min));
+  font-size: var(--fs-xs);
   color: var(--text-dim);
   font-weight: 700;
   text-transform: uppercase;
@@ -1808,7 +1802,7 @@
 
 .mini-stat-item .mini-stat-val {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: var(--fs-xl);
   font-weight: 800;
   color: light-dark(#0f172a, #fff);
 }
@@ -1823,7 +1817,7 @@
 
 .player-card-footer .btn {
   padding: 0.28rem 0.55rem;
-  font-size: max(0.78rem, var(--text-min));
+  font-size: var(--fs-sm);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1860,7 +1854,7 @@
   justify-content: space-between;
   gap: 0.5rem;
   margin-bottom: 0.95rem;
-  font-size: 0.85rem;
+  font-size: var(--fs-base);
   color: var(--text-muted);
 }
 
@@ -1901,7 +1895,7 @@
 .match-result-badge {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: max(0.78rem, var(--text-min));
+  font-size: var(--fs-sm);
   padding: 0.25rem 0.7rem;
   border-radius: var(--radius-full);
   text-transform: uppercase;
@@ -1955,7 +1949,7 @@
 
 .team-title {
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: var(--fs-lg);
   font-weight: 800;
   color: light-dark(#0f172a, #fff);
   white-space: nowrap;
@@ -1974,7 +1968,7 @@
 .team-box .brand-icon-box {
   width: 32px;
   height: 32px;
-  font-size: 1rem;
+  font-size: var(--fs-lg);
   flex-shrink: 0;
 }
 
@@ -1993,7 +1987,7 @@
 
 .score-num {
   font-family: var(--font-display);
-  font-size: 2rem;
+  font-size: var(--fs-5xl);
   font-weight: 900;
   min-width: 28px;
   text-align: center;
@@ -2010,7 +2004,7 @@
 }
 
 .score-divider {
-  font-size: 1.35rem;
+  font-size: var(--fs-2xl);
   color: var(--text-dim);
   font-weight: 300;
   line-height: 1;
@@ -2022,12 +2016,12 @@
   gap: 0.45rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--border-subtle);
-  font-size: 0.85rem;
+  font-size: var(--fs-base);
 }
 
 .match-note-text {
   color: var(--text-dim);
-  font-size: max(0.82rem, var(--text-min));
+  font-size: var(--fs-sm);
   font-style: italic;
   white-space: nowrap;
   overflow: hidden;
@@ -2048,7 +2042,7 @@
   gap: 0.4rem;
   color: var(--accent-gold);
   font-weight: 700;
-  font-size: max(0.82rem, var(--text-min));
+  font-size: var(--fs-sm);
 }
 
 .motm-avatar-small {
@@ -2060,7 +2054,7 @@
 }
 
 .match-view-detail-btn {
-  font-size: max(0.82rem, var(--text-min));
+  font-size: var(--fs-sm);
   color: var(--accent-emerald);
   font-weight: 700;
   white-space: nowrap;
@@ -2121,7 +2115,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: max(0.72rem, var(--text-min));
+  font-size: var(--fs-xs);
   font-weight: 700;
   opacity: 0;
   transition: opacity var(--transition-fast);
@@ -2152,7 +2146,7 @@
   gap: 0.75rem;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--fs-base);
   animation: slideInRight 0.3s ease;
 }
 
@@ -2189,7 +2183,7 @@
 .ai-modal-glass {
   background: linear-gradient(145deg, light-dark(rgba(247, 248, 251, 0.95), rgba(15, 23, 42, 0.95)), light-dark(rgba(250, 251, 252, 0.98), rgba(8, 14, 28, 0.98)));
   border: 1px solid rgba(6, 182, 212, 0.3);
-  box-shadow: 0 15px 45px light-dark(rgba(15, 23, 42, 0.224), rgba(0, 0, 0, 0.8)); 
+  box-shadow: 0 15px 45px light-dark(rgba(15, 23, 42, 0.224), rgba(0, 0, 0, 0.8));
 }
 
 .ai-modal-header {
@@ -2221,7 +2215,7 @@
   background: light-dark(rgba(15, 23, 42, 0.045), rgba(255, 255, 255, 0.06));
   border: 1px solid light-dark(rgba(15, 23, 42, 0.203), rgba(255, 255, 255, 0.15));
   color: var(--text-main);
-  font-size: max(0.72rem, var(--text-min));
+  font-size: var(--fs-xs);
   font-weight: 600;
   padding: 0.2rem 0.55rem;
   border-radius: var(--radius-sm);
@@ -2240,7 +2234,7 @@
   background: light-dark(rgba(15, 23, 42, 0.09), rgba(0, 0, 0, 0.45));
   border: 1px solid light-dark(rgba(15, 23, 42, 0.203), rgba(255, 255, 255, 0.15));
   color: light-dark(#0f172a, #fff);
-  font-size: 0.88rem;
+  font-size: var(--fs-base);
   line-height: 1.55;
   border-radius: var(--radius-md);
   transition: all var(--transition-fast);
@@ -2249,7 +2243,7 @@
 
 .ai-textarea:focus {
   border-color: var(--accent-cyan);
-  box-shadow: 0 0 0 3px light-dark(rgba(6, 182, 212, 0.18), rgba(6, 182, 212, 0.3)); 
+  box-shadow: 0 0 0 3px light-dark(rgba(6, 182, 212, 0.18), rgba(6, 182, 212, 0.3));
   background: rgba(0, 0, 0, 0.6);
 }
 
@@ -2265,7 +2259,7 @@
   background: var(--accent-emerald);
   color: light-dark(#ffffff, #051910);
   font-weight: 900;
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   padding: 0.8rem 2rem;
   border-radius: var(--radius-full);
   letter-spacing: 0.5px;
@@ -2314,7 +2308,7 @@
 }
 
 .ai-result-badge {
-  font-size: max(0.7rem, var(--text-min));
+  font-size: var(--fs-xs);
   font-weight: 800;
   letter-spacing: 0.8px;
   color: var(--accent-gold);
@@ -2333,7 +2327,7 @@
 }
 
 .ai-motm-crown {
-  font-size: max(0.72rem, var(--text-min));
+  font-size: var(--fs-xs);
   font-weight: 800;
   color: var(--accent-gold);
   letter-spacing: 0.5px;
@@ -2367,7 +2361,7 @@
 }
 
 .ai-stat-badge {
-  font-size: max(0.75rem, var(--text-min));
+  font-size: var(--fs-xs);
   font-weight: 700;
   padding: 0.15rem 0.45rem;
   border-radius: var(--radius-sm);
@@ -2386,7 +2380,7 @@
 .ai-note-text {
   flex: 2;
   min-width: 180px;
-  font-size: max(0.78rem, var(--text-min));
+  font-size: var(--fs-sm);
   color: var(--text-main);
   font-style: italic;
   white-space: nowrap;
@@ -2395,7 +2389,7 @@
 }
 
 .ai-role-tag-pill {
-  font-size: max(0.65rem, var(--text-min));
+  font-size: var(--fs-xs);
   font-weight: 800;
   padding: 0.1rem 0.45rem;
   border-radius: 999px;
@@ -2445,7 +2439,7 @@
   background: light-dark(rgba(15, 23, 42, 0.038), rgba(255, 255, 255, 0.05));
   border: 1px solid light-dark(rgba(15, 23, 42, 0.135), rgba(255, 255, 255, 0.1));
   color: var(--text-muted);
-  font-size: max(0.75rem, var(--text-min));
+  font-size: var(--fs-xs);
   font-weight: 700;
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
@@ -2522,7 +2516,7 @@
 
 .review-player-name {
   font-weight: 800;
-  font-size: 0.92rem;
+  font-size: var(--fs-base);
   color: light-dark(#0f172a, #fff);
   display: flex;
   align-items: center;
@@ -2532,7 +2526,7 @@
 .review-motm-badge {
   background: linear-gradient(135deg, #f59e0b, #d97706);
   color: #000;
-  font-size: max(0.65rem, var(--text-min));
+  font-size: var(--fs-xs);
   font-weight: 900;
   padding: 0.1rem 0.45rem;
   border-radius: 4px;
@@ -2540,7 +2534,7 @@
 }
 
 .review-player-pos {
-  font-size: max(0.72rem, var(--text-min));
+  font-size: var(--fs-xs);
   color: var(--text-dim);
   margin-top: 0.1rem;
 }
@@ -2557,7 +2551,7 @@
   border: 1px solid rgba(245, 158, 11, 0.3);
   border-radius: var(--radius-sm);
   padding: 0.55rem 0.75rem;
-  font-size: max(0.8rem, var(--text-min));
+  font-size: var(--fs-sm);
   line-height: 1.45;
   color: light-dark(#0f172a, #e2e8f0);
   position: relative;
@@ -2578,7 +2572,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  font-size: max(0.62rem, var(--text-min));
+  font-size: var(--fs-xs);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2602,7 +2596,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  font-size: max(0.62rem, var(--text-min));
+  font-size: var(--fs-xs);
   display: flex;
   align-items: center;
   justify-content: center;

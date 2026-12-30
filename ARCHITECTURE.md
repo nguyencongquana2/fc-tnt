@@ -34,9 +34,14 @@ FC-TNT/
 │   ├── weather.css       # Thời tiết: thẻ 7 ngày, chi tiết giờ đá & hiệu ứng mưa, sấm chớp
 │   ├── assistant.css     # Robot nổi & khung trò chuyện của Trợ lý FC TNT
 │   ├── tactics.css       # Bảng sa bàn sân 7, quân cờ kéo thả, thanh công cụ vẽ & playbook
+│   ├── players.css       # Hồ sơ & form cầu thủ, cấp tài khoản, bảng xếp hạng
+│   ├── match-detail.css  # Cửa sổ chi tiết trận, chấm điểm, sửa nhanh trên sân
+│   ├── match-form.css    # Form trận đấu & khách mời
+│   ├── account.css       # Đăng nhập, mã PIN, hồ sơ cá nhân, đổi mật khẩu
 │   ├── effects.css       # Cửa sổ xuất poster, vương miện & bục hạng nhất, gợn sóng khi bấm nút
 │   ├── responsive.css    # Bố cục trên điện thoại & máy tính bảng
 │   ├── ux.css            # Thanh tab dưới đáy, hộp thoại & menu "⋯" dùng chung, chữ không bị cắt
+│   ├── utilities.css     # Class dùng chung, mỗi class một việc nhỏ
 │   └── accessibility.css # Lớp truy cập nạp cuối: focus bàn phím, giảm chuyển động, chữ số thẳng cột
 ├── js/                   # Module logic phía Client (SPA)
 │   ├── main.js           # Điểm vào: danh sách DUY NHẤT các module và thứ tự nạp (Vite đọc file này)
@@ -281,6 +286,9 @@ Chứa toàn bộ logic giao diện, nghiệp vụ và tương tác dữ liệu:
 
 ### `css/` (Giao Diện)
 Mỗi nhóm giao diện một file:
+- Không viết `style="..."` trong HTML/JS, trừ biến CSS riêng của từng thẻ (`--draw-delay`), giá trị lấy từ dữ liệu (màu theo điểm, độ rộng thanh tiến độ) và `display: none` do JS bật tắt.
+- `!important` chỉ còn ở `accessibility.css`, nút Đăng xuất trên điện thoại (JS ghi `display` thẳng lên thẻ) và cỡ chữ 16px của ô nhập trên điện thoại (để iPhone không tự phóng to trang).
+- Cỡ chữ lấy từ 12 bậc `--fs-xs` đến `--fs-7xl` khai báo ở `body` trong `base.css`.
 - `base.css`: Design system, biến màu sắc (`:root`), typography, nút bấm, navbar, modal base, xác thực PIN và footer. Trên máy tính trang thu nhỏ bằng `zoom` của body: 90% ở 1024–1599px, 100% từ 1600px; mức này nằm trong biến `--page-zoom`, các độ dài `vh`/`vw` bên trong trang (cột bên Khoảnh khắc, lightbox, trợ lý, trang giới thiệu) chia cho biến này để ra đúng kích thước màn hình.
 - `icons.css`: Kiểu cho icon SVG. Bộ Tabler Icons (MIT) nhúng dạng sprite `<symbol id="i-...">` ngay sau `<body>` trong `index.html`; dùng `<svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg>`, icon đặc thêm `icon-fill` và id hậu tố `-f`, màu có nghĩa dùng lớp `tone-*`.
 - `pitch-bg.css`: Hình nền "Sân cỏ đêm" cho khối `.pitch-bg` ngay đầu `<body>`. Đường kẻ sân tự vẽ một lần khi mở trang; vệt đèn quét chậm chỉ dùng `transform`; tắt hiệu ứng khi người dùng bật giảm chuyển động.
@@ -291,9 +299,14 @@ Mỗi nhóm giao diện một file:
 - `finance.css`: Modal tiền sân và danh sách chia tiền.
 - `weather.css`: Thẻ dự báo 7 ngày, chi tiết khung giờ đá và hiệu ứng mưa, sấm chớp.
 - `assistant.css`: Robot và khung trò chuyện của Trợ lý; z-index nằm dưới mọi `.modal-overlay`.
+- `players.css`: Hồ sơ cầu thủ, form thêm/sửa cầu thủ, cấp tài khoản, danh sách trống và bảng xếp hạng ở trang Vinh danh.
+- `match-detail.css`: Cửa sổ chi tiết trận, thẻ sửa nhanh trên sân, chấm điểm và chọn người ra sân.
+- `match-form.css`: Form thêm/sửa trận và cửa sổ khách mời.
+- `account.css`: Cửa sổ đăng nhập, mã PIN, hồ sơ cá nhân, đổi mật khẩu và khung chung của các form.
 - `effects.css`: Cửa sổ xuất poster, vương miện và bục hạng nhất, gợn sóng khi bấm nút.
 - `responsive.css`: Bố cục trên điện thoại và máy tính bảng, thanh điều hướng dưới, vùng chạm.
 - `ux.css`: Nạp sau `responsive.css`: thanh tab dưới đáy trên điện thoại (bỏ `backdrop-filter` của thanh menu vì nó làm phần tử `fixed` bên trong không xuống được đáy), nút trợ lý nhỏ lại, hộp thoại `TNT.ui.confirm`, menu `.tnt-menu`, chữ trên thẻ trận được xuống 2 dòng thay vì bị cắt, kết quả trận ghi bằng chữ, nút thao tác Sổ quỹ có chữ trên máy tính.
+- `utilities.css`: Class dùng chung (`.text-gold`, `.row-sm`, `.mb-2`...), nạp sau các file khác để ghi đè được.
 - `accessibility.css`: Lớp truy cập nạp sau cùng: viền `:focus-visible`, tôn trọng `prefers-reduced-motion`, màu vùng chọn chữ, `caret-color` và `tabular-nums` cho tỉ số, điểm, số tiền.
 
 ### `assets/` (Tài Nguyên Đồ Họa)

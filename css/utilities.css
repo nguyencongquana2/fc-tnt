@@ -55,21 +55,21 @@
   font-weight: 800;
 }
 .fs-sm {
-  font-size: max(0.78rem, var(--text-min));
+  font-size: var(--fs-sm);
 }
 .fs-md {
-  font-size: 0.85rem;
+  font-size: var(--fs-base);
 }
 .caption-dim {
-  font-size: var(--text-min);
+  font-size: var(--fs-xs);
   color: var(--text-dim);
 }
 .note-dim {
-  font-size: 0.85rem;
+  font-size: var(--fs-base);
   color: var(--text-dim);
 }
 .stat-caption {
-  font-size: var(--text-min);
+  font-size: var(--fs-xs);
   color: var(--text-muted);
   text-transform: uppercase;
 }
@@ -133,7 +133,7 @@
   cursor: pointer;
 }
 .empty-icon {
-  font-size: 2.5rem;
+  font-size: var(--fs-6xl);
   margin-bottom: 0.5rem;
 }
 
@@ -184,11 +184,11 @@
 
 /* Nút nhỏ */
 .btn-xs {
-  font-size: var(--text-min);
+  font-size: var(--fs-xs);
   padding: 0.25rem 0.6rem;
 }
 .btn-2xs {
-  font-size: var(--text-min);
+  font-size: var(--fs-xs);
   padding: 0.2rem 0.5rem;
 }
 .btn-tint-gold {

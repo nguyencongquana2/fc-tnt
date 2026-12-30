@@ -1,6 +1,6 @@
 /**
  * FC TNT - Các chỉnh sửa trải nghiệm dùng chung (css/ux.css)
- * Nạp sau responsive.css nên được ghi đè các quy tắc ở đó (responsive.css dùng nhiều !important).
+ * Nạp sau responsive.css nên được ghi đè các quy tắc ở đó.
  * - Thanh tab dưới đáy trên điện thoại + menu "Thêm" (js/mobile-nav.js)
  * - Nút trợ lý gọn hơn trên điện thoại, tự ẩn khi cuộn xuống
  * - Hộp thoại xác nhận / thông báo của web (TNT.ui.confirm, TNT.ui.alert trong js/core.js)
@@ -78,7 +78,7 @@
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-size: max(0.68rem, var(--text-min));
+    font-size: var(--fs-xs);
   }
 
   .nav-tabs .tab-btn.active {
@@ -115,7 +115,7 @@
   }
 
   .nav-tabs.is-more-open .tab-btn-more span {
-    font-size: 0.9rem;
+    font-size: var(--fs-base);
   }
 
   .nav-tabs.is-more-open .tab-logout-btn {
@@ -209,7 +209,7 @@ body:has(.nav-tabs.is-more-open) .assistant-robot {
 .tnt-dialog-title {
   margin: 0;
   padding: 1.1rem 1.25rem 0;
-  font-size: 1.05rem;
+  font-size: var(--fs-lg);
   font-weight: 800;
   color: var(--text-strong);
 }
@@ -220,7 +220,7 @@ body:has(.nav-tabs.is-more-open) .assistant-robot {
   overflow-y: auto;
   white-space: pre-line;
   line-height: 1.55;
-  font-size: 0.92rem;
+  font-size: var(--fs-md);
   color: var(--text-main);
 }
 
@@ -300,7 +300,7 @@ body:has(.nav-tabs.is-more-open) .assistant-robot {
   background: none;
   color: var(--text-main);
   font: inherit;
-  font-size: 0.85rem;
+  font-size: var(--fs-base);
   font-weight: 600;
   text-align: left;
   white-space: nowrap;
@@ -404,12 +404,12 @@ button.my-summary-item:hover {
 }
 
 .my-summary-text small {
-  font-size: max(0.8rem, var(--text-min));
+  font-size: var(--fs-sm);
   color: var(--text-muted);
 }
 
 .my-summary-text strong {
-  font-size: 1.05rem;
+  font-size: var(--fs-lg);
   font-weight: 800;
   color: var(--text-strong);
   overflow-wrap: anywhere;
@@ -430,7 +430,7 @@ button.my-summary-item:hover {
 }
 
 .my-summary-none {
-  font-size: max(0.8rem, var(--text-min));
+  font-size: var(--fs-sm);
   color: var(--text-dim);
 }
 
@@ -487,12 +487,12 @@ button.my-summary-item:hover {
 
 .recent-match-result strong {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: var(--fs-2xl);
   font-weight: 900;
 }
 
 .recent-match-result small {
-  font-size: max(0.68rem, var(--text-min));
+  font-size: var(--fs-xs);
   font-weight: 800;
   letter-spacing: 0.4px;
   text-transform: uppercase;
@@ -543,7 +543,7 @@ button.my-summary-item:hover {
 
   .funds-action-cell .mobile-action-text {
     display: inline;
-    font-size: max(0.78rem, var(--text-min));
+    font-size: var(--fs-sm);
     font-weight: 700;
   }
 }
@@ -559,7 +559,7 @@ button.my-summary-item:hover {
 
 .player-rating-caption {
   margin: 1px 0 3px;
-  font-size: max(0.55rem, var(--text-min));
+  font-size: var(--fs-xs);
   font-weight: 800;
   letter-spacing: 0.4px;
   text-transform: uppercase;
