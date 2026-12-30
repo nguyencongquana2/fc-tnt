@@ -22,31 +22,31 @@ Object.assign(window.matchesModule, {
     const saves = this.livePitchState.events.filter(e => e.type === 'SAVE');
     const funny = this.livePitchState.events.filter(e => e.type === 'FUNNY');
 
-    let text = `🔥 [KẾT QUẢ TRẬN ĐẤU ${teamName.toUpperCase()}] 🔥\n`;
-    text += `⚽ ${teamName} ${homeScore} - ${awayScore} ${opponent}\n`;
-    text += `📅 Ngày: ${dateStr} • 📍 Sân: ${this.livePitchState.venue}\n\n`;
+    let text = `KẾT QUẢ TRẬN ĐẤU\n`;
+    text += `${teamName} ${homeScore} - ${awayScore} ${opponent}\n`;
+    text += `Ngày ${dateStr}, sân ${this.livePitchState.venue}\n\n`;
 
     if (goals.length > 0) {
-      text += `⚽ Bàn thắng & Highlight:\n`;
+      text += `Bàn thắng:\n`;
       goals.forEach(g => {
-        text += `• ${g.minute}' - ${g.type === 'WONDERGOAL' ? '🌟 ' : ''}${g.playerName || 'Đội nhà'}${g.assistPlayerName ? ` (Kiến tạo: ${g.assistPlayerName})` : ''}\n`;
+        text += `• ${g.minute}' - ${g.playerName || 'Đội nhà'}${g.type === 'WONDERGOAL' ? ', siêu phẩm' : ''}${g.assistPlayerName ? ` (kiến tạo: ${g.assistPlayerName})` : ''}\n`;
       });
       text += `\n`;
     }
 
     if (saves.length > 0) {
-      text += `🧤 Cứu thua xuất thần: ${saves.map(s => s.playerName).filter(Boolean).join(', ')}\n`;
+      text += `Cứu thua: ${saves.map(s => s.playerName).filter(Boolean).join(', ')}\n`;
     }
 
     if (funny.length > 0) {
-      text += `😂 Khoảnh khắc tấu hài: ${funny.map(f => `${f.playerName || 'Đội nhà'} (${f.note || ''})`).join('; ')}\n`;
+      text += `Pha tấu hài: ${funny.map(f => f.playerName || 'Đội nhà').join(', ')}\n`;
     }
 
-    text += `\n👉 Xem sơ đồ sân & chi tiết điểm số: ${window.location.origin}`;
+    text += `\nSơ đồ và điểm từng người: ${window.location.origin}`;
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => {
-        window.showToast('📋 Đã copy tóm tắt trận đấu! Dán ngay vào nhóm Zalo nhé.');
+        window.showToast('Đã sao chép tóm tắt trận. Dán vào nhóm Zalo là xong.');
       }).catch(() => {
         prompt('Copy nội dung gửi Zalo:', text);
       });
@@ -121,7 +121,7 @@ Object.assign(window.matchesModule, {
 
     this.closeLiveCompanionModal(false);
     this.openAiRatingModal(savedMatch.id);
-    window.showToast('🤖 AI đang phân tích toàn bộ diễn biến sân cỏ và tự động chấm điểm...', 'info');
+    window.showToast('Đang chấm điểm theo diễn biến đã ghi...', 'info');
     await this.executeAiRating();
   }
 });

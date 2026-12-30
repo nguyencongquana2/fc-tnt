@@ -26,7 +26,7 @@ Object.assign(window.matchesModule, {
       }
       this.livePitchState.isRecordingVoice = false;
       if (micBtn) micBtn.classList.remove('recording');
-      if (statusText) statusText.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-microphone"/></svg> Đã dừng thu! Bấm "Ghi Nhận"';
+      if (statusText) statusText.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-microphone"/></svg> Đã dừng thu. Bấm "Ghi Nhận"';
       return;
     }
 
@@ -39,7 +39,7 @@ Object.assign(window.matchesModule, {
       }
       if (statusText) statusText.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg> Dùng Mic bàn phím';
       if (transcriptText) transcriptText.innerText = 'Trình duyệt chưa hỗ trợ Speech API trực tiếp.';
-      window.showToast('Bạn có thể nhập câu lệnh hoặc dùng phím Micro 🎙️ trên bàn phím điện thoại!', 'info');
+      window.showToast('Bạn có thể nhập câu lệnh hoặc dùng phím Micro 🎙️ trên bàn phím điện thoại.', 'info');
       return;
     }
 
@@ -65,7 +65,7 @@ Object.assign(window.matchesModule, {
       this.livePitchState.isRecordingVoice = true;
 
       if (micBtn) micBtn.classList.add('recording');
-      if (statusText) statusText.innerHTML = '<svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-point-f"/></svg> Đang nghe... Hãy nói sự kiện sân cỏ';
+      if (statusText) statusText.innerHTML = '<svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-point-f"/></svg> Đang nghe... Hãy nói diễn biến';
       if (transcriptText) {
         transcriptText.style.display = 'block';
         transcriptText.innerText = 'Đang nhận diện...';
@@ -78,7 +78,7 @@ Object.assign(window.matchesModule, {
       recognition.onstart = () => {
         this.livePitchState.isRecordingVoice = true;
         if (micBtn) micBtn.classList.add('recording');
-        if (statusText) statusText.innerHTML = '<svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-point-f"/></svg> Đang nghe... Hãy nói sự kiện sân cỏ';
+        if (statusText) statusText.innerHTML = '<svg class="icon icon-fill tone-red" aria-hidden="true"><use href="#i-point-f"/></svg> Đang nghe... Hãy nói diễn biến';
         // Tự động dừng sau 12 giây nếu người dùng không bấm nút dừng
         speechTimeout = setTimeout(() => {
           if (this.livePitchState.isRecordingVoice && this.livePitchState.speechRecognition) {
@@ -117,15 +117,15 @@ Object.assign(window.matchesModule, {
         this.livePitchState.isRecordingVoice = false;
 
         if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-          window.showToast('Quyền Micro bị từ chối! Hãy bấm vào biểu tượng 🔒 trên thanh địa chỉ để BẬT Micro.', 'error');
+          window.showToast('Quyền Micro bị từ chối. Hãy bấm vào biểu tượng 🔒 trên thanh địa chỉ để BẬT Micro.', 'error');
           if (statusText) statusText.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg> Quyền Micro bị chặn';
         } else if (event.error === 'no-speech') {
-          if (statusText) statusText.innerText = 'Chưa nghe thấy, hãy nói lại!';
+          if (statusText) statusText.innerText = 'Chưa nghe thấy, hãy nói lại.';
         } else if (event.error === 'network') {
-          window.showToast('Lỗi kết nối mạng dịch vụ giọng nói Google. Bạn có thể gõ nhanh!', 'warning');
+          window.showToast('Lỗi kết nối mạng dịch vụ giọng nói Google. Bạn có thể gõ nhanh.', 'warning');
           if (statusText) statusText.innerText = 'Lỗi mạng, hãy gõ nhanh';
         } else if (event.error === 'audio-capture') {
-          window.showToast('Không tìm thấy thiết bị thu âm Micro hoặc Micro đang bận bởi ứng dụng khác!', 'error');
+          window.showToast('Không tìm thấy thiết bị thu âm Micro hoặc Micro đang bận bởi ứng dụng khác.', 'error');
           if (statusText) statusText.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg> Micro đang bận';
         } else {
           if (statusText) statusText.innerText = 'Chạm mic để nói sự kiện...';
@@ -215,7 +215,7 @@ Object.assign(window.matchesModule, {
     const textToSubmit = inputEdit ? inputEdit.value.trim() : '';
 
     if (!textToSubmit || textToSubmit === 'Đang nghe bạn nói...') {
-      window.showToast('Chưa có nội dung sự kiện để ghi nhận!', 'info');
+      window.showToast('Chưa có nội dung sự kiện để ghi nhận.', 'info');
       return;
     }
 
@@ -251,14 +251,14 @@ Object.assign(window.matchesModule, {
       if (new RegExp(`${opponent}[^,.;]*(?:phản|đốt)\\s*lưới`).test(raw)) {
         this.recordLiveEvent('NOTE', null, null, `⚽ Đối thủ phản lưới nhà: "${text}"`);
         this.adjustLiveScore('home', 1);
-        window.showToast('⚽ Đối thủ phản lưới nhà! (+1 bàn cho đội mình)');
+        window.showToast('Đối thủ phản lưới nhà, +1 bàn cho đội mình');
         return true;
       }
       const player = mentions[0]?.player;
       const name = player ? this.getPlayerShortName(player) : 'Đội nhà';
-      this.recordLiveEvent('OWN_GOAL', player ? player.id : null, null, `${name} vô tình phản lưới nhà (OG)`);
+      this.recordLiveEvent('OWN_GOAL', player ? player.id : null, null, `${name} phản lưới nhà`);
       this.adjustLiveScore('away', 1);
-      window.showToast(`🤦‍♂️ Bàn phản lưới nhà của ${name}! (+1 bàn cho đối thủ)`, 'warning');
+      window.showToast(`${name} phản lưới nhà, +1 bàn cho đối thủ`, 'warning');
       return true;
     }
 
@@ -267,7 +267,7 @@ Object.assign(window.matchesModule, {
     if (!/(?:suýt|không|chưa|hụt)/.test(raw) && (scored.test(raw) || /(?:mình|đội\s*nhà|chúng\s*ta)\s+(?:bị\s+)?thủng\s*lưới/.test(raw))) {
       this.recordLiveEvent('NOTE', null, null, `🥅 Đối thủ ghi bàn: "${text}"`);
       this.adjustLiveScore('away', 1);
-      window.showToast('🥅 Đối thủ ghi bàn! (+1 bàn cho đối thủ)', 'warning');
+      window.showToast('Đối thủ ghi bàn, +1 bàn cho đối thủ', 'warning');
       return true;
     }
     return false;
@@ -345,7 +345,7 @@ Object.assign(window.matchesModule, {
 
         this.recordLiveEvent('GOAL', scorerPlayer.id, assistPlayer.id, `${assistName} kiến tạo cho ${scorerName} ghi bàn`);
         this.adjustLiveScore('home', 1);
-        window.showToast(`⚽ +1 Bàn thắng cho ${scorerName} (Kiến tạo: ${assistName})!`);
+        window.showToast(`+1 bàn cho ${scorerName} (kiến tạo: ${assistName})`);
         handled = true;
       }
     }
@@ -368,7 +368,7 @@ Object.assign(window.matchesModule, {
 
         this.recordLiveEvent('GOAL', scorerPlayer.id, assistPlayer.id, `${scorerName} ghi bàn (Kiến tạo: ${assistName})`);
         this.adjustLiveScore('home', 1);
-        window.showToast(`⚽ +1 Bàn thắng cho ${scorerName} (Kiến tạo: ${assistName})!`);
+        window.showToast(`+1 bàn cho ${scorerName} (kiến tạo: ${assistName})`);
         handled = true;
       }
     }
@@ -379,13 +379,13 @@ Object.assign(window.matchesModule, {
       const secondary = cleanMentions[1]?.player;
       if (primary) {
         const pName = this.getPlayerShortName(primary);
-        this.recordLiveEvent('WONDERGOAL', primary.id, secondary ? secondary.id : null, `${pName} lập siêu phẩm: "${text}"`);
+        this.recordLiveEvent('WONDERGOAL', primary.id, secondary ? secondary.id : null, `${pName} ghi siêu phẩm: "${text}"`);
         this.adjustLiveScore('home', 1);
-        window.showToast(`🌟 Siêu phẩm cho ${pName}! Quá đỉnh!`);
+        window.showToast(`+1 siêu phẩm cho ${pName}`);
       } else {
-        this.recordLiveEvent('WONDERGOAL', null, null, `🌟 ${minute}': Siêu phẩm - "${text}"`);
+        this.recordLiveEvent('WONDERGOAL', null, null, `${minute}': Siêu phẩm - "${text}"`);
         this.adjustLiveScore('home', 1);
-        window.showToast(`🌟 Siêu phẩm từ giọng nói!`);
+        window.showToast('+1 siêu phẩm (chưa rõ người ghi)');
       }
       handled = true;
     }
@@ -399,11 +399,11 @@ Object.assign(window.matchesModule, {
         const assistName = secondary ? this.getPlayerShortName(secondary) : null;
         this.recordLiveEvent('GOAL', primary.id, secondary ? secondary.id : null, `🎙️ Giọng nói: "${text}"`);
         this.adjustLiveScore('home', 1);
-        window.showToast(`⚽ +1 Bàn thắng cho ${pName}${assistName ? ` (Kiến tạo: ${assistName})` : ''}!`);
+        window.showToast(`+1 bàn cho ${pName}${assistName ? ` (kiến tạo: ${assistName})` : ''}`);
       } else {
         this.recordLiveEvent('NOTE', null, null, `⚽ ${minute}': Bàn thắng - "${text}"`);
         this.adjustLiveScore('home', 1);
-        window.showToast(`⚽ +1 Bàn thắng từ giọng nói!`);
+        window.showToast('+1 bàn (chưa rõ người ghi)');
       }
       handled = true;
     }
@@ -413,8 +413,8 @@ Object.assign(window.matchesModule, {
       const primary = cleanMentions[0]?.player;
       if (primary) {
         const pName = this.getPlayerShortName(primary);
-        this.recordLiveEvent('ASSIST', primary.id, null, `${pName} có đường kiến tạo đẹp`);
-        window.showToast(`👟 +1 Kiến tạo cho ${pName}!`);
+        this.recordLiveEvent('ASSIST', primary.id, null, `${pName} kiến tạo`);
+        window.showToast(`+1 kiến tạo cho ${pName}`);
         handled = true;
       }
     }
@@ -423,8 +423,8 @@ Object.assign(window.matchesModule, {
     if (!handled && (raw.includes('cứu thua') || raw.includes('cản phá') || raw.includes('bắt dính') || raw.includes('xuất thần') || raw.includes('đẩy bóng'))) {
       const p = cleanMentions[0]?.player || allPlayers.find(pl => pl.position === 'GK') || allPlayers[0];
       const pName = this.getPlayerShortName(p);
-      this.recordLiveEvent('SAVE', p ? p.id : null, null, `${pName} cản phá cứu thua xuất thần`);
-      window.showToast(`🧤 Cứu thua xuất thần: ${pName}!`);
+      this.recordLiveEvent('SAVE', p ? p.id : null, null, `${pName} cứu thua`);
+      window.showToast(`Đã ghi cứu thua: ${pName}`);
       handled = true;
     }
 
@@ -432,8 +432,8 @@ Object.assign(window.matchesModule, {
     if (!handled && (raw.includes('xà ngang') || raw.includes('cột dọc') || raw.includes('trúng xà') || raw.includes('trúng cột') || raw.includes('khung gỗ'))) {
       const primary = cleanMentions[0]?.player;
       const pName = primary ? this.getPlayerShortName(primary) : 'Cầu thủ';
-      this.recordLiveEvent('WOODWORK', primary ? primary.id : null, null, `${pName} dứt điểm trúng khung gỗ`);
-      window.showToast(`🪵 Sút trúng xà/cột: ${pName}!`);
+      this.recordLiveEvent('WOODWORK', primary ? primary.id : null, null, `${pName} sút trúng xà/cột`);
+      window.showToast(`Đã ghi sút trúng xà/cột: ${pName}`);
       handled = true;
     }
 
@@ -441,8 +441,8 @@ Object.assign(window.matchesModule, {
     if (!handled && (isNearMiss || raw.includes('bỏ lỡ') || raw.includes('đệm ra ngoài') || raw.includes('lên trời') || raw.includes('bắn chim') || raw.includes('gỗ'))) {
       const primary = cleanMentions[0]?.player;
       const pName = primary ? this.getPlayerShortName(primary) : 'Cầu thủ';
-      this.recordLiveEvent('MISS', primary ? primary.id : null, null, `${pName} bỏ lỡ cơ hội ngon ăn`);
-      window.showToast(`💨 Bỏ lỡ đáng tiếc: ${pName}!`);
+      this.recordLiveEvent('MISS', primary ? primary.id : null, null, `${pName} bỏ lỡ cơ hội`);
+      window.showToast(`Đã ghi bỏ lỡ: ${pName}`);
       handled = true;
     }
 
@@ -450,8 +450,8 @@ Object.assign(window.matchesModule, {
     if (!handled && (raw.includes('tấu hài') || raw.includes('hài hước') || raw.includes('vấp cỏ') || raw.includes('trượt chân') || raw.includes('ngã'))) {
       const primary = cleanMentions[0]?.player;
       const pName = primary ? this.getPlayerShortName(primary) : 'Cầu thủ';
-      this.recordLiveEvent('FUNNY', primary ? primary.id : null, null, `${pName} tạo khoảnh khắc tấu hài`);
-      window.showToast(`😂 Pha tấu hài: ${pName}!`);
+      this.recordLiveEvent('FUNNY', primary ? primary.id : null, null, `${pName} có pha tấu hài`);
+      window.showToast(`Đã ghi pha tấu hài: ${pName}`);
       handled = true;
     }
 
@@ -459,8 +459,8 @@ Object.assign(window.matchesModule, {
     if (!handled && (raw.includes('phòng ngự') || raw.includes('bọc lót') || raw.includes('cắt bóng') || raw.includes('thủ hay') || raw.includes('xoạc bóng'))) {
       const primary = cleanMentions[0]?.player;
       const pName = primary ? this.getPlayerShortName(primary) : 'Cầu thủ';
-      this.recordLiveEvent('DEFENSE', primary ? primary.id : null, null, `${pName} phòng ngự chắc chắn`);
-      window.showToast(`🧱 Phòng ngự hay: ${pName}!`);
+      this.recordLiveEvent('DEFENSE', primary ? primary.id : null, null, `${pName} phòng ngự, bọc lót`);
+      window.showToast(`Đã ghi phòng ngự: ${pName}`);
       handled = true;
     }
 
@@ -468,7 +468,7 @@ Object.assign(window.matchesModule, {
     if (!handled) {
       const primary = cleanMentions[0]?.player;
       this.recordLiveEvent('NOTE', primary ? primary.id : null, null, `🎙️ "${text}"`);
-      window.showToast(`📝 Đã ghi nhận diễn biến: "${text}"`);
+      window.showToast(`Đã ghi nhận diễn biến: "${text}"`);
     }
   }
 });

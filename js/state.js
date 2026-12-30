@@ -125,7 +125,7 @@ class StateManager {
     try {
       backup = JSON.parse(jsonString);
     } catch (e) {
-      throw new Error('File không phải định dạng JSON hợp lệ!', { cause: e });
+      throw new Error('File không phải định dạng JSON hợp lệ.', { cause: e });
     }
     const result = await this.write('POST', '/backup/restore', backup);
     this.assertSaved(result);

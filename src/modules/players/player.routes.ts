@@ -8,7 +8,7 @@ import {
   createPlayer, deletePlayer, listPlayers, promoteGuest, updateAvatar, updatePlayer
 } from './player.service.ts';
 
-const playerId = (value: unknown) => requireId(value, 'ID cầu thủ không hợp lệ!');
+const playerId = (value: unknown) => requireId(value, 'ID cầu thủ không hợp lệ.');
 
 export function createPlayersRouter(): Router {
   const router = Router();
@@ -26,7 +26,7 @@ export function createPlayersRouter(): Router {
     const id = playerId(req.params.id);
     const viewer = await viewerOf(req);
     if (!viewer.isAdmin && viewer.player?.playerId !== id) {
-      throw forbidden('Bạn chỉ có quyền đổi ảnh đại diện của chính mình hoặc cần quyền Quản trị viên!');
+      throw forbidden('Bạn chỉ có quyền đổi ảnh đại diện của chính mình hoặc cần quyền Quản trị viên.');
     }
     res.json(await updateAvatar(id, req.body?.avatar));
   }));

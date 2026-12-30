@@ -35,7 +35,7 @@
           if (resultCard) resultCard.style.display = 'none';
 
           if (!username || !tempPassword) {
-            if (errorEl) errorEl.innerText = 'Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu!';
+            if (errorEl) errorEl.innerText = 'Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.';
             return;
           }
 
@@ -65,10 +65,10 @@
           }
 
           if (res.success) {
-            showToast('🎉 ' + res.message, 'success');
+            showToast(res.message, 'success');
             const resultTitle = document.getElementById('provision-result-title');
             if (resultTitle) {
-              resultTitle.innerHTML = hasAccount ? '<svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg> Đã đặt lại mật khẩu thành công!' : '<svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg> Cấp tài khoản thành công!';
+              resultTitle.innerHTML = hasAccount ? '<svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg> Đã đặt lại mật khẩu thành công.' : '<svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg> Cấp tài khoản thành công.';
             }
             if (resultCard && shareTextarea) {
               shareTextarea.value = res.shareText;
@@ -80,7 +80,7 @@
               this.viewPlayerProfile(playerId);
             }
           } else {
-            if (errorEl) errorEl.innerText = res.error || (hasAccount ? 'Đặt lại mật khẩu thất bại!' : 'Cấp tài khoản thất bại!');
+            if (errorEl) errorEl.innerText = res.error || (hasAccount ? 'Đặt lại mật khẩu thất bại.' : 'Cấp tài khoản thất bại.');
           }
         });
       }
@@ -108,7 +108,7 @@
       if (resultCard) resultCard.style.display = 'none';
       if (idInp) idInp.value = player.id;
       if (nameEl) nameEl.innerText = player.name + ' (#' + (player.number !== undefined ? player.number : '-') + ')';
-      if (avEl) avEl.src = player.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80';
+      if (avEl) avEl.src = root.TNTGuestJersey.avatarOf(player);
 
       const hasAccount = Boolean(player.username && player.accountStatus !== 'unprovisioned');
       const hasCustomPassword = Boolean(hasAccount && player.mustChangePassword === false);
@@ -125,7 +125,7 @@
           }
           if (warningBanner) {
             warningBanner.style.display = 'block';
-            warningBanner.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg> <strong>Lưu ý quan trọng:</strong> Cầu thủ <strong>${escapeHtml(player.name)}</strong> đã tự đổi mật khẩu cá nhân.<br>Chỉ thực hiện đặt lại mật khẩu tạm thời khi cầu thủ <strong>bị quên mật khẩu</strong> và nhờ Ban Quản Trị hỗ trợ!`;
+            warningBanner.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg> <strong>Lưu ý quan trọng:</strong> Cầu thủ <strong>${escapeHtml(player.name)}</strong> đã tự đổi mật khẩu cá nhân.<br>Chỉ thực hiện đặt lại mật khẩu tạm thời khi cầu thủ <strong>bị quên mật khẩu</strong> và nhờ Ban Quản Trị hỗ trợ.`;
           }
           if (passLabel) passLabel.innerText = 'Mật khẩu tạm thời mới (Sẽ ghi đè mật khẩu hiện tại)';
         } else {
@@ -190,10 +190,10 @@
 
       shareTextarea.select();
       navigator.clipboard.writeText(shareTextarea.value).then(() => {
-        showToast('📋 Đã sao chép thông tin tài khoản! Giờ bạn có thể dán vào Zalo gửi cho anh em.', 'success');
+        showToast('Đã sao chép thông tin tài khoản. Giờ bạn có thể dán vào Zalo gửi cho anh em.', 'success');
         if (copyBtn) {
           const originalText = copyBtn.innerText;
-          copyBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg> Đã Sao Chép!';
+          copyBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg> Đã Sao Chép.';
           setTimeout(() => copyBtn.innerText = originalText, 2500);
         }
       }).catch(() => {

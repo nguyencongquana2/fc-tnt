@@ -29,12 +29,6 @@
       const result = await window.TNT.api.get('/upload/config');
       if (!result.ok) return;
       this.cloudinaryConfig = result.data;
-      const badge = document.getElementById('media-cloud-badge');
-      const statusText = document.getElementById('media-cloud-status');
-      if (!badge || !statusText) return;
-      const { configured, cloudName } = this.cloudinaryConfig;
-      badge.classList.toggle('connected', Boolean(configured));
-      statusText.textContent = configured ? `Cloudinary Ready (${cloudName || 'CDN'})` : 'Lưu trữ Đám Mây (Auto)';
     },
 
     isCloudinaryReady() {
@@ -226,19 +220,19 @@
 
       // Ảnh trình duyệt không đọc được (HEIC) thì không có bản nén để lưu trực tiếp
       if (!item.url) {
-        throw new Error(`Không tải được ảnh "${item.name || 'tệp'}". Hãy đổi ảnh sang JPG rồi thử lại!`);
+        throw new Error(`Không tải được ảnh "${item.name || 'tệp'}". Hãy đổi ảnh sang JPG rồi thử lại.`);
       }
 
       let finalUrl = item.url;
       if (item.type === 'video' && item.url.startsWith('blob:')) {
         // Không có Cloudinary: video phải nằm trong một request tối đa 10MB (base64 nặng thêm 1/3).
         if (item.file.size > 7 * 1024 * 1024) {
-          throw new Error(`Video "${item.name || 'tệp'}" lớn hơn 7MB nên không tải lên được khi chưa có Cloudinary!`);
+          throw new Error(`Video "${item.name || 'tệp'}" lớn hơn 7MB nên không tải lên được. Hãy cắt ngắn video hoặc dán link YouTube.`);
         }
         finalUrl = await new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => resolve(reader.result);
-          reader.onerror = () => reject(new Error(`Không đọc được video "${item.name || 'tệp'}"!`));
+          reader.onerror = () => reject(new Error(`Không đọc được video "${item.name || 'tệp'}".`));
           reader.readAsDataURL(item.file);
         });
       }

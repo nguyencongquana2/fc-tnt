@@ -31,11 +31,11 @@ export function pickTeamFields(body: Record<string, unknown>): Partial<Team> {
 
 export async function updateTeam(body: Record<string, unknown>): Promise<TeamInfo> {
   const fields = pickTeamFields(body);
-  if (Object.keys(fields).length === 0) throw badRequest('Không có thông tin nào để cập nhật!');
+  if (Object.keys(fields).length === 0) throw badRequest('Không có thông tin nào để cập nhật.');
   const team = await TeamModel
     .findOneAndUpdate({}, { $set: fields }, { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true })
     .select('name slogan logo').lean();
   const info = toTeamInfo(team);
-  broadcastDataUpdate('team', `🛡️ Thông tin đội bóng "${info.name}" vừa được cập nhật!`);
+  broadcastDataUpdate('team', `Thông tin đội bóng "${info.name}" vừa được cập nhật.`);
   return info;
 }

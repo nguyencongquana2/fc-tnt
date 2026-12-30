@@ -17,15 +17,16 @@ Object.assign(window.momentsModule, {
     );
     const canDelete = isAdmin || isOwner;
 
-    // Bình luận không lưu ảnh tải từ máy; lấy ảnh hiện tại của cầu thủ để luôn đúng.
-    const avatar = window.stateManager.getPlayerById(cAuthorId)?.avatar || c.avatar || '';
-    const safeAvatar = /^(https?:\/\/|data:image\/)/.test(avatar)
-      ? this.escapeHtml(avatar)
-      : 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
+    // Bình luận không lưu ảnh tải từ máy; lấy ảnh hiện tại của cầu thủ để luôn đúng. Người không phải cầu thủ dùng icon.
+    const author = window.stateManager.getPlayerById(cAuthorId);
+    const avatar = author ? window.TNTGuestJersey.avatarOf(author) : window.TNTGuestJersey.ownPhoto(c.avatar);
+    const avatarHtml = /^(https?:\/\/|data:image\/)/.test(avatar)
+      ? `<img class="comment-avatar" src="${this.escapeHtml(avatar)}" alt="${this.escapeHtml(c.authorName)}">`
+      : `<span class="comment-avatar is-icon"><svg class="icon" aria-hidden="true"><use href="#i-${cAuthorId === 'admin' ? 'shield' : 'user'}"/></svg></span>`;
 
     return `
       <div class="moment-comment-item ${isOwner ? 'own-comment' : ''}" id="comment-${c.id}">
-        <img class="comment-avatar" src="${safeAvatar}" alt="${this.escapeHtml(c.authorName)}">
+        ${avatarHtml}
         <div class="comment-bubble">
           <div class="comment-bubble-header">
             <span class="comment-author">${this.escapeHtml(c.authorName)}</span>
@@ -58,14 +59,14 @@ Object.assign(window.momentsModule, {
 
     if (!content) {
       if (window.showToast) {
-        window.showToast('Vui lòng nhập nội dung bình luận!', 'warning');
+        window.showToast('Vui lòng nhập nội dung bình luận.', 'warning');
       }
       return;
     }
 
     if (content.length > 1000) {
       if (window.showToast) {
-        window.showToast('Nội dung bình luận tối đa 1.000 ký tự!', 'warning');
+        window.showToast('Nội dung bình luận tối đa 1.000 ký tự.', 'warning');
       }
       return;
     }
@@ -86,7 +87,7 @@ Object.assign(window.momentsModule, {
       document.getElementById(`comments-section-${momentId}`)?.classList.add('active');
     } catch (err) {
       console.warn('[Moments] Comment submission error:', err);
-      window.showToast(err.message || 'Không thể gửi bình luận, vui lòng thử lại!', 'error');
+      window.showToast(err.message || 'Không thể gửi bình luận, vui lòng thử lại.', 'error');
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
@@ -155,6 +156,6 @@ Object.assign(window.momentsModule, {
   async executeDeleteComment(momentId, commentId) {
     const res = await window.stateManager.deleteComment(momentId, commentId);
     if (res.success) window.showToast('Đã xóa bình luận thành công.', 'success');
-    else window.showToast(res.error || 'Không thể xóa bình luận!', 'error');
+    else window.showToast(res.error || 'Không thể xóa bình luận.', 'error');
   }
 });

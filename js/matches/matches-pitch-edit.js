@@ -52,7 +52,7 @@
           <div class="quick-edit-card" style="border-color: var(--border-subtle);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
               <div style="display: flex; align-items: center; gap: 0.65rem;">
-                <img src="${escapeHtml(p.avatar)}" alt="" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-emerald);">
+                <img src="${escapeHtml(root.TNTGuestJersey.avatarOf(p))}" alt="" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-emerald);">
                 <div>
                   <div style="font-weight: 800; font-size: 1rem; color: var(--text-strong);">${escapeHtml(displayName)} (#${p.number})</div>
                   <div style="font-size: max(0.75rem, var(--text-min)); color: var(--accent-emerald); font-weight: 600;">
@@ -94,7 +94,7 @@
         <div class="quick-edit-card">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
             <div style="display: flex; align-items: center; gap: 0.65rem;">
-              <img src="${escapeHtml(p.avatar)}" alt="" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-emerald);">
+              <img src="${escapeHtml(root.TNTGuestJersey.avatarOf(p))}" alt="" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-emerald);">
               <div>
                 <div style="font-weight: 800; font-size: 1rem; color: var(--text-strong);">${escapeHtml(displayName)} (#${p.number})</div>
                 <div style="font-size: max(0.75rem, var(--text-min)); color: var(--accent-emerald); font-weight: 600;">
@@ -193,7 +193,7 @@
       const existing = stats.find(s => s.playerId === playerId);
       if (existing) Object.assign(existing, changes);
       else stats.push({ playerId, isStarter: true, redCards: 0, ...changes });
-      return this.savePlayerStats(stats, '🎉 Đã cập nhật điểm thành công!');
+      return this.savePlayerStats(stats, 'Đã cập nhật điểm thành công.');
     },
 
     stepStat(btn, delta) {

@@ -39,7 +39,7 @@ export async function loadForecast(now = Date.now()): Promise<{ days: ForecastDa
     await fetching;
   }
   if (!latest || now - latest.fetchedAt >= USABLE_MS) {
-    throw new HttpError(502, 'Chưa lấy được dữ liệu thời tiết từ Open-Meteo. Vui lòng thử lại sau!');
+    throw new HttpError(502, 'Chưa lấy được dữ liệu thời tiết từ Open-Meteo. Vui lòng thử lại sau.');
   }
   return { days: buildForecast(latest.raw, now), updatedAt: new Date(latest.fetchedAt).toISOString() };
 }

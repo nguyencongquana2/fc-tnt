@@ -11,4 +11,6 @@ export interface MatchRatingResult {
   motmPlayerId: string | null;
   ratings: Record<string, unknown>[];
   source: string;
+  /** Lời báo cho người chấm khi có khóa Gemini mà phải dùng bộ luật thay thế. */
+  notice?: string;
 }

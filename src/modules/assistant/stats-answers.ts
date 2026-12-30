@@ -92,7 +92,7 @@ function describeMatch(match: Match, roster: Roster): string {
   const motm = computePlayerStats(roster, [match]).filter(e => e.motmCount > 0)
     .map(e => `${displayName(e.player)} (${(e.totalRating).toFixed(1)})`).join(', ');
   return [
-    `📅 ${shortDate(match.date)}${match.time ? ` lúc ${match.time}` : ''} – ${match.venue ?? ''}`,
+    `${shortDate(match.date)}${match.time ? ` lúc ${match.time}` : ''} – ${match.venue ?? ''}`,
     ...(list('goals') ? [`⚽ Ghi bàn: ${list('goals')}`] : []),
     ...(list('assists') ? [`👟 Kiến tạo: ${list('assists')}`] : []),
     ...(motm ? [`👑 MOTM: **${motm}**`] : [])

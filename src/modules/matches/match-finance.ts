@@ -54,12 +54,12 @@ export function mergeFinance(current: MatchFinance, input: unknown): MatchFinanc
 
   if (has('payments')) {
     if (!Array.isArray(body.payments) || body.payments.length > MAX_PAYMENTS) {
-      throw badRequest('Danh sách đóng tiền không hợp lệ!');
+      throw badRequest('Danh sách đóng tiền không hợp lệ.');
     }
     const recorded = new Map(current.payments.map(p => [p.playerId, p]));
     const payments = new Map<string, Payment>();
     for (const item of body.payments.map(record)) {
-      if (!isSafeId(item.playerId)) throw badRequest('ID cầu thủ trong danh sách đóng tiền không hợp lệ!');
+      if (!isSafeId(item.playerId)) throw badRequest('ID cầu thủ trong danh sách đóng tiền không hợp lệ.');
       const previous = recorded.get(item.playerId);
       payments.set(item.playerId, {
         playerId: item.playerId,

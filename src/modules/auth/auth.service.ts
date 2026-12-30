@@ -13,21 +13,21 @@ export async function loginPlayer(rawUsername: unknown, rawPassword: unknown) {
   const username = text(rawUsername, 100);
   const password = typeof rawPassword === 'string' ? rawPassword : '';
   if (!username || !password) {
-    throw badRequest('Vui lòng nhập tên đăng nhập (hoặc số điện thoại) và mật khẩu!');
+    throw badRequest('Vui lòng nhập tên đăng nhập (hoặc số điện thoại) và mật khẩu.');
   }
 
   const player = await PlayerModel.findOne({ $or: [{ username: username.toLowerCase() }, { phone: username }] });
   if (!player) {
-    throw new HttpError(401, 'Tài khoản không tồn tại! Vui lòng kiểm tra lại tên đăng nhập hoặc liên hệ Đội trưởng.');
+    throw new HttpError(401, 'Tài khoản không tồn tại. Vui lòng kiểm tra lại tên đăng nhập hoặc liên hệ Đội trưởng.');
   }
   if (player.accountStatus === 'unprovisioned' || !player.passwordHash) {
-    throw forbidden('Tài khoản của bạn chưa được cấp mật khẩu khởi tạo! Vui lòng liên hệ Đội trưởng để nhận tài khoản.');
+    throw forbidden('Tài khoản của bạn chưa được cấp mật khẩu khởi tạo. Vui lòng liên hệ Đội trưởng để nhận tài khoản.');
   }
   if (player.accountStatus === 'locked') {
-    throw forbidden('Tài khoản này đang tạm thời bị khóa. Vui lòng liên hệ Đội trưởng!');
+    throw forbidden('Tài khoản này đang tạm thời bị khóa. Vui lòng liên hệ Đội trưởng.');
   }
   if (!await verifySecret(password, player.passwordHash)) {
-    throw new HttpError(401, 'Mật khẩu không chính xác! Vui lòng kiểm tra lại.');
+    throw new HttpError(401, 'Mật khẩu không chính xác. Vui lòng kiểm tra lại.');
   }
 
   player.lastLogin = new Date();
@@ -38,30 +38,30 @@ export async function loginPlayer(rawUsername: unknown, rawPassword: unknown) {
     token: issuePlayerToken(player),
     player: toMemberView(player.toObject()),
     mustChangePassword: Boolean(player.mustChangePassword),
-    message: `Chào mừng ${player.nickname || player.name} quay trở lại sân cỏ!`
+    message: `Chào ${player.nickname || player.name}.`
   };
 }
 
 export async function changePlayerPassword(playerId: string, currentPassword: unknown, newPassword: unknown) {
   if (typeof newPassword !== 'string' || newPassword.length < 6) {
-    throw badRequest('Mật khẩu mới phải có độ dài tối thiểu 6 ký tự!');
+    throw badRequest('Mật khẩu mới phải có độ dài tối thiểu 6 ký tự.');
   }
   const player = await PlayerModel.findOne({ id: playerId });
-  if (!player) throw notFound('Không tìm thấy hồ sơ cầu thủ!');
+  if (!player) throw notFound('Không tìm thấy hồ sơ cầu thủ.');
 
   if (player.passwordHash) {
     if (typeof currentPassword !== 'string' || !currentPassword) {
-      throw badRequest('Vui lòng nhập mật khẩu hiện tại của bạn!');
+      throw badRequest('Vui lòng nhập mật khẩu hiện tại của bạn.');
     }
     // Không dùng 401: client hiểu 401 là phiên đã hết hạn.
-    if (!await verifySecret(currentPassword, player.passwordHash)) throw badRequest('Mật khẩu hiện tại không chính xác!');
+    if (!await verifySecret(currentPassword, player.passwordHash)) throw badRequest('Mật khẩu hiện tại không chính xác.');
   }
 
   player.passwordHash = await hashSecret(newPassword);
   player.mustChangePassword = false;
   player.accountStatus = 'active';
   await player.save();
-  return { success: true, message: 'Đổi mật khẩu thành công! Bạn hãy ghi nhớ mật khẩu mới để đăng nhập các lần sau.' };
+  return { success: true, message: 'Đã đổi mật khẩu.' };
 }
 
 export async function provisionAccount(body: Record<string, unknown>) {
@@ -69,17 +69,17 @@ export async function provisionAccount(body: Record<string, unknown>) {
   const username = text(body.username, 60).toLowerCase();
   const password = text(body.tempPassword, 100);
   if (!playerId || !username || !password) {
-    throw badRequest('Vui lòng cung cấp đầy đủ: ID cầu thủ, tên đăng nhập và mật khẩu khởi tạo!');
+    throw badRequest('Vui lòng cung cấp đầy đủ: ID cầu thủ, tên đăng nhập và mật khẩu khởi tạo.');
   }
-  if (username.length < 3) throw badRequest('Tên đăng nhập phải có ít nhất 3 ký tự!');
-  if (password.length < 4) throw badRequest('Mật khẩu phải có ít nhất 4 ký tự!');
+  if (username.length < 3) throw badRequest('Tên đăng nhập phải có ít nhất 3 ký tự.');
+  if (password.length < 4) throw badRequest('Mật khẩu phải có ít nhất 4 ký tự.');
 
   const taken = await PlayerModel.findOne({ username, id: { $ne: playerId } }).select('name').lean();
   if (taken) {
-    throw badRequest(`Tên đăng nhập "${username}" đã được cấp cho cầu thủ "${taken.name}". Vui lòng chọn tên khác!`);
+    throw badRequest(`Tên đăng nhập "${username}" đã được cấp cho cầu thủ "${taken.name}". Vui lòng chọn tên khác.`);
   }
   const player = await PlayerModel.findOne({ id: playerId });
-  if (!player) throw notFound('Không tìm thấy cầu thủ cần cấp tài khoản!');
+  if (!player) throw notFound('Không tìm thấy cầu thủ cần cấp tài khoản.');
 
   const isReset = Boolean(player.username && player.passwordHash && player.accountStatus !== 'unprovisioned');
   player.username = username;
@@ -89,8 +89,8 @@ export async function provisionAccount(body: Record<string, unknown>) {
   await player.save();
 
   broadcastDataUpdate('players', isReset
-    ? `🔑 Mật khẩu tài khoản của cầu thủ "${player.name}" vừa được Ban Quản Trị đặt lại!`
-    : `🔑 Cầu thủ "${player.name}" vừa được cấp tài khoản thành viên!`);
+    ? `🔑 Mật khẩu tài khoản của cầu thủ "${player.name}" vừa được Ban Quản Trị đặt lại.`
+    : `🔑 Cầu thủ "${player.name}" vừa được cấp tài khoản thành viên.`);
 
   return {
     success: true,
@@ -98,8 +98,8 @@ export async function provisionAccount(body: Record<string, unknown>) {
     shareText: shareText(player, username, password, isReset),
     isReset,
     message: isReset
-      ? `Đã đặt lại mật khẩu tạm thời thành công cho cầu thủ "${player.name}"!`
-      : `Đã cấp tài khoản thành công cho cầu thủ "${player.name}"!`
+      ? `Đã đặt lại mật khẩu tạm thời thành công cho cầu thủ "${player.name}".`
+      : `Đã cấp tài khoản thành công cho cầu thủ "${player.name}".`
   };
 }
 
@@ -124,16 +124,16 @@ function shareText(player: Player, username: string, password: string, isReset: 
 
 export async function getOwnProfile(playerId: string) {
   const player = await PlayerModel.findOne({ id: playerId }).lean();
-  if (!player) throw notFound('Không tìm thấy hồ sơ cầu thủ!');
+  if (!player) throw notFound('Không tìm thấy hồ sơ cầu thủ.');
   return { success: true, player: toMemberView(player), mustChangePassword: Boolean(player.mustChangePassword) };
 }
 
 export async function updateOwnProfile(playerId: string, body: Record<string, unknown>) {
   if (body.avatar && !isValidAvatar(body.avatar)) {
-    throw badRequest('Ảnh đại diện không hợp lệ! Vui lòng chọn ảnh định dạng hợp lệ (tối đa 2.5MB).');
+    throw badRequest('Ảnh đại diện không hợp lệ. Vui lòng chọn ảnh định dạng hợp lệ (tối đa 2.5MB).');
   }
   const player = await PlayerModel.findOne({ id: playerId });
-  if (!player) throw notFound('Không tìm thấy cầu thủ!');
+  if (!player) throw notFound('Không tìm thấy cầu thủ.');
 
   if (body.avatar) player.avatar = String(body.avatar).trim();
   if (body.nickname !== undefined) player.nickname = text(body.nickname, 60);
@@ -152,6 +152,6 @@ export async function updateOwnProfile(playerId: string, body: Record<string, un
   if (body.bankAccountName !== undefined) player.bankAccountName = text(body.bankAccountName, 100);
   await player.save();
 
-  broadcastDataUpdate('players', `👤 Cầu thủ "${player.name}" vừa cập nhật hồ sơ cá nhân!`);
-  return { success: true, player: toMemberView(player.toObject()), message: 'Đã cập nhật hồ sơ cá nhân thành công!' };
+  broadcastDataUpdate('players', `Cầu thủ "${player.name}" vừa cập nhật hồ sơ cá nhân.`);
+  return { success: true, player: toMemberView(player.toObject()), message: 'Đã cập nhật hồ sơ cá nhân thành công.' };
 }

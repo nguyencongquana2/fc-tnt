@@ -148,15 +148,15 @@
        * @param {string} text 
        * @param {string} successMsg 
        */
-      copyToClipboard(text, successMsg = '📋 Đã sao chép vào bộ nhớ tạm!') {
-        if (!text) return Promise.reject(new Error('Nội dung sao chép trống!'));
+      copyToClipboard(text, successMsg = '📋 Đã sao chép vào bộ nhớ tạm.') {
+        if (!text) return Promise.reject(new Error('Nội dung sao chép trống.'));
         if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
           return navigator.clipboard.writeText(text).then(() => {
             TNT.ui.showToast(successMsg, 'success');
             return true;
           }).catch(err => {
             console.warn('[TNT.utils] Lỗi clipboard API:', err.message);
-            TNT.ui.showToast('Không thể tự động sao chép. Vui lòng copy thủ công!', 'error');
+            TNT.ui.showToast('Không thể tự động sao chép. Vui lòng copy thủ công.', 'error');
             throw err;
           });
         }
@@ -295,7 +295,7 @@
           await action();
         } catch (err) {
           console.warn('[TNT.ui] Thao tác thất bại:', err);
-          TNT.ui.showToast(err.message || 'Có lỗi xảy ra, vui lòng thử lại!', 'error');
+          TNT.ui.showToast(err.message || 'Có lỗi xảy ra, vui lòng thử lại.', 'error');
           return false;
         }
         if (successMessage) TNT.ui.showToast(successMessage, type);

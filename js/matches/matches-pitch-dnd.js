@@ -47,7 +47,7 @@
     handleDragStart(e, playerId, fromSlot) {
       if (!window.stateManager || !window.stateManager.isAdmin) {
         if (e.preventDefault) e.preventDefault();
-        showToast('🔒 Bạn đang ở Chế Độ Xem. Hãy đăng nhập Quản trị viên để thay đổi đội hình!', 'info');
+        showToast('Bạn đang ở Chế Độ Xem. Hãy đăng nhập Quản trị viên để thay đổi đội hình.', 'info');
         return false;
       }
 
@@ -140,20 +140,20 @@
             targetPs.pitchSlot = null;
           }
 
-          message = `🔄 Thay người: ${sourcePlayer?.name || 'Cầu thủ'} vào sân thế chỗ ${targetPlayer?.name || 'đồng đội'}`;
+          message = `Thay người: ${sourcePlayer?.name || 'Cầu thủ'} vào sân thế chỗ ${targetPlayer?.name || 'đồng đội'}`;
         } else {
           // Đổi vị trí giữa 2 cầu thủ đang trên sân
           sourcePs.pitchSlot = targetSlotId;
           if (targetPs) {
             targetPs.pitchSlot = sourceSlot;
           }
-          message = `🔄 Đã hoán đổi vị trí: ${sourcePlayer?.name || ''} ⇄ ${targetPlayer?.name || ''}`;
+          message = `Đã hoán đổi vị trí: ${sourcePlayer?.name || ''} ⇄ ${targetPlayer?.name || ''}`;
         }
       } else {
         // Kéo vào một vị trí còn trống trên sân
         sourcePs.isStarter = true;
         sourcePs.pitchSlot = targetSlotId;
-        message = `⚽ Đã xếp ${sourcePlayer?.name || 'cầu thủ'} vào vị trí trên sân`;
+        message = `Đã xếp ${sourcePlayer?.name || 'cầu thủ'} vào vị trí trên sân`;
       }
 
       this.savePlayerStats(stats, message);
@@ -202,7 +202,7 @@
       sourcePs.isStarter = false;
       sourcePs.pitchSlot = null;
 
-      this.savePlayerStats(stats, `🔄 Đã chuyển ${sourcePlayer?.name || 'cầu thủ'} ra băng ghế dự bị`);
+      this.savePlayerStats(stats, `Đã chuyển ${sourcePlayer?.name || 'cầu thủ'} ra băng ghế dự bị`);
     },
 
     handleSubCardDragOver(e) {
@@ -245,7 +245,7 @@
         targetPs.isStarter = true;
         targetPs.pitchSlot = prevSlot;
 
-        this.savePlayerStats(stats, `🔄 Thay người: ${targetPlayer?.name || ''} vào sân thế chỗ ${sourcePlayer?.name || ''}`);
+        this.savePlayerStats(stats, `Thay người: ${targetPlayer?.name || ''} vào sân thế chỗ ${sourcePlayer?.name || ''}`);
       }
     }
   });

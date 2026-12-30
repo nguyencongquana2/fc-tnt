@@ -83,7 +83,7 @@
         ok,
         status: response.status,
         data,
-        error: ok ? '' : (data?.error || data?.message || `Máy chủ gặp sự cố (HTTP ${response.status}), vui lòng thử lại!`),
+        error: ok ? '' : (data?.error || data?.message || `Máy chủ gặp sự cố (HTTP ${response.status}), vui lòng thử lại.`),
         requireAuth: response.status === 401,
         retryable: !ok && (response.ok || response.status >= 500),
         headers: response.headers
@@ -91,7 +91,7 @@
     } catch (err) {
       console.warn(`[API] Không gửi được ${method} ${path}:`, err.message);
       return {
-        ok: false, status: 0, data: null, error: 'Không thể kết nối máy chủ!',
+        ok: false, status: 0, data: null, error: 'Không thể kết nối máy chủ.',
         requireAuth: false, retryable: true, headers: new Headers()
       };
     }

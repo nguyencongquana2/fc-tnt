@@ -49,7 +49,7 @@ Object.assign(window.tacticsModule, {
           hasChange = true;
         }
         if (hasChange && window.showToast) {
-          window.showToast('📡 Đã đồng bộ sa bàn trực tiếp từ phòng chiến thuật!', 'info');
+          window.showToast('Đã đồng bộ sa bàn trực tiếp từ phòng chiến thuật.', 'info');
         }
       });
 

@@ -2,7 +2,7 @@
  * FC TNT - Guest Jersey Avatar & Utility Module (SSOT)
  * utils/guestJersey.js
  * 
- * Hỗ trợ nhận diện trực quan cho Cầu thủ Khách Mời / Viện Binh:
+ * - Ảnh đại diện để hiển thị của mọi cầu thủ (avatarOf): ảnh thật, chưa có thì áo đấu mang số của người đó
  * - Tạo avatar Áo Đấu Vector SVG theo màu áo (Trắng, Đỏ, Xanh, Vàng, Bra, Arg...)
  * - Nhận diện nhanh cầu thủ khách (isGuestPlayer)
  * - Tự động đồng bộ giữa Backend (Node.js) và Frontend (Browser)
@@ -134,12 +134,17 @@
   }
 
   /**
-   * Tạo chuỗi SVG Data URI của áo thi đấu theo màu sắc và số áo / tên
+   * Tạo chuỗi SVG Data URI áo đấu của khách theo màu áo, số áo và người bảo lãnh
    */
   function generateJerseyDataUri(colorKey = 'white', numberOrLabel = 'K', sponsor = '') {
-    const palette = JERSEY_PALETTES[colorKey] || JERSEY_PALETTES.white;
-    const numText = String(numberOrLabel || 'K').slice(0, 3);
     const subText = sponsor ? String(sponsor).slice(0, 8) : 'GUEST';
+    return drawJersey(colorKey, numberOrLabel || 'K', subText);
+  }
+
+  /** Vẽ áo đấu. Có guestLabel thì thêm nhãn dưới số áo và huy hiệu KHÁCH; áo của thành viên thì không. */
+  function drawJersey(colorKey, numberOrLabel, guestLabel = '') {
+    const palette = JERSEY_PALETTES[colorKey] || JERSEY_PALETTES.white;
+    const numText = String(numberOrLabel).slice(0, 3);
 
     const stripedPattern = palette.isStriped ? `
       <defs>
@@ -185,17 +190,17 @@
           <path d="M 108,34 L 92,48" stroke="${collarColor}" stroke-width="3"/>
 
           <!-- Số áo hoặc Ký hiệu trung tâm -->
-          <text x="60" y="68" 
+          <text x="60" y="${guestLabel ? 68 : 74}" 
                 text-anchor="middle" 
                 font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" 
-                font-size="28" 
+                font-size="${guestLabel ? 28 : 34}" 
                 font-weight="900" 
                 fill="${palette.text}"
                 stroke="${palette.isStriped ? '#fff' : 'none'}"
                 stroke-width="${palette.isStriped ? '0.5' : '0'}"
                 letter-spacing="-1">${numText}</text>
           
-          <!-- Nhãn GUEST / Bạn của ai -->
+          ${guestLabel ? `<!-- Nhãn GUEST / Bạn của ai -->
           <rect x="38" y="76" width="44" height="13" rx="4" fill="${palette.badgeBg}" opacity="0.9"/>
           <text x="60" y="86" 
                 text-anchor="middle" 
@@ -203,18 +208,35 @@
                 font-size="8" 
                 font-weight="800" 
                 fill="#ffffff" 
-                letter-spacing="0.5">${subText}</text>
+                letter-spacing="0.5">${guestLabel}</text>` : ''}
         </g>
 
-        <!-- Huy hiệu Khách nhỏ ở góc trên -->
+        ${guestLabel ? `<!-- Huy hiệu Khách nhỏ ở góc trên -->
         <g transform="translate(78, 8)">
           <rect width="36" height="16" rx="8" fill="#f59e0b" stroke="#fff" stroke-width="1"/>
           <text x="18" y="11.5" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="900" fill="#000">KHÁCH</text>
-        </g>
+        </g>` : ''}
       </svg>
     `.trim().replace(/\s+/g, ' ');
 
     return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+  }
+
+  /** Ảnh người mẫu trên mạng từng được gán sẵn cho cầu thủ: không phải ảnh của họ nên coi như chưa có ảnh. */
+  const STOCK_PHOTO = /^https?:\/\/images\.unsplash\.com\//i;
+
+  function ownPhoto(avatar) {
+    const url = String(avatar || '').trim();
+    return STOCK_PHOTO.test(url) ? '' : url;
+  }
+
+  /** Ảnh để hiển thị (không lưu vào database): ảnh thật của cầu thủ, chưa có thì áo đấu mang số của người đó. */
+  function avatarOf(player) {
+    const p = player || {};
+    const photo = ownPhoto(p.avatar);
+    if (photo) return photo;
+    if (isGuestPlayer(p)) return generateJerseyDataUri(p.jerseyColor || 'white', p.number || 'K', p.invitedBy);
+    return drawJersey('green', Number(p.number) || '');
   }
 
   /**
@@ -279,6 +301,8 @@
     JERSEY_PALETTES,
     isGuestPlayer,
     generateJerseyDataUri,
+    ownPhoto,
+    avatarOf,
     resolveGuestSponsor
   };
 });

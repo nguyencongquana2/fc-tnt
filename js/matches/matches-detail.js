@@ -239,11 +239,7 @@ Object.assign(window.matchesModule, {
                 const p = window.stateManager.getPlayerById(ps.playerId);
                 if (!p) return '';
                 const isGuest = window.TNTGuestJersey ? window.TNTGuestJersey.isGuestPlayer(p) : Boolean(p.isGuest);
-                let avatarSrc = p.avatar;
-                if ((!avatarSrc || avatarSrc.includes('unsplash')) && isGuest && window.TNTGuestJersey) {
-                  avatarSrc = window.TNTGuestJersey.generateJerseyDataUri(p.jerseyColor || 'white', p.number || 'K', p.invitedBy);
-                }
-                if (!avatarSrc) avatarSrc = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
+                const avatarSrc = window.TNTGuestJersey.avatarOf(p);
 
                 const rating = Number(ps.rating) || 7.0;
                 const ratingClass = this.getRatingClass(rating);
@@ -335,7 +331,7 @@ Object.assign(window.matchesModule, {
                    title="Bấm để xem/chỉnh sửa điểm & nhận xét">
                 <div class="review-card-top">
                   <div style="display: flex; align-items: center; gap: 0.65rem;">
-                    <img class="review-avatar" src="${window.escapeHtml(p.avatar)}" alt="${window.escapeHtml(displayName)}">
+                    <img class="review-avatar" src="${window.escapeHtml(window.TNTGuestJersey.avatarOf(p))}" alt="${window.escapeHtml(displayName)}">
                     <div>
                       <div class="review-player-name">
                         ${window.escapeHtml(displayName)} #${p.number}

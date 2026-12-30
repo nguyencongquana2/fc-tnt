@@ -13,7 +13,7 @@ import {
   PAGE_SIZE, reactionKeyOf, toggleReaction, updateMoment
 } from './moment.service.ts';
 
-const momentId = (value: unknown) => requireId(value, 'ID khoảnh khắc không hợp lệ!');
+const momentId = (value: unknown) => requireId(value, 'ID khoảnh khắc không hợp lệ.');
 
 /** Trình duyệt (nhất là Safari) chỉ phát được video khi máy chủ hỗ trợ tải từng đoạn. */
 function sendFile(req: Request, res: Response, { body, contentType }: MediaFile): void {
@@ -56,7 +56,7 @@ export function createMomentsRouter(): Router {
     const kind = MEDIA_KINDS.find(k => k === req.params.kind);
     const index = integer(req.params.index, { min: 0, max: 1000, fallback: 0 });
     const file = kind && await loadMediaFile(momentId(req.params.id), kind, index, text(req.query.v, 80));
-    if (!file) throw notFound('Không tìm thấy tệp ảnh hoặc video!');
+    if (!file) throw notFound('Không tìm thấy tệp ảnh hoặc video.');
     sendFile(req, res, file);
   }));
 
@@ -82,7 +82,7 @@ export function createMomentsRouter(): Router {
     res.status(201).json({ success: true, comment });
   }));
   router.delete('/:id/comments/:commentId', requireAdminOrPlayer, requireDatabase, route(async (req, res) => {
-    const commentId = requireId(req.params.commentId, 'ID bình luận không hợp lệ!');
+    const commentId = requireId(req.params.commentId, 'ID bình luận không hợp lệ.');
     await deleteComment(momentId(req.params.id), commentId, await viewerOf(req));
     res.json({ success: true });
   }));

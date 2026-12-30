@@ -25,7 +25,7 @@
 
     openAiRatingModal(matchId) {
       if (!window.stateManager || !window.stateManager.isAdmin) {
-        showToast('🔒 Hãy đăng nhập Quản trị viên để sử dụng AI chấm điểm!', 'info');
+        showToast('Hãy đăng nhập Quản trị viên để chấm điểm bằng AI.', 'info');
         return;
       }
 
@@ -100,10 +100,10 @@
       const val = (keyInput ? keyInput.value : '').trim();
       if (val) {
         localStorage.setItem('gemini_api_key', val);
-        showToast('✅ Đã lưu Gemini API Key trên trình duyệt của bạn!', 'success');
+        showToast('Đã lưu khóa Gemini trên trình duyệt này.', 'success');
       } else {
         localStorage.removeItem('gemini_api_key');
-        showToast('Đã xóa Gemini API Key (Hệ thống sẽ dùng AI mặc định)', 'info');
+        showToast('Đã xóa khóa Gemini trên trình duyệt này.', 'info');
       }
     },
 
@@ -121,32 +121,30 @@
 
       let sample = '';
       if (type === 'win') {
-        sample = `Hôm nay FC TNT có chiến thắng tưng bừng trước ${opponent}. 
-{p_3} bắt rất chắc tay, cản phá 3 pha đối mặt xuất sắc giữ vững thế trận.
-{p_1} leo biên dẻo, tạt bóng như đặt có 1 kiến tạo và phòng ngự bọc lót chắc chắn.
-{p_6} đá thòng cực hay, không chiến và tranh chấp dũng mãnh.
-{p_2} cầm nhịp tuyến giữa xuất sắc, chia bài đỉnh cao và có 2 kiến tạo.
-{p_4} bứt tốc cánh phải lập cú đúp siêu phẩm, quấy phá hàng thủ đối phương.
-{p_12} vào sân thay người đá năng nổ ghi 1 bàn ấn định chiến thắng.
-Toàn đội đá pressing rực lửa, phối hợp ăn ý và tinh thần đoàn kết tuyệt vời!`;
+        sample = `Thắng ${opponent}.
+{p_3} cản phá 3 pha đối mặt.
+{p_1} có 1 kiến tạo, bọc lót tốt.
+{p_6} đá thòng, không chiến tốt.
+{p_2} cầm nhịp tuyến giữa, có 2 kiến tạo.
+{p_4} lập cú đúp.
+{p_12} vào thay người, ghi 1 bàn.`;
       } else if (type === 'comeback') {
-        sample = `Trận cầu kịch tính nghẹt thở trước ${opponent}.
-Hiệp 1 đội bị dẫn trước do hàng thủ thoáng mất tập trung.
-Sang hiệp 2 toàn đội vùng lên rực lửa:
-{p_2} làm chủ hoàn toàn tuyến giữa, chọc khe cho {p_4} bứt tốc ghi bàn rút ngắn tỉ số.
-Tiếp đó {p_1} tạt bóng chuẩn xác để {p_14} đánh đầu gỡ hòa.
-Phút cuối, {p_12} tung cú sút sấm sét ấn định màn lội ngược dòng cảm xúc.
-{p_3} có 2 pha cứu thua mười mươi trong hiệp 2 giúp toàn đội giữ vững chiến thắng!`;
+        sample = `Gặp ${opponent}, hiệp 1 bị dẫn trước.
+Hiệp 2 {p_2} chọc khe cho {p_4} ghi bàn rút ngắn tỉ số.
+{p_1} tạt bóng chuẩn để {p_14} ghi bàn gỡ hòa.
+Phút cuối {p_12} ghi bàn ấn định tỉ số.
+{p_3} có 2 pha cứu thua trong hiệp 2.`;
       } else if (type === 'draw') {
-        sample = `Trận đấu giằng co kịch tính từng phút trước ${opponent}.
-{p_4} mở tỉ số từ pha bứt tốc dứt điểm góc hẹp hiểm hóc.
-{p_2} điều tiết nhịp độ và hỗ trợ phòng ngự tốt.
-{p_1} và {p_10} tranh chấp quyết liệt ở 2 hành lang cánh.
-{p_3} có nhiều pha bay người cản phá ấn tượng.
-Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia điểm sau màn rượt đuổi tỉ số hấp dẫn.`;
+        sample = `Hòa ${opponent}.
+{p_4} mở tỉ số.
+{p_2} cầm nhịp tuyến giữa.
+{p_1} và {p_10} bọc lót tốt ở hai cánh.
+{p_3} cản phá nhiều pha.
+Cuối trận đối thủ ép sân và gỡ hòa.`;
       }
       // Dòng nhắc tới người không còn trong đội thì bỏ
       textarea.value = sample.split('\n').map(line => window.stateManager.fillPlayerNames(line)).filter(Boolean).join('\n');
+      showToast('Đây là câu mẫu. Hãy sửa lại cho đúng trận này rồi mới chấm.', 'info');
     },
 
     editAiInput() {
@@ -170,7 +168,7 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
 
       const playerStats = m.playerStats || [];
       if (playerStats.length === 0) {
-        showToast('⚠️ Trận đấu chưa có danh sách cầu thủ ra sân để chấm điểm!', 'info');
+        showToast('Trận này chưa có danh sách cầu thủ ra sân để chấm điểm.', 'info');
         return;
       }
 
@@ -232,9 +230,10 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
 
       if (result.ok) {
         this.currentAiRatingData = { ...result.data, matchId: m.id };
+        if (result.data.notice) showToast(result.data.notice, 'warning');
       } else {
         console.warn('[Matches AI] Máy chủ không chấm được, dùng bộ chấm điểm trên máy:', result.error);
-        showToast(`⚠️ ${result.error || 'Không kết nối được máy chủ'}. Đang dùng bộ chấm điểm có sẵn trên máy.`, 'info');
+        showToast(`${(result.error || 'Không kết nối được máy chủ').replace(/[.!]$/, '')}. Điểm dưới đây tính theo bộ luật có sẵn trên máy.`, 'warning');
         this.currentAiRatingData = { ...root.TNTMatchRating.analyzeMatchWithNLP(input), matchId: m.id };
       }
       this.renderAiResultPreview(this.currentAiRatingData);
@@ -256,9 +255,9 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
       const summaryEl = document.getElementById('ai-result-summary');
       const sourceEl = document.getElementById('ai-source-label');
 
-      if (headlineEl) headlineEl.innerText = data.matchHeadline || 'Tổng Quan Màn Trình Diễn';
+      if (headlineEl) headlineEl.innerText = data.matchHeadline || '';
       if (summaryEl) summaryEl.innerText = data.matchSummary || '';
-      if (sourceEl) sourceEl.innerText = `Engine: ${data.source || 'FC TNT AI Intelligence'}`;
+      if (sourceEl) sourceEl.innerText = `Chấm bằng: ${data.source}`;
 
       // MOTM Spotlight
       const motmBox = document.getElementById('ai-result-motm-box');
@@ -269,12 +268,12 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
           if (motmPlayer && motmRating) {
             motmBox.innerHTML = `
               <div class="ai-motm-card">
-                <div class="ai-motm-crown"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> CẦU THỦ XUẤT SẮC NHẤT TRẬN (MOTM)</div>
+                <div class="ai-motm-crown"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> ĐIỂM CAO NHẤT TRẬN</div>
                 <div style="display: flex; align-items: center; gap: 0.75rem; margin-top: 0.35rem;">
-                  <img src="${escapeHtml(motmPlayer.avatar)}" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--accent-gold); object-fit: cover;">
+                  <img src="${escapeHtml(root.TNTGuestJersey.avatarOf(motmPlayer))}" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--accent-gold); object-fit: cover;">
                   <div>
                     <div style="font-weight: 800; font-size: 1.05rem; color: var(--text-strong);">${escapeHtml(motmPlayer.name)} #${motmPlayer.number}</div>
-                    <div style="font-size: max(0.78rem, var(--text-min)); color: var(--accent-gold);">${motmPlayer.position} • "${escapeHtml(motmRating.note)}"</div>
+                    <div style="font-size: max(0.78rem, var(--text-min)); color: var(--accent-gold);">${motmPlayer.position}${motmRating.note ? ` • ${escapeHtml(motmRating.note)}` : ''}</div>
                   </div>
                   <div style="margin-left: auto; font-family: var(--font-display); font-size: 1.6rem; font-weight: 900; color: var(--accent-gold);">
                     ${Number(motmRating.rating).toFixed(1)} <svg class="icon icon-fill tone-gold" aria-hidden="true"><use href="#i-star-f"/></svg>
@@ -303,7 +302,7 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
           return `
             <div class="ai-player-row">
               <div style="display: flex; align-items: center; gap: 0.5rem; flex: 1.2; min-width: 150px;">
-                <img src="${escapeHtml(p.avatar)}" style="width: 34px; height: 34px; border-radius: 50%; object-fit: cover;">
+                <img src="${escapeHtml(root.TNTGuestJersey.avatarOf(p))}" style="width: 34px; height: 34px; border-radius: 50%; object-fit: cover;">
                 <div>
                   <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-strong);">${escapeHtml(p.name)} #${p.number}</div>
                   <div style="display: flex; align-items: center; gap: 0.35rem; margin-top: 0.1rem;">
@@ -324,9 +323,9 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
                 </span>
               </div>
 
-              <div class="ai-note-text" title="${escapeHtml(r.note)}">
+              ${r.note ? `<div class="ai-note-text" title="${escapeHtml(r.note)}">
                 <svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> ${escapeHtml(r.note)}
-              </div>
+              </div>` : '<div class="ai-note-text">Không có ghi nhận riêng, điểm theo kết quả trận</div>'}
             </div>
           `;
         }).join('');
@@ -365,7 +364,7 @@ Cuối trận đối thủ ép sân và gỡ hòa đáng tiếc, hai đội chia
 
       const saved = await root.TNT.ui.attempt(
         () => window.stateManager.updateMatch(matchId, { playerStats: updatedStats, note: updatedNote }),
-        '🎉 Đã áp dụng toàn bộ điểm số & nhận xét AI vào sơ đồ sân 3-1-2!'
+        'Đã lưu điểm và nhận xét vào trận đấu.'
       );
       if (!saved) return;
       this.closeAiRatingModal();

@@ -27,7 +27,7 @@ Object.assign(window.matchesModule, {
 
     if (previewEl) {
       if (regIds.length === 0) {
-        previewEl.innerText = 'Chưa chọn cầu thủ có mặt. Hãy bấm để điểm danh!';
+        previewEl.innerText = 'Chưa chọn cầu thủ có mặt. Hãy bấm để điểm danh.';
         previewEl.style.color = 'var(--text-red)';
       } else {
         const names = regIds.map(id => {
@@ -74,7 +74,7 @@ Object.assign(window.matchesModule, {
       const displayName = (p.nickname && p.nickname.trim()) ? p.nickname.trim() : p.name;
       return `
         <div class="live-roster-card ${isSelected ? 'active' : ''}" role="button" tabindex="0" aria-pressed="${isSelected}" onclick="window.matchesModule.togglePlayerInRoster('${p.id}')">
-          <img class="live-roster-avatar" src="${window.escapeHtml(p.avatar)}" alt="${window.escapeHtml(displayName)}">
+          <img class="live-roster-avatar" src="${window.escapeHtml(window.TNTGuestJersey.avatarOf(p))}" alt="${window.escapeHtml(displayName)}">
           <div class="live-roster-card-info">
             <div class="live-roster-card-name">${window.escapeHtml(displayName)}</div>
             <div class="live-roster-card-sub">#${Number(p.number) || 0} • ${window.escapeHtml(p.position)}</div>
@@ -124,7 +124,7 @@ Object.assign(window.matchesModule, {
     this.updateRosterPreview();
     this.saveLiveDraft();
     this.closeLiveRosterModal();
-    window.showToast(`✅ Đã lưu danh sách ${this.livePitchState.registeredPlayerIds.length} cầu thủ có mặt hôm nay!`);
+    window.showToast(`Đã lưu danh sách ${this.livePitchState.registeredPlayerIds.length} cầu thủ có mặt hôm nay.`);
   },
 
   // =========================================================================
@@ -137,7 +137,7 @@ Object.assign(window.matchesModule, {
     } else {
       await this.acquireWakeLock();
       if (this.livePitchState.wakeLockSentinel) {
-        window.showToast('☀️ Đã bật giữ sáng màn hình ngoài sân bóng!');
+        window.showToast('Đã bật giữ sáng màn hình ngoài sân bóng.');
       }
     }
   },
@@ -266,7 +266,7 @@ Object.assign(window.matchesModule, {
     if (await window.TNT.ui.confirm(`🏁 Hết giờ thi đấu (${mins} phút)!\n\nBạn có muốn chuyển sang AI Chấm Điểm và lưu trận ngay bây giờ không?`)) {
       this.finishAndGenerateAiRatings();
     } else {
-      window.showToast(`🏁 Đã ghi nhận kết thúc (${mins} phút)! Bạn có thể bấm "🤖 AI Chấm Điểm" hoặc "💾 Hoàn Tất & Lưu".`);
+      window.showToast(`Đã ghi nhận kết thúc (${mins} phút). Bạn có thể bấm "🤖 AI Chấm Điểm" hoặc "💾 Hoàn Tất & Lưu".`);
     }
   },
 

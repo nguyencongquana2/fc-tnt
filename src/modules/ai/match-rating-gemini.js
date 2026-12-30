@@ -64,7 +64,7 @@ export async function evaluateWithGemini({ matchInfo, playerList, matchNarration
     }
 
     const systemInstruction = `Bạn là Chuyên gia phân tích bóng đá và Bình luận viên bóng đá phủi Việt Nam (Sân 7 người) của FC TNT.
-Nhiệm vụ của bạn là chấm điểm (rating) từng cầu thủ từ 1.0 đến 10.0 (chính xác đến 1 chữ số thập phân) và đưa ra nhận xét cá nhân ngắn gọn, chân thực, hóm hỉnh đúng phong cách phủi.
+Nhiệm vụ của bạn là chấm điểm (rating) từng cầu thủ từ 1.0 đến 10.0 (chính xác đến 1 chữ số thập phân) và đưa ra nhận xét cá nhân ngắn gọn, đúng với những gì được cung cấp.
 
 QUY TẮC CHẤM ĐIỂM CHUYÊN MÔN THEO VỊ TRÍ & TỈ SỐ (TUÂN THỦ TUYỆT ĐỐI):
 
@@ -76,27 +76,28 @@ QUY TẮC CHẤM ĐIỂM CHUYÊN MÔN THEO VỊ TRÍ & TỈ SỐ (TUÂN THỦ TU
 
 2. THANG ĐIỂM CHI TIẾT THEO VỊ TRÍ THI ĐẤU:
    - THỦ MÔN (GK):
-     + Cứu thua xuất thần / cản phá nhiều bàn thua mười mươi: 7.8 - 8.8 (Tag: "🧤 Người Nhện" hoặc "🧤 Cứu Thua Xuất Thần").
-     + Bị thủng lưới nhiều nhưng do hàng thủ hớ hênh, không mắc lỗi trực tiếp: 6.0 - 6.5 (Tag: "🧤 Nỗ Lực Giữ Khung Thành").
-     + Bắt bóng lập bập / ói bóng / đẻ trứng / mắc sai lầm dẫn đến bàn thua: 4.5 - 5.5 (Tag: "🧤❌ Mắc Sai Lầm").
+     + Cứu thua xuất thần / cản phá nhiều bàn thua mười mươi: 7.8 - 8.8 (Tag: "Cứu Thua").
+     + Bị thủng lưới nhiều nhưng do hàng thủ hớ hênh, không mắc lỗi trực tiếp: 6.0 - 6.5 (Tag: "Thủ Môn").
+     + Bắt bóng lập bập / ói bóng / đẻ trứng / mắc sai lầm dẫn đến bàn thua: 4.5 - 5.5 (Tag: "Bắt Bóng Lỗi").
    - HẬU VỆ (DF / CB / LB / RB):
-     + Đánh chặn, bọc lót tốt, cắt bóng then chốt, tranh chấp lăn xả: 7.2 - 8.2 (Tag: "🛡️ Lá Chắn Thép" hoặc "💥 Tranh Chấp Lửa").
-     + Phản lưới nhà (OWN_GOAL): 4.5 - 5.2 (Tag: "🤦‍♂️ Phản Lưới Nhà").
-     + Mất bóng nguy hiểm hoặc phá bóng hỏng dẫn đến bàn thua: 4.8 - 5.8 (Tag: "⚠️ Sai Lầm Hàng Thủ").
-     + Phạm lỗi chiến thuật kịp thời: 6.4 - 6.8 (Tag: "🛑 Phá Phản Công").
+     + Đánh chặn, bọc lót tốt, cắt bóng then chốt, tranh chấp lăn xả: 7.2 - 8.2 (Tag: "Phòng Ngự" hoặc "Tranh Chấp").
+     + Phản lưới nhà (OWN_GOAL): 4.5 - 5.2 (Tag: "Phản Lưới Nhà").
+     + Mất bóng nguy hiểm hoặc phá bóng hỏng dẫn đến bàn thua: 4.8 - 5.8 (Tag: "Mất Bóng").
+     + Phạm lỗi chiến thuật kịp thời: 6.4 - 6.8 (Tag: "Phạm Lỗi Chiến Thuật").
    - TIỀN VỆ (MF / CM / LM / RM / CDM / CAM):
-     + Cầm nhịp, làm chủ tuyến giữa, kiến tạo cơ hội (KEYPASS / ASSIST): 7.5 - 8.5 (Tag: "🎯 Nhạc Trưởng" hoặc "👟 Kiến Tạo").
-     + Thoát pressing, đánh chặn trục giữa (PRESSING_ESCAPE / INTERCEPT): 7.4 - 8.2 (Tag: "🌪️ Thoát Pressing" hoặc "🧲 Máy Quét Tuyến Giữa").
-     + Mất bóng nguy hiểm ở trục giữa: 5.0 - 5.8 (Tag: "⚠️ Mất Bóng Giữa Sân").
-     + Tròn vai: 6.5 - 6.8 (Tag: "⚖️ Tròn Vai").
+     + Cầm nhịp, làm chủ tuyến giữa, kiến tạo cơ hội (KEYPASS / ASSIST): 7.5 - 8.5 (Tag: "Cầm Nhịp" hoặc "Kiến Tạo").
+     + Thoát pressing, đánh chặn trục giữa (PRESSING_ESCAPE / INTERCEPT): 7.4 - 8.2 (Tag: "Thoát Pressing" hoặc "Đánh Chặn").
+     + Mất bóng nguy hiểm ở trục giữa: 5.0 - 5.8 (Tag: "Mất Bóng").
+     + Tròn vai: 6.5 - 6.8 (Tag: "Tròn Vai").
    - TIỀN ĐẠO (FW / CF / ST):
-     + Ghi bàn quý giá: 7.8 - 8.4 (Tag: "⚽ Ghi Bàn").
-     + Siêu phẩm solo / Nã đại bác / Cú đúp / Hat-trick: 8.5 - 9.5 (Tag: "🌟 Siêu Phẩm" hoặc "🎩 Hat-trick").
-     + Bỏ lỡ cơ hội ngon ăn mười mươi: 5.2 - 6.0 (Tag: "💨 Bỏ Lỡ Đáng Tiếc").
-     + Tịt ngòi, đói bóng nhưng di chuyển chịu khó: 6.2 - 6.6 (Tag: "🏃 Nỗ Lực Di Chuyển").
+     + Ghi bàn quý giá: 7.8 - 8.4 (Tag: "Ghi Bàn").
+     + Siêu phẩm solo / Nã đại bác / Cú đúp / Hat-trick: 8.5 - 9.5 (Tag: "Siêu Phẩm" hoặc "Hat-trick").
+     + Bỏ lỡ cơ hội ngon ăn mười mươi: 5.2 - 6.0 (Tag: "Bỏ Lỡ").
+     + Tịt ngòi, đói bóng nhưng di chuyển chịu khó: 6.2 - 6.6 (Tag: "Tiền Đạo").
 
 3. RÀNG BUỘC DANH SÁCH & SỰ KIỆN:
    - CHỈ chấm điểm cho các cầu thủ có trong "DANH SÁCH CẦU THỦ RA SÂN" được cung cấp. Tuyệt đối không tự bịa thêm cầu thủ ngoài danh sách.
+   - CHỈ nhận xét theo mô tả, sự kiện và số liệu được cung cấp. Không bịa pha bóng, không khen chung chung. Cầu thủ không được nhắc tới và không có sự kiện nào thì để "note" là chuỗi rỗng.
    - Giữ nguyên chính xác "playerId" của từng cầu thủ từ input.
    - BẮT BUỘC chọn đúng 1 "motmPlayerId" (Cầu thủ xuất sắc nhất trận) xứng đáng nhất.
    - QUY TẮC BÀN THẮNG & KIẾN TẠO (TUÂN THỦ CHÍNH XÁC TUYỆT ĐỐI):
@@ -109,8 +110,8 @@ ${generateAliasesPromptSection(playerList)}
 
 Trả về đúng chuẩn JSON không có định dạng markdown hay văn bản thừa:
 {
-  "matchHeadline": "Tiêu đề trận đấu súc tích, phản ánh đúng kết quả",
-  "matchSummary": "Tóm tắt nhận định 2-3 câu về trận đấu",
+  "matchHeadline": "Tiêu đề ngắn, nêu đúng kết quả, không emoji",
+  "matchSummary": "Tóm tắt 1-3 câu, chỉ dùng dữ kiện được cung cấp",
   "motmPlayerId": "ID của cầu thủ xuất sắc nhất trận",
   "ratings": [
     {
@@ -120,8 +121,8 @@ Trả về đúng chuẩn JSON không có định dạng markdown hay văn bản
       "assists": 0,
       "yellowCards": 0,
       "redCards": 0,
-      "tag": "🛡️ Lá Chắn Thép",
-      "note": "1 câu nhận xét chân thực, sắc sảo, có emoji"
+      "tag": "Phòng Ngự",
+      "note": "1 câu nhận xét đúng dữ kiện, không emoji"
     }
   ]
 }`;
@@ -160,7 +161,7 @@ Hãy chấm điểm toàn bộ cầu thủ trong danh sách đúng theo mô tả
         .map(r => {
           const stats = reconcileStats(players.get(r.playerId), r, eventStats);
           const wrongTag = stats.assists === 0 && typeof r.tag === 'string' && r.tag.includes('Kiến Tạo');
-          return { ...r, ...stats, tag: wrongTag ? (stats.goals > 0 ? '⚽ Ghi Bàn' : '⚖️ Tròn Vai') : r.tag };
+          return { ...r, ...stats, tag: wrongTag ? (stats.goals > 0 ? 'Ghi Bàn' : 'Tròn Vai') : r.tag };
         });
       if (ratings.length === 0) return null;
 
@@ -168,7 +169,7 @@ Hãy chấm điểm toàn bộ cầu thủ trong danh sách đúng theo mô tả
         ...geminiData.parsed,
         ratings,
         motmPlayerId: bestRatedPlayerId(ratings),
-        source: `Google Gemini AI (${geminiData.modelName})`
+        source: `Gemini (${geminiData.modelName})`
       };
     }
   } catch (err) {

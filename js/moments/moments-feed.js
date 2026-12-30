@@ -55,7 +55,7 @@ Object.assign(window.momentsModule, {
           <div style="font-size: 3.5rem; margin-bottom: 0.75rem;"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></div>
           <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-strong); margin-bottom: 0.5rem;">Chưa có khoảnh khắc nào trong mục này</h3>
           <p style="color: var(--text-muted); font-size: 0.9rem; max-width: 420px; margin: 0 auto 1.25rem;">
-            Hãy lưu lại những hình ảnh ăn uống, liên hoan, du đấu và kỷ niệm tuyệt vời của FC TNT ngay bây giờ!
+            Đăng ảnh, video liên hoan, du đấu hay sinh nhật để cả đội cùng xem.
           </p>
           <button class="btn btn-primary" onclick="window.momentsModule.openCreateMomentModal()">
             <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> + Đăng Khoảnh Khắc Đầu Tiên
@@ -69,7 +69,7 @@ Object.assign(window.momentsModule, {
 
     // Build comment author UI based on login identity
     let commentAuthorBadgeHtml = '';
-    let commentPlaceholder = 'Viết bình luận, chém gió...';
+    let commentPlaceholder = 'Viết bình luận...';
 
     if (isAdmin) { // Máy chủ ghi tên Ban Quản Trị khi người gửi có quyền quản trị
       commentPlaceholder = 'Bình luận với tư cách Ban Quản Trị...';
@@ -84,7 +84,7 @@ Object.assign(window.momentsModule, {
       `;
     } else if (currentPlayer) {
       const playerName = this.escapeHtml(currentPlayer.nickname || currentPlayer.name);
-      const avatarUrl = this.escapeHtml(currentPlayer.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80');
+      const avatarUrl = this.escapeHtml(window.TNTGuestJersey.avatarOf(currentPlayer));
       const numBadge = currentPlayer.number ? `<span class="comment-user-num">#${this.escapeHtml(currentPlayer.number)}</span>` : '';
       commentPlaceholder = `Bình luận với tư cách ${playerName}...`;
       commentAuthorBadgeHtml = `
@@ -100,7 +100,7 @@ Object.assign(window.momentsModule, {
       commentPlaceholder = 'Viết bình luận với tư cách CĐV FC TNT...';
       commentAuthorBadgeHtml = `
         <div class="comment-user-badge guest-badge" title="Bạn đang ở chế độ CĐV / Khách vãng lai">
-          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" class="comment-user-avatar guest" alt="Khách">
+          <span class="comment-user-avatar guest is-icon"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span>
           <div class="comment-user-info">
             <span class="comment-user-name">Khách / CĐV</span>
             <button type="button" class="btn-prompt-login" onclick="window.appModule && window.appModule.openPlayerLoginModal ? window.appModule.openPlayerLoginModal() : null" title="Đăng nhập để hiện tên và số áo">Đăng nhập <svg class="icon" aria-hidden="true"><use href="#i-ball-football"/></svg></button>
@@ -159,7 +159,7 @@ Object.assign(window.momentsModule, {
               <div class="tagged-chips-wrap">
                 ${taggedPlayers.map(p => `
                   <div class="tagged-player-chip" title="${this.escapeHtml(p.name)} (#${this.escapeHtml(p.number || '')})">
-                    <img src="${this.escapeHtml(p.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80')}" alt="${this.escapeHtml(p.name)}">
+                    <img src="${this.escapeHtml(window.TNTGuestJersey.avatarOf(p))}" alt="${this.escapeHtml(p.name)}">
                     <span>${this.escapeHtml(p.name)}</span>
                   </div>
                 `).join('')}
@@ -208,8 +208,8 @@ Object.assign(window.momentsModule, {
     const author = m.authorId ? window.stateManager.getPlayerById(m.authorId) : null;
     const name = author ? (author.nickname || author.name) : m.authorName;
     if (!name) return '';
-    const avatar = author && author.avatar
-      ? `<img src="${this.escapeHtml(author.avatar)}" alt="" class="moment-author-avatar">`
+    const avatar = author
+      ? `<img src="${this.escapeHtml(window.TNTGuestJersey.avatarOf(author))}" alt="" class="moment-author-avatar">`
       : `<span class="moment-author-avatar is-icon"><svg class="icon" aria-hidden="true"><use href="#i-${m.authorId === 'admin' ? 'shield' : 'user'}"/></svg></span>`;
     return `<span class="moment-author" title="Người đăng">${avatar} ${this.escapeHtml(name)}</span>`;
   },
@@ -236,7 +236,7 @@ Object.assign(window.momentsModule, {
 
   renderCommentListHtml(momentId, comments) {
     return comments.length === 0
-      ? '<div class="no-comments-text">Chưa có bình luận nào. Hãy là người đầu tiên "chém gió"! <svg class="icon" aria-hidden="true"><use href="#i-hand-finger-down"/></svg></div>'
+      ? '<div class="no-comments-text">Chưa có bình luận nào. <svg class="icon" aria-hidden="true"><use href="#i-hand-finger-down"/></svg></div>'
       : comments.map(c => this.renderSingleCommentHtml(momentId, c)).join('');
   },
 
@@ -526,7 +526,7 @@ Object.assign(window.momentsModule, {
 
   async deleteMoment(id) {
     if (!await window.TNT.ui.confirm('Bạn có chắc chắn muốn xóa khoảnh khắc kỷ niệm này?', { title: 'Xóa khoảnh khắc', okText: 'Xóa', danger: true })) return;
-    await window.TNT.ui.attempt(() => window.stateManager.deleteMoment(id), '🗑️ Đã xóa khoảnh khắc!', 'info');
+    await window.TNT.ui.attempt(() => window.stateManager.deleteMoment(id), 'Đã xóa khoảnh khắc.', 'info');
   },
 
   escapeHtml(str) {

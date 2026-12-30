@@ -73,7 +73,7 @@ export const mediaRateLimiter = createRateLimiter({
 });
 export const loginRateLimiter = createRateLimiter({
   windowMs: 15 * MINUTE, max: 5, onlyFailures: true,
-  message: 'Bạn đã đăng nhập sai quá 5 lần! Để bảo mật hệ thống, vui lòng chờ 15 phút trước khi thử lại.'
+  message: 'Bạn đã đăng nhập sai quá 5 lần. Vui lòng chờ 15 phút trước khi thử lại.'
 });
 export const aiRateLimiter = createRateLimiter({
   windowMs: 10 * MINUTE, max: 12,
@@ -82,27 +82,27 @@ export const aiRateLimiter = createRateLimiter({
 /** Trợ lý trả lời phần lớn câu hỏi bằng luật nên rộng hơn; lượt gọi mô hình ngôn ngữ có hạn mức riêng. */
 export const assistantRateLimiter = createRateLimiter({
   windowMs: MINUTE, max: 30,
-  message: 'Bạn hỏi nhanh quá! Vui lòng chờ một phút rồi hỏi tiếp.'
+  message: 'Bạn hỏi nhanh quá. Vui lòng chờ một phút rồi hỏi tiếp.'
 });
 export const commentRateLimiter = createRateLimiter({
   windowMs: 2 * MINUTE, max: 10,
-  message: 'Bạn đang gửi bình luận quá nhanh! Vui lòng thử lại sau 2 phút.'
+  message: 'Bạn đang gửi bình luận quá nhanh. Vui lòng thử lại sau 2 phút.'
 });
 export const reactionRateLimiter = createRateLimiter({
   windowMs: MINUTE, max: 40,
-  message: 'Bạn đang thả cảm xúc quá nhanh! Vui lòng chờ một lát.'
+  message: 'Bạn đang thả cảm xúc quá nhanh. Vui lòng chờ một lát.'
 });
 export const avatarRateLimiter = createRateLimiter({
   windowMs: 10 * MINUTE, max: 10,
-  message: 'Bạn đã cập nhật ảnh đại diện quá nhiều lần liên tiếp! Vui lòng thử lại sau 10 phút.'
+  message: 'Bạn đã cập nhật ảnh đại diện quá nhiều lần liên tiếp. Vui lòng thử lại sau 10 phút.'
 });
 export const tacticRateLimiter = createRateLimiter({
   windowMs: 5 * MINUTE, max: 15,
-  message: 'Bạn đã lưu quá nhiều bài chiến thuật liên tiếp! Vui lòng chờ ít phút.'
+  message: 'Bạn đã lưu quá nhiều bài chiến thuật liên tiếp. Vui lòng chờ ít phút.'
 });
 export const uploadRateLimiter = createRateLimiter({
   windowMs: 5 * MINUTE, max: 20,
-  message: 'Bạn đã tải lên quá nhiều tệp liên tiếp! Vui lòng thử lại sau 5 phút.'
+  message: 'Bạn đã tải lên quá nhiều tệp liên tiếp. Vui lòng thử lại sau 5 phút.'
 });
 
 /** Hạn mức theo khóa bất kỳ (mã socket, địa chỉ IP), dùng khi không phải cả request bị giới hạn. */

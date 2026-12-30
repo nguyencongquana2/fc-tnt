@@ -32,7 +32,7 @@ Object.assign(window.matchesModule, {
 
   async openLiveCompanionModal() {
     if (!window.stateManager.isAdmin) {
-      window.showToast('🔒 Hãy đăng nhập Quản trị viên để ghi nhận trực tiếp trên sân!', 'info');
+      window.showToast('Hãy đăng nhập Quản trị viên để ghi nhận trực tiếp trên sân.', 'info');
       return;
     }
 
@@ -123,7 +123,7 @@ Object.assign(window.matchesModule, {
     }
 
     if (isModalActive) {
-      window.showToast('📡 Đã nhận đồng bộ trực tiếp từ thiết bị khác!', 'info');
+      window.showToast('Đã nhận đồng bộ trực tiếp từ thiết bị khác.', 'info');
     }
   },
 
@@ -258,7 +258,7 @@ Object.assign(window.matchesModule, {
     this.updateLiveCompanionUI();
     this.closeLiveCompanionModal(false);
     this.renderMatches();
-    window.showToast('🗑️ Đã hủy trận nháp. Không có gì được lưu vào lịch sử.', 'success');
+    window.showToast('Đã hủy trận nháp. Không có gì được lưu vào lịch sử.', 'success');
   },
 
   clearLiveDraft() {

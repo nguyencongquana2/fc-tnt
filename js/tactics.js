@@ -195,13 +195,13 @@ Object.assign(window.tacticsModule, {
 
       const titleEl = document.getElementById('active-tactic-title-display');
       const descEl = document.getElementById('active-tactic-desc-display');
-      if (titleEl) titleEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg> Bảng Sa Bàn Chiến Thuật Sân 7 &amp; Thảo Luận Thực Chiến';
-      if (descEl) descEl.innerText = 'Kéo thả vị trí 14 cầu thủ + bóng, vẽ mũi tên chạy chỗ, đường chuyền và thống nhất bài đánh trước trận.';
+      if (titleEl) titleEl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg> Sa Bàn Chiến Thuật Sân 7';
+      if (descEl) descEl.innerText = 'Kéo thả 14 cầu thủ và bóng, vẽ đường chạy chỗ và đường chuyền';
 
       if (this.socket) {
         this.socket.emit('tactics_board_reset');
       }
-      window.showToast('🔄 Đã đặt lại sa bàn sân 7 về vị trí xuất phát!');
+      window.showToast('Đã đặt lại sa bàn sân 7 về vị trí xuất phát.');
     }
   }
 });

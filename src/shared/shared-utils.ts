@@ -5,13 +5,12 @@
 import { createRequire } from 'node:module';
 import type { MatchRatingInput, MatchRatingResult } from '../modules/ai/ai.types.ts';
 import type { ForecastDay, RawForecast } from '../modules/weather/weather.types.ts';
-import type { Match, Moment, Player, Tactic, TacticPiece } from './types.ts';
+import type { Match, Player, Tactic, TacticPiece } from './types.ts';
 
 const require = createRequire(import.meta.url);
 
 export const OFFICIAL_PLAYERS = require('../../utils/officialPlayers.js') as Player[];
 export const OFFICIAL_TACTICS = require('../../utils/officialTactics.js') as Tactic[];
-export const INITIAL_MOMENTS = require('../../utils/initialMoments.js') as Moment[];
 
 export const { getDefaultTacticsPieces } = require('../../utils/tacticsPieces.js') as {
   getDefaultTacticsPieces(): TacticPiece[];

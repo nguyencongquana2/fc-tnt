@@ -15,7 +15,7 @@ export function createAssistantRouter(): Router {
   // Máy chủ không lưu hội thoại: lịch sử trò chuyện chỉ nằm trên thiết bị của người dùng.
   router.post('/chat', assistantRateLimiter, route(async (req, res) => {
     const question = text(req.body?.question, MAX_QUESTION);
-    if (!question) throw badRequest('Bạn chưa nhập câu hỏi!');
+    if (!question) throw badRequest('Bạn chưa nhập câu hỏi.');
     res.json({
       success: true,
       ...await ask({

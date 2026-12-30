@@ -13,31 +13,31 @@ import { changePin, loginWithPin } from './pin-roles.ts';
 import type { PinRole } from './pin-roles.ts';
 
 const LOGIN_MESSAGES: Record<PinRole, string> = {
-  admin: 'Đăng nhập Quản trị viên thành công! Bạn có toàn quyền quản lý đội bóng.',
-  treasurer: 'Đăng nhập Thủ Quỹ thành công! Đã mở quyền quản lý sổ quỹ và số dư ví.',
-  viewer: 'Chào mừng bạn vào sân!'
+  admin: 'Đã đăng nhập Quản trị viên.',
+  treasurer: 'Đã đăng nhập Thủ quỹ.',
+  viewer: 'Đã vào trang của đội.'
 };
 
 /** Thử mã PIN lần lượt với các vai trò được phép của endpoint. */
 const pinLogin = (roles: PinRole[]) => route(async (req, res) => {
   const pin = text(req.body?.pin, 100);
-  if (!pin) throw badRequest('Vui lòng nhập mã PIN!');
+  if (!pin) throw badRequest('Vui lòng nhập mã PIN.');
   for (const role of roles) {
     const token = await loginWithPin(role, pin);
     if (token) return res.json({ success: true, role, token, message: LOGIN_MESSAGES[role] });
   }
-  throw new HttpError(401, 'Mã không chính xác! Vui lòng kiểm tra lại.');
+  throw new HttpError(401, 'Mã không chính xác. Vui lòng kiểm tra lại.');
 });
 
 function readNewPin(body: unknown): string {
   const newPin = text((body as { newPin?: unknown } | undefined)?.newPin, 100);
-  if (newPin.length < 4) throw badRequest('Mã PIN mới phải có ít nhất 4 ký tự!');
+  if (newPin.length < 4) throw badRequest('Mã PIN mới phải có ít nhất 4 ký tự.');
   return newPin;
 }
 
 const pinChange = (role: PinRole) => route(async (req, res) => {
   const token = await changePin(role, readNewPin(req.body));
-  res.json({ success: true, token, message: 'Đã đổi mã PIN thành công! Mã PIN đã được mã hóa an toàn.' });
+  res.json({ success: true, token, message: 'Đã đổi mã PIN.' });
 });
 
 export function createAuthRouter(): Router {
@@ -54,7 +54,7 @@ export function createAuthRouter(): Router {
   // Mã đội do Quản trị viên đặt. Đổi mã là mọi máy đang vào bằng mã cũ bị đăng xuất.
   router.post('/fund-viewer/change-pin', loginRateLimiter, requireAdmin, requireDatabase, route(async (req, res) => {
     await changePin('viewer', readNewPin(req.body));
-    res.json({ success: true, message: 'Đã đặt Mã đội mới! Mọi máy đang dùng mã cũ sẽ phải nhập lại.' });
+    res.json({ success: true, message: 'Đã đặt Mã đội mới. Mọi máy đang dùng mã cũ sẽ phải nhập lại.' });
   }));
 
   router.get('/check', route(async (req, res) => res.json({ isAdmin: (await viewerOf(req)).isAdmin })));

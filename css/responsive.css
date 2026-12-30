@@ -349,11 +349,6 @@
     gap: 0.35rem !important;
   }
 
-  .spotlight-title-badge {
-    font-size: max(0.65rem, var(--text-min)) !important;
-    padding: 2px 7px !important;
-  }
-
   .section-subtitle {
     font-size: max(0.8rem, var(--text-min));
   }

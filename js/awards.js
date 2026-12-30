@@ -153,14 +153,14 @@ window.awardsModule = {
     const subtitle = document.getElementById('awards-period-subtitle');
     if (subtitle) {
       subtitle.textContent = period === 'all'
-        ? 'Tôn vinh các cầu thủ xuất sắc nhất qua tất cả các trận đấu'
+        ? 'Tính trên tất cả các trận đã chấm điểm'
         : `Tổng kết ${label} • ${count} trận đã chấm điểm`;
     }
     const tableSubtitle = document.getElementById('full-stats-subtitle');
     if (tableSubtitle) {
       tableSubtitle.textContent = period === 'all'
-        ? 'Xếp hạng theo Điểm trung bình và Đóng góp bàn thắng'
-        : `Xếp hạng theo Điểm trung bình và Đóng góp bàn thắng • ${label}`;
+        ? 'Xếp theo điểm trung bình, bằng điểm thì ai nhiều bàn hơn đứng trên'
+        : `Xếp theo điểm trung bình, bằng điểm thì ai nhiều bàn hơn đứng trên • ${label}`;
     }
     // Tổng kết theo kỳ chỉ liệt kê người có ra sân trong kỳ đó
     if (period !== 'all') leaderboards.allStats = leaderboards.allStats.filter(s => s.matchesPlayed > 0);
@@ -232,7 +232,7 @@ window.awardsModule = {
           <div class="podium-step rank-2" role="button" tabindex="0" onclick="window.playersModule.viewPlayerProfile('${top2.player.id}')" style="cursor: pointer;">
             <div class="podium-player-card">
               <div class="podium-avatar-wrap">
-                <img class="podium-avatar" src="${window.escapeHtml(top2.player.avatar)}" alt="${window.escapeHtml(top2.player.name)}">
+                <img class="podium-avatar" src="${window.escapeHtml(window.TNTGuestJersey.avatarOf(top2.player))}" alt="${window.escapeHtml(top2.player.name)}">
                 <div class="podium-rank-badge">2</div>
               </div>
               <div class="podium-player-name">${window.escapeHtml(top2.player.nickname || top2.player.name)}</div>
@@ -250,7 +250,7 @@ window.awardsModule = {
             <div class="podium-player-card">
               <span class="podium-crown">${rank1Crown}</span>
               <div class="podium-avatar-wrap">
-                <img class="podium-avatar" src="${window.escapeHtml(top1.player.avatar)}" alt="${window.escapeHtml(top1.player.name)}">
+                <img class="podium-avatar" src="${window.escapeHtml(window.TNTGuestJersey.avatarOf(top1.player))}" alt="${window.escapeHtml(top1.player.name)}">
                 <div class="podium-rank-badge">1</div>
               </div>
               <div class="podium-player-name podium-name-rank1">${window.escapeHtml(top1.player.nickname || top1.player.name)}</div>
@@ -267,7 +267,7 @@ window.awardsModule = {
           <div class="podium-step rank-3" role="button" tabindex="0" onclick="window.playersModule.viewPlayerProfile('${top3.player.id}')" style="cursor: pointer;">
             <div class="podium-player-card">
               <div class="podium-avatar-wrap">
-                <img class="podium-avatar" src="${window.escapeHtml(top3.player.avatar)}" alt="${window.escapeHtml(top3.player.name)}">
+                <img class="podium-avatar" src="${window.escapeHtml(window.TNTGuestJersey.avatarOf(top3.player))}" alt="${window.escapeHtml(top3.player.name)}">
                 <div class="podium-rank-badge">3</div>
               </div>
               <div class="podium-player-name">${window.escapeHtml(top3.player.nickname || top3.player.name)}</div>
@@ -290,7 +290,7 @@ window.awardsModule = {
             <div class="leaderboard-row row-${categoryType}" role="button" tabindex="0" onclick="window.playersModule.viewPlayerProfile('${item.player.id}')" style="cursor: pointer;">
               <div class="row-left">
                 <span class="rank-num">#${idx + 4}</span>
-                <img class="row-avatar" src="${window.escapeHtml(item.player.avatar)}" alt="${window.escapeHtml(item.player.name)}">
+                <img class="row-avatar" src="${window.escapeHtml(window.TNTGuestJersey.avatarOf(item.player))}" alt="${window.escapeHtml(item.player.name)}">
                 <div class="row-info">
                   <h3>${window.escapeHtml(item.player.nickname || item.player.name)}</h3>
                   <span>${item.player.position} #${item.player.number} • ${item.matchesPlayed} trận</span>
@@ -344,7 +344,7 @@ window.awardsModule = {
           <td style="padding: 1rem; font-weight: 800; font-family: var(--font-display); color: ${index < 3 ? 'var(--accent-gold)' : 'var(--text-dim)'};">${rankBadge}</td>
           <td style="padding: 1rem;">
             <div style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer;" role="button" tabindex="0" onclick="window.playersModule.viewPlayerProfile('${st.player.id}')">
-              <img src="${window.escapeHtml(st.player.avatar)}" alt="" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-subtle);">
+              <img src="${window.escapeHtml(window.TNTGuestJersey.avatarOf(st.player))}" alt="" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-subtle);">
               <div>
                 <div style="font-weight: 700; color: var(--text-strong);">${window.escapeHtml(displayName)}</div>
                 <div style="font-size: max(0.75rem, var(--text-min)); color: var(--text-dim);">#${st.player.number} ${realName ? `• ${window.escapeHtml(realName)}` : `• ${st.player.position}`}</div>

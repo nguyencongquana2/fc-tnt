@@ -79,7 +79,7 @@
     async saveCurrentFinance() {
       const matchId = this.currentMatchId;
       this.hasUnsavedConfig = true;
-      const saved = await this.changeFinance(null, '✅ Đã lưu cấu hình tiền sân và danh sách đóng tiền thành công!');
+      const saved = await this.changeFinance(null, 'Đã lưu cấu hình tiền sân và danh sách đóng tiền thành công.');
       if (saved && this.currentMatchId === matchId && !this.hasUnsavedConfig) {
         this.closeFinanceModal({ force: true });
       }

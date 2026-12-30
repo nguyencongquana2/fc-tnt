@@ -20,7 +20,7 @@ export function createFundsRouter(): Router {
 
   // Giữ đường dẫn DELETE cũ để tương thích; thực chất là ghi bút toán đảo chứ không xóa lịch sử.
   router.delete('/transaction/:id', requireTreasurer, route(async (req, res) => {
-    res.json(await reverseTransaction(requireId(req.params.id, 'ID giao dịch không hợp lệ!')));
+    res.json(await reverseTransaction(requireId(req.params.id, 'ID giao dịch không hợp lệ.')));
   }));
 
   return router;

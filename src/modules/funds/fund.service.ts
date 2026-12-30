@@ -21,7 +21,7 @@ export const vnd = (amount: number) => `${amount.toLocaleString('vi-VN')}đ`;
 export function requireAmount(value: unknown, label: string): number {
   const amount = Number(value);
   if (!Number.isInteger(amount) || amount < MIN_AMOUNT || amount > MAX_AMOUNT) {
-    throw badRequest(`${label} phải là số nguyên từ ${vnd(MIN_AMOUNT)} đến ${vnd(MAX_AMOUNT)}!`);
+    throw badRequest(`${label} phải là số nguyên từ ${vnd(MIN_AMOUNT)} đến ${vnd(MAX_AMOUNT)}.`);
   }
   return amount;
 }
@@ -46,7 +46,7 @@ export async function postEntry(entry: LedgerEntry, session: ClientSession | und
     { $inc: { fundBalance: entry.amount } },
     { returnDocument: 'after', session: session ?? null }
   ).select('id name fundBalance').lean();
-  if (!player) throw notFound('Không tìm thấy cầu thủ để ghi sổ quỹ!');
+  if (!player) throw notFound('Không tìm thấy cầu thủ để ghi sổ quỹ.');
 
   const balanceAfter = player.fundBalance ?? 0;
   const [created] = await FundTransactionModel.create([{
@@ -150,7 +150,7 @@ async function findRecordedTopUp(entries: LedgerEntry[], session: ClientSession 
     .find({ id: { $in: entries.map(e => e.id!) } }, {}, options).lean()).map(tx => [tx.id, tx]));
   const transactions = entries.map(e => recorded.get(e.id!));
   if (entries.some((e, i) => transactions[i]?.playerId !== e.playerId || transactions[i]?.amount !== e.amount)) {
-    throw conflict('Lần nạp trước đó đã được ghi vào sổ. Hãy kiểm tra Lịch sử giao dịch rồi chỉ nạp phần còn thiếu!');
+    throw conflict('Lần nạp trước đó đã được ghi vào sổ. Hãy kiểm tra Lịch sử giao dịch rồi chỉ nạp phần còn thiếu.');
   }
   return transactions as FundTransaction[];
 }
@@ -161,14 +161,14 @@ async function findRecordedTopUp(entries: LedgerEntry[], session: ClientSession 
  */
 export async function topUp(body: Record<string, unknown>) {
   if (!Array.isArray(body.items) || body.items.length === 0 || body.items.length > MAX_ITEMS) {
-    throw badRequest(`Danh sách nạp quỹ không hợp lệ (tối đa ${MAX_ITEMS} người/lần)!`);
+    throw badRequest(`Danh sách nạp quỹ không hợp lệ (tối đa ${MAX_ITEMS} người/lần).`);
   }
   const bulkNote = text(body.bulkNote, 200) || 'Nạp quỹ đội bóng';
-  if (body.requestId !== undefined && !isSafeId(body.requestId)) throw badRequest('Mã lần nạp quỹ không hợp lệ!');
+  if (body.requestId !== undefined && !isSafeId(body.requestId)) throw badRequest('Mã lần nạp quỹ không hợp lệ.');
   const requestId = body.requestId;
   const entries: LedgerEntry[] = body.items.map(record).map((item, index) => ({
     ...(requestId ? { id: `ft_${requestId}_${index}` } : {}),
-    playerId: requireId(item.playerId, 'Danh sách nạp quỹ có cầu thủ không hợp lệ!'),
+    playerId: requireId(item.playerId, 'Danh sách nạp quỹ có cầu thủ không hợp lệ.'),
     amount: requireAmount(item.amount, 'Số tiền nạp'),
     type: 'TOPUP',
     note: text(item.note, 200) || bulkNote
@@ -183,14 +183,14 @@ export async function topUp(body: Record<string, unknown>) {
   });
 
   if (!alreadyRecorded) {
-    broadcastDataUpdate('funds', `💰 Đã nạp quỹ cho ${transactions.length} thành viên!`, { count: transactions.length });
+    broadcastDataUpdate('funds', `Đã nạp quỹ cho ${transactions.length} thành viên.`, { count: transactions.length });
   }
   return {
     success: true,
     alreadyRecorded,
     message: alreadyRecorded
       ? `Khoản nạp cho ${transactions.length} thành viên đã được ghi từ lần bấm trước, không cộng thêm lần nữa.`
-      : `Đã nạp quỹ thành công cho ${transactions.length} thành viên!`,
+      : `Đã nạp quỹ thành công cho ${transactions.length} thành viên.`,
     updatedCount: transactions.length,
     updatedPlayers: transactions.map(tx => ({
       playerId: tx.playerId, name: tx.playerName, amount: tx.amount, balanceAfter: tx.balanceAfter
@@ -204,27 +204,27 @@ export async function topUp(body: Record<string, unknown>) {
  * `expectedBalance` là số dư Thủ quỹ đang nhìn thấy: khác thực tế thì từ chối để không ghi đè khoản vừa phát sinh.
  */
 export async function adjustBalance(body: Record<string, unknown>) {
-  const playerId = requireId(body.playerId, 'Thông tin cầu thủ không hợp lệ!');
+  const playerId = requireId(body.playerId, 'Thông tin cầu thủ không hợp lệ.');
   const target = body.newBalance === '' || body.newBalance === null ? NaN : Number(body.newBalance);
   if (!Number.isInteger(target) || target < MIN_BALANCE || target > MAX_AMOUNT) {
-    throw badRequest(`Số dư phải là số nguyên từ ${vnd(MIN_BALANCE)} đến ${vnd(MAX_AMOUNT)}!`);
+    throw badRequest(`Số dư phải là số nguyên từ ${vnd(MIN_BALANCE)} đến ${vnd(MAX_AMOUNT)}.`);
   }
   const expected = body.expectedBalance === undefined ? null : Number(body.expectedBalance);
   const note = text(body.reason, 200) || 'Điều chỉnh số dư thủ công';
 
   const tx = await withTransaction(async session => {
     const player = await PlayerModel.findOne({ id: playerId }, { fundBalance: 1 }, { session: session ?? null }).lean();
-    if (!player) throw notFound('Không tìm thấy cầu thủ!');
+    if (!player) throw notFound('Không tìm thấy cầu thủ.');
     const current = player.fundBalance ?? 0;
     if (expected !== null && expected !== current) {
-      throw conflict(`Số dư vừa thay đổi thành ${vnd(current)} trong lúc bạn nhập. Hãy kiểm tra rồi điều chỉnh lại!`);
+      throw conflict(`Số dư vừa thay đổi thành ${vnd(current)} trong lúc bạn nhập. Hãy kiểm tra rồi điều chỉnh lại.`);
     }
     const diff = target - current;
     return diff === 0 ? null : postEntry({ playerId, amount: diff, type: 'ADJUSTMENT', note }, session);
   });
   if (!tx) return { success: true, message: 'Số dư không thay đổi.', balanceBefore: target, balanceAfter: target, diff: 0 };
 
-  broadcastDataUpdate('funds', `⚖️ Số dư quỹ của "${tx.playerName}" vừa được điều chỉnh!`);
+  broadcastDataUpdate('funds', `Số dư quỹ của "${tx.playerName}" vừa được điều chỉnh.`);
   return {
     success: true,
     message: `Đã cập nhật số dư của ${tx.playerName} thành ${vnd(tx.balanceAfter)}`,
@@ -238,9 +238,9 @@ export async function adjustBalance(body: Record<string, unknown>) {
 export async function reverseTransaction(id: string) {
   const { refund, match } = await withTransaction(async session => {
     const original = await FundTransactionModel.findOne({ id }, {}, { session: session ?? null }).lean();
-    if (!original) throw notFound('Không tìm thấy giao dịch!');
-    if (original.type === 'REFUND') throw conflict('Không thể hoàn tác một giao dịch hoàn tiền!');
-    if ((await reversedIds([id], session)).has(id)) throw conflict('Giao dịch này đã được hoàn tác trước đó!');
+    if (!original) throw notFound('Không tìm thấy giao dịch.');
+    if (original.type === 'REFUND') throw conflict('Không thể hoàn tác một giao dịch hoàn tiền.');
+    if ((await reversedIds([id], session)).has(id)) throw conflict('Giao dịch này đã được hoàn tác trước đó.');
 
     const refundTx = await postEntry({
       id: refundIdOf(id),
@@ -257,11 +257,11 @@ export async function reverseTransaction(id: string) {
     };
   });
 
-  broadcastDataUpdate('funds', `↩️ Đã hoàn tác một giao dịch của ${refund.playerName || 'thành viên'}!`,
+  broadcastDataUpdate('funds', `Đã hoàn tác một giao dịch của ${refund.playerName || 'thành viên'}.`,
     match ? { matchId: match.id } : {});
   return {
     success: true,
-    message: `Đã hoàn tác giao dịch! Số dư hiện tại của ${refund.playerName || 'cầu thủ'}: ${vnd(refund.balanceAfter)}`,
+    message: `Đã hoàn tác giao dịch. Số dư hiện tại của ${refund.playerName || 'cầu thủ'}: ${vnd(refund.balanceAfter)}`,
     newBalance: refund.balanceAfter,
     reversedTransactionId: id,
     refund,

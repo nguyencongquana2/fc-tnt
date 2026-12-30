@@ -1221,26 +1221,6 @@
   margin-bottom: 0.35rem;
 }
 
-.media-cloud-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  background: rgba(14, 165, 233, 0.12);
-  border: 1px solid rgba(14, 165, 233, 0.3);
-  color: light-dark(#075985, #38bdf8);
-  font-size: max(0.74rem, var(--text-min));
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: var(--radius-full);
-  letter-spacing: 0.02em;
-}
-
-.media-cloud-badge.connected {
-  background: rgba(16, 185, 129, 0.12);
-  border-color: rgba(16, 185, 129, 0.35);
-  color: light-dark(#156848, #34d399);
-}
-
 .media-section-tip {
   font-size: max(0.8rem, var(--text-min));
   color: var(--text-muted);
@@ -1503,7 +1483,9 @@
   flex-shrink: 0;
 }
 
-.moment-author-avatar.is-icon {
+.moment-author-avatar.is-icon,
+.comment-avatar.is-icon,
+.comment-user-avatar.is-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;

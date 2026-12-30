@@ -2428,22 +2428,6 @@
   gap: 0.25rem;
 }
 
-.ai-sparkle-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: max(0.68rem, var(--text-min));
-  font-weight: 900;
-  letter-spacing: 1px;
-  color: light-dark(#075985, #38bdf8);
-  text-transform: uppercase;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  padding: 0.15rem 0.6rem;
-  border-radius: 999px;
-  width: fit-content;
-}
-
 .ai-context-pill {
   background: light-dark(rgba(15, 23, 42, 0.07), rgba(0, 0, 0, 0.35));
   border: 1px solid light-dark(rgba(15, 23, 42, 0.135), rgba(255, 255, 255, 0.1));

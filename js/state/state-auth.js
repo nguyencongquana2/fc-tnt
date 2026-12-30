@@ -106,7 +106,7 @@
         tokens.clearAll();
         this._saveProfile(null);
         this._sessionChanged();
-        this._leave('Phiên đăng nhập đã hết hạn hoặc Mã đội vừa đổi. Bạn đăng nhập lại nhé!');
+        this._leave('Phiên đăng nhập đã hết hạn hoặc Mã đội vừa đổi. Bạn đăng nhập lại nhé.');
       });
       // Đăng nhập hoặc đăng xuất ở tab khác của cùng trình duyệt
       root.addEventListener('storage', () => {

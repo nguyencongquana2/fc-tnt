@@ -240,7 +240,7 @@
             </td>
             <td class="col-player-info">
               <div class="fund-player-identity">
-                <img src="${esc(p.avatar || 'assets/images/default-avatar.png')}" alt="" class="fin-table-avatar" onerror="this.src='assets/images/default-avatar.png'">
+                <img src="${esc(root.TNTGuestJersey.avatarOf(p))}" alt="" class="fin-table-avatar" onerror="this.src='assets/images/default-avatar.png'">
                 <div class="fund-player-name-wrap">
                   <div class="fund-player-name-row">
                     <strong class="fund-player-name">${esc(p.name)}</strong>

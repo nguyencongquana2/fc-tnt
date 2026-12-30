@@ -92,13 +92,13 @@ export async function ask({ question, previous, viewer, takeLlmTurn }: Asking): 
     case 'matches': return reply(answerMatches(call, players, matches));
     case 'help': return reply(HELP);
     case 'player_stats':
-      if (asksMe && !me) return needsLogin('Bạn đăng nhập tài khoản cầu thủ để mình biết bạn là ai nhé!');
+      if (asksMe && !me) return needsLogin('Bạn đăng nhập tài khoản cầu thủ để mình biết bạn là ai nhé.');
       if (playerIds.length === 0) return reply({ text: 'Bạn muốn xem thống kê của ai?', suggestions: ['Ai ghi nhiều bàn nhất?'] });
       return reply(answerPlayerStats(call, playerIds, players, matches));
     case 'fund_balance':
     case 'fund_history': {
-      if (asksMe && !me) return needsLogin('Bạn đăng nhập tài khoản cầu thủ để mình xem đúng ví của bạn nhé!');
-      if (!isDatabaseConnected()) throw new HttpError(503, 'Chưa kết nối được sổ quỹ. Vui lòng thử lại sau!');
+      if (asksMe && !me) return needsLogin('Bạn đăng nhập tài khoản cầu thủ để mình xem đúng ví của bạn nhé.');
+      if (!isDatabaseConnected()) throw new HttpError(503, 'Chưa kết nối được sổ quỹ. Vui lòng thử lại sau.');
       // Hỏi trống không thì cầu thủ hiểu là ví của mình, quản trị viên và thủ quỹ hiểu là cả đội.
       const ids = playerIds.length > 0 || call.scope || !me ? playerIds : [me];
       if (call.tool === 'fund_balance') return reply(await answerBalance(call, ids));

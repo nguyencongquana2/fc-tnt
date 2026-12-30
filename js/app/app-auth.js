@@ -47,7 +47,7 @@
         const pin = mgmtPinInput.value.trim();
         if (mgmtPinError) mgmtPinError.innerText = '';
         if (!pin) {
-          if (mgmtPinError) mgmtPinError.innerText = 'Vui lòng nhập mã!';
+          if (mgmtPinError) mgmtPinError.innerText = 'Vui lòng nhập mã.';
           mgmtPinInput.focus();
           return;
         }
@@ -68,9 +68,9 @@
           this.closePlayerLoginModal();
           this.updateAuthUI();
           if (res.role === 'admin') {
-            window.showToast('👑 Đăng nhập Quản trị viên thành công! Bạn có toàn quyền quản lý đội bóng.');
+            window.showToast('Đã đăng nhập Quản trị viên.');
           } else if (res.role === 'treasurer') {
-            window.showToast('💰 Đăng nhập Thủ Quỹ thành công! Đã mở quyền quản lý quỹ đội.');
+            window.showToast('Đã đăng nhập Thủ quỹ.');
             this.switchTab('funds');
           } else if (res.role === 'viewer') {
             window.showToast(res.message);
@@ -78,7 +78,7 @@
           if (window.matchesModule) window.matchesModule.renderMatches();
           if (window.playersModule) window.playersModule.renderPlayers();
         } else {
-          if (mgmtPinError) mgmtPinError.innerText = res.error || 'Mã không đúng!';
+          if (mgmtPinError) mgmtPinError.innerText = res.error || 'Mã không đúng.';
           mgmtPinInput.focus();
         }
       };
@@ -100,10 +100,10 @@
         logoutBtn.addEventListener('click', () => {
           if (window.stateManager.isAdmin) {
             window.stateManager.logoutAdmin();
-            window.showToast('🚪 Đã đăng xuất quyền Quản trị viên.', 'info');
+            window.showToast('Đã đăng xuất quyền Quản trị viên.', 'info');
           } else if (window.stateManager.isTreasurer) {
             window.stateManager.logoutTreasurer();
-            window.showToast('🚪 Đã đăng xuất quyền Thủ Quỹ.', 'info');
+            window.showToast('Đã đăng xuất quyền Thủ Quỹ.', 'info');
           } else if (window.stateManager.isPlayerLoggedIn()) {
             this.handlePlayerLogout();
           } else if (window.stateManager.isFundViewer) {
@@ -137,7 +137,7 @@
           if (errorEl) errorEl.innerText = '';
 
           if (!pin) {
-            if (errorEl) errorEl.innerText = 'Vui lòng nhập mã PIN!';
+            if (errorEl) errorEl.innerText = 'Vui lòng nhập mã PIN.';
             return;
           }
 
@@ -156,12 +156,12 @@
 
           if (res.success) {
             this.closeAdminModal();
-            window.showToast('🎉 Đăng nhập Quản trị viên thành công! Bạn có toàn quyền quản lý đội bóng.');
+            window.showToast('Đã đăng nhập Quản trị viên.');
             this.updateAuthUI();
             if (window.matchesModule) window.matchesModule.renderMatches();
             if (window.playersModule) window.playersModule.renderPlayers();
           } else {
-            if (errorEl) errorEl.innerText = res.error || 'Mã PIN không đúng!';
+            if (errorEl) errorEl.innerText = res.error || 'Mã PIN không đúng.';
             pinInput.focus();
           }
         });
@@ -198,7 +198,7 @@
           const remember = rememberInput ? rememberInput.checked : true;
 
           if (!username || !password) {
-            if (errorEl) errorEl.innerText = 'Vui lòng nhập tên đăng nhập và mật khẩu!';
+            if (errorEl) errorEl.innerText = 'Vui lòng nhập tên đăng nhập và mật khẩu.';
             return;
           }
 
@@ -220,16 +220,16 @@
             this.updateAuthUI();
 
             if (res.mustChangePassword) {
-              window.showToast('⚠️ Mật khẩu của bạn là mật khẩu tạm thời. Vui lòng đổi mật khẩu mới!', 'warning');
+              window.showToast('Mật khẩu của bạn là mật khẩu tạm thời. Vui lòng đổi mật khẩu mới.', 'warning');
               this.openPlayerChangePasswordModal(true);
             } else {
-              window.showToast('🎉 ' + (res.message || 'Đăng nhập thành công!'));
+              window.showToast(res.message || 'Đã đăng nhập.');
             }
 
             if (window.playersModule) window.playersModule.renderPlayers();
             if (window.matchesModule) window.matchesModule.renderMatches();
           } else {
-            if (errorEl) errorEl.innerText = res.error || 'Đăng nhập thất bại!';
+            if (errorEl) errorEl.innerText = res.error || 'Đăng nhập thất bại.';
             passInput.focus();
           }
         });
@@ -247,12 +247,12 @@
           if (errorEl) errorEl.innerText = '';
 
           if (newPass.length < 6) {
-            if (errorEl) errorEl.innerText = 'Mật khẩu mới phải có tối thiểu 6 ký tự!';
+            if (errorEl) errorEl.innerText = 'Mật khẩu mới phải có tối thiểu 6 ký tự.';
             return;
           }
 
           if (newPass !== confPass) {
-            if (errorEl) errorEl.innerText = 'Xác nhận mật khẩu không khớp!';
+            if (errorEl) errorEl.innerText = 'Xác nhận mật khẩu không khớp.';
             return;
           }
 
@@ -270,11 +270,11 @@
           }
 
           if (res.success) {
-            window.showToast('🎉 Đổi mật khẩu thành công! Hãy ghi nhớ mật khẩu mới nhé.');
+            window.showToast('Đã đổi mật khẩu.');
             this.closePlayerChangePasswordModal();
             this.updateAuthUI();
           } else {
-            if (errorEl) errorEl.innerText = res.error || 'Đổi mật khẩu thất bại!';
+            if (errorEl) errorEl.innerText = res.error || 'Đổi mật khẩu thất bại.';
           }
         });
       }
@@ -322,7 +322,7 @@
         submitBtn.disabled = false;
         submitBtn.innerHTML = label;
         if (!res.success) {
-          this._fundViewerPinError(res.error || 'Không lưu được mã mới, vui lòng thử lại!');
+          this._fundViewerPinError(res.error || 'Không lưu được mã mới, vui lòng thử lại.');
           return;
         }
         this._showFundViewerPinDone(pin);
@@ -330,7 +330,7 @@
 
       document.getElementById('fund-viewer-pin-copy').addEventListener('click', () => {
         const text = document.getElementById('fund-viewer-pin-share').value;
-        window.TNT.utils.copyToClipboard(text, '📋 Đã sao chép, dán vào nhóm Zalo là xong!').catch(() => {
+        window.TNT.utils.copyToClipboard(text, 'Đã sao chép, dán vào nhóm Zalo là xong.').catch(() => {
           document.getElementById('fund-viewer-pin-share').select();
         });
       });
@@ -338,7 +338,7 @@
 
     openFundViewerPinModal() {
       if (!window.stateManager.isAdmin) {
-        window.showToast('Chỉ Quản trị viên mới đổi được Mã đội!', 'error');
+        window.showToast('Chỉ Quản trị viên mới đổi được Mã đội.', 'error');
         return;
       }
       const modal = document.getElementById('fund-viewer-pin-modal');
@@ -498,7 +498,7 @@
       if (window.stateManager && typeof window.stateManager.logoutPlayer === 'function') {
         window.stateManager.logoutPlayer();
       }
-      window.showToast('🚪 Đã đăng xuất khỏi tài khoản thành viên.', 'info');
+      window.showToast('Đã đăng xuất khỏi tài khoản thành viên.', 'info');
       this.closeMyProfileModal();
       this.updateAuthUI();
       if (window.playersModule) window.playersModule.renderPlayers();
@@ -540,7 +540,7 @@
           badge.style.color = '';
           badge.style.fontWeight = '';
           const name = window.escapeHtml(currentPlayer.nickname || currentPlayer.name);
-          badge.innerHTML = '<img src="' + window.escapeHtml(currentPlayer.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80') + '" alt="" style="width: 20px; height: 20px; border-radius: 50%; object-fit: cover; border: 1px solid #10b981;"> <span>' + name + '</span>';
+          badge.innerHTML = '<img src="' + window.escapeHtml(window.TNTGuestJersey.avatarOf(currentPlayer)) + '" alt="" style="width: 20px; height: 20px; border-radius: 50%; object-fit: cover; border: 1px solid #10b981;"> <span>' + name + '</span>';
           badge.onclick = () => this.openMyProfileModal();
           badge.setAttribute('role', 'button');
           badge.tabIndex = 0;

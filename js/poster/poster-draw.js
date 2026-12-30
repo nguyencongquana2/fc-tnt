@@ -105,7 +105,7 @@
       ctx.textAlign = 'center';
 
       // Badge nhỏ trên đỉnh
-      const tagText = '⚽ FC TNT MATCHDAY POSTER ⚽';
+      const tagText = 'TỈ SỐ TRẬN ĐẤU';
       ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
       ctx.letterSpacing = '3px';
       ctx.fillStyle = '#f59e0b';
@@ -137,7 +137,7 @@
       ctx.font = '800 14px "Plus Jakarta Sans", sans-serif';
       ctx.letterSpacing = '2px';
       ctx.fillStyle = '#10b981';
-      ctx.fillText('FC TNT • SOFASCORE PITCH RATING SYSTEM', width / 2, footerY);
+      ctx.fillText('FC-TNT.ONRENDER.COM', width / 2, footerY);
 
       ctx.restore();
     },

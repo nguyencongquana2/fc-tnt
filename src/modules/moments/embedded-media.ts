@@ -97,7 +97,7 @@ export function resolveRef(url: string, stored: Moment | null): string {
     image: stored?.images?.[index],
     video: stored?.videoUrl
   }[kind as MediaKind];
-  if (!original) throw badRequest('Ảnh hoặc video của bài viết đã thay đổi. Vui lòng tải lại trang rồi sửa lại!');
+  if (!original) throw badRequest('Ảnh hoặc video của bài viết đã thay đổi. Vui lòng tải lại trang rồi sửa lại.');
   return original;
 }
 

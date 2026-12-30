@@ -8,7 +8,7 @@ window.matchesModule = window.matchesModule || {};
 Object.assign(window.matchesModule, {
   async saveAndPublishLiveMatch(showSuccessToast = true) {
     if (this.isSavingLiveMatch) {
-      window.showToast('⏳ Trận đấu đang được lưu, vui lòng chờ...', 'info');
+      window.showToast('Trận đấu đang được lưu, vui lòng chờ...', 'info');
       return null;
     }
 
@@ -102,16 +102,16 @@ Object.assign(window.matchesModule, {
       this.renderMatches(); // Gỡ thẻ "đang diễn ra"
 
       if (showSuccessToast) {
-        window.showToast('🎉 MongoDB đã xác nhận lưu trận đấu thành công!');
+        window.showToast('Đã lưu trận đấu.');
         this.closeLiveCompanionModal(false);
         this.openMatchDetailModal(savedMatch.id);
       }
       return savedMatch;
     } catch (error) {
       const message = error?.requireAuth
-        ? 'Phiên Quản trị trên điện thoại đã hết hạn. Hãy đăng nhập lại; toàn bộ tỉ số và sự kiện Live vẫn được giữ trên máy.'
-        : `Chưa lưu được lên MongoDB (${error?.message || 'mất kết nối'}). Bản nháp Live vẫn được giữ, hãy bấm Lưu lại khi có mạng.`;
-      window.showToast(`❌ ${message}`, 'error');
+        ? 'Phiên Quản trị đã hết hạn. Hãy đăng nhập lại, tỉ số và sự kiện vẫn còn trên máy này.'
+        : `Chưa lưu được trận (${error?.message || 'mất kết nối'}). Bản nháp vẫn còn trên máy, bấm Lưu lại khi có mạng.`;
+      window.showToast(message, 'error');
       return null;
     } finally {
       this.isSavingLiveMatch = false;

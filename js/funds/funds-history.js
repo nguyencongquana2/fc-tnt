@@ -284,7 +284,7 @@
       const signed = amount => `${amount > 0 ? '+' : ''}${this.formatMoney(amount)}`;
       const typeLabel = { TOPUP: 'Nạp quỹ', MATCH_DEDUCT: 'Trừ tiền sân', ADJUSTMENT: 'Điều chỉnh' }[tx.type];
       const confirmed = await window.TNT.ui.confirm(
-        `⚠️ XÁC NHẬN HOÀN TÁC GIAO DỊCH:\n\n` +
+        `XÁC NHẬN HOÀN TÁC GIAO DỊCH:\n\n` +
         `- Cầu thủ: ${tx.playerName || 'Thành viên'}\n` +
         `- Loại: ${typeLabel} (${signed(tx.amount)})\n` +
         `- Nội dung: ${tx.note || '-'}\n\n` +
@@ -297,7 +297,7 @@
       this._isReversing = true;
       const result = await window.stateManager.write('DELETE', `/funds/transaction/${encodeURIComponent(txId)}`);
       this._isReversing = false;
-      window.showToast(result.ok ? `↩️ ${result.data.message}` : result.error, result.ok ? 'success' : 'error');
+      window.showToast(result.ok ? result.data.message : result.error, result.ok ? 'success' : 'error');
       if (!result.ok) return;
 
       if (result.data.match) window.stateManager.adoptMatch(result.data.match);

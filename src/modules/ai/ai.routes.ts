@@ -19,11 +19,12 @@ export function createAiRouter(): Router {
       matchNarration: text(body.matchNarration, 10_000),
       liveEvents: list(body.liveEvents, 200)
     };
-    if (input.playerList.length === 0) throw badRequest('Danh sách cầu thủ không hợp lệ!');
+    if (input.playerList.length === 0) throw badRequest('Danh sách cầu thủ không hợp lệ.');
 
     const geminiKey = text(body.apiKey, 200) || process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
-    const result = (geminiKey && await evaluateWithGemini({ ...input, geminiKey })) || analyzeMatchWithNLP(input);
-    res.json({ success: true, ...result });
+    const byGemini = geminiKey ? await evaluateWithGemini({ ...input, geminiKey }) : null;
+    const notice = geminiKey ? 'Gemini không chấm được trận này. Điểm dưới đây tính theo bộ luật có sẵn.' : '';
+    res.json({ success: true, ...(byGemini ?? { ...analyzeMatchWithNLP(input), notice }) });
   }));
 
   return router;

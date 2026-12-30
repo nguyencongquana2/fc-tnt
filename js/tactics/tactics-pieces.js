@@ -128,7 +128,7 @@ Object.assign(window.tacticsModule, {
     const fsSelect = document.getElementById(team === 'home' ? 'tactics-fs-home-formation' : 'tactics-fs-away-formation');
     if (fsSelect && fsSelect.value !== formationName) fsSelect.value = formationName;
 
-    window.showToast(`⚡ Đã chuyển sơ đồ ${team === 'home' ? 'Đội Nhà' : 'Đội Bạn'} sang ${formationName}`);
+    window.showToast(`Đã chuyển sơ đồ ${team === 'home' ? 'Đội Nhà' : 'Đội Bạn'} sang ${formationName}`);
   },
 
   renderPieces() {
@@ -361,7 +361,7 @@ Object.assign(window.tacticsModule, {
     const newName = nameInput ? nameInput.value.trim() : piece.name;
 
     if (!newName) {
-      window.showToast('Vui lòng nhập tên cầu thủ!', 'error');
+      window.showToast('Vui lòng nhập tên cầu thủ.', 'error');
       return;
     }
 
@@ -379,6 +379,6 @@ Object.assign(window.tacticsModule, {
       });
     }
 
-    window.showToast(`✓ Đã đổi thành: #${piece.number} ${piece.name}`);
+    window.showToast(`Đã đổi thành: #${piece.number} ${piece.name}`);
   }
 });
