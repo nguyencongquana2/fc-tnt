@@ -67,7 +67,7 @@
   }
 
   /**
-   * Phân tích trận đấu và chấm điểm phong độ cầu thủ bằng Rules Engine & Smart NLP
+   * Chấm điểm cầu thủ bằng bộ luật: dò tên và từ khóa trong lời kể, cộng sự kiện đã ghi
    * @param {Object} params
    * @param {Object} params.matchInfo
    * @param {Array} params.playerList - kèm currentStats (số liệu đang lưu trong trận)

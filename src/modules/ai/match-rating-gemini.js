@@ -1,10 +1,9 @@
 /**
- * FC TNT - AI Performance Rating with Google Gemini Cloud LLM
+ * FC TNT - Chấm điểm trận bằng Gemini
  * src/modules/ai/match-rating-gemini.js
  * 
- * Tích hợp Google Gemini API:
- * - Xây dựng prompt theo tiêu chuẩn sân 7 FC TNT và SSOT Player Aliases
- * - Hậu kiểm tra đồng bộ hóa tuyệt đối bàn thắng / kiến tạo giữa liveEvents và kết quả AI
+ * - Soạn prompt từ diễn biến, số liệu đã lưu và biệt danh cầu thủ
+ * - Gemini chỉ chấm điểm và viết nhận xét; bàn thắng, kiến tạo lấy theo số liệu của trận
  */
 
 import matchRating from '../../../utils/matchRating.js';

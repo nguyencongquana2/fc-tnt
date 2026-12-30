@@ -1,5 +1,5 @@
 /**
- * Matches Module - Pitch Drag & Drop Engine
+ * Matches Module - Kéo thả trên sân
  * js/matches/matches-pitch-dnd.js
  * 
  * Quản lý tương tác kéo-thả vị trí và thay người trên sa bàn sân 7:

@@ -4,7 +4,7 @@
  * - matches-list.js: Danh sách trận đấu, modal chi tiết & CRUD trận đấu
  * - matches-pitch.js: Sơ đồ chiến thuật sân 7 Sofascore (3-1-2) & kéo thả vị trí
  * - matches-ai.js: Đánh giá trận đấu & chấm điểm bằng AI Gemini
- * - matches-live.js: Trợ lý sân cỏ Live Companion & Voice-to-Event
+ * - matches-live.js: Ghi trận trực tiếp bằng nút bấm hoặc giọng nói
  */
 
 window.matchesModule = window.matchesModule || {};

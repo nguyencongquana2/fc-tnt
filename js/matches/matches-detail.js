@@ -41,7 +41,7 @@ Object.assign(window.matchesModule, {
             </div>
           </div>
           <div class="match-detail-header-actions">
-            <button class="btn btn-secondary btn-sm" onclick="window.financeModule.openFinanceModal('${m.id}')" title="Quản lý tiền sân, chia tiền & tạo mã VietQR" style="color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.1); padding: 0.25rem 0.55rem; font-size: max(0.78rem, var(--text-min));">
+            <button class="btn btn-secondary btn-sm" onclick="window.financeModule.openFinanceModal('${m.id}')" title="Quản lý tiền sân, chia tiền & trừ quỹ" style="color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.1); padding: 0.25rem 0.55rem; font-size: max(0.78rem, var(--text-min));">
               <svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Tiền Sân
             </button>
             ${window.stateManager.isAdmin ? `<button class="btn btn-ai-sparkle btn-sm" onclick="window.matchesModule.openAiRatingModal('${m.id}')" title="Tự động chấm điểm & viết nhận xét bằng AI" style="padding: 0.25rem 0.55rem; font-size: max(0.78rem, var(--text-min));">

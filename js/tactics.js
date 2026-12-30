@@ -1,7 +1,7 @@
 /**
  * FC TNT - Tactics & Playbook Module (Sa Bàn Chiến Thuật Sân 7)
  * Bộ điều phối trung tâm (Facade Pattern) hợp nhất các submodule từ thư mục js/tactics/:
- * - tactics-canvas.js: HTML5 Canvas vector drawing engine, math uốn cong & rAF 60fps
+ * - tactics-canvas.js: Nét vẽ trên canvas: mũi tên, đường chuyền, đường cong, vùng, nhãn chữ
  * - tactics-pieces.js: Quản lý 14 quân cờ, sơ đồ (3-1-2, 2-3-1, 3-2-1), kéo thả cảm ứng Touch
  * - tactics-playbook.js: Kho bài tập mẫu, bộ lọc danh mục, thảo luận & modal lưu kịch bản
  * - tactics-screen.js: Chế độ xem toàn màn hình (Fullscreen) & tự động xoay ngang 90° trên Mobile

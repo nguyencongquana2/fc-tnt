@@ -1,13 +1,14 @@
 /**
- * Matches Module - Sofascore Pitch Tactical Board (3-1-2) Slot Renderer
+ * Matches Module - Vẽ sân 3-1-2 kiểu Sofascore
  * js/matches/matches-pitch.js
  * 
  * Render thẻ cầu thủ trên sa bàn sân 7:
  * - Vị trí đá chính theo sơ đồ 3-1-2
  * - Slot trống hỗ trợ kéo-thả
- * - Huy hiệu bàn thắng ⚽, kiến tạo 👟, thẻ phạt 🟨🟥, đánh giá Sofascore & ngôi sao MOTM ✪
+ * - Huy hiệu bàn thắng ⚽, kiến tạo 👟, thẻ phạt 🟨🟥, ô điểm & ngôi sao MOTM ✪
  * - Phân tách các sub-module:
- *   + js/matches/matches-pitch-dnd.js: Drag & Drop Engine & Quick Edit Card
+ *   + js/matches/matches-pitch-dnd.js: kéo thả, thay người
+ *   + js/matches/matches-pitch-edit.js: thẻ sửa điểm, bàn thắng, thẻ phạt
  */
 
 (function (root) {

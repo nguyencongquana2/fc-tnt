@@ -1,7 +1,7 @@
 /**
- * FC TNT - Main Application Orchestrator & Dashboard (js/app.js - Facade)
+ * FC TNT - Khởi động ứng dụng & trang Tổng quan (js/app.js - Facade)
  * Quản lý khởi tạo ứng dụng, điều hướng tab, trang chủ Dashboard & cấu hình hệ thống
- * Phân tách sub-modules chuyên biệt:
+ * Các phần tách riêng:
  * - js/app/app-auth.js: Quản lý đăng nhập PIN Admin, Thủ Quỹ, Cầu Thủ, đổi mật khẩu & cập nhật thanh header
  * - js/app/app-profile.js: Quản lý Modal hồ sơ cá nhân, cập nhật avatar, thông số thống kê & liên kết ví quỹ
  */

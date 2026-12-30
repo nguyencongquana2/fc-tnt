@@ -1,12 +1,12 @@
 /**
- * Matches Module - Live Pitch Voice-to-Event Engine
- * Trợ lý ghi nhận sự kiện sân cỏ bằng giọng nói tự nhiên (Web Speech API + Smart NLP)
+ * Ghi sự kiện trận đấu bằng giọng nói
+ * Web Speech API đổi lời nói thành chữ, sau đó dò tên cầu thủ và từ khóa để chọn sự kiện
  */
 window.matchesModule = window.matchesModule || {};
 
 Object.assign(window.matchesModule, {
   // =========================================================================
-  // 🎙️ VOICE-TO-EVENT ENGINE (WEB SPEECH API + FALLBACK)
+  // THU ÂM (trình duyệt không hỗ trợ thì gõ chữ)
   // =========================================================================
   async toggleVoiceRecording() {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -318,7 +318,7 @@ Object.assign(window.matchesModule, {
       }
     });
 
-    // 2. Phân tích ngữ nghĩa bóng đá thông minh (Grammar & Intent Parsing)
+    // 2. Dò từ khóa để chọn sự kiện
     let handled = this.recordConcededGoal(raw, text, cleanMentions);
 
     // "suýt ghi bàn", "chưa ghi bàn"... không phải bàn thắng

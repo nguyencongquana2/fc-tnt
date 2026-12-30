@@ -26,7 +26,7 @@
         avatar: 'assets/images/logo.svg'
       },
       pieces: [
-        // Đội nhà (Xanh Neon)
+        // Đội nhà (xanh lá)
         { id: 'home_gk', team: 'home', number: 1, name: 'Thủ môn', role: 'GK', x: 5, y: 50 },
         { id: 'home_df_c', team: 'home', number: 4, name: 'HV thòng', role: 'DF', x: 42, y: 50 },
         { id: 'home_df_l', team: 'home', number: 3, name: 'HV trái', role: 'DF', x: 30, y: 22 },

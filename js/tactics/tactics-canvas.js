@@ -1,6 +1,6 @@
 /**
- * FC TNT - Tactics Module: HTML5 Canvas Vector Drawing Engine
- * Xử lý vẽ nét mũi tên, đường chuyền, uốn lượn, khoanh vùng, nhãn chữ, Undo/Redo & rAF 60fps
+ * FC TNT - Sa bàn: nét vẽ trên canvas
+ * Mũi tên, đường chuyền, đường cong, khoanh vùng, nhãn chữ, hoàn tác và làm lại
  */
 
 window.tacticsModule = window.tacticsModule || {};
@@ -70,7 +70,7 @@ Object.assign(window.tacticsModule, {
 
     this.currentDrawingPoints = [this.drawStartPoint, pt];
 
-    // Lên lịch render đồng bộ qua requestAnimationFrame để tối ưu 60fps
+    // Mỗi khung hình chỉ vẽ lại một lần, dù chuột gửi nhiều sự kiện hơn
     if (!this._drawRafId) {
       this._drawRafId = requestAnimationFrame(() => {
         this.redrawCanvas();

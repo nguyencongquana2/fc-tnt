@@ -1,5 +1,5 @@
 /**
- * Awards, Hall of Fame & Leaderboards Module - FC TNT
+ * FC TNT - Vinh danh: bảng điểm trung bình, ghi bàn, kiến tạo theo tháng, năm hoặc tất cả
  */
 
 window.awardsModule = {

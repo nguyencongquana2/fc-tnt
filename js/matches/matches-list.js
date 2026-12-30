@@ -134,7 +134,7 @@ Object.assign(window.matchesModule, {
               </div>
               
               <div class="match-meta-right" onclick="event.stopPropagation()">
-                <button class="btn btn-secondary btn-sm match-finance-btn" onclick="window.financeModule.openFinanceModal('${escapedId}')" title="Quản lý tiền sân, chia tiền & tạo mã VietQR" style="padding: 0.25rem 0.55rem; color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.1); font-size: max(0.78rem, var(--text-min));">
+                <button class="btn btn-secondary btn-sm match-finance-btn" onclick="window.financeModule.openFinanceModal('${escapedId}')" title="Quản lý tiền sân, chia tiền & trừ quỹ" style="padding: 0.25rem 0.55rem; color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.1); font-size: max(0.78rem, var(--text-min));">
                   <svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Tiền Sân ${financeTotalCount > 0 ? `(${financePaidCount}/${financeTotalCount})` : ''}
                 </button>
                 <span class="match-result-badge ${resultClass}">${resultText}</span>

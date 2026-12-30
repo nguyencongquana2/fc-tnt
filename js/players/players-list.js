@@ -1,6 +1,6 @@
 /**
  * FC TNT - Players List Submodule (js/players/players-list.js)
- * Chuyên trách render danh sách thẻ cầu thủ chuẩn phong cách thẻ FIFA (#players-grid-container)
+ * Vẽ danh sách thẻ cầu thủ (#players-grid-container)
  * Hiển thị số áo, vị trí, số dư ví quỹ, thống kê trận/bàn/kiến tạo và phân quyền Admin/Thành viên
  */
 

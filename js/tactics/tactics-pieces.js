@@ -243,7 +243,7 @@ Object.assign(window.tacticsModule, {
         piece.x = Math.round(pctX * 10) / 10;
         piece.y = Math.round(pctY * 10) / 10;
 
-        // Cập nhật DOM mượt mà qua requestAnimationFrame đồng bộ V-Sync
+        // Mỗi khung hình chỉ cập nhật vị trí một lần
         if (!dragRafId) {
           dragRafId = requestAnimationFrame(updatePieceDom);
         }
