@@ -85,15 +85,7 @@ Object.assign(window.matchesModule, {
       return;
     }
 
-    let highestRating = -1;
-    let motmId = null;
-    playerStats.forEach(ps => {
-      const r = Number(ps.rating) || 0;
-      if (r > highestRating) {
-        highestRating = r;
-        motmId = ps.playerId;
-      }
-    });
+    const motmIds = window.TNTPlayerStats.motmPlayerIds(m);
 
     const allStats = [...playerStats];
     const starters = allStats.filter(ps => ps.isStarter !== false);
@@ -182,25 +174,25 @@ Object.assign(window.matchesModule, {
             <div class="pitch-formation-grid">
               <!-- HÀNG 1: THỦ MÔN (1 GK) -->
               <div class="pitch-row pitch-row-center">
-                ${this.renderPitchSlot('GK', 'GK', gkPs, motmId)}
+                ${this.renderPitchSlot('GK', 'GK', gkPs, motmIds)}
               </div>
 
               <!-- HÀNG 2: 3 HẬU VỆ (3 DF: Cánh Trái - Thòng Giữa - Cánh Phải) -->
               <div class="pitch-row pitch-row-mid">
-                ${this.renderPitchSlot('DF_L', 'CÁNH TRÁI', dfLPs, motmId)}
-                ${this.renderPitchSlot('DF_C', 'THÒNG GIỮA', dfCPs, motmId)}
-                ${this.renderPitchSlot('DF_R', 'CÁNH PHẢI', dfRPs, motmId)}
+                ${this.renderPitchSlot('DF_L', 'CÁNH TRÁI', dfLPs, motmIds)}
+                ${this.renderPitchSlot('DF_C', 'THÒNG GIỮA', dfCPs, motmIds)}
+                ${this.renderPitchSlot('DF_R', 'CÁNH PHẢI', dfRPs, motmIds)}
               </div>
 
               <!-- HÀNG 3: 1 TIỀN VỆ GIỮA (1 MF) -->
               <div class="pitch-row pitch-row-center">
-                ${this.renderPitchSlot('MF_C', 'TIỀN VỆ GIỮA', mfCPs, motmId)}
+                ${this.renderPitchSlot('MF_C', 'TIỀN VỆ GIỮA', mfCPs, motmIds)}
               </div>
 
               <!-- HÀNG 4: 2 TIỀN ĐẠO CÁNH (2 FW) -->
               <div class="pitch-row pitch-row-attack">
-                ${this.renderPitchSlot('FW_L', 'TIỀN ĐẠO TRÁI', fwLPs, motmId)}
-                ${this.renderPitchSlot('FW_R', 'TIỀN ĐẠO PHẢI', fwRPs, motmId)}
+                ${this.renderPitchSlot('FW_L', 'TIỀN ĐẠO TRÁI', fwLPs, motmIds)}
+                ${this.renderPitchSlot('FW_R', 'TIỀN ĐẠO PHẢI', fwRPs, motmIds)}
               </div>
             </div>
           </div>
@@ -298,7 +290,7 @@ Object.assign(window.matchesModule, {
           <button type="button" class="review-filter-btn" onclick="window.matchesModule.filterReviews('has-note', this)">Có nhận xét (${playerStats.filter(s => s.note && s.note.trim().length > 0).length})</button>
           <button type="button" class="review-filter-btn" onclick="window.matchesModule.filterReviews('starter', this)">Đá chính (7)</button>
           <button type="button" class="review-filter-btn" onclick="window.matchesModule.filterReviews('bench', this)">Dự bị (${playerStats.filter(s => s.isStarter === false).length})</button>
-          ${motmId ? `<button type="button" class="review-filter-btn" onclick="window.matchesModule.filterReviews('motm', this)"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> MOTM</button>` : ''}
+          ${motmIds.length ? `<button type="button" class="review-filter-btn" onclick="window.matchesModule.filterReviews('motm', this)"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg> MOTM</button>` : ''}
         </div>
 
         <div id="match-reviews-grid-body" class="match-reviews-grid">
@@ -307,7 +299,7 @@ Object.assign(window.matchesModule, {
             if (!p) return '';
             const rating = Number(ps.rating) || 7.0;
             const ratingClass = this.getRatingClass(rating);
-            const isMOTM = ps.playerId === motmId && rating >= 7.0;
+            const isMOTM = motmIds.includes(ps.playerId);
             const goals = Number(ps.goals) || 0;
             const assists = Number(ps.assists) || 0;
             const yellow = Number(ps.yellowCards) || 0;

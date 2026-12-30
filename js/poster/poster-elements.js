@@ -31,14 +31,14 @@
     },
 
     /** Các khối cần vẽ theo lựa chọn của người dùng. `scale` phóng to hoặc thu nhỏ mọi cỡ chữ. */
-    sheetBlocks(ctx, { motm, motmImg, players, slogan, isStory }, colors, scale) {
+    sheetBlocks(ctx, { motm, motmImages, players, slogan, isStory }, colors, scale) {
       const tally = key => players
         .filter(p => p[key] > 0)
         .map(p => (p[key] > 1 ? `${p.name} (${p[key]})` : p.name));
       const scorers = this.options.showScorers && this.namesBlock(ctx, 'Ghi bàn', tally('goals'), 36, colors, scale);
 
       return [
-        this.options.showMotm && motm && this.motmBlock(ctx, motm, motmImg, colors, scale),
+        this.options.showMotm && motm.length > 0 && this.motmBlock(ctx, motm, motmImages, colors, scale),
         scorers,
         this.options.showAssists && this.namesBlock(ctx, 'Kiến tạo', tally('assists'), scorers ? 12 : 36, colors, scale),
         isStory && this.options.showLineup && this.lineupBlock(ctx, players, colors, scale),
@@ -46,25 +46,39 @@
       ].filter(Boolean);
     },
 
-    motmBlock(ctx, motm, image, colors, scale) {
+    /** Vẽ ảnh cắt tròn, đường kính `size`, góc trên trái ở (x, y). */
+    drawAvatar(ctx, image, x, y, size) {
+      if (!image) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2);
+      ctx.clip();
+      const side = Math.min(image.naturalWidth, image.naturalHeight);
+      ctx.drawImage(image, (image.naturalWidth - side) / 2, (image.naturalHeight - side) / 2, side, side, x, y, size, size);
+      ctx.restore();
+    },
+
+    /** Cầu thủ xuất sắc nhất. Nhiều người bằng điểm: ghi đủ tên, hai ảnh nhỏ đặt chéo, không ghi bàn thắng của riêng ai. */
+    motmBlock(ctx, motm, images, colors, scale) {
       const { left, right } = this.sheet;
       const size = 152 * scale;
       const textX = this.contentLeft(scale);
-      const rating = motm.rating.toFixed(1);
-      const record = [motm.goals > 0 && `${motm.goals} bàn`, motm.assists > 0 && `${motm.assists} kiến tạo`].filter(Boolean).join(', ');
+      const [first] = motm;
+      const names = motm.map(p => p.name).join(', ');
+      const rating = first.rating.toFixed(1);
+      const record = motm.length > 1 ? ''
+        : [first.goals > 0 && `${first.goals} bàn`, first.assists > 0 && `${first.assists} kiến tạo`].filter(Boolean).join(', ');
 
       return {
         height: size,
         gap: 0,
         draw: (y) => {
-          if (image) {
-            ctx.save();
-            ctx.beginPath();
-            ctx.arc(left + size / 2, y + size / 2, size / 2, 0, Math.PI * 2);
-            ctx.clip();
-            const side = Math.min(image.naturalWidth, image.naturalHeight);
-            ctx.drawImage(image, (image.naturalWidth - side) / 2, (image.naturalHeight - side) / 2, side, side, left, y, size, size);
-            ctx.restore();
+          if (images.length > 1) {
+            const small = size * 0.6;
+            this.drawAvatar(ctx, images[0], left, y, small);
+            this.drawAvatar(ctx, images[1], left + size - small, y + size - small, small);
+          } else {
+            this.drawAvatar(ctx, images[0], left, y, size);
           }
 
           ctx.textAlign = 'right';
@@ -82,8 +96,8 @@
           const nameWidth = right - ratingWidth - 32 * scale - textX;
           const top = record ? y : y + 22 * scale;
           ctx.fillStyle = colors.ink;
-          this.setFont(ctx, 800, this.fitSize(ctx, motm.name, 800, 58 * scale, nameWidth));
-          ctx.fillText(motm.name, textX, top + 50 * scale);
+          this.setFont(ctx, 800, this.fitSize(ctx, names, 800, 58 * scale, nameWidth));
+          ctx.fillText(names, textX, top + 50 * scale);
           ctx.fillStyle = colors.muted;
           this.setFont(ctx, 500, 32 * scale);
           ctx.fillText('Xuất sắc nhất trận', textX, top + 98 * scale);

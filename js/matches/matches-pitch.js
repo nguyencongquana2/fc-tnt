@@ -19,7 +19,7 @@
   const escapeHtml = root.escapeHtml || (str => (str == null ? '' : String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;')));
 
   Object.assign(root.matchesModule, {
-    renderPitchSlot(slotId, roleLabel, ps, motmId) {
+    renderPitchSlot(slotId, roleLabel, ps, motmIds) {
       if (!ps) {
         // Vị trí trống trên sân
         return `
@@ -43,7 +43,7 @@
 
       const rating = Number(ps.rating) || 7.0;
       const ratingClass = typeof this.getRatingClass === 'function' ? this.getRatingClass(rating) : '';
-      const isMOTM = ps.playerId === motmId && rating >= 7.0;
+      const isMOTM = motmIds.includes(ps.playerId);
       const displayName = (p.nickname && p.nickname.trim()) ? p.nickname.trim() : p.name;
       const guestSponsorTag = isGuest && p.invitedBy ? `<span class="pitch-guest-tag">(${escapeHtml(p.invitedBy)})</span>` : '';
 

@@ -11,7 +11,7 @@
 })(typeof window !== 'undefined' ? window : null, function () {
   const MOTM_MIN_RATING = 7;
 
-  /** Các cầu thủ cùng có điểm cao nhất trận, tối thiểu 7.0. */
+  /** Cầu thủ xuất sắc nhất trận: điểm cao nhất, từ 7.0 trở lên. Bằng điểm thì tính tất cả. Mọi nơi hiện MOTM đều dùng hàm này. */
   function motmPlayerIds(match) {
     const stats = match.playerStats || [];
     const highest = Math.max(0, ...stats.map(ps => Number(ps.rating) || 0));
@@ -100,5 +100,5 @@
     return { months: newestFirst(months), years: newestFirst(years) };
   }
 
-  return { computePlayerStats, rankPlayerStats, filterMatchesByPeriod, listMatchPeriods };
+  return { motmPlayerIds, computePlayerStats, rankPlayerStats, filterMatchesByPeriod, listMatchPeriods };
 });
