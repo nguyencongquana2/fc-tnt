@@ -1019,7 +1019,7 @@
 }
 
 /* ==========================================================================
-   MODAL XÁC NHẬN XÓA BÌNH LUẬN (DARK GLASSMORPHISM STYLE)
+   MODAL XÁC NHẬN XÓA BÌNH LUẬN
    ========================================================================== */
 .delete-confirm-overlay {
   backdrop-filter: blur(12px);

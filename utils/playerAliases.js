@@ -1,7 +1,6 @@
 /**
- * FC TNT - Shared Player Aliases & Nickname Matching Engine
+ * FC TNT - Các cách gọi tên một cầu thủ (họ tên, biệt danh, số áo)
  * Dùng chung giữa Backend (src/modules/ai) và Frontend (Live Companion & AI Rating)
- * Đảm bảo Single Source of Truth (SSOT) và tuân thủ nguyên tắc DRY
  */
 
 (function (root, factory) {

@@ -1,12 +1,11 @@
 /**
- * Matches Module - Live Pitch Companion Orchestrator
- * Điều phối chính modal Trợ lý Sân Cỏ, đồng bộ đám mây realtime đa thiết bị và xuất dữ liệu trận
+ * Ghi trận trực tiếp: mở, đóng modal và đồng bộ bản nháp giữa các máy Quản trị viên
  */
 window.matchesModule = window.matchesModule || {};
 
 Object.assign(window.matchesModule, {
   // =========================================================================
-  // 🏟️ LIVE PITCH COMPANION (TRỢ LÝ SÂN CỎ TRỰC TIẾP & REALTIME SYNC)
+  // TRẠNG THÁI VÀ ĐỒNG BỘ BẢN NHÁP
   // =========================================================================
   livePitchState: {
     matchId: null,

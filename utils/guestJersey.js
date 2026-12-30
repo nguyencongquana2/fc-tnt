@@ -170,7 +170,7 @@
           </filter>
         </defs>
         ${stripedPattern}
-        <!-- Nền tròn sành điệu -->
+        <!-- Nền tròn -->
         <circle cx="60" cy="60" r="58" fill="url(#bgGrad)" stroke="#334155" stroke-width="2"/>
         
         <!-- Hình dáng chiếc áo thể thao (Jersey Vector) -->
@@ -182,7 +182,7 @@
                 stroke-width="2.5" 
                 stroke-linejoin="round"/>
           
-          <!-- Cổ áo chữ V hiện đại -->
+          <!-- Cổ áo chữ V -->
           <path d="M 46,22 Q 60,38 74,22" fill="none" stroke="${collarColor}" stroke-width="4" stroke-linecap="round"/>
           
           <!-- Viền tay áo trái & phải -->

@@ -1,6 +1,6 @@
 /* ==========================================================================
    FC TNT - TACTICS BOARD & PLAYBOOK STYLESHEET
-   Mặt sân 7 nhân tạo cao cấp, quân cờ kéo thả, thanh công cụ vẽ chiến thuật
+   Mặt sân 7, quân cờ kéo thả, thanh công cụ vẽ, kho bài tập
    ========================================================================== */
 
 .tactics-layout {
@@ -615,7 +615,7 @@
   gap: 1rem;
 }
 
-/* Hiệu ứng chuyển động mượt mà khi đổi sơ đồ chiến thuật */
+/* Quân cờ chạy về vị trí mới khi đổi sơ đồ */
 .tactic-piece.animating {
   transition: left 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.2s ease !important;
 }
@@ -651,7 +651,7 @@
    CHẾ ĐỘ PHÓNG TO TOÀN MÀN HÌNH (FULLSCREEN MODE FOR MOBILE & DESKTOP)
    ========================================================================== */
 
-/* Khóa cuộn trang khi mở Fullscreen và chuẩn hóa zoom 100% */
+/* Toàn màn hình: khóa cuộn trang, đưa zoom về 100% */
 body.no-scroll {
   overflow: hidden !important;
   touch-action: none !important;
@@ -693,7 +693,7 @@ body.no-scroll {
   display: none;
 }
 
-/* Nút Toàn Màn Hình / Thoát ở góc trên bên phải sa bàn (Hình 3) */
+/* Nút toàn màn hình ở góc trên bên phải sa bàn */
 .tactics-pitch-fs-toggle-btn {
   position: absolute;
   top: 10px;
@@ -748,7 +748,7 @@ body.no-scroll {
   display: inline !important;
 }
 
-/* Fullscreen Overlay Container (Bao trùm 100% màn hình) */
+/* Khung sa bàn khi toàn màn hình */
 .tactics-pitch-container.is-fullscreen {
   position: fixed !important;
   inset: 0 !important;
@@ -784,7 +784,7 @@ body.no-scroll {
   }
 }
 
-/* Thanh Bar Công Cụ phía trên khi Fullscreen (Hình 2 - Tối ưu siêu gọn Icon-only) */
+/* Thanh công cụ phía trên khi toàn màn hình: chỉ hiện icon */
 .is-fullscreen .tactics-toolbar {
   display: flex !important;
   width: 100% !important;
@@ -942,7 +942,7 @@ body.no-scroll {
   box-shadow: 0 6px 18px light-dark(rgba(15, 23, 42, 0.168), rgba(0, 0, 0, 0.6)); 
 }
 
-/* Nút thoát toàn màn hình (Cột phải - Nền đỏ nổi bật, giải phóng 100% sân) */
+/* Nút thoát toàn màn hình ở cột phải, ngoài mặt sân */
 .is-fullscreen .tactics-side-btn.tactics-side-exit {
   background: rgba(239, 68, 68, 0.88) !important;
   border-color: rgba(255, 255, 255, 0.4) !important;
@@ -972,7 +972,7 @@ body.no-scroll {
   display: none !important;
 }
 
-/* Mặt sân bóng phía dưới khi Fullscreen (Hình 3) - Khóa cứng tuyệt đối tỉ lệ 16:9 chuẩn toán học */
+/* Mặt sân khi toàn màn hình: giữ tỉ lệ 16:9 */
 .is-fullscreen .tactics-pitch-wrapper {
   aspect-ratio: 16 / 9 !important;
   height: min(calc(100vh - 46px), calc((100vw - 128px) * 9 / 16)) !important;
@@ -1045,7 +1045,7 @@ body.no-scroll {
     display: none !important;
   }
 
-  /* Hiển thị Card Launcher cực đẹp trên Mobile */
+  /* Thẻ mở sa bàn trên điện thoại */
   .tactics-mobile-launcher-card {
     display: flex;
     flex-direction: column;
@@ -1139,7 +1139,7 @@ body.no-scroll {
     padding: 2px 6px 4px !important;
   }
 
-  /* Kho Bài Tập Mẫu trên Mobile: Trải dài tự nhiên 1 cột dọc theo giao diện mobile chuẩn */
+  /* Kho bài tập trên điện thoại: một cột dọc */
   .tactics-playbook-card {
     aspect-ratio: unset !important;
     display: flex !important;

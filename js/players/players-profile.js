@@ -1,7 +1,7 @@
 /**
  * FC TNT - Players Profile Submodule (js/players/players-profile.js)
  * Quản lý Modal hồ sơ chi tiết (#player-profile-modal), xem lịch sử phong độ
- * và Engine xử lý nén ảnh Canvas cho Avatar cầu thủ
+ * và nén ảnh đại diện trước khi gửi lên
  */
 
 (function (root) {

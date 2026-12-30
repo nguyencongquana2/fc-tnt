@@ -17,7 +17,7 @@ import { getVisitReport, recordVisit } from './visit.service.ts';
 export function createSystemRouter(): Router {
   const router = Router();
 
-  // Siêu nhẹ, dùng cho công cụ giám sát uptime.
+  // Không đọc database, dùng cho công cụ giám sát uptime.
   router.get('/health', (_req, res) => {
     res.json({ status: 'ok', uptime: Math.round(process.uptime()) });
   });

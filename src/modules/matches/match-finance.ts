@@ -3,7 +3,7 @@
  *
  * Nguyên tắc: cấu hình chia tiền do client gửi lên, còn trạng thái ĐÃ NỘP do server giữ.
  * Màn hình mở từ trước có thể đang hiển thị dữ liệu cũ; nếu tin vào isPaid của client thì lưu cấu hình
- * sẽ xóa mất khoản vừa được webhook ngân hàng hoặc trừ ví ghi nhận.
+ * sẽ xóa mất khoản vừa được ghi nhận từ máy khác.
  */
 
 import { badRequest } from '../../shared/errors.ts';

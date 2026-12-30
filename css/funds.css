@@ -1,7 +1,6 @@
 /**
  * FC TNT - Funds & Member Wallet Styles (css/funds.css)
- * Giao diện sổ quỹ đội bóng, ví số dư thành viên, modal nạp quỹ linh hoạt & trạng thái bảo mật
- * Chuẩn thiết kế Sofascore & Dark Glassmorphism FinTech
+ * Sổ quỹ đội, ví thành viên, modal nạp quỹ và lịch sử
  */
 
 /* =========================================================================
@@ -933,7 +932,7 @@
     display: none;
   }
 
-  /* Căn dóng thẳng hàng tuyệt đối các cột trên Desktop */
+  /* Căn thẳng các cột trên máy tính */
   .funds-table th.col-jersey,
   .funds-table td.col-jersey {
     width: 52px;
@@ -1547,10 +1546,10 @@
 }
 
 /* =========================================================================
-   MOBILE-FIRST OVERHAUL (< 768px): ZERO OVERFLOW, BOTTOM SHEET, COMPACT CARDS
+   ĐIỆN THOẠI (< 768px): KHÔNG TRÀN NGANG, MODAL TRƯỢT TỪ DƯỚI LÊN, BẢNG THÀNH THẺ
    ========================================================================= */
 @media (max-width: 768px) {
-  /* 1. KHẮC PHỤC TRIỆT ĐỂ LỖI TRÀN CHIỀU NGANG (ZERO HORIZONTAL OVERFLOW) */
+  /* 1. Không để tràn chiều ngang */
   .funds-page-container {
     max-width: 100vw;
     width: 100%;
@@ -1622,7 +1621,7 @@
     box-sizing: border-box;
   }
 
-  /* Bộ lọc trạng thái quỹ (Filter Pills) 2x2 Grid cân xứng 100% */
+  /* Bộ lọc trạng thái quỹ: lưới 2x2 */
   .funds-filter-pills {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -1722,7 +1721,7 @@
     display: inline;
   }
 
-  /* 2. TỐI ƯU MODAL NẠP QUỸ & LỊCH SỬ THÀNH BOTTOM SHEET */
+  /* 2. Modal nạp quỹ và lịch sử trượt từ dưới lên */
   .modal-backdrop.modal-funds-overlay,
   .modal-funds-overlay {
     align-items: flex-end !important;
@@ -1868,7 +1867,7 @@
     font-size: max(0.78rem, var(--text-min));
   }
 
-  /* 4. DANH SÁCH CẦU THỦ NẠP QUỸ (ROW ITEM CO GIÃN THÔNG MINH) */
+  /* 4. Danh sách cầu thủ nạp quỹ */
   .topup-players-list {
     max-height: 38vh;
     padding-right: 2px;
@@ -2005,7 +2004,7 @@
     box-shadow: 0 4px 16px light-dark(rgba(245, 158, 11, 0.24), rgba(245, 158, 11, 0.4));
   }
 
-  /* 6. TỐI ƯU BẢNG SỔ QUỸ (FUNDS TABLE -> MOBILE COMPACT CARD LIST) */
+  /* 6. Bảng sổ quỹ hiện thành danh sách thẻ */
   .funds-table-container {
     background: transparent;
     border: none;

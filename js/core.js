@@ -1,7 +1,7 @@
 /**
  * FC TNT - Core Application Registry, Event Bus & Shared Utilities (js/core.js)
  * Cung cấp Service Locator (window.TNT), Event Hub (TNT.bus), Tiện ích dùng chung (TNT.utils) và Hệ thống UI Toast (TNT.ui)
- * Giải quyết triệt để vấn đề Tight Coupling và ô nhiễm biến toàn cục
+ * Các module gọi nhau qua TNT thay vì gọi thẳng biến toàn cục của nhau.
  */
 
 (function (root) {
@@ -316,7 +316,7 @@
   TNT.bus.on('toast:success', (msg) => TNT.ui.showToast(msg, 'success'));
   TNT.bus.on('toast:info', (msg) => TNT.ui.showToast(msg, 'info'));
 
-  // Đăng ký các alias tương thích ngược 100% cho mã nguồn cũ
+  // Tên cũ trên window, mã cũ còn dùng
   root.TNT = TNT;
   root.escapeHtml = TNT.utils.escapeHtml;
   root.formatMoney = TNT.utils.formatMoney;

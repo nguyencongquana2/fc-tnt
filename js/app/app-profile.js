@@ -1,5 +1,5 @@
 /**
- * FC TNT - Player Profile Hub Submodule (js/app/app-profile.js)
+ * FC TNT - Hồ sơ cá nhân (js/app/app-profile.js)
  * Quản lý Modal hồ sơ cá nhân, cập nhật avatar, thông số thống kê & liên kết ví số dư quỹ
  */
 

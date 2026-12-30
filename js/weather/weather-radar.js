@@ -1,7 +1,6 @@
 /**
  * FC TNT - Chi tiết ngày (js/weather/weather-radar.js)
- * Quản lý giao diện chi tiết ngày thi đấu & diễn biến theo giờ (17:00 – 23:00)
- * Đánh giá chuyên sâu 2 khung giờ 20h45 & 22h15, tình trạng thoát nước mặt cỏ & gợi ý giày đinh TF
+ * Hai khung giờ 20h45 và 22h15, diễn biến từng giờ (17:00 – 24:00), dự đoán mặt sân và gợi ý giày
  */
 
 (function (root) {

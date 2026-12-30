@@ -201,7 +201,7 @@
 
 
 /* ==========================================================================
-   PODIUM GLOW, FLOATING CROWN & METALLIC SHINE
+   BỤC HẠNG NHẤT VÀ VƯƠNG MIỆN
    ========================================================================== */
 .podium-crown {
   display: inline-block;
@@ -249,7 +249,7 @@
 }
 
 /* ==========================================================================
-   GLOBAL NEON RIPPLE EFFECT ON BUTTONS & CARDS
+   GỢN SÓNG KHI BẤM NÚT VÀ THẺ
    ========================================================================== */
 .btn,
 .tab-btn,
@@ -279,7 +279,7 @@
   }
 }
 
-/* Lightbox Cinematic Zoom */
+/* Ảnh phóng nhẹ khi mở lightbox */
 .lightbox-overlay.active .lightbox-content {
   animation: lightboxZoomIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }

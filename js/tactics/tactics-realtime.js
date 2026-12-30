@@ -1,6 +1,6 @@
 /**
  * FC TNT - Tactics Module: Realtime Socket.IO Coordinator
- * Quản lý đồng bộ phòng họp chiến thuật trực tiếp đa thiết bị qua WebSocket
+ * Đồng bộ quân cờ và nét vẽ giữa các máy trong phòng họp qua Socket.IO
  */
 
 window.tacticsModule = window.tacticsModule || {};

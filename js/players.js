@@ -4,7 +4,7 @@
  * - js/players/players-list.js: Render danh sách thẻ cầu thủ phong cách FIFA & số dư ví quỹ
  * - js/players/players-form.js: Modal thêm/sửa (#player-modal), form submit & xóa cầu thủ
  * - js/players/players-provision.js: Modal cấp tài khoản & đặt lại mật khẩu Admin (#admin-provision-modal)
- * - js/players/players-profile.js: Modal chi tiết hồ sơ (#player-profile-modal) & Engine nén ảnh Canvas
+ * - js/players/players-profile.js: Modal chi tiết hồ sơ (#player-profile-modal) & nén ảnh đại diện
  *
  * Đăng ký qua Service Locator: window.TNT.players & tương thích ngược window.playersModule
  */
