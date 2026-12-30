@@ -30,22 +30,22 @@
 
 FC TNT gom những việc quen thuộc của một đội bóng phong trào vào một chỗ: xếp đội hình, ghi diễn biến trận, chấm điểm cầu thủ, chia tiền sân, xem thời tiết trước giờ đá và lưu ảnh kỷ niệm.
 
-Ứng dụng chạy trên trình duyệt máy tính lẫn điện thoại, có thể thêm vào màn hình chính như một ứng dụng (PWA). Khi một người cập nhật dữ liệu, các máy khác đang mở web cũng thấy ngay.
+Ứng dụng chạy trên trình duyệt máy tính lẫn điện thoại, có thể thêm vào màn hình chính như một ứng dụng (vẫn cần mạng để dùng). Khi một người cập nhật dữ liệu, các máy khác đang mở web cũng thấy ngay.
 
 ## Tính năng
 
 | | Tính năng | Làm được gì |
 | :---: | :--- | :--- |
 | 📋 | **Đội hình sân 7** | Sơ đồ 3-1-2 kiểu Sofascore, kéo thả để đổi vị trí hoặc thay người; hiện điểm, bàn thắng, kiến tạo và thẻ phạt ngay trên sân |
-| 📡 | **Trận đấu trực tiếp** | Đồng hồ trận, tỉ số, ghi sự kiện bằng nút bấm hoặc giọng nói, đồng bộ giữa các thiết bị |
-| 🤖 | **Chấm điểm bằng AI** | Gemini kết hợp bộ luật riêng đọc diễn biến trận (hiểu cả biệt danh trong đội) rồi chấm từng người từ 4.0 đến 9.9 |
+| 📡 | **Trận đấu trực tiếp** | Đồng hồ trận, tỉ số, ghi sự kiện bằng nút bấm hoặc giọng nói, đồng bộ giữa các máy của Quản trị viên |
+| 🤖 | **Chấm điểm trận** | Gemini đọc diễn biến trận (hiểu cả biệt danh trong đội) rồi chấm từng người từ 4.0 đến 9.9; không có Gemini thì chấm bằng bộ luật có sẵn |
 | 🏆 | **Bảng vinh danh** | Xếp hạng điểm trung bình, Vua phá lưới và Vua kiến tạo |
 | 🧠 | **Sa bàn chiến thuật** | Kéo quân cờ, vẽ đường chạy, lưu bài phối hợp và cùng xem trực tiếp |
-| 💰 | **Quỹ đội** | Nạp quỹ, chia đều tiền sân và nước, trừ quỹ từng người bằng một nút; trừ nhầm thì hoàn tác được. Khách có người bảo lãnh thì trừ vào người bảo lãnh |
-| 🌦️ | **Thời tiết sân AKKA** | Dự báo 7 ngày cho hai khung giờ 20h45 và 22h15, chỉ số nên đá hay không (0–100%), mưa theo giờ và gợi ý giày |
-| 💬 | **Trợ lý FC TNT** | Hỏi bằng tiếng Việt về thời tiết, thống kê, kết quả trận; thành viên đã đăng nhập hỏi được cả quỹ. Dùng được ngay mà không cần khóa API |
+| 💰 | **Quỹ đội** | Nạp quỹ, chia đều tiền sân và nước, trừ vào ví mọi người ra sân bằng một nút; trừ nhầm thì hoàn tác được. Khách có người bảo lãnh thì trừ vào người bảo lãnh |
+| 🌦️ | **Thời tiết sân AKKA** | Dự báo 7 ngày cho hai khung giờ 20h45 và 22h15, điểm nên đá từ 0 đến 100, mưa theo giờ và gợi ý giày |
+| 💬 | **Trợ lý FC TNT** | Hỏi bằng tiếng Việt về thời tiết, thống kê, kết quả trận và quỹ. Không cần khóa API |
 | 📸 | **Khoảnh khắc** | Đăng album ảnh giữ đúng tỉ lệ, thả cảm xúc 🍻 ❤️ ⚽ 🔥 và bình luận; tìm kiếm, dòng thời gian, "ngày này năm xưa", sinh nhật sắp tới và tường ảnh |
-| 🎨 | **Poster kết quả** | Xuất ảnh vuông 1:1 hoặc dọc 9:16 với 4 phong cách để chia sẻ lên Facebook, Zalo |
+| 🎨 | **Poster kết quả** | Xuất ảnh vuông 1:1 hoặc dọc 9:16 với 4 bộ màu để chia sẻ lên Facebook, Zalo |
 
 ## Công nghệ
 
@@ -151,7 +151,7 @@ fc-tnt/
 ## Tài liệu thêm
 
 - [ARCHITECTURE.md](./ARCHITECTURE.md): kiến trúc và nơi tìm từng phần mã nguồn
-- [FEATURE_ROADMAP.md](./FEATURE_ROADMAP.md): tính năng đã có và kế hoạch sắp tới
+- [FEATURE_ROADMAP.md](./FEATURE_ROADMAP.md): tính năng đã có, giới hạn hiện tại và việc chưa làm
 - [finetune/README.md](./finetune/README.md): cách huấn luyện mô hình cho Trợ lý
 
 ---

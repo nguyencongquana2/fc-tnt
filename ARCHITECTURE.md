@@ -6,7 +6,7 @@ Tài liệu tóm tắt cấu trúc kỹ thuật và định hướng tra cứu m
 
 ## 1. Mục Đích Dự Án & Tech Stack
 
-- **Mục đích**: Ứng dụng web quản lý toàn diện cho đội bóng đá phủi **FC TNT**, bao gồm: quản lý danh sách cầu thủ, lập đội hình & sơ đồ chiến thuật sân 7 (3-1-2) chuẩn phong cách Sofascore, cập nhật trận đấu trực tiếp (Live Match), bảng vinh danh cá nhân, quản lý quỹ đội & tự trừ tiền sân từng trận, góc kỷ niệm (Moments), và dự báo thời tiết sân đấu cùng AI cố vấn chiến thuật.
+- **Mục đích**: Ứng dụng web của đội bóng đá phủi **FC TNT**: danh sách cầu thủ, sơ đồ trận sân 7 (3-1-2) kiểu Sofascore, ghi trận trực tiếp (Live Match), chấm điểm, bảng vinh danh, quỹ đội và trừ tiền sân từng trận, sa bàn chiến thuật, khoảnh khắc (Moments), dự báo thời tiết sân đấu và Trợ lý trả lời câu hỏi.
 - **Tech Stack**:
   - **Backend**: Node.js 22.18+ chạy trực tiếp TypeScript (không cần build), Express.js, MongoDB (Mongoose ODM).
   - **Realtime Sync**: Socket.IO (đồng bộ dữ liệu tức thì giữa các thiết bị khi có thay đổi).
@@ -20,7 +20,7 @@ Tài liệu tóm tắt cấu trúc kỹ thuật và định hướng tra cứu m
 
 ```
 FC-TNT/
-├── css/                  # [Mô-đun hoá] Hệ thống giao diện phân tầng
+├── css/                  # Giao diện, mỗi nhóm một file
 │   ├── base.css          # Design system, CSS variables, typography, navbar, modal base
 │   ├── icons.css         # Icon SVG Tabler (sprite trong index.html), màu tone-*
 │   ├── landing.css       # Trang giới thiệu cho người chưa đăng nhập
@@ -30,15 +30,15 @@ FC-TNT/
 │   ├── live.css          # Trợ lý sân cỏ Live Companion & Voice Logger
 │   ├── moments.css       # Bảng tin khoảnh khắc, photo grid Facebook & lightbox
 │   ├── finance.css       # Modal tiền sân & danh sách chia tiền
-│   ├── funds.css         # Sổ quỹ đội bóng, modal nạp quỹ linh hoạt & bảng số dư ví
+│   ├── funds.css         # Sổ quỹ đội bóng, modal nạp quỹ & bảng số dư ví
 │   ├── weather.css       # Thời tiết: thẻ 7 ngày, chi tiết giờ đá & hiệu ứng mưa, sấm chớp
 │   ├── assistant.css     # Robot nổi & khung trò chuyện của Trợ lý FC TNT
 │   ├── tactics.css       # Bảng sa bàn sân 7, quân cờ kéo thả, thanh công cụ vẽ & playbook
 │   ├── effects.css       # Cửa sổ xuất poster, vương miện & bục hạng nhất, gợn sóng khi bấm nút
-│   ├── responsive.css    # Tối ưu hóa hiển thị responsive mobile & tablet
+│   ├── responsive.css    # Bố cục trên điện thoại & máy tính bảng
 │   ├── ux.css            # Thanh tab dưới đáy, hộp thoại & menu "⋯" dùng chung, chữ không bị cắt
 │   ├── accessibility.css # Lớp truy cập nạp cuối: focus bàn phím, giảm chuyển động, chữ số thẳng cột
-│   └── style.css         # Master stylesheet hub hợp nhất toàn bộ bằng @import
+│   └── style.css         # Danh sách @import mọi stylesheet; index.html không dùng file này
 ├── js/                   # Module logic phía Client (SPA)
 │   ├── main.js           # Điểm vào: danh sách DUY NHẤT các module và thứ tự nạp (Vite đọc file này)
 │   ├── core.js           # [Decoupling] Service Locator & Event Bus trung tâm (window.TNT)
@@ -46,7 +46,7 @@ FC-TNT/
 │   ├── theme.js          # Nút đổi giao diện sáng/tối, lưu lựa chọn trên máy (tnt_theme)
 │   ├── pager.js          # Phân trang dùng chung (TNT.pager), giữ trang khi realtime vẽ lại
 │   ├── menu.js           # Menu "⋯" gom thao tác phụ: chỉ cần đánh dấu HTML .tnt-menu
-│   ├── app.js            # [Facade] Bộ điều phối khởi tạo ứng dụng & Dashboard (~280 dòng)
+│   ├── app.js            # [Facade] Khởi động ứng dụng & trang Tổng quan
 │   ├── app/              # [Mô-đun hoá] Phân tách nghiệp vụ xác thực & hồ sơ cá nhân
 │   │   ├── app-auth.js       # Quản lý PIN Admin, Thủ Quỹ, Đăng nhập Cầu thủ, Đổi mật khẩu & Header UI
 │   │   └── app-profile.js    # Modal hồ sơ cá nhân (My Profile Hub), cập nhật avatar & liên kết ví quỹ
@@ -59,7 +59,7 @@ FC-TNT/
 │   │   └── state-social.js    # Khoảnh khắc (Moments), cảm xúc, bình luận & kịch bản sa bàn (Tactics)
 │   ├── tactics/          # [Mô-đun hoá] Phân tách nghiệp vụ sa bàn sân 7
 │   │   ├── tactics-screen.js      # Toàn màn hình (Fullscreen) & tự động xoay ngang 90° trên Mobile
-│   │   ├── tactics-canvas.js      # Canvas vector engine, math uốn lượn, mũi tên & rAF 60fps
+│   │   ├── tactics-canvas.js      # Nét vẽ trên canvas: mũi tên, đường cong, vùng, nhãn chữ
 │   │   ├── tactics-pieces.js      # Quản lý 14 quân cờ, ma trận sơ đồ (3-1-2, 2-3-1, 3-2-1), kéo thả cảm ứng
 │   │   ├── tactics-playbook.js    # Kho bài tập mẫu, bộ lọc danh mục, thảo luận & lưu kịch bản
 │   │   └── tactics-realtime.js    # Điều phối phòng họp Socket.IO trực tiếp
@@ -72,21 +72,21 @@ FC-TNT/
 │   │   ├── matches-pitch-dnd.js   # Kéo-thả (Drag & Drop) hoán đổi vị trí & thay người ghế dự bị
 │   │   ├── matches-pitch-edit.js  # Thẻ chấm điểm nhanh (Quick Edit Card), thanh trượt & steppers
 │   │   ├── matches-pitch.js       # Render sa bàn sân 7 Sofascore (3-1-2), huy hiệu sự kiện & MOTM
-│   │   ├── matches-ai-review.js   # Bảng nhận xét phong độ, cuộn mượt, mở rộng/thu gọn & Filter Pills
+│   │   ├── matches-ai-review.js   # Bảng nhận xét phong độ, mở rộng/thu gọn & bộ lọc
 │   │   ├── matches-ai.js          # Modal chấm điểm AI (#ai-match-rating-modal), API Gemini & áp dụng rating
 │   │   ├── matches-live.js        # Trợ lý sân cỏ Live Companion (Orchestrator & Sync)
 │   │   ├── matches-live-save.js   # Lưu trận Live có xác nhận MongoDB & giữ draft khi lỗi
 │   │   ├── matches-live-report.js # Nhật ký sự kiện theo trận, tóm tắt Zalo & chuyển sang AI chấm điểm
 │   │   ├── matches-live-timer.js  # Đồng hồ thi đấu, Screen Wake Lock & điểm danh Roster
 │   │   ├── matches-live-events.js # Bộ chọn cầu thủ sự kiện nhanh & Timeline trực tiếp
-│   │   └── matches-live-voice.js  # Nhận diện giọng nói (Voice-to-Event) & phân tích Smart NLP
-│   ├── players.js        # [Facade] Bộ điều phối trung tâm module cầu thủ (~55 dòng)
+│   │   └── matches-live-voice.js  # Ghi sự kiện bằng giọng nói: nhận chữ rồi dò tên & từ khóa
+│   ├── players.js        # [Facade] Bộ điều phối trung tâm module cầu thủ
 │   ├── players/          # [Mô-đun hoá] Phân tách nghiệp vụ quản lý cầu thủ & tài khoản
 │   │   ├── players-list.js      # Render lưới thẻ FIFA cầu thủ (#players-grid-container) & ví quỹ
 │   │   ├── players-form.js      # Modal thêm/sửa (#player-modal), form submit & xóa cầu thủ
 │   │   ├── players-provision.js # Modal cấp tài khoản & đặt lại mật khẩu (#admin-provision-modal)
 │   │   └── players-profile.js   # Modal chi tiết hồ sơ (#player-profile-modal) & nén ảnh Canvas
-│   ├── finance.js        # [Facade] Bộ điều phối trung tâm chia tiền sân (~45 dòng)
+│   ├── finance.js        # [Facade] Bộ điều phối trung tâm chia tiền sân
 │   ├── finance/          # [Mô-đun hoá] Phân tách nghiệp vụ chia tiền sân
 │   │   ├── finance-modal.js      # Giao diện Modal (#match-finance-modal), form chi phí & tính toán
 │   │   ├── finance-checklist.js  # Danh sách chia tiền, trừ quỹ & xuất báo cáo Zalo
@@ -98,13 +98,13 @@ FC-TNT/
 │   │   ├── funds-history.js  # Modal lịch sử (#modal-funds-history), bộ lọc Filter Pills & bảng giao dịch
 │   │   └── funds-adjust.js   # Quyền Thủ Quỹ (PIN), điều chỉnh số dư thủ công & xuất báo cáo Zalo
 │   ├── awards.js         # Bảng vinh danh & danh hiệu
-│   ├── poster.js         # [Facade] Bộ điều phối trung tâm tạo poster ảnh (~45 dòng)
+│   ├── poster.js         # [Facade] Bộ điều phối trung tâm tạo poster ảnh
 │   ├── poster/           # [Mô-đun hoá] Phân tách nghiệp vụ kết xuất đồ họa Canvas & xuất file
 │   │   ├── poster-core.js     # Quản lý modal, lựa chọn (1:1 / 9:16, 4 bộ màu) & điều phối vẽ
 │   │   ├── poster-draw.js     # Bộ màu, mặt sân, tỉ số, chỉnh cỡ chữ & ngắt dòng
 │   │   ├── poster-elements.js # Phần thông tin: cầu thủ xuất sắc, ghi bàn, kiến tạo, đội hình
-│   │   └── poster-export.js   # Xuất ảnh PNG HD, sao chép ảnh vào Clipboard & Web Share API
-│   ├── moments.js        # [Facade] Bộ điều phối trung tâm module khoảnh khắc (~90 dòng)
+│   │   └── poster-export.js   # Tải ảnh PNG, sao chép ảnh vào Clipboard & Web Share API
+│   ├── moments.js        # [Facade] Bộ điều phối trung tâm module khoảnh khắc
 │   ├── moments/          # [Mô-đun hoá] Phân tách nghiệp vụ khoảnh khắc chi tiết
 │   │   ├── moments-feed.js        # Bảng tin khoảnh khắc, photo grid Facebook & thả cảm xúc
 │   │   ├── moments-comments.js    # Quản lý gửi/xóa bình luận an toàn & realtime Socket.IO
@@ -112,7 +112,7 @@ FC-TNT/
 │   │   ├── moments-upload.js      # Trích xuất metadata video, nén ảnh canvas & upload Cloudinary CDN
 │   │   ├── moments-modal.js       # Form đăng bài (#moment-form-modal), quản lý hàng đợi media & submit
 │   │   └── moments-sidebar.js     # Hai cột bên bảng tin (từ 1200px): tìm kiếm, danh mục, dòng thời gian, ngày này năm xưa, sinh nhật, tường ảnh
-│   ├── weather.js        # [Facade] Bộ điều phối trung tâm module thời tiết (~45 dòng)
+│   ├── weather.js        # [Facade] Bộ điều phối trung tâm module thời tiết
 │   ├── weather/          # [Mô-đun hoá] Phân tách nghiệp vụ thời tiết
 │   │   ├── weather-core.js   # Tải dự báo, thẻ 7 ngày & khung ở trang Tổng quan
 │   │   └── weather-radar.js  # Chi tiết ngày, 2 slot thi đấu & diễn biến 17h-24h
@@ -164,7 +164,7 @@ FC-TNT/
 │   ├── officialTactics.js # Bài chiến thuật mẫu sân 7, chỉ thêm khi database chưa có bài nào
 │   ├── tacticsPieces.js  # 15 quân cờ sân 7 mặc định & bóng dùng chung Server/Client (SSOT)
 │   ├── officialAliases.js # Bảng biệt danh của anh em, chỉ máy chủ nạp
-│   ├── playerAliases.js   # Phân giải tên cầu thủ cho AI NLP & Voice
+│   ├── playerAliases.js   # Các cách gọi tên cầu thủ, dùng khi chấm điểm & ghi bằng giọng nói
 │   ├── forecast.js        # Dự báo sân AKKA: đọc đúng giờ mưa, điểm nên đá, gợi ý giày
 │   ├── matchRating.js     # Bộ chấm điểm theo luật; giữ bàn thắng, kiến tạo đã lưu khi AI chấm
 │   ├── playerStats.js     # Thống kê cầu thủ & bảng xếp hạng (trang Vinh danh và Trợ lý dùng chung)
@@ -206,7 +206,7 @@ Chứa các định nghĩa Schema cấu trúc dữ liệu lưu trong MongoDB:
 
 ### `js/` (Logic Xử Lý Phía Client)
 Chứa toàn bộ logic giao diện, nghiệp vụ và tương tác dữ liệu:
-- `core.js`: [Decoupling & Clean Architecture] Cung cấp không gian tên tập trung `window.TNT` cùng Event Bus nội bộ (`TNT.bus` / `TNT.events`), áp dụng mẫu Service Locator & Mediator Pattern. Chuẩn hóa toàn bộ tiện ích dùng chung (`TNT.utils.escapeHtml`, `TNT.utils.formatMoney`, `TNT.utils.formatDate`, `TNT.utils.formatDay` cho ngày "DD/MM/YYYY", `TNT.utils.fundStatus` chia ví quỹ thành Dồi dào / Sắp hết / Hết quỹ / Đang nợ, `TNT.utils.copyToClipboard`), hộp thoại của web thay `alert`/`confirm` của trình duyệt (`await TNT.ui.confirm(nội dung, { title, okText, danger })` trả về true/false, `TNT.ui.alert`) và Hệ thống UI Toast tập trung (`TNT.ui.showToast`, tự động lắng nghe sự kiện `toast:show`, `toast:error`, `toast:success`, `toast:info`). Giải quyết triệt để phản mẫu Tight Coupling và ô nhiễm biến toàn cục, đồng thời tương thích ngược 100% (`window.escapeHtml`, `window.formatMoney`, `window.formatDay`, `window.fundStatus`, `window.showToast`). Không dùng `alert()`/`confirm()` của trình duyệt trong mã mới.
+- `core.js`: Không gian tên chung `window.TNT` (Service Locator) và Event Bus nội bộ (`TNT.bus` / `TNT.events`). Tiện ích dùng chung (`TNT.utils.escapeHtml`, `TNT.utils.formatMoney`, `TNT.utils.formatDate`, `TNT.utils.formatDay` cho ngày "DD/MM/YYYY", `TNT.utils.fundStatus` chia ví quỹ thành Dồi dào / Sắp hết / Hết quỹ / Đang nợ, `TNT.utils.copyToClipboard`), hộp thoại của web thay `alert`/`confirm` của trình duyệt (`await TNT.ui.confirm(nội dung, { title, okText, danger })` trả về true/false, `TNT.ui.alert`) và thông báo toast (`TNT.ui.showToast`, tự động lắng nghe sự kiện `toast:show`, `toast:error`, `toast:success`, `toast:info`). Các tên cũ trên `window` (`escapeHtml`, `formatMoney`, `formatDay`, `fundStatus`, `showToast`) vẫn dùng được. Không dùng `alert()`/`confirm()` của trình duyệt trong mã mới.
 - `main.js`: Điểm vào. Thêm file JS mới thì thêm một dòng `import` ở đây, đúng thứ tự (mixin trước, file ghép sau). Mọi file chạy ở chế độ ES module nên biến dùng chung phải đi qua `window` / `window.TNT`.
 - `api.js`: `TNT.api.get/post/put/patch/delete(path)` trả về `{ ok, status, data, error }`, tự gắn token của các phiên đang đăng nhập. Không gọi `fetch('/api/...')` trực tiếp ở nơi khác.
 - `menu.js`: Menu "⋯" gom các thao tác phụ hoặc nguy hiểm (ví dụ Xóa tất cả trận, thao tác trên thẻ cầu thủ, cài đặt Quản trị ở Tổng quan). Chỉ cần đánh dấu `.tnt-menu` > `.tnt-menu-trigger` + `.tnt-menu-list` > `.tnt-menu-item`. Lúc mở, danh sách được chuyển ra `body` và đặt vị trí cố định cạnh nút (tính cả zoom của trang) nên không bị khung `overflow: hidden` cắt; Esc, bấm ra ngoài, cuộn trang thì đóng; phím mũi tên chọn mục.
@@ -214,59 +214,59 @@ Chứa toàn bộ logic giao diện, nghiệp vụ và tương tác dữ liệu:
 - `state.js` & `state/`: [Mô-đun hoá] `window.stateManager` giữ dữ liệu dùng chung. Thao tác ghi ném lỗi nếu máy chủ chưa xác nhận, nên giao diện bọc bằng `TNT.ui.attempt(action, 'thông báo thành công')`. Phân tách thành 5 submodule:
   - `state/state-sync.js`: `write()` gửi thao tác ghi, `refresh(nhóm)` chỉ tải lại nhóm vừa đổi, bỏ kết quả tải cũ hơn thao tác ghi, tải lại toàn bộ khi có mạng trở lại.
   - `state/state-auth.js`: Quản lý mã PIN Quản trị viên, xác thực tài khoản thành viên PBKDF2 Token, đổi mật khẩu và cấp tài khoản.
-  - `state/state-players.js`: Quản lý danh sách cầu thủ, avatar, tính toán thống kê phong độ & bảng vinh danh (Top Goals/Assists/MOTM).
+  - `state/state-players.js`: Quản lý danh sách cầu thủ, avatar, tính thống kê phong độ & bảng vinh danh.
   - `state/state-matches.js`: Quản lý lịch sử trận đấu, kết quả, chi phí quỹ và tổng quan phong độ toàn đội.
   - `state/state-social.js`: Quản lý bài đăng khoảnh khắc (Moments), cảm xúc reactions, bình luận và kịch bản sa bàn chiến thuật (Tactics).
-- `app.js` & `app/`: [Mô-đun hoá] Điểm khởi đầu phía client & Dashboard, điều phối qua Facade trung tâm (~280 dòng) và phân tách thành 2 submodule chuyên biệt:
-  - `app/app-auth.js`: Quản lý sự kiện đăng nhập PIN Quản trị, quyền Thủ Quỹ, đăng nhập thành viên (giao diện 2 Tab chuyển đổi linh hoạt: Cầu thủ / Ban quản trị), đổi mật khẩu và cập nhật trạng thái huy hiệu header.
-  - `app/app-profile.js`: Quản lý Modal hồ sơ cá nhân (My Profile Hub), xem/sửa thông số phong độ, tải ảnh đại diện & kiểm tra số dư ví quỹ.
-- `tactics.js` & `tactics/`: [Mô-đun hoá] Sa bàn chiến thuật sân 7 HTML5 Canvas, điều phối qua Facade trung tâm và phân tách thành 5 submodule chuyên biệt:
+- `app.js` & `app/`: [Mô-đun hoá] Khởi động ứng dụng & trang Tổng quan, kèm 2 submodule:
+  - `app/app-auth.js`: Quản lý sự kiện đăng nhập PIN Quản trị, quyền Thủ Quỹ, đăng nhập thành viên (2 tab: Cầu thủ / Ban quản trị), đổi mật khẩu và cập nhật trạng thái huy hiệu header.
+  - `app/app-profile.js`: Quản lý Modal hồ sơ cá nhân, xem/sửa thông số phong độ, tải ảnh đại diện & kiểm tra số dư ví quỹ.
+- `tactics.js` & `tactics/`: [Mô-đun hoá] Sa bàn chiến thuật sân 7, gồm 5 submodule:
   - `tactics/tactics-screen.js`: Bộ điều khiển toàn màn hình (Fullscreen) và tự động xoay ngang 90° trên điện thoại.
-  - `tactics/tactics-canvas.js`: Engine vẽ vector (mũi tên, đường chuyền nét đứt, uốn cong Bézier, khoanh vùng highlight, nhãn chữ), Undo/Redo và render đồng bộ 60fps qua `requestAnimationFrame`.
-  - `tactics/tactics-pieces.js`: Quản lý 14 quân cờ sân 7 + bóng, ma trận sơ đồ (3-1-2, 2-3-1, 3-2-1), kéo thả cảm ứng mượt mà (rAF & `touchcancel`), modal đổi tên/số áo.
+  - `tactics/tactics-canvas.js`: Nét vẽ trên canvas (mũi tên, đường chuyền nét đứt, đường cong Bézier, khoanh vùng, nhãn chữ), hoàn tác và làm lại. Vẽ lại qua `requestAnimationFrame`, tối đa một lần mỗi khung hình.
+  - `tactics/tactics-pieces.js`: Quản lý 14 quân cờ sân 7 + bóng, sơ đồ (3-1-2, 2-3-1, 3-2-1), kéo thả bằng chuột và cảm ứng (có xử lý `touchcancel`), modal đổi tên/số áo.
   - `tactics/tactics-playbook.js`: Kho kịch bản bài tập mẫu, bộ lọc danh mục, thảo luận góp ý, thả tim và modal lưu bài tập mới.
-  - `tactics/tactics-realtime.js`: Điều phối phòng họp chiến thuật trực tiếp qua Socket.IO, tự động vào/rời phòng theo tab để tiết kiệm tài nguyên.
+  - `tactics/tactics-realtime.js`: Điều phối phòng họp chiến thuật trực tiếp qua Socket.IO, tự vào/rời phòng khi mở/rời tab.
 - `matches.js` & `matches/`: [Mô-đun hoá] Quản lý toàn bộ nghiệp vụ trận đấu, được điều phối qua facade `matches.js` và phân tách thành các submodule:
   - `matches/matches-list.js`: Render thẻ danh sách trận đấu trực quan và thẻ banner Live Match đang diễn ra.
   - `matches/matches-detail.js`: Quản lý Modal chi tiết trận (#match-detail-modal), dựng sa bàn sân 7 (3-1-2), danh sách dự bị & bộ lọc nhận xét phong độ cá nhân.
   - `matches/matches-form.js`: Quản lý Form tạo/sửa trận đấu (#match-form-modal), chọn danh sách tham gia, lưu trận & modal xác thực mã PIN an toàn khi sửa/xóa trận.
   - `matches/matches-guest.js`: Quản lý Thêm nhanh & Sửa thông tin Khách mời / Viện binh (#quick-add-guest-modal), tối giản biểu mẫu (họ tên, tên gọi, người bảo lãnh, vị trí, màu áo, đặc điểm nhận diện/mô tả), tự động sinh avatar Áo Đấu SVG theo màu & đưa ngay vào danh sách đăng ký ra sân.
-  - `matches/matches-pitch-dnd.js`: Engine kéo-thả (Drag & Drop) vị trí cầu thủ trên sân và cơ chế thay người vào/ra băng ghế dự bị.
+  - `matches/matches-pitch-dnd.js`: Kéo-thả vị trí cầu thủ trên sân và cơ chế thay người vào/ra băng ghế dự bị.
   - `matches/matches-pitch-edit.js`: Thẻ Quick Edit chấm điểm cá nhân (1 - 10), bộ đếm bàn thắng/kiến tạo/thẻ phạt và lưu điểm toàn đội.
-  - `matches/matches-pitch.js`: Render các vị trí trên sa bàn sân 7 Sofascore (3-1-2), huy hiệu sự kiện (⚽, 👟, 🟨, 🟥) và phân lớp màu điểm số chuẩn Sofascore.
-  - `matches/matches-ai-review.js`: Điều khiển UI bảng nhận xét phong độ từng cầu thủ, hỗ trợ cuộn mượt, thu gọn/mở rộng và bộ lọc Filter Pills.
+  - `matches/matches-pitch.js`: Vẽ các vị trí trên sân 3-1-2, huy hiệu sự kiện (⚽, 👟, 🟨, 🟥) và màu theo mức điểm.
+  - `matches/matches-ai-review.js`: Bảng nhận xét từng cầu thủ: thu gọn/mở rộng và bộ lọc.
   - `matches/matches-ai.js`: Quản lý Modal chấm điểm AI (#ai-match-rating-modal), gọi endpoint Gemini API, xem trước kết quả và áp dụng điểm số vào sơ đồ trận đấu.
-  - `matches/matches-live.js`: Bộ điều phối trung tâm Trợ lý sân cỏ Live Match, đồng bộ đám mây realtime qua Socket.IO và xuất báo cáo Zalo.
+  - `matches/matches-live.js`: Mở/đóng modal ghi trận trực tiếp, đồng bộ bản nháp giữa các máy Quản trị viên qua Socket.IO.
   - `matches/matches-live-save.js`: Tạo payload và lưu trận Live; chỉ xóa bản nháp sau khi MongoDB xác nhận, giữ nguyên dữ liệu khi mất mạng/token hết hạn.
   - `matches/matches-live-report.js`: Giữ nhật ký sự kiện của 10 trận gần nhất trên máy (localStorage, không thêm trường vào database) để lưu trận trước rồi chấm điểm sau; tóm tắt gửi Zalo; nút "Hết Giờ ➔ AI Chấm Điểm".
   - `matches/matches-live-timer.js`: Quản lý đồng hồ thi đấu sân phủi, giữ sáng màn hình ngoài trời (Screen Wake Lock) và điểm danh đội hình.
   - `matches/matches-live-events.js`: Ma trận nút chọn cầu thủ sự kiện nhanh, ghi nhận diễn biến và hiển thị dòng thời gian (Timeline).
-  - `matches/matches-live-voice.js`: Trợ lý ghi nhận sự kiện bằng giọng nói tiếng Việt tự nhiên (Web Speech API kết hợp Football NLP).
-- `players.js` & `players/`: [Mô-đun hoá] Quản lý cầu thủ, tài khoản & hồ sơ cá nhân, điều phối qua Facade trung tâm (~55 dòng) và phân tách thành 4 submodule chuyên biệt:
+  - `matches/matches-live-voice.js`: Ghi sự kiện bằng giọng nói tiếng Việt: Web Speech API đổi thành chữ, sau đó dò tên cầu thủ và từ khóa.
+- `players.js` & `players/`: [Mô-đun hoá] Quản lý cầu thủ, tài khoản & hồ sơ cá nhân, gồm 4 submodule:
   - `players/players-list.js`: Render lưới thẻ cầu thủ phong cách thẻ FIFA, hiển thị số áo, vị trí, số dư ví quỹ, đặc điểm nhận diện khách và bộ chỉ số phong độ.
   - `players/players-form.js`: Quản lý Modal thêm/sửa thông tin cầu thủ chính thức (#player-modal), tự động chuyển hướng sang modal sửa khách gọn nhẹ (#quick-add-guest-modal) khi chỉnh sửa viện binh/khách mời.
   - `players/players-provision.js`: Quản lý Modal cấp tài khoản thành viên (#admin-provision-modal), tạo mật khẩu ngẫu nhiên, gợi ý username & sao chép thông tin gửi Zalo.
-  - `players/players-profile.js`: Quản lý Modal hồ sơ chi tiết (#player-profile-modal), hiển thị huy hiệu Khách mời, người bảo lãnh, thẻ nổi bật đặc điểm nhận diện (VD: Đeo kính, người cao), xem lịch sử chấm điểm từng trận và Engine nén ảnh đại diện Canvas tự động.
-- `finance.js` & `finance/`: [Mô-đun hoá] Nghiệp vụ tính tiền sân & chia bill, điều phối qua Facade trung tâm (~57 dòng) và phân tách thành 3 submodule chuyên biệt:
+  - `players/players-profile.js`: Quản lý Modal hồ sơ chi tiết (#player-profile-modal), hiển thị huy hiệu Khách mời, người bảo lãnh, thẻ nổi bật đặc điểm nhận diện (VD: Đeo kính, người cao), lịch sử chấm điểm từng trận và nén ảnh đại diện trước khi gửi lên.
+- `finance.js` & `finance/`: [Mô-đun hoá] Tính tiền sân & chia tiền, gồm 3 submodule:
   - `finance/finance-modal.js`: Giao diện Modal (#match-finance-modal), nhập liệu chi phí, tự động tính chia đầu người & làm tròn. Hỗ trợ phân quyền liên thông cho cả Quản trị viên (Admin) và Thủ Quỹ (Treasurer).
   - `finance/finance-checklist.js`: Danh sách chia tiền (Đã trừ / Chưa trừ / Đã ứng tiền), nút Trừ Quỹ (trừ ví người bảo lãnh cho khách), ghi nhận tiền mặt cho khách không có bảo lãnh & xuất báo cáo Zalo.
   - `finance/finance-sync.js`: Gửi lần lượt các thay đổi tiền sân và cập nhật modal đang mở khi máy khác ghi nhận, vẫn giữ phần đang sửa dở.
-- `finance-funds.js` & `funds/`: [Mô-đun hoá] Phân hệ Sổ Quỹ Đội & Ví Thành Viên, điều phối qua Facade trung tâm và phân tách thành 4 submodule chuyên biệt:
-  - `funds/funds-core.js`: Quản lý trạng thái số dư, render bảng danh sách ví, thanh chỉ số an toàn quỹ đội (Coverage Bar), bộ lọc Filter Pills và tính năng sắp xếp đa chiều (Click header cột số dư ví / số áo trên Desktop kết hợp hộp chọn sắp xếp trên Mobile & Toolbar). Tự động lọc riêng biệt chỉ hiển thị thành viên chính thức, loại bỏ hoàn toàn viện binh/khách mời.
-  - `funds/funds-topup.js`: Quản lý Modal Nạp Quỹ / Thu Tiền (#modal-funds-topup), nhập số tiền hàng loạt (bulk inputs) và tính tổng tức thì.
-  - `funds/funds-history.js`: Quản lý Modal Lịch Sử Biến Động (#modal-funds-history), lọc loại giao dịch (nạp quỹ, trừ tiền sân, điều chỉnh), nhật ký chi tiết và tính năng độc quyền cho Thủ Quỹ: hoàn tác giao dịch bằng bút toán đảo (giao dịch gốc vẫn còn trong lịch sử), số dư trên mọi màn hình cập nhật ngay.
-  - `funds/funds-adjust.js`: Xác thực mã PIN Thủ Quỹ, điều chỉnh số dư ví cá nhân thủ công kèm lý do và chức năng sao chép báo cáo chi tiết gửi Zalo 1 chạm.
-- `awards.js`: Bảng vinh danh cá nhân (Top ghi bàn, Vua kiến tạo, Cầu thủ xuất sắc nhất MOTM, Găng tay vàng). Chọn kỳ tổng kết theo tháng, năm hoặc tất cả; kỳ đang xem lưu ở `localStorage` (`fc_tnt_awards_period`).
-- `poster.js` & `poster/`: [Mô-đun hoá] Bộ tạo poster ảnh thi đấu Full HD, điều phối qua Facade trung tâm (~45 dòng) và phân tách thành 4 submodule chuyên biệt:
+- `finance-funds.js` & `funds/`: [Mô-đun hoá] Sổ Quỹ Đội & Ví Thành Viên, gồm 4 submodule:
+  - `funds/funds-core.js`: Quản lý trạng thái số dư, render bảng danh sách ví, thanh chỉ số an toàn quỹ đội (Coverage Bar), bộ lọc trạng thái và sắp xếp (bấm tiêu đề cột số dư / số áo trên máy tính, hộp chọn trên điện thoại). Chỉ hiện thành viên chính thức, không có khách mời.
+  - `funds/funds-topup.js`: Quản lý Modal Nạp Quỹ / Thu Tiền (#modal-funds-topup), nhập số tiền cho nhiều người một lượt và tính tổng.
+  - `funds/funds-history.js`: Quản lý Modal Lịch Sử Biến Động (#modal-funds-history), lọc loại giao dịch (nạp quỹ, trừ tiền sân, điều chỉnh), nhật ký chi tiết. Riêng Thủ Quỹ được hoàn tác giao dịch bằng bút toán đảo (giao dịch gốc vẫn còn trong lịch sử), số dư trên mọi màn hình cập nhật ngay.
+  - `funds/funds-adjust.js`: Xác thực mã PIN Thủ Quỹ, điều chỉnh số dư ví cá nhân thủ công kèm lý do và sao chép báo cáo quỹ để gửi Zalo.
+- `awards.js`: Ba bảng xếp hạng: điểm trung bình, ghi bàn, kiến tạo. Chọn kỳ tổng kết theo tháng, năm hoặc tất cả; kỳ đang xem lưu ở `localStorage` (`fc_tnt_awards_period`).
+- `poster.js` & `poster/`: [Mô-đun hoá] Tạo poster kết quả trận, gồm 4 submodule:
   - `poster/poster-core.js`: Quản lý trạng thái poster, mở/đóng Modal (#poster-generator-modal), tải trước ảnh và font rồi mới vẽ theo 2 tỉ lệ (1:1 / 9:16).
   - `poster/poster-draw.js`: Bốn bộ màu `THEMES` (ô màu trên nút chọn nằm ở `.swatch-*` trong `effects.css`, đổi thì đổi cả hai), mặt sân có tỉ số lớn: mỗi đội một nửa sân, đội thua mờ hơn.
   - `poster/poster-elements.js`: Phần thông tin dưới mặt sân. Mỗi khối trả về chiều cao trước rồi mới vẽ; phần còn lại của ảnh dành cho mặt sân nên không có khoảng trống, nhiều người ghi bàn quá thì chữ tự nhỏ lại.
-  - `poster/poster-export.js`: Chức năng xuất ảnh PNG HD, 1-chạm sao chép ảnh vào Clipboard để dán trực tiếp vào Zalo/Facebook và gọi Web Share API trên di động.
-- `moments.js` & `moments/`: [Mô-đun hoá] Bảng tin khoảnh khắc & kỷ niệm đội bóng, điều phối qua Facade trung tâm (~90 dòng) và phân tách thành 5 submodule chuyên biệt:
+  - `poster/poster-export.js`: Tải ảnh PNG, sao chép ảnh vào Clipboard để dán vào Zalo/Facebook, chia sẻ qua Web Share API trên điện thoại.
+- `moments.js` & `moments/`: [Mô-đun hoá] Bảng tin khoảnh khắc, gồm 6 submodule:
   - `moments/moments-feed.js`: Hiển thị bảng tin & thả cảm xúc reactions (❤️, 🍺, ⚽, 🔥). Bài một ảnh: khung theo tỉ lệ ảnh (4:5 đến 1.91:1), ảnh vượt khung thu vừa và nền mờ lấp chỗ trống, không cắt. Bài nhiều ảnh: chọn bố cục lưới theo tỉ lệ ảnh đầu. Video Shorts/Reels/TikTok dùng khung 9:16.
-  - `moments/moments-comments.js`: Quản lý gửi/xóa bình luận an toàn chống XSS & đồng bộ realtime qua Socket.IO.
+  - `moments/moments-comments.js`: Gửi/xóa bình luận (nội dung luôn qua `escapeHtml`) & cập nhật realtime qua Socket.IO.
   - `moments/moments-lightbox.js`: Xem ảnh/video toàn màn hình (Modal Lightbox), chuyển ảnh trước/sau và hỗ trợ phím mũi tên.
-  - `moments/moments-upload.js`: Lõi xử lý đa phương tiện: đọc kích thước, thời lượng và ảnh bìa video (giữ tỉ lệ), nén ảnh client-side qua HTML5 Canvas & tải lên Cloudinary CDN có chữ ký số (ảnh trên 10MB gửi bản nén, ảnh HEIC đổi sang JPG). `mediaSrc(url, width)` / `mediaSrcset(url)` thêm `f_auto,q_auto,w_…` để ảnh Cloudinary vừa đủ nét mà nhẹ.
+  - `moments/moments-upload.js`: Xử lý ảnh và video trước khi đăng: đọc kích thước, thời lượng và ảnh bìa video (giữ tỉ lệ), nén ảnh client-side qua HTML5 Canvas & tải lên Cloudinary CDN có chữ ký số (ảnh trên 10MB gửi bản nén, ảnh HEIC đổi sang JPG). `mediaSrc(url, width)` / `mediaSrcset(url)` thêm `f_auto,q_auto,w_…` để ảnh Cloudinary vừa đủ nét mà nhẹ.
   - `moments/moments-modal.js`: Điều khiển Modal tạo/sửa bài (#moment-form-modal), gắn thẻ cầu thủ tham gia, quản lý hàng đợi sắp xếp media và gửi bài viết. `openCreateMomentModal(null, preset)` mở bài mới điền sẵn (đăng ảnh trận, chúc sinh nhật).
   - `moments/moments-sidebar.js`: Hai cột bên bảng tin trên màn hình từ 1200px. Bảng tin chỉ tải từng trang nên các cột dùng `GET /api/moments/overview` (tóm tắt mọi bài: ảnh bìa, vài ảnh đầu, số cảm xúc/bình luận, người được gắn thẻ). `focusMoment(id)` tải thêm trang cũ cho tới khi có bài rồi cuộn tới.
 - `weather.js` & `weather/`: [Mô-đun hoá] Thời tiết sân AKKA. Cách đọc giờ mưa, điểm nên đá và gợi ý giày chỉ nằm ở `utils/forecast.js`, máy chủ và trình duyệt dùng chung. Phân tách thành 2 submodule:
@@ -280,23 +280,23 @@ Chứa toàn bộ logic giao diện, nghiệp vụ và tương tác dữ liệu:
 - `visits.js`: Đếm lượt truy cập. Mỗi máy có một mã ngẫu nhiên trong `localStorage`; mở lại sau 30 phút là lượt mới, máy đang đăng nhập Quản trị viên không tính. Cả đội dùng chung Mã đội nên chỉ có số lượt và số máy, không có tên.
 - `effects.js`: Số thống kê chạy tăng dần khi mở tab, mưa và sấm chớp ở khung thời tiết (trời quang thì không vẽ gì), biểu tượng bay khi thả cảm xúc, gợn sóng khi bấm nút.
 
-### `css/` (Giao Diện & Hệ Thống Định Kiểu Phân Tầng)
-Toàn bộ stylesheet được mô-đun hóa chuyên biệt theo từng miền giao diện:
+### `css/` (Giao Diện)
+Mỗi nhóm giao diện một file:
 - `base.css`: Design system, biến màu sắc (`:root`), typography, nút bấm, navbar, modal base, xác thực PIN và footer. Trên máy tính trang thu nhỏ bằng `zoom` của body: 90% ở 1024–1599px, 100% từ 1600px; mức này nằm trong biến `--page-zoom`, các độ dài `vh`/`vw` bên trong trang (cột bên Khoảnh khắc, lightbox, trợ lý, trang giới thiệu) chia cho biến này để ra đúng kích thước màn hình.
 - `icons.css`: Kiểu cho icon SVG. Bộ Tabler Icons (MIT) nhúng dạng sprite `<symbol id="i-...">` ngay sau `<body>` trong `index.html`; dùng `<svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg>`, icon đặc thêm `icon-fill` và id hậu tố `-f`, màu có nghĩa dùng lớp `tone-*`.
 - `pitch-bg.css`: Hình nền "Sân cỏ đêm" cho khối `.pitch-bg` ngay đầu `<body>`. Đường kẻ sân tự vẽ một lần khi mở trang; vệt đèn quét chậm chỉ dùng `transform`; tắt hiệu ứng khi người dùng bật giảm chuyển động.
 - `pager.css`: Thanh phân trang dùng chung của `js/pager.js`.
 - `matches.css`: Sơ đồ chiến thuật sân 7 Sofascore (3-1-2), bố cục modal 2 cột, thẻ cầu thủ, kéo thả và AI rating reviews.
 - `live.css`: Giao diện Trợ lý sân cỏ Live Match, đồng hồ bấm giờ, ma trận nút bấm sự kiện và bảng điểm danh đội hình.
-- `moments.css`: Bảng tin khoảnh khắc, lưới ảnh Facebook, biểu cảm cảm xúc, bình luận và lightbox xem ảnh Full HD.
+- `moments.css`: Bảng tin khoảnh khắc, lưới ảnh Facebook, biểu cảm cảm xúc, bình luận và lightbox xem ảnh.
 - `finance.css`: Modal tiền sân và danh sách chia tiền.
 - `weather.css`: Thẻ dự báo 7 ngày, chi tiết khung giờ đá và hiệu ứng mưa, sấm chớp.
 - `assistant.css`: Robot và khung trò chuyện của Trợ lý; z-index nằm dưới mọi `.modal-overlay`.
 - `effects.css`: Cửa sổ xuất poster, vương miện và bục hạng nhất, gợn sóng khi bấm nút.
-- `responsive.css`: Tối ưu hóa toàn diện giao diện trên thiết bị di động và tablet (media queries, bottom nav bar, mobile touch).
+- `responsive.css`: Bố cục trên điện thoại và máy tính bảng, thanh điều hướng dưới, vùng chạm.
 - `ux.css`: Nạp sau `responsive.css`: thanh tab dưới đáy trên điện thoại (bỏ `backdrop-filter` của thanh menu vì nó làm phần tử `fixed` bên trong không xuống được đáy), nút trợ lý nhỏ lại, hộp thoại `TNT.ui.confirm`, menu `.tnt-menu`, chữ trên thẻ trận được xuống 2 dòng thay vì bị cắt, kết quả trận ghi bằng chữ, nút thao tác Sổ quỹ có chữ trên máy tính.
 - `accessibility.css`: Lớp truy cập nạp sau cùng: viền `:focus-visible`, tôn trọng `prefers-reduced-motion`, màu vùng chọn chữ, `caret-color` và `tabular-nums` cho tỉ số, điểm, số tiền.
-- `style.css`: File hub trung tâm nhập khẩu toàn bộ bằng `@import` phục vụ tương thích ngược.
+- `style.css`: Danh sách `@import` mọi stylesheet. `index.html` nạp từng file riêng, không dùng file này.
 
 ### `assets/` (Tài Nguyên Đồ Họa)
 Được phân cấp rõ ràng:
@@ -307,11 +307,11 @@ Toàn bộ stylesheet được mô-đun hóa chuyên biệt theo từng miền g
 ### `utils/` (Mô-đun Dùng Chung - Nguyên Tắc DRY)
 Áp dụng mẫu Universal Module Definition (UMD) để tái sử dụng mã nguồn đồng thời trên cả Node.js Backend (`module.exports`) và Trình duyệt Frontend (`window` global) mà không phụ thuộc vào bundler. Backend nạp chúng qua `src/shared/shared-utils.ts`:
 - `officialPlayers.js`: Nguồn sự thật duy nhất (Single Source of Truth - SSOT) cho danh sách 15 cầu thủ chính thức mặc định. Có thông tin riêng nên chỉ máy chủ dùng, không gửi xuống trình duyệt.
-- `guestJersey.js`: Nguồn sự thật duy nhất (SSOT) cho phân hệ Khách Mời / Viện Binh: bảng màu áo thi đấu (Trắng, Đỏ, Xanh, Vàng, Bra, Arg...), tự động sinh Vector SVG Avatar áo đấu theo màu sắc kèm ký hiệu/số áo, nhận diện `isGuestPlayer` và thuật toán phân giải người bảo lãnh `resolveGuestSponsor` dùng chung Client/Server (hỗ trợ tự động trừ ví người bảo lãnh). Mọi chỗ hiện ảnh cầu thủ đều gọi `avatarOf(player)`: ảnh thật của người đó, chưa có thì áo đấu mang số áo; không gán ảnh người lạ. `ownPhoto(url)` bỏ qua ảnh mẫu Unsplash còn lưu trong database cũ.
+- `guestJersey.js`: Nguồn sự thật duy nhất (SSOT) cho phân hệ Khách Mời / Viện Binh: bảng màu áo thi đấu (Trắng, Đỏ, Xanh, Vàng, Bra, Arg...), tự động sinh Vector SVG Avatar áo đấu theo màu sắc kèm ký hiệu/số áo, nhận diện `isGuestPlayer` và tìm người bảo lãnh `resolveGuestSponsor` dùng chung Client/Server (hỗ trợ tự động trừ ví người bảo lãnh). Mọi chỗ hiện ảnh cầu thủ đều gọi `avatarOf(player)`: ảnh thật của người đó, chưa có thì áo đấu mang số áo; không gán ảnh người lạ. `ownPhoto(url)` bỏ qua ảnh mẫu Unsplash còn lưu trong database cũ.
 - `officialTactics.js`: Kịch bản các bài tập chiến thuật sân 7 chuẩn mẫu (phạt góc, ném biên, thoát pressing), chỉ máy chủ dùng để tạo dữ liệu ban đầu. Không kèm bình luận hay lượt thích; chỉ thêm khi chưa có bài nào nên bài đã xóa không quay lại.
 - `tacticsPieces.js`: Nguồn sự thật duy nhất (SSOT) cho 15 quân cờ sân 7 và bóng mặc định, dùng chung giữa `src/modules/tactics/` và `js/tactics/tactics-pieces.js`.
 - `officialAliases.js`: Bảng biệt danh phủi. Có tên thật nên chỉ máy chủ nạp; trình duyệt nhận qua `/api/data` sau khi đăng nhập.
-- `playerAliases.js`: Thuật toán chuẩn hóa tên cầu thủ (`getPlayerAliases`). Phục vụ phân tích giọng nói (Voice-to-Event) ở frontend và NLP rating trận đấu của Gemini AI ở backend.
+- `playerAliases.js`: Các cách gọi tên một cầu thủ (`getPlayerAliases`): họ tên, biệt danh, số áo. Dùng khi ghi sự kiện bằng giọng nói và khi chấm điểm trận.
 - `forecast.js`: Biến dữ liệu Open-Meteo thành dự báo 7 ngày và điểm nên đá của 2 khung giờ. Open-Meteo ghi mưa từ 20h đến 21h ở mốc 21h, nên giờ `H` phải đọc ở mốc `H + 1`. Trời quang mà đã tối (`is_day` của Open-Meteo) thì icon là `clear-night`, mặt trăng.
 - `matchRating.js`: Bộ chấm điểm theo luật (`analyzeMatchWithNLP`), đếm bàn thắng và kiến tạo từ sự kiện Live (`countEventStats`), quy tắc số liệu cuối cùng (`reconcileStats`): AI không được làm mất bàn thắng, kiến tạo đã lưu. Máy chủ dùng khi không có Gemini, trình duyệt dùng khi mất kết nối. Kết quả ghi rõ `source` là bộ luật hay Gemini, kèm `notice` khi Gemini lỗi phải dùng bộ luật; cầu thủ không được nhắc tới thì nhận xét để trống.
 - `playerStats.js`: `computePlayerStats`, `rankPlayerStats`, cùng `filterMatchesByPeriod` / `listMatchPeriods` để tổng kết theo kỳ (`all`, `YYYY`, `YYYY-MM`). Trang Vinh danh, hồ sơ cầu thủ và Trợ lý dùng chung nên luôn ra cùng con số.
@@ -344,7 +344,7 @@ Toàn bộ stylesheet được mô-đun hóa chuyên biệt theo từng miền g
 
 ## 4. Bảng Tra Cứu Nhanh Khi Cần Chỉnh Sửa
 
-Khi cần can thiệp vào một tính năng, tra cứu trực tiếp theo bảng dưới đây:
+Muốn sửa tính năng nào thì mở file ở cột giữa:
 
 | Nội dung cần sửa đổi | File / Thư mục đích | Ghi chú |
 | :--- | :--- | :--- |
@@ -363,11 +363,11 @@ Khi cần can thiệp vào một tính năng, tra cứu trực tiếp theo bản
 | **Giao diện sân 7 Sofascore, Live Match** | [js/matches.js](js/matches.js) | Giao diện pitch Sofascore & live match |
 | **Chia tiền trận & trừ quỹ** | [js/finance.js](js/finance.js), [js/finance/](js/finance/), [src/modules/funds/](src/modules/funds/) | Công thức chia tiền, trừ quỹ từng người |
 | **Danh sách cầu thủ phía giao diện** | [js/players.js](js/players.js) | Render danh sách và modal cầu thủ |
-| **Bảng vinh danh, tính toán danh hiệu** | [js/awards.js](js/awards.js) | Top Goals/Assists/MOTM |
+| **Bảng vinh danh, tính toán danh hiệu** | [js/awards.js](js/awards.js) | Điểm trung bình, ghi bàn, kiến tạo. Cách tính ở [utils/playerStats.js](utils/playerStats.js) |
 | **Bài đăng kỷ niệm, bình luận phía Client** | [js/moments.js](js/moments.js) | Feed giao diện và tương tác |
 | **Dự báo thời tiết phía Client** | [js/weather.js](js/weather.js) | Giao diện dự báo thời tiết |
 | **Robot và khung trò chuyện** | [js/assistant.js](js/assistant.js), [css/assistant.css](css/assistant.css) | Giao diện Trợ lý FC TNT |
-| **Xuất ảnh đồ hoạ / Poster trận** | [js/poster.js](js/poster.js) | Xử lý canvas / html2canvas |
+| **Xuất ảnh đồ hoạ / Poster trận** | [js/poster.js](js/poster.js) | Vẽ trực tiếp trên canvas |
 | **Cấu trúc khung HTML, thẻ tab, modal popup** | [index.html](index.html) | Tìm theo `id="tab-..."` hoặc `id="modal-..."` |
 | **Màu sắc, kích thước, hiệu ứng CSS, responsive** | [css/](css/) | Mỗi nhóm giao diện một file, nạp từ `index.html` |
 | **Logo, robot Trợ lý** | [assets/images/](assets/images/) | Xuất lại từ ảnh gốc trong `Bong_Da/Logo/` khi đổi hình |
