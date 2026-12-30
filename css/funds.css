@@ -171,34 +171,13 @@
 .funds-summary-box {
   position: relative;
   overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 14px;
   padding: 0.85rem 1.1rem;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.funds-summary-box:hover {
-  transform: translateY(-2px);
-}
-
-.funds-summary-box.box-total {
-  border: 1px solid rgba(245, 158, 11, 0.4);
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), light-dark(rgba(247, 248, 251, 0.85), rgba(15, 23, 42, 0.85)));
-  box-shadow: 0 4px 18px light-dark(rgba(245, 158, 11, 0.06), rgba(245, 158, 11, 0.1));
-}
-
-.funds-summary-box.box-positive {
-  border: 1px solid rgba(16, 185, 129, 0.4);
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), light-dark(rgba(247, 248, 251, 0.85), rgba(15, 23, 42, 0.85)));
-  box-shadow: 0 4px 18px light-dark(rgba(16, 185, 129, 0.06), rgba(16, 185, 129, 0.1));
-}
-
-.funds-summary-box.box-negative {
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), light-dark(rgba(247, 248, 251, 0.85), rgba(15, 23, 42, 0.85)));
-  box-shadow: 0 4px 18px light-dark(rgba(239, 68, 68, 0.06), rgba(239, 68, 68, 0.1));
 }
 
 .funds-summary-box .box-watermark {
@@ -242,10 +221,7 @@
 }
 
 /* =========================================================================
-   THANH TIẾN ĐỘ ĐỘ PHỦ QUỸ (FUND COVERAGE PROGRESS)
-   ========================================================================= */
-/* =========================================================================
-   2. HEALTH & COVERAGE CARD (CHỈ SỐ AN TOÀN QUỸ ĐỘI)
+   2. TÌNH TRẠNG VÍ THÀNH VIÊN
    ========================================================================= */
 .funds-health-card {
   display: flex;
@@ -292,33 +268,19 @@
   color: var(--text-dim, light-dark(#475569, #94a3b8));
 }
 
-.funds-health-badge {
-  font-size: max(0.75rem, var(--text-min));
-  font-weight: 800;
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  background: rgba(16, 185, 129, 0.15);
-  color: var(--accent-emerald, light-dark(#0a7753, #10b981));
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  white-space: nowrap;
-}
-
-.funds-progress-track,
-.coverage-track {
-  height: 7px;
-  background: light-dark(rgba(15, 23, 42, 0.06), rgba(255, 255, 255, 0.08));
+/* Thanh chia theo số người ở từng trạng thái ví, cùng màu với chú thích bên dưới */
+.funds-status-bar {
+  display: flex;
+  gap: 2px;
+  height: 8px;
   border-radius: 999px;
   overflow: hidden;
-  position: relative;
 }
 
-.funds-progress-fill,
-.coverage-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #10b981, #f59e0b);
-  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
+.funds-status-bar .bar-good { background: var(--accent-emerald); }
+.funds-status-bar .bar-low { background: light-dark(#ca8a04, #facc15); }
+.funds-status-bar .bar-empty { background: light-dark(#94a3b8, #64748b); }
+.funds-status-bar .bar-debt { background: light-dark(#dc2626, #ef4444); }
 
 .funds-stats-pills {
   display: flex;
@@ -837,10 +799,6 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 0.45rem;
-  }
-
-  .funds-health-badge {
-    align-self: flex-start;
   }
 
   .funds-stats-pills {

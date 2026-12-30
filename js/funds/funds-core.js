@@ -327,48 +327,47 @@
       const lowPlayers = countOf('low');
       const emptyPlayers = countOf('empty');
       const goodPlayers = countOf('good');
-      const positivePlayers = activeBalances.filter(p => (Number(p.fundBalance) || 0) > 0).length;
-      const coveragePercent = totalPlayers > 0 ? Math.round((positivePlayers / totalPlayers) * 100) : 0;
 
       const negativeDisplay = calcNegativeFund > 0 ? `-${this.formatMoney(calcNegativeFund)}` : '0đ';
       const negativeClass = calcNegativeFund > 0 ? 'text-danger' : 'text-neutral';
 
       container.innerHTML = `
-        <!-- 1. TOP SUMMARY CARDS (3 THẺ GRADIENT CÓ WATERMARK) -->
+        <!-- 1. TỔNG QUỸ, TỔNG DƯ, TỔNG NỢ -->
         <div class="funds-summary-grid">
-          <div class="funds-summary-box box-total">
+          <div class="funds-summary-box">
             <div class="box-watermark"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></div>
             <span class="box-label">Tổng Quỹ Hiện Có</span>
             <strong class="box-value ${calcTotalFund >= 0 ? 'text-positive' : 'text-danger'}">
               ${this.formatMoney(calcTotalFund)}
             </strong>
           </div>
-          <div class="funds-summary-box box-positive">
+          <div class="funds-summary-box">
             <div class="box-watermark"><svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg></div>
             <span class="box-label">Tổng Dư Có Sẵn</span>
             <strong class="box-value text-positive">${this.formatMoney(calcPositiveFund)}</strong>
           </div>
-          <div class="funds-summary-box box-negative">
+          <div class="funds-summary-box">
             <div class="box-watermark"><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg></div>
             <span class="box-label">Tổng Anh Em Đang Nợ</span>
             <strong class="box-value ${negativeClass}">${negativeDisplay}</strong>
           </div>
         </div>
 
-        <!-- 2. HEALTH & COVERAGE BAR -->
+        <!-- 2. BAO NHIÊU NGƯỜI CÒN TIỀN, SẮP HẾT, HẾT, ĐANG NỢ (màu trên thanh khớp với chú thích bên dưới) -->
         <div class="funds-health-card">
           <div class="funds-health-header">
             <div class="funds-health-title">
-              <span style="font-size: 1.1rem;"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+              <span style="font-size: 1.1rem;"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></span>
               <div>
-                <strong>Chỉ Số An Toàn Quỹ Đội</strong>
-                <span class="funds-health-sub">Tỉ lệ thành viên có số dư dương trong ví cá nhân</span>
+                <strong>Tình Trạng Ví Thành Viên</strong>
+                <span class="funds-health-sub">${goodPlayers + lowPlayers}/${totalPlayers} người còn tiền trong ví</span>
               </div>
             </div>
-            <span class="funds-health-badge">${coveragePercent}% An toàn</span>
           </div>
-          <div class="funds-progress-track">
-            <div class="funds-progress-fill" style="width: ${coveragePercent}%;"></div>
+          <div class="funds-status-bar" aria-hidden="true">
+            ${[['good', goodPlayers], ['low', lowPlayers], ['empty', emptyPlayers], ['debt', debtPlayers]]
+              .filter(([, count]) => count > 0)
+              .map(([key, count]) => `<span class="bar-${key}" style="flex-grow: ${count};"></span>`).join('')}
           </div>
           <div class="funds-stats-pills">
             <span class="funds-stat-pill pill-good"><svg class="icon icon-fill tone-green" aria-hidden="true"><use href="#i-point-f"/></svg> Dồi dào: <strong>${goodPlayers}</strong></span>

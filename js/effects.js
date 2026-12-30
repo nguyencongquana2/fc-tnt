@@ -1,55 +1,15 @@
 /**
- * FC TNT - Premium Visual Effects Engine
- * 3D Holographic Tilt, Number Counters, Pitch Radar, Ambient Particles, Floating Reactions & Neon Ripples
+ * FC TNT - Hiệu ứng giao diện
+ * Số chạy tăng dần, mưa và sấm chớp ở khung thời tiết, biểu tượng bay khi thả cảm xúc, gợn sóng khi bấm nút.
  */
 
 (function () {
   'use strict';
 
   // ==========================================
-  // 1. 3D HOLOGRAPHIC PARALLAX TILT EFFECT
+  // 1. SỐ CHẠY TĂNG DẦN
   // ==========================================
-  function init3DHolographicTilt() {
-    const cardSelectors = '.player-fifa-card, .podium-player-card, .trophy-showcase-card, .hero-match-card, .next-match-card';
-
-    document.addEventListener('mousemove', (e) => {
-      const target = e.target.closest(cardSelectors);
-      if (!target) return;
-
-      const rect = target.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-
-      // Góc nghiêng tối đa ±12 độ
-      const rotateX = ((y - centerY) / centerY) * -10;
-      const rotateY = ((x - centerX) / centerX) * 10;
-
-      const percentX = (x / rect.width) * 100;
-      const percentY = (y / rect.height) * 100;
-
-      target.style.setProperty('--holo-x', `${percentX}%`);
-      target.style.setProperty('--holo-y', `${percentY}%`);
-      target.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.03, 1.03, 1.03)`;
-      target.classList.add('is-tilting');
-    });
-
-    // Reset khi chuột rời khỏi thẻ
-    document.addEventListener('mouseout', (e) => {
-      const target = e.target.closest(cardSelectors);
-      if (target && (!e.relatedTarget || !target.contains(e.relatedTarget))) {
-        target.style.transform = '';
-        target.classList.remove('is-tilting');
-      }
-    });
-  }
-
-  // ==========================================
-  // 2. NUMBER ROLL / COUNT-UP ANIMATION
-  // ==========================================
-  function animateNumber(element, start, end, duration = 1200, isFloat = false) {
+  function animateNumber(element, start, end, duration = 1200, decimals = 0) {
     if (!element) return;
     const startTime = performance.now();
 
@@ -61,8 +21,8 @@
       const ease = 1 - Math.pow(1 - progress, 3);
       const currentVal = start + (end - start) * ease;
 
-      if (isFloat) {
-        element.textContent = currentVal.toFixed(1);
+      if (decimals) {
+        element.textContent = currentVal.toFixed(decimals);
       } else {
         element.textContent = Math.floor(currentVal).toLocaleString('vi-VN');
       }
@@ -70,8 +30,8 @@
       if (progress < 1) {
         requestAnimationFrame(update);
       } else {
-        if (isFloat) {
-          element.textContent = end.toFixed(1);
+        if (decimals) {
+          element.textContent = end.toFixed(decimals);
         } else {
           element.textContent = end.toLocaleString('vi-VN');
         }
@@ -90,42 +50,14 @@
       const num = parseFloat(rawText);
       if (!isNaN(num) && num > 0) {
         el.dataset.animated = 'true';
-        const isFloat = rawText.includes('.');
-        animateNumber(el, 0, num, 900, isFloat);
+        const decimals = rawText.split('.')[1]?.length || 0; // giữ đúng số chữ số lẻ: 7.32 không thành 7.3
+        animateNumber(el, 0, num, 900, decimals);
       }
     });
   }
 
   // ==========================================
-  // 3. TACTICAL PITCH RADAR & PERFORMANCE AURA
-  // ==========================================
-  function injectPitchRadar() {
-    const pitches = document.querySelectorAll('.sofascore-pitch-container, #sofascore-pitch-dropzone, .pitch-container, .sofascore-pitch');
-    pitches.forEach((pitch) => {
-      if (!pitch.querySelector('.tactical-pitch-radar')) {
-        const radar = document.createElement('div');
-        radar.className = 'tactical-pitch-radar';
-        radar.innerHTML = '<div class="radar-scan-beam"></div><div class="radar-scan-trail"></div>';
-        pitch.insertBefore(radar, pitch.firstChild);
-      }
-    });
-
-    // Thêm hào quang phát sáng thở cho các cầu thủ rating cao (>= 8.0)
-    document.querySelectorAll('.sofascore-player-node').forEach(node => {
-      const ratingBox = node.querySelector('.sofa-rating-box');
-      if (ratingBox) {
-        const rating = parseFloat(ratingBox.textContent.trim());
-        if (rating >= 8.0) {
-          node.classList.add('rating-high-aura');
-        } else {
-          node.classList.remove('rating-high-aura');
-        }
-      }
-    });
-  }
-
-  // ==========================================
-  // 4. WEATHER DYNAMIC AMBIENT PARTICLES
+  // 2. MƯA, SẤM CHỚP VÀ MÂY Ở KHUNG THỜI TIẾT
   // ==========================================
   function applyWeatherParticles(container, weatherCode = 0, rainProb = 0) {
     if (!container) return;
@@ -134,13 +66,13 @@
     const existing = container.querySelector('.weather-particles-overlay');
     if (existing) existing.remove();
 
-    const overlay = document.createElement('div');
-    overlay.className = 'weather-particles-overlay';
-
-    // Xác định kiểu thời tiết (Rain, Thunder, Sunny, Cloudy)
     const isThunder = weatherCode >= 95;
     const isRainy = (weatherCode >= 50 && weatherCode <= 82) || rainProb >= 45 || isThunder;
-    const isSunny = (weatherCode === 0 || weatherCode === 1) && rainProb < 20;
+    // Giờ đá là buổi tối nên trời quang thì để yên, không vẽ gì
+    if (!isRainy && weatherCode <= 1) return;
+
+    const overlay = document.createElement('div');
+    overlay.className = 'weather-particles-overlay';
 
     if (isThunder) {
       const flash = document.createElement('div');
@@ -167,14 +99,6 @@
         ripple.style.animationDelay = `${(j * 0.28).toFixed(2)}s`;
         overlay.appendChild(ripple);
       }
-    } else if (isSunny) {
-      const corona = document.createElement('div');
-      corona.className = 'weather-sun-corona';
-      overlay.appendChild(corona);
-
-      const ray = document.createElement('div');
-      ray.className = 'weather-sun-ray';
-      overlay.appendChild(ray);
     } else {
       // Mây nhẹ / mát mẻ
       const mist = document.createElement('div');
@@ -185,17 +109,8 @@
     container.appendChild(overlay);
   }
 
-  function initWeatherAmbientFx() {
-    const banners = document.querySelectorAll('.dash-weather-banner, .slot-focus-card, .day-detail-panel');
-    banners.forEach(b => {
-      if (!b.querySelector('.weather-particles-overlay')) {
-        applyWeatherParticles(b, 61, 60);
-      }
-    });
-  }
-
   // ==========================================
-  // 5. FLOATING EMOJI EXPLOSION / REACTION BURST
+  // 3. BIỂU TƯỢNG BAY KHI THẢ CẢM XÚC
   // ==========================================
   function spawnFloatingReaction(originElement, reactionType) {
     if (!originElement) return;
@@ -230,7 +145,7 @@
   }
 
   // ==========================================
-  // 6. GLOBAL NEON RIPPLE EFFECT
+  // 4. GỢN SÓNG KHI BẤM NÚT
   // ==========================================
   function initGlobalRippleEffect() {
     const rippleSelectors = '.btn, .tab-btn, .reaction-btn, .slot-toggle-btn, .moment-category-pill, .review-filter-btn';
@@ -258,27 +173,16 @@
   }
 
   // ==========================================
-  // INITIALIZE ENGINE
+  // KHỞI ĐỘNG
   // ==========================================
   function initEffects() {
-    init3DHolographicTilt();
-    injectPitchRadar();
-    initWeatherAmbientFx();
     initGlobalRippleEffect();
-
-    // Quan sát thay đổi DOM để kích hoạt hiệu ứng tự động
-    const observer = new MutationObserver(() => {
-      injectPitchRadar();
-    });
-
-    observer.observe(document.body, { childList: true, subtree: true });
 
     // Lắng nghe sự kiện chuyển Tab để chạy lại hiệu ứng nhảy số
     window.addEventListener('tabChanged', () => {
       setTimeout(() => {
         document.querySelectorAll('[data-animated="true"]').forEach(el => el.removeAttribute('data-animated'));
         triggerStatsCounter();
-        injectPitchRadar();
       }, 100);
     });
 
@@ -295,7 +199,6 @@
   const tntEffects = {
     animateNumber,
     triggerStatsCounter,
-    injectPitchRadar,
     applyWeatherParticles,
     spawnFloatingReaction
   };

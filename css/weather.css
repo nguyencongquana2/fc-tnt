@@ -1,6 +1,6 @@
 /**
  * FC TNT - Weather & Pitch AI System
- * Radar Canvas, 7-Day Forecast Cards & Dynamic Particles (Rain, Sun, Thunder, Clouds)
+ * Thẻ dự báo 7 ngày, chi tiết khung giờ đá, hiệu ứng mưa và sấm chớp
  */
 /* ==========================================================================
    WEATHER & PITCH AI SYSTEM (SÂN BÓNG ĐÁ AKKA CHU VĂN AN)
@@ -8,8 +8,8 @@
 
 /* Dashboard Live Weather Banner */
 .dash-weather-banner {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(6, 182, 212, 0.08) 50%, light-dark(rgba(244, 247, 250, 0.85), rgba(22, 31, 49, 0.85)) 100%);
-  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 1rem 1.25rem;
   display: flex;
@@ -18,16 +18,13 @@
   gap: 1rem;
   flex-wrap: wrap;
   cursor: pointer;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 20px light-dark(rgba(15, 23, 42, 0.07), rgba(0, 0, 0, 0.25));
+  transition: border-color var(--transition-fast);
   position: relative;
   overflow: hidden;
 }
 
 .dash-weather-banner:hover {
-  border-color: var(--accent-emerald);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 28px light-dark(rgba(16, 185, 129, 0.12), rgba(16, 185, 129, 0.2));
+  border-color: light-dark(rgba(15, 23, 42, 0.27), rgba(255, 255, 255, 0.2));
 }
 
 .weather-banner-left {
@@ -226,7 +223,7 @@
 }
 
 .weather-day-card.active {
-  background: linear-gradient(180deg, rgba(16, 185, 129, 0.15) 0%, light-dark(rgba(244, 247, 250, 0.95), rgba(22, 31, 49, 0.95)) 100%);
+  background: light-dark(#eaf5f0, #14302c);
   border: 2px solid var(--accent-emerald);
   transform: translateY(-3px);
 }
@@ -752,7 +749,7 @@
 
 
 /* ==========================================================================
-   WEATHER DYNAMIC PARTICLES (RAIN, SUN, THUNDER, CLOUDS)
+   HIỆU ỨNG MƯA, SẤM CHỚP VÀ MÂY
    ========================================================================== */
 .weather-particles-overlay {
   position: absolute;
@@ -799,48 +796,6 @@
 @keyframes rainRipplePulse {
   0% { transform: scale(0.2); opacity: 0.8; }
   100% { transform: scale(2.2); opacity: 0; }
-}
-
-/* Sunny & Heat Flare Effect */
-.weather-sun-corona {
-  position: absolute;
-  top: -40px;
-  right: -30px;
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(251, 191, 36, 0.35) 0%, rgba(245, 158, 11, 0.15) 50%, transparent 70%);
-  filter: blur(20px);
-  animation: sunCoronaPulse 3.5s ease-in-out infinite alternate;
-}
-
-@keyframes sunCoronaPulse {
-  0% { transform: scale(0.85); opacity: 0.6; }
-  100% { transform: scale(1.25); opacity: 1; }
-}
-
-.weather-sun-ray {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 250px;
-  height: 250px;
-  background: conic-gradient(
-    from 0deg at 100% 0%,
-    rgba(251, 191, 36, 0.08) 0deg,
-    transparent 30deg,
-    rgba(251, 191, 36, 0.12) 60deg,
-    transparent 90deg,
-    rgba(251, 191, 36, 0.08) 120deg,
-    transparent 150deg
-  );
-  pointer-events: none;
-  animation: sunRayRotate 20s linear infinite;
-}
-
-@keyframes sunRayRotate {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
 }
 
 /* Thunder Flash */

@@ -1,6 +1,6 @@
 /**
- * FC TNT - Visual Effects & Animations
- * 3D Holographic Tilt, Crown & Podium, Neon Lasers, Poster Canvas
+ * FC TNT - Hiệu ứng giao diện
+ * Cửa sổ xuất poster, vương miện và bục hạng nhất, gợn sóng khi bấm nút
  */
 /* ==========================================================================
    POSTER GENERATOR MODAL & STYLES
@@ -139,6 +139,21 @@
   font-weight: 800;
 }
 
+/* Ô màu trên nút: mặt sân và phần thông tin của bộ màu đó (THEMES trong js/poster/poster-draw.js) */
+.poster-theme-swatch {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: 0.35em;
+  border: 1px solid light-dark(rgba(15, 23, 42, 0.3), rgba(255, 255, 255, 0.35));
+  border-radius: 3px;
+  vertical-align: -0.2em;
+}
+.swatch-green { background: linear-gradient(#0b6b43 60%, #f7f8f4 60%); }
+.swatch-gold { background: linear-gradient(#f2a900 60%, #1b1609 60%); }
+.swatch-red { background: linear-gradient(#b3201c 60%, #fbf6f3 60%); }
+.swatch-night { background: linear-gradient(#17301f 60%, #0a1410 60%); }
+
 .poster-checkbox-list {
   display: flex;
   flex-direction: column;
@@ -182,64 +197,6 @@
   #poster-canvas {
     max-height: 360px;
   }
-}
-
-
-/* ==========================================================================
-   3D HOLOGRAPHIC TILT & RAINBOW FOIL SHEEN
-   ========================================================================== */
-.player-fifa-card,
-.podium-player-card,
-.trophy-showcase-card,
-.hero-match-card,
-.next-match-card {
-  position: relative;
-  transform-style: preserve-3d;
-  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.4, 1), box-shadow 0.3s ease;
-  will-change: transform;
-}
-
-.player-fifa-card::before,
-.podium-player-card::before,
-.next-match-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(
-    circle at var(--holo-x, 50%) var(--holo-y, 50%),
-    light-dark(rgba(15, 23, 42, 0.21), rgba(255, 255, 255, 0.28)) 0%,
-    rgba(56, 189, 248, 0.18) 25%,
-    rgba(245, 158, 11, 0.16) 50%,
-    rgba(168, 85, 247, 0.14) 75%,
-    transparent 100%
-  );
-  opacity: 0;
-  mix-blend-mode: color-dodge;
-  transition: opacity 0.3s ease;
-  z-index: 5;
-}
-
-.player-fifa-card.is-tilting::before,
-.podium-player-card.is-tilting::before,
-.next-match-card.is-tilting::before {
-  opacity: 1;
-}
-
-.player-fifa-card:hover {
-  box-shadow: 0 20px 40px -10px light-dark(rgba(15, 23, 42, 0.196), rgba(0, 0, 0, 0.7)); 
-}
-
-.player-fifa-card:hover .player-avatar-large {
-  transform: translateZ(24px) scale(1.06);
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.player-fifa-card:hover .player-card-bg-number {
-  color: light-dark(rgba(10, 119, 83, 0.22), rgba(16, 185, 129, 0.22));
-  transform: translateZ(10px) scale(1.05);
-  transition: all 0.3s ease;
 }
 
 

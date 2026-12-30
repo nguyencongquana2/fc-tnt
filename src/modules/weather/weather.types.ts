@@ -6,7 +6,7 @@ export interface ForecastSlot {
   rainMm: number;
   weatherCode: number;
   weatherLabel: string;
-  weatherIcon: 'clear' | 'cloudy' | 'rain' | 'storm';
+  weatherIcon: 'clear' | 'clear-night' | 'cloudy' | 'rain' | 'storm';
   score: number;
   status: 'ideal' | 'playable' | 'caution' | 'cancel';
   statusText: string;
@@ -25,13 +25,16 @@ export interface ForecastDay {
   weatherLabel: string;
   weatherIcon: ForecastSlot['weatherIcon'];
   slots: { slot_1: ForecastSlot; slot_2: ForecastSlot };
-  eveningTimeline: { hour: string; temperature: number; rainMm: number; rainProbability: number; pitchState: string }[];
+  eveningTimeline: {
+    hour: string; temperature: number; rainMm: number; rainProbability: number; pitchState: string;
+    weatherIcon: ForecastSlot['weatherIcon'];
+  }[];
 }
 
 /** Phần dùng đến trong phản hồi của Open-Meteo. */
 export interface RawForecast {
   hourly: { time: string[] } & Record<
-    'temperature_2m' | 'apparent_temperature' | 'precipitation_probability' | 'precipitation' | 'weather_code', number[]>;
+    'temperature_2m' | 'apparent_temperature' | 'precipitation_probability' | 'precipitation' | 'weather_code' | 'is_day', number[]>;
   daily: { time: string[] } & Record<
     'weather_code' | 'temperature_2m_max' | 'temperature_2m_min' | 'precipitation_probability_max', number[]>;
 }

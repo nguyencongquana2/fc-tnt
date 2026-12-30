@@ -17,6 +17,7 @@
   const svgIcon = (id, tone) => `<svg class="icon tone-${tone}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const ICONS = {
     clear: svgIcon('sun', 'gold'),
+    'clear-night': svgIcon('moon-stars', 'gold'),
     cloudy: svgIcon('cloud', 'silver'),
     rain: svgIcon('cloud-rain', 'blue'),
     storm: svgIcon('cloud-storm', 'purple')
@@ -179,7 +180,7 @@
           <div class="weather-banner-left">
             <div class="weather-live-badge">DỰ BÁO SÂN AKKA</div>
             <div class="weather-banner-headline">
-              <span class="weather-big-icon">${this.weatherSvg(today.weatherIcon)}</span>
+              <span class="weather-big-icon">${this.weatherSvg(s1.weatherIcon)}</span>
               <div>
                 <div class="weather-venue-name">Sân Bóng AKKA • 68 ĐL Chu Văn An</div>
                 <div class="weather-headline-desc">
@@ -198,7 +199,7 @@
               <span class="slot-label">22h15:</span>
               <span class="slot-val">${s2.score}/100 • ${s2.statusText}</span>
             </div>
-            <span class="btn btn-sm btn-gold weather-cta-btn" role="button" tabindex="0"><svg class="icon" aria-hidden="true"><use href="#i-cloud-rain"/></svg> Xem Dự Báo 7 Ngày &rarr;</span>
+            <span class="btn btn-sm btn-secondary weather-cta-btn" role="button" tabindex="0"><svg class="icon" aria-hidden="true"><use href="#i-cloud-rain"/></svg> Xem Dự Báo 7 Ngày &rarr;</span>
           </div>
         </div>
       `;

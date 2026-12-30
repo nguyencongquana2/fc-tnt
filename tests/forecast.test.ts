@@ -24,7 +24,8 @@ function rawForecast(marks: Record<number, Mark> = {}): RawForecast {
       apparent_temperature: hourly(mark => mark.temperature ?? 22),
       precipitation: hourly(mark => mark.rain ?? 0),
       precipitation_probability: hourly(mark => mark.chance ?? 0),
-      weather_code: hourly(mark => mark.code ?? 0)
+      weather_code: hourly(mark => mark.code ?? 0),
+      is_day: Array.from({ length: 8 * 24 }, (_, i) => Number(i % 24 >= 6 && i % 24 <= 17)) // mặt trời lặn lúc 17h30
     },
     daily: {
       time: dates, weather_code: dates.map(() => 0), temperature_2m_max: dates.map(() => 27),
@@ -68,6 +69,14 @@ describe('Điểm nên đá', () => {
     assert.deepEqual(rate({ 19: { rain: 2.5 } }), ['playable', 80]);
     assert.deepEqual(rate({ 19: { rain: 3.5 }, 22: { rain: 0.2 } }), ['cancel', 38]);
     assert.deepEqual(rate({ 21: { temperature: 12 } }), ['ideal', 90]);
+  });
+
+  test('trời quang thì ban ngày vẽ mặt trời, tối vẽ mặt trăng', () => {
+    const { weatherIcon, slots, eveningTimeline } = tonight({});
+    assert.equal(weatherIcon, 'clear', 'thẻ cả ngày');
+    assert.deepEqual([slots.slot_1.weatherIcon, slots.slot_2.weatherIcon], ['clear-night', 'clear-night']);
+    assert.deepEqual(eveningTimeline.map(hour => hour.weatherIcon), ['clear', ...Array.from({ length: 6 }, () => 'clear-night')]);
+    assert.equal(tonight({ 22: { code: 61 } }).slots.slot_1.weatherIcon, 'rain');
   });
 
   test('đủ 7 ngày từ hôm nay, dữ liệu tải từ hôm qua thì bỏ ngày đã qua', () => {

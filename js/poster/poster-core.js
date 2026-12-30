@@ -1,7 +1,7 @@
 /**
  * FC TNT - Poster Core Submodule (js/poster/poster-core.js)
- * Quản lý trạng thái poster (tỉ lệ 1:1 / 9:16, 4 themes, options),
- * mở/đóng Modal (#poster-generator-modal), tiền tải ảnh và điều phối render
+ * Quản lý trạng thái poster (tỉ lệ 1:1 / 9:16, bộ màu, tùy chọn hiển thị),
+ * mở/đóng Modal (#poster-generator-modal), tải trước ảnh và chia chỗ giữa mặt sân với phần thông tin
  */
 
 (function (root) {
@@ -18,7 +18,7 @@
   const PosterCoreMixin = {
     currentMatchId: null,
     aspectRatio: '1:1', // '1:1' (1080x1080) | '9:16' (1080x1920)
-    theme: 'cyber',     // 'cyber' | 'gold' | 'emerald' | 'fire'
+    theme: 'green',     // 'green' | 'gold' | 'red' | 'night'
     options: {
       showMotm: true,
       showScorers: true,
@@ -27,6 +27,7 @@
       showSlogan: true
     },
     cachedImages: new Map(),
+    renderTurn: 0,
 
     bindEvents() {
       // Ratio buttons
@@ -44,7 +45,7 @@
         btn.addEventListener('click', () => {
           document.querySelectorAll('.poster-theme-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          this.theme = btn.getAttribute('data-theme') || 'cyber';
+          this.theme = btn.getAttribute('data-theme');
           this.renderPoster();
         });
       });
@@ -114,79 +115,68 @@
       });
     },
 
+    /** Ảnh của cầu thủ; chưa có hoặc tải lỗi thì dùng áo đấu mang số của người đó. */
+    async loadPlayerImage(player) {
+      const { avatarOf } = root.TNTGuestJersey;
+      return await this.preloadImage(avatarOf(player)) || this.preloadImage(avatarOf({ ...player, avatar: '' }));
+    },
+
+    /** Số liệu cả đội trong trận; người điểm cao nhất là cầu thủ xuất sắc nhất. */
+    readMatchPlayers(match) {
+      const players = (match.playerStats || []).map(ps => {
+        const player = window.stateManager.getPlayerById(ps.playerId);
+        return {
+          player,
+          name: player?.name || 'Cầu thủ',
+          rating: Number(ps.rating) || 0,
+          goals: Number(ps.goals) || 0,
+          assists: Number(ps.assists) || 0
+        };
+      });
+      const motm = players.reduce((best, p) => (p.rating > (best?.rating || 0) ? p : best), null);
+      return { players, motm };
+    },
+
     async renderPoster() {
       const canvas = document.getElementById('poster-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
+      const match = window.stateManager.getMatchById(this.currentMatchId);
+      if (!canvas || !match) return;
 
-      const match = window.stateManager ? window.stateManager.getMatchById(this.currentMatchId) : null;
-      if (!match) return;
+      const turn = ++this.renderTurn;
+      const teamInfo = window.stateManager.data?.teamInfo || {};
+      const teamName = teamInfo.name || 'FC TNT';
+      const { players, motm } = this.readMatchPlayers(match);
+      const colors = this.themeColors();
+      const isStory = this.aspectRatio === '9:16';
 
-      const teamInfo = (window.stateManager && window.stateManager.data && window.stateManager.data.teamInfo) 
-        ? window.stateManager.data.teamInfo 
-        : { name: 'FC TNT', slogan: 'Đá hết mình - Thắng cùng mừng, Thua cùng uống' };
-      const playerStats = match.playerStats || [];
+      const letters = [teamName, teamInfo.slogan, match.opponent, match.venue, ...players.map(p => p.name)].join('');
+      const [logo, motmImg] = await Promise.all([
+        this.preloadImage(`/assets/images/${colors.logo}.webp`),
+        motm && this.loadPlayerImage(motm.player),
+        this.loadFonts(`${letters}Xuất sắc nhất trận điểm bàn Ghi Kiến tạo Đội hình 0123456789`)
+      ]);
+      if (turn !== this.renderTurn) return; // người dùng đã đổi lựa chọn trong lúc tải ảnh
 
-      // Kích thước chuẩn HD
-      const isSquare = this.aspectRatio === '1:1';
       const width = 1080;
-      const height = isSquare ? 1080 : 1920;
-
+      const height = isStory ? 1920 : 1080;
       canvas.width = width;
       canvas.height = height;
+      const ctx = canvas.getContext('2d');
 
-      // Tìm MVP / MOTM
-      let motm = null;
-      let highestRating = -1;
-      playerStats.forEach(ps => {
-        const r = Number(ps.rating) || 0;
-        if (r > highestRating) {
-          highestRating = r;
-          const playerObj = window.stateManager ? window.stateManager.getPlayerById(ps.playerId) : {};
-          motm = { ...playerObj, rating: r, stat: ps };
-        }
-      });
+      // Story bị giao diện của Facebook, TikTok che ở đầu và cuối ảnh nên chừa nhiều hơn
+      const headerY = isStory ? 130 : 56;
+      const bottomSpace = isStory ? 150 : 52;
+      const minPitch = isStory ? 760 : 510;
+      const content = { players, motm, motmImg, slogan: teamInfo.slogan, isStory };
+      const sheet = this.layoutSheet(ctx, content, colors, isStory ? 1.2 : 1, height - bottomSpace - minPitch);
+      const pitchHeight = height - bottomSpace - sheet.height;
 
-      // Tiền tải avatar MVP nếu có
-      let motmImg = null;
-      const motmPhoto = root.TNTGuestJersey.ownPhoto(motm?.avatar);
-      if (motmPhoto) {
-        motmImg = await this.preloadImage(motmPhoto);
-      }
-
-      // 1. VẼ HÌNH NỀN THEO THEME
-      this.drawBackground(ctx, width, height, this.theme);
-
-      // 2. VẼ HEADER (LOGO & GIẢI ĐẤU/LỊCH TRẬN)
-      const headerY = isSquare ? 70 : 120;
-      this.drawHeader(ctx, width, headerY, match, teamInfo);
-
-      // 3. VẼ SCOREBOARD BẢNG ĐIỂM
-      const scoreY = isSquare ? 230 : 380;
-      this.drawScoreboard(ctx, width, scoreY, match, teamInfo);
-
-      // 4. VẼ MOTM / CẦU THỦ XUẤT SẮC NHẤT
-      let currentY = isSquare ? 470 : 700;
-      if (this.options.showMotm && motm && highestRating > 0) {
-        const motmHeight = isSquare ? 170 : 250;
-        this.drawMotmCard(ctx, width, currentY, motm, motmImg, isSquare);
-        currentY += motmHeight + (isSquare ? 25 : 45);
-      }
-
-      // 5. VẼ BÀN THẮNG & KIẾN TẠO
-      if ((this.options.showScorers || this.options.showAssists) && playerStats.length > 0) {
-        const statsY = currentY;
-        const statsHeight = this.drawMatchEvents(ctx, width, statsY, playerStats, isSquare);
-        currentY += statsHeight + (isSquare ? 25 : 45);
-      }
-
-      // 6. VẼ DANH SÁCH ĐỘI HÌNH NẾU LÀ DÒNG STORY (9:16)
-      if (!isSquare && this.options.showLineup && playerStats.length > 0) {
-        this.drawLineupSection(ctx, width, currentY, playerStats);
-      }
-
-      // 7. VẼ FOOTER & WATERMARK
-      this.drawFooter(ctx, width, height, teamInfo);
+      ctx.fillStyle = colors.sheet;
+      ctx.fillRect(0, 0, width, height);
+      this.drawPitch(ctx, width, pitchHeight, colors);
+      const headerBottom = this.drawHeader(ctx, width, headerY, match, logo, colors);
+      this.drawScore(ctx, width, headerBottom + 40, pitchHeight - 64, match, teamName, colors);
+      sheet.blocks.forEach(block => block.draw(pitchHeight + block.top));
     }
   };
 
