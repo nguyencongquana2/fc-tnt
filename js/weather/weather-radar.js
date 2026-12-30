@@ -74,9 +74,9 @@
                 </div>
 
                 <div class="slot-stat-item">
-                  <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></span>
+                  <span class="stat-icon">${this.weatherSvg(activeSlot.weatherIcon)}</span>
                   <div>
-                    <div class="stat-val">${this.weatherSvg(activeSlot.weatherIcon)} ${activeSlot.weatherLabel}</div>
+                    <div class="stat-val">${activeSlot.weatherLabel}</div>
                     <div class="stat-label">Trạng thái bầu trời</div>
                   </div>
                 </div>

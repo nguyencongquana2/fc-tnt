@@ -127,7 +127,7 @@ describe('Thời tiết', () => {
       hourly: {
         time, temperature_2m: hourly(() => 22), apparent_temperature: hourly(() => 22), relative_humidity_2m: hourly(() => 70),
         precipitation_probability: hourly(t => wet(t) ? 95 : 5), precipitation: hourly(t => wet(t) ? 4 : 0),
-        weather_code: hourly(t => wet(t) ? 95 : 1)
+        weather_code: hourly(t => wet(t) ? 95 : 1), is_day: hourly(t => /T(0[6-9]|1[0-7])/.test(t) ? 1 : 0)
       },
       daily: {
         time: dates, weather_code: dates.map(() => 1), temperature_2m_max: dates.map(() => 27), temperature_2m_min: dates.map(() => 18),

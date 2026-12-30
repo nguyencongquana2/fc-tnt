@@ -14,7 +14,7 @@
   const DAYS = 7;
   // Sân AKKA, 68 Đại lộ Chu Văn An. Lấy dư một ngày vì mưa từ 23h đến 24h nằm ở mốc 00:00 của ngày hôm sau.
   const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast?latitude=20.9752&longitude=105.8175'
-    + '&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,weather_code'
+    + '&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,is_day'
     + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'
     + `&timezone=Asia%2FBangkok&forecast_days=${DAYS + 1}`;
 
@@ -26,10 +26,11 @@
   };
   const WEEKDAYS = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 
-  /** Mã thời tiết WMO, xem bảng ở https://open-meteo.com/en/docs */
-  function describeWeather(code) {
-    if (code === 0) return { weatherLabel: 'Trời quang', weatherIcon: 'clear' };
-    if (code === 1 || code === 2) return { weatherLabel: 'Ít mây', weatherIcon: 'clear' };
+  /** Mã thời tiết WMO, xem bảng ở https://open-meteo.com/en/docs. Trời tối mà quang mây thì vẽ mặt trăng. */
+  function describeWeather(code, isDay) {
+    const clear = isDay ? 'clear' : 'clear-night';
+    if (code === 0) return { weatherLabel: 'Trời quang', weatherIcon: clear };
+    if (code === 1 || code === 2) return { weatherLabel: 'Ít mây', weatherIcon: clear };
     if (code === 45 || code === 48) return { weatherLabel: 'Sương mù', weatherIcon: 'cloudy' };
     if (code >= 51 && code <= 57) return { weatherLabel: 'Mưa phùn', weatherIcon: 'rain' };
     if (code >= 61 && code <= 67) return { weatherLabel: 'Mưa', weatherIcon: 'rain' };
@@ -107,7 +108,8 @@
       apparentTemperature: Math.round(hourly.apparent_temperature[index]),
       rainMm: hourly.precipitation[rainIndex] ?? 0,
       rainProbability: hourly.precipitation_probability[rainIndex] ?? 0,
-      weatherCode: hourly.weather_code[rainIndex] ?? hourly.weather_code[index]
+      weatherCode: hourly.weather_code[rainIndex] ?? hourly.weather_code[index],
+      isDay: hourly.is_day[index] === 1
     };
   }
 
@@ -128,12 +130,12 @@
     const slots = Object.fromEntries(Object.entries(SLOTS).map(([id, slot]) => {
       const playing = slot.hours.map(hour => hours[hour]);
       const worst = field => Math.max(...playing.map(hour => hour[field]));
-      const { temperature, apparentTemperature } = hours[slot.temperatureAt];
+      const { temperature, apparentTemperature, isDay } = hours[slot.temperatureAt];
       const conditions = {
         temperature, rainMm: worst('rainMm'), rainProbability: worst('rainProbability'), weatherCode: worst('weatherCode')
       };
       return [id, {
-        name: slot.name, apparentTemperature, ...conditions, ...describeWeather(conditions.weatherCode),
+        name: slot.name, apparentTemperature, ...conditions, ...describeWeather(conditions.weatherCode, isDay),
         ...rateSlot({ ...conditions, rainBefore: rainBefore(slot.hours[0]) })
       }];
     }));
@@ -148,14 +150,14 @@
       tempMax: Math.round(daily.temperature_2m_max[index]),
       tempMin: Math.round(daily.temperature_2m_min[index]),
       rainProbability: daily.precipitation_probability_max[index] ?? 0,
-      ...describeWeather(daily.weather_code[index]),
+      ...describeWeather(daily.weather_code[index], true),
       slots,
       eveningTimeline: EVENING.map(hour => ({
         hour: `${hour}:00`,
         temperature: hours[hour].temperature,
         rainMm: hours[hour].rainMm,
         rainProbability: hours[hour].rainProbability,
-        ...describeWeather(hours[hour].weatherCode),
+        ...describeWeather(hours[hour].weatherCode, hours[hour].isDay),
         pitchState: pitchState(hour, hours[hour].rainMm, rainBefore(hour))
       }))
     };
