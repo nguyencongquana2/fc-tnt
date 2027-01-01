@@ -84,7 +84,8 @@ Truy cập **http://localhost:3000**. Sửa giao diện xong chỉ cần tải l
 | `npm start` | Chạy máy chủ bình thường |
 | `npm run build` | Đóng gói giao diện vào `dist/` |
 | `npm test` | Chạy test trên MongoDB trong bộ nhớ, không chạm dữ liệu thật |
-| `npm run check` | Lint, kiểm tra kiểu, test và build. Nên chạy trước khi đẩy code |
+| `npm run test:ui` | Build rồi mở web bằng Chrome để kiểm tra giao diện trên máy tính và điện thoại. Cần cài sẵn Chrome |
+| `npm run check` | Lint, kiểm tra kiểu, test, build và test giao diện. Nên chạy trước khi đẩy code |
 | `node src/db/clean-fake-data.ts` | Liệt kê bài đăng, bình luận, lượt thích bịa mà bản cũ từng thêm vào database trong `.env`. Thêm `--delete` để xóa thật, chỉ dùng sau khi web đã chạy bản mới |
 
 Lần chạy test đầu tiên sẽ tải MongoDB về máy nên lâu hơn những lần sau.
@@ -165,7 +166,7 @@ fc-tnt/
 
 ### Tự động triển khai
 
-Mỗi lần gộp vào `main`, [GitHub Actions](./.github/workflows/ci.yml) chạy lint, kiểm tra kiểu, test và build. Đạt hết thì mới yêu cầu Render triển khai đúng commit đó, rồi đợi tới khi web chạy bản mới. Cài đặt một lần:
+Mỗi lần gộp vào `main`, [GitHub Actions](./.github/workflows/ci.yml) chạy lint, kiểm tra kiểu, test, build và test giao diện. Đạt hết thì mới yêu cầu Render triển khai đúng commit đó, rồi đợi tới khi web chạy bản mới. Cài đặt một lần:
 
 1. Trên Render, mở Web Service, vào **Settings → Deploy Hook** và sao chép địa chỉ. Đây là thông tin bí mật: ai có nó cũng triển khai được.
 2. Trên GitHub, vào **Settings → Secrets and variables → Actions → New repository secret**, đặt tên `RENDER_DEPLOY_HOOK_URL` và dán địa chỉ vào.

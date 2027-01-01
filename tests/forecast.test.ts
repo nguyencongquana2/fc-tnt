@@ -4,36 +4,15 @@ import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, test } from 'node:test';
 import { addDays } from '../src/modules/assistant/vietnamese.ts';
 import { loadForecast, resetForecast } from '../src/modules/weather/weather.service.ts';
-import type { RawForecast } from '../src/modules/weather/weather.types.ts';
 import { buildForecast } from '../src/shared/shared-utils.ts';
+import { rawForecastFrom } from './forecast-data.ts';
+import type { Mark } from './forecast-data.ts';
 
 const TODAY = '2026-12-15';
 const NOON = Date.parse(`${TODAY}T12:00:00+07:00`);
 const MINUTE = 60_000;
 
-interface Mark { rain?: number; chance?: number; code?: number; temperature?: number }
-
-/** Trời khô 22°C cả 8 ngày, trừ các mốc giờ khai báo trong `marks` (tính từ 0h hôm nay, 24 là 0h ngày mai). */
-function rawForecast(marks: Record<number, Mark> = {}): RawForecast {
-  const dates = Array.from({ length: 8 }, (_, i) => addDays(TODAY, i));
-  const hourly = (value: (mark: Mark) => number) => Array.from({ length: 8 * 24 }, (_, i) => value(marks[i] ?? {}));
-  return {
-    hourly: {
-      time: dates.flatMap(date => Array.from({ length: 24 }, (_, h) => `${date}T${String(h).padStart(2, '0')}:00`)),
-      temperature_2m: hourly(mark => mark.temperature ?? 22),
-      apparent_temperature: hourly(mark => mark.temperature ?? 22),
-      precipitation: hourly(mark => mark.rain ?? 0),
-      precipitation_probability: hourly(mark => mark.chance ?? 0),
-      weather_code: hourly(mark => mark.code ?? 0),
-      is_day: Array.from({ length: 8 * 24 }, (_, i) => Number(i % 24 >= 6 && i % 24 <= 17)) // mặt trời lặn lúc 17h30
-    },
-    daily: {
-      time: dates, weather_code: dates.map(() => 0), temperature_2m_max: dates.map(() => 27),
-      temperature_2m_min: dates.map(() => 18), precipitation_probability_max: dates.map(() => 0)
-    }
-  };
-}
-
+const rawForecast = (marks: Record<number, Mark> = {}) => rawForecastFrom(TODAY, marks);
 const tonight = (marks: Record<number, Mark>) => buildForecast(rawForecast(marks), NOON)[0]!;
 
 describe('Điểm nên đá', () => {
