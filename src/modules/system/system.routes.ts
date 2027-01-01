@@ -17,9 +17,10 @@ import { getVisitReport, recordVisit } from './visit.service.ts';
 export function createSystemRouter(): Router {
   const router = Router();
 
-  // Không đọc database, dùng cho công cụ giám sát uptime.
+  // Không đọc database, dùng cho công cụ giám sát uptime. "version" là commit đang chạy, do Render đặt sẵn:
+  // .github/workflows/ci.yml dựa vào đó để biết bản mới đã lên web.
   router.get('/health', (_req, res) => {
-    res.json({ status: 'ok', uptime: Math.round(process.uptime()) });
+    res.json({ status: 'ok', uptime: Math.round(process.uptime()), version: process.env.RENDER_GIT_COMMIT ?? null });
   });
   router.get('/status', (_req, res) => {
     res.json({

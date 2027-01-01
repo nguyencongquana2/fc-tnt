@@ -11,7 +11,7 @@
 
 *"Đá hết mình – Thắng cùng mừng, Thua cùng uống"*
 
-[![Kiểm tra](https://github.com/nguyencongquana2/fc-tnt/actions/workflows/ci.yml/badge.svg)](https://github.com/nguyencongquana2/fc-tnt/actions/workflows/ci.yml)
+[![Kiểm tra và triển khai](https://github.com/nguyencongquana2/fc-tnt/actions/workflows/ci.yml/badge.svg)](https://github.com/nguyencongquana2/fc-tnt/actions/workflows/ci.yml)
 ![Node.js](https://img.shields.io/badge/Node.js-22.18+-339933?logo=node.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/Backend-TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white)
@@ -89,6 +89,21 @@ Truy cập **http://localhost:3000**. Sửa giao diện xong chỉ cần tải l
 
 Lần chạy test đầu tiên sẽ tải MongoDB về máy nên lâu hơn những lần sau.
 
+### Chạy bằng Docker
+
+Không bắt buộc, Render vẫn chạy thẳng bằng Node. Cách này chạy bản production mà không cần cài Node, chỉ cần Docker và file `.env`. Từng dòng được giải thích ngay trong [`Dockerfile`](./Dockerfile).
+
+```bash
+docker build -t fc-tnt .
+docker run --rm --name fc-tnt -p 3000:3000 --env-file .env -e NODE_ENV=production -e PORT=3000 fc-tnt
+```
+
+Mở `http://localhost:3000`. Dừng bằng `docker stop fc-tnt`.
+
+- Container dùng đúng database ghi trong `.env`. Nếu đó là database thật thì mọi thao tác trên web đều là thật.
+- Trong container, `localhost` là chính container. MongoDB hoặc mô hình AI chạy trên máy bạn thì đổi `localhost`, `127.0.0.1` trong `.env` thành `host.docker.internal`.
+- Docker đọc `.env` nguyên văn: không đặt giá trị trong dấu nháy, không ghi chú thích cùng dòng.
+
 ## Biến môi trường
 
 Mẫu đầy đủ kèm giải thích nằm trong [`.env.example`](./.env.example).
@@ -147,6 +162,16 @@ fc-tnt/
 2. Đặt **Build Command**: `npm install --include=dev && npm run build`
 3. Đặt **Start Command**: `node server.js`
 4. Khai báo `NODE_ENV=production`, `MONGODB_URI`, `ADMIN_PIN`, `JWT_SECRET` và các biến tùy chọn cần dùng.
+
+### Tự động triển khai
+
+Mỗi lần gộp vào `main`, [GitHub Actions](./.github/workflows/ci.yml) chạy lint, kiểm tra kiểu, test và build. Đạt hết thì mới yêu cầu Render triển khai đúng commit đó, rồi đợi tới khi web chạy bản mới. Cài đặt một lần:
+
+1. Trên Render, mở Web Service, vào **Settings → Deploy Hook** và sao chép địa chỉ. Đây là thông tin bí mật: ai có nó cũng triển khai được.
+2. Trên GitHub, vào **Settings → Secrets and variables → Actions → New repository secret**, đặt tên `RENDER_DEPLOY_HOOK_URL` và dán địa chỉ vào.
+3. Trên Render, đổi **Auto-Deploy** thành **Off** để không triển khai hai lần.
+
+Chưa có secret thì bước triển khai được bỏ qua và Render vẫn hoạt động theo cài đặt Auto-Deploy của nó.
 
 ## Tài liệu thêm
 

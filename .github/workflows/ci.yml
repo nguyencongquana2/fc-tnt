@@ -1,9 +1,17 @@
-name: Kiểm tra
+# Pull request: kiểm tra code và build thử Docker.
+# Gộp vào main: kiểm tra lại, đạt thì đưa đúng commit đó lên Render (fc-tnt.onrender.com).
+name: Kiểm tra và triển khai
 
 on:
   push:
     branches: [main]
   pull_request:
+
+# Trên main các lần chạy xếp hàng theo thứ tự, để bản cũ không bao giờ triển khai đè lên bản mới.
+# Trên pull request thì đẩy thêm commit là bỏ lần chạy cũ.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -30,3 +38,50 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t fc-tnt .
+      # Không có database: chỉ cần biết container khởi động được và trả về trang giới thiệu.
+      - name: Chạy thử container
+        run: |
+          docker run -d --name web -p 3000:3000 -e ADMIN_PIN=chi-de-thu -e JWT_SECRET=chi-de-thu fc-tnt
+          curl -fsS --retry 20 --retry-delay 1 --retry-all-errors http://127.0.0.1:3000/api/health
+          curl -fsS http://127.0.0.1:3000/ | grep -c '/build/index-'
+      - name: Nhật ký container khi lỗi
+        if: failure()
+        run: docker logs web
+
+  # Render không dùng Docker nên chỉ cần job check đạt.
+  deploy:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SITE_URL: https://fc-tnt.onrender.com
+      # Địa chỉ bí mật lấy ở Render, xem mục "Tự động triển khai" trong README.md.
+      DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+    steps:
+      - name: Chưa cài đặt triển khai
+        if: env.DEPLOY_HOOK_URL == ''
+        run: echo "::warning::Chưa có secret RENDER_DEPLOY_HOOK_URL nên không triển khai từ đây."
+      - name: Yêu cầu Render triển khai commit này
+        if: env.DEPLOY_HOOK_URL != ''
+        run: curl -fsS --retry 3 -o /dev/null -X POST "$DEPLOY_HOOK_URL&ref=$GITHUB_SHA"
+      # /api/health trả về commit đang chạy. Quá 15 phút chưa thấy commit này thì báo lỗi, web vẫn chạy bản cũ.
+      - name: Đợi bản mới lên web
+        if: env.DEPLOY_HOOK_URL != ''
+        run: |
+          while [ "$SECONDS" -lt 900 ]; do
+            if curl -s --max-time 20 "$SITE_URL/api/health" | grep -qF "\"version\":\"$GITHUB_SHA\""; then
+              echo "Đã lên web sau $SECONDS giây: $SITE_URL"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Sau 15 phút web chưa chạy commit $GITHUB_SHA. Xem nhật ký deploy trên Render."
+          exit 1
