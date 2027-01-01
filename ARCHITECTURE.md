@@ -181,6 +181,7 @@ FC-TNT/
 ├── manifest.json         # Cấu hình Progressive Web App (PWA)
 ├── package.json          # Dependencies và lệnh start, dev, build, lint, typecheck, test, check
 ├── vite.config.mjs, eslint.config.mjs, tsconfig.json, .node-version
+├── Dockerfile, .dockerignore # Chạy web bằng Docker (tùy chọn). Thêm thư mục máy chủ cần thì thêm COPY; đổi .node-version thì đổi cả 2 dòng FROM
 ├── .github/workflows/ci.yml # Chạy lint, typecheck, test, build cho mỗi lần push
 ├── robots.txt            # Chỉ thị SEO cho Googlebot & chặn bot cào ngốn băng thông
 ├── server.js             # Điểm vào của npm start: kiểm tra phiên bản Node rồi nạp src/server.ts

@@ -89,6 +89,21 @@ Truy cập **http://localhost:3000**. Sửa giao diện xong chỉ cần tải l
 
 Lần chạy test đầu tiên sẽ tải MongoDB về máy nên lâu hơn những lần sau.
 
+### Chạy bằng Docker
+
+Không bắt buộc, Render vẫn chạy thẳng bằng Node. Cách này chạy bản production mà không cần cài Node, chỉ cần Docker và file `.env`. Từng dòng được giải thích ngay trong [`Dockerfile`](./Dockerfile).
+
+```bash
+docker build -t fc-tnt .
+docker run --rm --name fc-tnt -p 3000:3000 --env-file .env -e NODE_ENV=production -e PORT=3000 fc-tnt
+```
+
+Mở `http://localhost:3000`. Dừng bằng `docker stop fc-tnt`.
+
+- Container dùng đúng database ghi trong `.env`. Nếu đó là database thật thì mọi thao tác trên web đều là thật.
+- Trong container, `localhost` là chính container. MongoDB hoặc mô hình AI chạy trên máy bạn thì đổi `localhost`, `127.0.0.1` trong `.env` thành `host.docker.internal`.
+- Docker đọc `.env` nguyên văn: không đặt giá trị trong dấu nháy, không ghi chú thích cùng dòng.
+
 ## Biến môi trường
 
 Mẫu đầy đủ kèm giải thích nằm trong [`.env.example`](./.env.example).

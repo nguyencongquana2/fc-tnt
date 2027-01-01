@@ -1,0 +1,19 @@
+# Những gì không gửi cho Docker khi build: giữ bí mật ở lại máy và build nhanh hơn.
+
+# Mật khẩu database, mã PIN, khóa API. Truyền vào lúc chạy bằng --env-file, không bao giờ nằm trong image.
+.env
+.env.*
+
+# Được cài lại hoặc build lại bên trong image. Bản trên Windows không chạy được trên Linux.
+node_modules
+dist
+.cache
+
+# Không cần để chạy web
+.git
+.github
+.agents
+tests
+finetune
+*.md
+*.log
