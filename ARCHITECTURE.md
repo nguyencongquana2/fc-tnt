@@ -312,7 +312,7 @@ Mỗi nhóm giao diện một file:
 ### `assets/` (Tài Nguyên Đồ Họa)
 Được phân cấp rõ ràng:
 - `assets/icons/`: Bộ icon favicon đa kích cỡ (`favicon.ico`, `favicon-48.png`, `favicon-192.png`, `favicon.png`, `favicon.svg`, `apple-touch-icon.png`).
-- `assets/images/`: Logo đội `tnt-logo.webp` (chữ trắng cho nền tối: thanh menu, trang Tổng quan) và `tnt-logo-black.webp` (chữ đen cho nền sáng: README), robot Trợ lý `assistant-robot.webp` (nút nổi) và `assistant-avatar.webp` (ảnh đại diện nhỏ), cùng `logo.png`, `logo-512.png`.
+- `assets/images/`: Logo đội `tnt-logo.webp` (chữ trắng cho nền tối: thanh menu, trang Tổng quan) và `tnt-logo-black.webp` (chữ đen cho nền sáng: README), robot Trợ lý `assistant-robot.webp` (nút nổi) và `assistant-avatar.webp` (ảnh đại diện nhỏ), ảnh nền khung trò chuyện `assistant-bg.webp` (khung thường) và `assistant-bg-expanded.jpg` (khung phóng to), cùng `logo.png`, `logo-512.png`.
 - Ảnh gốc nằm ở thư mục `Bong_Da/Logo/` (ngoài dự án). Favicon, `apple-touch-icon.png`, logo PNG và các bản WebP đều cắt viền rồi thu nhỏ từ đó. Logo hiện tại lấy từ `logonew.png`; favicon và logo PNG đặt chữ đen trên nền trắng. `logo.svg` và `favicon.svg` chỉ bọc ảnh logo để các đường dẫn cũ vẫn hiện đúng logo.
 
 ### `utils/` (Mô-đun Dùng Chung - Nguyên Tắc DRY)
@@ -381,7 +381,7 @@ Muốn sửa tính năng nào thì mở file ở cột giữa:
 | **Xuất ảnh đồ hoạ / Poster trận** | [js/poster.js](js/poster.js) | Vẽ trực tiếp trên canvas |
 | **Cấu trúc khung HTML, thẻ tab, modal popup** | [index.html](index.html) | Tìm theo `id="tab-..."` hoặc `id="modal-..."` |
 | **Màu sắc, kích thước, hiệu ứng CSS, responsive** | [css/](css/) | Mỗi nhóm giao diện một file, nạp từ `index.html` |
-| **Logo, robot Trợ lý** | [assets/images/](assets/images/) | Xuất lại từ ảnh gốc trong `Bong_Da/Logo/` khi đổi hình |
+| **Logo, robot Trợ lý** | [assets/images/](assets/images/) | Xuất lại từ ảnh gốc trong `Bong_Da/Logo/` khi đổi hình. Ảnh nền khung trò chuyện `assistant-bg*` đặt trong `css/assistant.css` |
 | **Test tự động, CI** | [tests/](tests/), [.github/workflows/ci.yml](.github/workflows/ci.yml) | Thêm ca kiểm thử khi sửa quy tắc về tiền hoặc phân quyền |
 
 ### Trợ lý FC TNT hoạt động thế nào
