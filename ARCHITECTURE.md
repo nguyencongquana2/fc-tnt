@@ -162,6 +162,7 @@ FC-TNT/
 │   ├── shared/           # types, validate, errors, realtime, gemini, llm (Gemini/mô hình tự cài), cors, client-ip, shared-utils (nạp utils/)
 │   └── web/static.ts     # Phục vụ dist/ ở production hoặc mã nguồn khi phát triển (danh sách thư mục cho phép)
 ├── tests/                # node:test: access, assistant, avatar, fake-data, funds, payments, social, system (helpers.ts dựng MongoDB trong bộ nhớ)
+│   └── ui/               # Mở web bằng Chrome thật (browser.ts) và các ca kiểm thử giao diện (ui.test.ts). Chạy bằng npm run test:ui
 ├── utils/                # [DRY - Shared Logic] Mô-đun dùng chung giữa Backend & Frontend (UMD)
 │   ├── officialPlayers.js # Nguồn sự thật duy nhất (SSOT) cho 15 cầu thủ mặc định ban đầu
 │   ├── guestJersey.js    # Nhận diện khách mời (SSOT), chọn ảnh đại diện để hiển thị (avatarOf), sinh Áo Đấu SVG
@@ -179,10 +180,10 @@ FC-TNT/
 ├── .gitignore
 ├── index.html            # Khung giao diện Single-Page Application
 ├── manifest.json         # Cấu hình Progressive Web App (PWA)
-├── package.json          # Dependencies và lệnh start, dev, build, lint, typecheck, test, check
+├── package.json          # Dependencies và lệnh start, dev, build, lint, typecheck, test, test:ui, check
 ├── vite.config.mjs, eslint.config.mjs, tsconfig.json, .node-version
 ├── Dockerfile, .dockerignore # Chạy web bằng Docker (tùy chọn). Thêm thư mục máy chủ cần thì thêm COPY; đổi .node-version thì đổi cả 2 dòng FROM
-├── .github/workflows/ci.yml # Pull request: lint, typecheck, test, build, build thử Docker. Gộp vào main: kiểm tra đạt thì triển khai lên Render
+├── .github/workflows/ci.yml # Pull request: lint, typecheck, test, build, test giao diện, build thử Docker. Gộp vào main: kiểm tra đạt thì triển khai lên Render
 ├── robots.txt            # Chỉ thị SEO cho Googlebot & chặn bot cào ngốn băng thông
 ├── server.js             # Điểm vào của npm start: kiểm tra phiên bản Node rồi nạp src/server.ts
 └── sitemap.xml           # Sơ đồ trang web phục vụ SEO
@@ -383,7 +384,7 @@ Muốn sửa tính năng nào thì mở file ở cột giữa:
 | **Cấu trúc khung HTML, thẻ tab, modal popup** | [index.html](index.html) | Tìm theo `id="tab-..."` hoặc `id="modal-..."` |
 | **Màu sắc, kích thước, hiệu ứng CSS, responsive** | [css/](css/) | Mỗi nhóm giao diện một file, nạp từ `index.html` |
 | **Logo, robot Trợ lý** | [assets/images/](assets/images/) | Xuất lại từ ảnh gốc trong `Bong_Da/Logo/` khi đổi hình. Ảnh nền khung trò chuyện `assistant-bg*` đặt trong `css/assistant.css` |
-| **Test tự động, CI/CD** | [tests/](tests/), [.github/workflows/ci.yml](.github/workflows/ci.yml) | Thêm ca kiểm thử khi sửa quy tắc về tiền hoặc phân quyền. Job `deploy` dựa vào `version` của `/api/health` để biết bản mới đã lên web |
+| **Test tự động, CI/CD** | [tests/](tests/), [.github/workflows/ci.yml](.github/workflows/ci.yml) | Thêm ca kiểm thử khi sửa quy tắc về tiền hoặc phân quyền. Trang mới thì thêm vào `TABS` trong `tests/ui/ui.test.ts`. Job `deploy` dựa vào `version` của `/api/health` để biết bản mới đã lên web |
 
 ### Trợ lý FC TNT hoạt động thế nào
 `POST /api/assistant/chat` đi qua ba bước:

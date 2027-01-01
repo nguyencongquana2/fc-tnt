@@ -5,10 +5,12 @@ import type { AddressInfo } from 'node:net';
 import { after, before, beforeEach } from 'node:test';
 import { MongoMemoryReplSet } from 'mongodb-memory-server-core';
 import mongoose from 'mongoose';
+import type { Server } from 'socket.io';
 import { createApp } from '../src/app.ts';
 import { FundTransactionModel, MatchModel, PlayerModel, TeamModel } from '../src/db/models.ts';
 import { resetRateLimiters } from '../src/middlewares/rate-limiter.ts';
 import { hashSecret } from '../src/modules/auth/secrets.ts';
+import { attachRealtime } from '../src/realtime-server.ts';
 import type { Match, Payment, Player } from '../src/shared/types.ts';
 
 Object.assign(process.env, {
@@ -37,10 +39,11 @@ const HEADER: Record<Role, string> = {
   admin: 'x-admin-token', treasurer: 'x-treasurer-token', player: 'x-player-token', viewer: 'x-fund-viewer-token'
 };
 
-/** Đăng ký vòng đời cho một file test và trả về công cụ gọi API. */
-export function useTestApp() {
+/** Đăng ký vòng đời cho một file test và trả về công cụ gọi API. `realtime`: bật thêm Socket.IO như khi chạy thật. */
+export function useTestApp({ realtime = false } = {}) {
   let mongo: MongoMemoryReplSet;
   let server: http.Server;
+  let io: Server | undefined;
   let baseUrl = '';
 
   async function call(method: string, path: string, body?: unknown, headers: Record<string, string> = {}): Promise<Reply> {
@@ -76,12 +79,13 @@ export function useTestApp() {
     await mongoose.connect(mongo.getUri('fc_tnt_test'));
     await Promise.all(Object.values(mongoose.models).map(model => model.init()));
     server = http.createServer(createApp());
+    if (realtime) io = attachRealtime(server);
     await new Promise<void>(resolve => server.listen(0, resolve));
     baseUrl = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   }, { timeout: 600_000 });
 
   after(async () => {
-    await new Promise(resolve => server?.close(resolve));
+    await (io ? io.close() : new Promise(resolve => server?.close(resolve)));
     await mongoose.disconnect();
     await mongo?.stop();
   });
