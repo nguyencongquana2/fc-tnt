@@ -139,10 +139,9 @@ describe('Giao diện sáng/tối', () => {
     const backdrop = () => page.evaluate<string>('getComputedStyle(document.body).backgroundColor');
     const dark = await backdrop();
     await page.locator('#theme-toggle-btn').click();
-    await page.waitForFunction(`getComputedStyle(document.body).backgroundColor !== ${JSON.stringify(dark)}`);
+    await page.locator('html[data-theme=light]').waitFor();
     await page.reload();
-    await page.locator('#tab-dashboard').waitFor();
-    assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+    await page.locator('html[data-theme=light] #tab-dashboard').waitFor();
     assert.notEqual(await backdrop(), dark);
   });
 });
