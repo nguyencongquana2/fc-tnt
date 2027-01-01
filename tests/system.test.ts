@@ -8,6 +8,18 @@ import { addMatch, addMember, addPlayer, balanceOf, owes, paymentOf, useTestApp 
 
 const { call, login } = useTestApp();
 
+test('/api/health cho biết commit đang chạy để CI xác nhận đã triển khai', async () => {
+  const before = process.env.RENDER_GIT_COMMIT;
+  try {
+    process.env.RENDER_GIT_COMMIT = 'abc123';
+    assert.equal((await call('GET', '/api/health')).body.version, 'abc123');
+    delete process.env.RENDER_GIT_COMMIT;
+    assert.equal((await call('GET', '/api/health')).body.version, null);
+  } finally {
+    if (before !== undefined) process.env.RENDER_GIT_COMMIT = before;
+  }
+});
+
 describe('Sao lưu và khôi phục', () => {
   let admin: Record<string, string>;
   let backup: Record<string, unknown>;

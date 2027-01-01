@@ -11,7 +11,7 @@
 
 *"Đá hết mình – Thắng cùng mừng, Thua cùng uống"*
 
-[![Kiểm tra](https://github.com/nguyencongquana2/fc-tnt/actions/workflows/ci.yml/badge.svg)](https://github.com/nguyencongquana2/fc-tnt/actions/workflows/ci.yml)
+[![Kiểm tra và triển khai](https://github.com/nguyencongquana2/fc-tnt/actions/workflows/ci.yml/badge.svg)](https://github.com/nguyencongquana2/fc-tnt/actions/workflows/ci.yml)
 ![Node.js](https://img.shields.io/badge/Node.js-22.18+-339933?logo=node.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/Backend-TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white)
@@ -162,6 +162,16 @@ fc-tnt/
 2. Đặt **Build Command**: `npm install --include=dev && npm run build`
 3. Đặt **Start Command**: `node server.js`
 4. Khai báo `NODE_ENV=production`, `MONGODB_URI`, `ADMIN_PIN`, `JWT_SECRET` và các biến tùy chọn cần dùng.
+
+### Tự động triển khai
+
+Mỗi lần gộp vào `main`, [GitHub Actions](./.github/workflows/ci.yml) chạy lint, kiểm tra kiểu, test và build. Đạt hết thì mới yêu cầu Render triển khai đúng commit đó, rồi đợi tới khi web chạy bản mới. Cài đặt một lần:
+
+1. Trên Render, mở Web Service, vào **Settings → Deploy Hook** và sao chép địa chỉ. Đây là thông tin bí mật: ai có nó cũng triển khai được.
+2. Trên GitHub, vào **Settings → Secrets and variables → Actions → New repository secret**, đặt tên `RENDER_DEPLOY_HOOK_URL` và dán địa chỉ vào.
+3. Trên Render, đổi **Auto-Deploy** thành **Off** để không triển khai hai lần.
+
+Chưa có secret thì bước triển khai được bỏ qua và Render vẫn hoạt động theo cài đặt Auto-Deploy của nó.
 
 ## Tài liệu thêm
 
